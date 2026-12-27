@@ -161,9 +161,10 @@
             24% { transform: translate3d(520%, 0, 0) skewX(-22deg); opacity: 0.9; }
             25%, 100% { transform: translate3d(520%, 0, 0) skewX(-22deg); opacity: 0; }
         }
-        /* Inner safe container: 122% * 81.96% ≈ 100% of visible viewport, keeping logos off edges */
+        /* Inner safe container: keeps rotated slash banner portraits & logos comfortably inside viewport edges */
         .alert-inner {
-            position: relative; z-index: 2; width: 81.96%; max-width: 1480px; margin: 0 auto;
+            position: relative; z-index: 2; width: 76%; max-width: 1400px; margin: 0 auto;
+            padding-inline: clamp(10px, 1.4vw, 28px);
             display: flex; align-items: stretch; gap: 0;
         }
         #scoreAlertOverlay.no-logo .alert-logo-panel { display: none; }
@@ -180,6 +181,76 @@
             box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.35), 6px 0 22px rgba(0, 0, 0, 0.55);
             transform: skewX(-8deg); transform-origin: center;
         }
+        /* Option B: Scorer Portrait Hero + Floating Corner Team Crest */
+        .alert-scorer-clip, .alert-team-crest, .alert-scorer-row { display: none; }
+        #scoreAlertOverlay.has-scorer .alert-logo-panel {
+            flex: 0 0 clamp(148px, 26%, 248px);
+            padding: 0;
+            overflow: visible;
+            align-items: flex-end;
+            background: linear-gradient(155deg, var(--alert-panel-1) 0%, var(--alert-panel-2) 78%);
+        }
+        #scoreAlertOverlay.has-scorer .alert-logo-bg,
+        #scoreAlertOverlay.has-scorer .alert-team-logo { display: none; }
+        #scoreAlertOverlay.has-scorer .alert-scorer-clip {
+            position: relative; width: 100%; height: 100%; min-height: clamp(140px, 12.8vh, 224px);
+            overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+        }
+        .alert-scorer-wm {
+            position: absolute; left: 50%; top: 42%; width: 145%; height: 145%;
+            transform: translate(-50%, -50%) skewX(8deg); object-fit: contain;
+            opacity: 0.22; filter: grayscale(100%) brightness(2.0); pointer-events: none;
+        }
+        .alert-scorer-photo {
+            position: relative; z-index: 2; width: 118%; height: 100%;
+            object-fit: cover; object-position: center top;
+            transform: skewX(8deg) scale(1.06); transform-origin: bottom center;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
+        }
+        #scoreAlertOverlay.active.has-scorer .alert-scorer-photo {
+            animation: alertScorerPunch var(--alert-dur, 7s) cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes alertScorerPunch {
+            0%, 4% { transform: skewX(8deg) scale(0.86); opacity: 0; }
+            10% { transform: skewX(8deg) scale(1.10); opacity: 1; }
+            14%, 91% { transform: skewX(8deg) scale(1.06); opacity: 1; }
+            100% { transform: skewX(8deg) scale(0.98); opacity: 0; }
+        }
+        .alert-scorer-pill {
+            position: absolute; left: 10px; bottom: 8px; z-index: 5;
+            background: rgba(5, 12, 24, 0.92); border: 1.5px solid #ffea00; border-radius: 3px;
+            padding: 2px 8px; transform: skewX(8deg);
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.58rem, 1.0vh, 0.88rem); line-height: 1.15;
+            color: #ffea00; letter-spacing: 0.8px; text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65); white-space: nowrap;
+        }
+        .alert-scorer-pill:empty { display: none; }
+        #scoreAlertOverlay.has-scorer .alert-team-crest {
+            position: absolute; right: clamp(-24px, -2vw, -16px); bottom: -10px; z-index: 6;
+            width: clamp(50px, 6.4vh, 80px); height: clamp(50px, 6.4vh, 80px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #173466 0%, #071326 100%);
+            border: 3px solid #ffea00;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85), 0 0 14px var(--alert-scrim-tint);
+            display: flex; align-items: center; justify-content: center;
+            transform: skewX(8deg); padding: clamp(5px, 0.6vh, 9px);
+        }
+        #scoreAlertOverlay.has-scorer.no-crest .alert-team-crest { display: none; }
+        .alert-team-crest img { width: 100%; height: 100%; object-fit: contain; }
+        #scoreAlertOverlay.has-scorer .alert-scorer-row {
+            display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.76rem, 1.38vh, 1.24rem); line-height: 1.1;
+            color: #fff3b0; letter-spacing: 1px; text-transform: uppercase;
+            margin-top: 1px; max-width: 100%;
+        }
+        .alert-scorer-row .sa-scorer-tag {
+            background: var(--alert-kicker-bg); color: #ffffff;
+            font-size: clamp(0.58rem, 0.96vh, 0.85rem); line-height: 1;
+            padding: 2px 6px; border-radius: 2px; letter-spacing: 1px;
+        }
+        .alert-scorer-row:empty { display: none; }
         .alert-logo-bg {
             position: absolute; left: 50%; top: 50%; width: 155%; height: 155%;
             transform: translate(-50%, -50%) skewX(8deg); object-fit: contain;
@@ -205,7 +276,10 @@
             flex: 1 1 auto; min-width: 0;
             display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
             gap: clamp(3px, 0.55vh, 8px);
-            padding: clamp(12px, 1.9vh, 26px) clamp(18px, 3%, 42px) clamp(12px, 1.9vh, 26px) clamp(18px, 2.8%, 38px);
+            padding: clamp(12px, 1.9vh, 26px) clamp(16px, 2.8%, 40px) clamp(12px, 1.9vh, 26px) clamp(18px, 2.8%, 38px);
+        }
+        #scoreAlertOverlay.has-scorer .alert-details {
+            padding-left: clamp(28px, 4.2%, 50px);
         }
         .alert-kicker-row {
             display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; max-width: 100%;
@@ -3217,6 +3291,14 @@
                     <div class="alert-logo-panel">
                         <img src="data:," decoding="async" class="alert-logo-bg" id="alertLogoBg" alt="" aria-hidden="true">
                         <img src="data:," decoding="async" class="alert-team-logo" id="alertTeamLogo" alt="">
+                        <div class="alert-scorer-clip">
+                            <img src="data:," decoding="async" class="alert-scorer-wm" id="alertScorerWm" alt="" aria-hidden="true">
+                            <img src="data:," decoding="async" class="alert-scorer-photo" id="alertScorerPhoto" alt="" data-testid="alert-scorer-photo">
+                            <div class="alert-scorer-pill" id="alertScorerPill"></div>
+                        </div>
+                        <div class="alert-team-crest" aria-hidden="true">
+                            <img src="data:," decoding="async" id="alertCrestLogo" alt="">
+                        </div>
                     </div>
                     <div class="alert-details">
                         <div class="alert-kicker-row">
@@ -3228,6 +3310,7 @@
                             <div class="alert-score-delta" id="alertScoreDelta"></div>
                         </div>
                         <div class="alert-team-name" id="alertTeamName"></div>
+                        <div class="alert-scorer-row" id="alertScorerRow" data-testid="alert-scorer-row"></div>
                         <div class="alert-play-text" id="alertPlayText" data-testid="alert-play-text"></div>
                         <div class="alert-rz-track" id="alertRzTrack" aria-hidden="true">
                             <div class="alert-rz-labels">
@@ -6197,12 +6280,42 @@
             overlay.style.setProperty('--alert-kicker-bg', kickerBg);
             overlay.classList.toggle('kicker-final', isFinalKicker);
             overlay.classList.toggle('rz-tactical', isRedZoneAlert);
-            overlay.classList.toggle('no-logo', !a.logo);
+            const scorer = (!isRedZoneAlert && !isFinalKicker && a.scorer && a.scorer.img) ? a.scorer : null;
+            const hasScorer = !!scorer;
+            overlay.classList.toggle('has-scorer', hasScorer);
+            overlay.classList.toggle('no-crest', !a.logo);
+            overlay.classList.toggle('no-logo', !a.logo && !hasScorer);
             $('alertKickerText').textContent = a.kicker || (isFinalKicker ? 'FINAL' : (isRedZoneAlert ? 'RED ZONE ALERT' : 'SCORING ALERT'));
             $('alertKickerMeta').textContent = a.meta || '';
             $('alertTitleText').textContent = a.title;
             $('alertTeamName').textContent = a.name;
             $('alertScoreDelta').textContent = a.line || '';
+            const scorerRow = $('alertScorerRow');
+            const scorerPhoto = $('alertScorerPhoto');
+            const scorerPill = $('alertScorerPill');
+            if (hasScorer) {
+                const tagLbl = escapeHtml(scorer.roleLabel || 'SCORER');
+                const metaParts = [scorer.name ? String(scorer.name).toUpperCase() : '', [scorer.jersey ? `#${scorer.jersey}` : '', scorer.pos ? String(scorer.pos).toUpperCase() : ''].filter(Boolean).join(' ')].filter(Boolean);
+                if (scorerRow) scorerRow.innerHTML = `<span class="sa-scorer-tag">${tagLbl}</span> ${escapeHtml(metaParts.join(' • '))}`;
+                if (scorerPill) scorerPill.textContent = scorer.pill || '';
+                setImg($('alertScorerWm'), a.logo, a.fallbackLogo);
+                setImg($('alertCrestLogo'), a.logo, a.fallbackLogo);
+                if (scorerPhoto) {
+                    scorerPhoto.onerror = () => {
+                        overlay.classList.remove('has-scorer');
+                        overlay.classList.toggle('no-logo', !a.logo);
+                        if (scorerRow) scorerRow.innerHTML = '';
+                        if (scorerPill) scorerPill.textContent = '';
+                    };
+                    scorerPhoto.src = imgUrl(scorer.img);
+                }
+            } else {
+                if (scorerRow) scorerRow.innerHTML = '';
+                if (scorerPill) scorerPill.textContent = '';
+                if (scorerPhoto) { scorerPhoto.onerror = null; scorerPhoto.src = 'data:,'; }
+                setImg($('alertScorerWm'), '', '');
+                setImg($('alertCrestLogo'), '', '');
+            }
             $('alertPlayText').textContent = a.play || '';
             const rzTrack = $('alertRzTrack');
             if (rzTrack) {
@@ -6267,21 +6380,187 @@
             if (td > 0) x = x.slice(0, td + 'TOUCHDOWN'.length);
             return x.length > 120 ? `${x.slice(0, 117)}...` : x;
         }
-        function describeScoringPlay(g, side, prev) {
+        /* ---------- All-sports scorer roster & portrait matcher (zero extra API calls) ---------- */
+        function extractScorerRoster(summary, ep) {
+            const roster = {};
+            const teams = summary?.boxscore?.players;
+            if (!Array.isArray(teams)) return roster;
+            const cdn = ep?.cdn || ep?.league || '';
+            const sportCdn = (ep?.kind === 'soccer') ? 'soccer' : cdn;
+            for (const tb of teams) {
+                const tid = String(tb?.team?.id || '');
+                if (!tid) continue;
+                const seen = new Set();
+                const list = [];
+                for (const cat of (tb.statistics || [])) {
+                    for (const row of (cat?.athletes || [])) {
+                        const a = row?.athlete;
+                        if (!a) continue;
+                        const aid = String(a.id || '');
+                        const name = String(a.displayName || a.fullName || '').trim();
+                        if (!aid && !name) continue;
+                        const key = aid || name.toLowerCase();
+                        if (seen.has(key)) continue;
+                        seen.add(key);
+                        const hs = safeUrl(a.headshot?.href || '') || (aid && sportCdn && sportCdn !== 'soccer' ? `https://a.espncdn.com/i/headshots/${sportCdn}/players/full/${encodeURIComponent(aid)}.png` : '');
+                        list.push({
+                            id: aid,
+                            name,
+                            shortName: String(a.shortName || '').trim(),
+                            jersey: String(a.jersey || '').trim(),
+                            pos: String(a.position?.abbreviation || '').toUpperCase().trim(),
+                            img: hs
+                        });
+                    }
+                }
+                roster[tid] = list;
+            }
+            return roster;
+        }
+        function normPlayerKey(s) {
+            return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        }
+        function findScorerInRoster(g, teamId, rawName, athleteId) {
+            const pool = (g?.scorerRoster && g.scorerRoster[String(teamId || '')]) || [];
+            if (!pool.length) return null;
+            if (athleteId) {
+                const byId = pool.find((p) => p.id && p.id === String(athleteId));
+                if (byId && byId.img) return byId;
+            }
+            const needle = normPlayerKey(rawName);
+            if (!needle) return null;
+            const exact = pool.find((p) => normPlayerKey(p.name) === needle || normPlayerKey(p.shortName) === needle);
+            if (exact && exact.img) return exact;
+            // Handle abbreviated names like "C. Loveland" / "C.Loveland" / "J. Hato"
+            const parts = needle.split(' ');
+            const last = parts[parts.length - 1];
+            const firstInit = parts[0] ? parts[0][0] : '';
+            if (last && last.length >= 2) {
+                if (parts.length >= 2 && firstInit) {
+                    const initMatch = pool.filter((p) => {
+                        const np = normPlayerKey(p.name).split(' ');
+                        return np.length >= 2 && np[np.length - 1] === last && np[0][0] === firstInit;
+                    });
+                    if (initMatch.length === 1 && initMatch[0].img) return initMatch[0];
+                }
+                const lastOnly = pool.filter((p) => {
+                    const np = normPlayerKey(p.name).split(' ');
+                    return np.length && np[np.length - 1] === last;
+                });
+                if (lastOnly.length === 1 && lastOnly[0].img) return lastOnly[0];
+            }
+            return null;
+        }
+        function formatScorerPayload(found, badgeTag, roleLabel) {
+            if (!found || !found.img) return null;
+            const numPos = [found.jersey ? `#${found.jersey}` : '', found.pos || ''].filter(Boolean).join(' ');
+            const pill = [badgeTag, numPos].filter(Boolean).join(' • ');
+            return {
+                name: found.name,
+                jersey: found.jersey,
+                pos: found.pos,
+                img: found.img,
+                pill,
+                roleLabel: roleLabel || 'SCORER'
+            };
+        }
+        function parseFootballScorerName(rawText) {
+            const x = String(rawText || '').trim().replace(/\s*\([^)]*\)\s*$/, '');
+            if (!x || /\bsafety\b/i.test(x) && !/^[A-Z][\w.'-]+ [A-Z][\w.'-]+/i.test(x)) return '';
+            // Receiver scores on passing TD ("Colston Loveland 18 Yd pass from Caleb Williams")
+            let m = /^(.+?)\s+\d+\s*(?:Yd|yard)\s+pass\s+from\s+.+$/i.exec(x);
+            if (m) return m[1].trim();
+            // Runner, kicker, returner, defender ("D'Andre Swift 12 Yd Run", "Cairo Santos 42 Yd Field Goal", "Kyler Gordon 34 Yd Interception Return")
+            m = /^(.+?)\s+\d+\s*(?:Yd|yard)\s+(?:Rush|Run|Field Goal|Interception Return|Fumble Return|Fumble Recovery|Punt Return|Kickoff Return|Blocked Punt Return|Blocked Field Goal Return)/i.exec(x);
+            if (m) return m[1].trim();
+            // Raw play-by-play fallback: "Caleb Williams pass deep middle to Colston Loveland for 18 yards, TOUCHDOWN"
+            m = /\bpass\b.*?\bto\s+(?:\d+-)?([A-Z]\.[A-Za-z'’-]+|[A-Z][a-z'’-]+\s+[A-Z][a-z'’-]+)/i.exec(x);
+            if (m) return m[1].trim();
+            m = /^([A-Z]\.[A-Za-z'’-]+|[A-Z][a-z'’-]+\s+[A-Z][a-z'’-]+)\s+(?:up the middle|left|right|scrambles|rushes|runs|field goal|intercepted)/i.exec(x);
+            if (m) return m[1].trim();
+            return '';
+        }
+        function resolveFootballScoringAlert(g, side, prev, delta) {
             const team = g[side];
             const plays = (g.scoringPlays || []).filter((p) => p.teamId === String(team.id));
             const scoreOf = (p) => (side === 'away' ? p.away : p.home);
             const match = plays.find((p) => p.away === g.away.score && p.home === g.home.score)
                 || plays.filter((p) => scoreOf(p) > prev[side]).pop();
+            let play = '';
+            let rawName = '';
+            let athleteId = '';
             if (match && match.text) {
                 const when = [match.period ? (match.period <= 4 ? `Q${match.period}` : 'OT') : '', match.clock || ''].filter(Boolean).join(' ');
-                return `${when ? when + ' • ' : ''}${cleanScoringText(match.text)}`;
+                play = `${when ? when + ' • ' : ''}${cleanScoringText(match.text)}`;
+                rawName = parseFootballScorerName(match.text) || match.athleteName || '';
+                athleteId = match.athleteId || '';
+            } else {
+                const lp = g.lastPlay;
+                if (lp && lp.teamId === String(team.id) && lp.text && (lp.scoreValue > 0 || /touchdown|field goal|safety/i.test(lp.text))) {
+                    play = cleanPlayByPlay(lp.text);
+                    rawName = parseFootballScorerName(lp.text) || lp.athleteName || '';
+                    athleteId = lp.athleteId || '';
+                }
             }
-            const lp = g.lastPlay;   // scoring plays list can lag a few seconds behind the score
-            if (lp && lp.teamId === String(team.id) && lp.text && (lp.scoreValue > 0 || /touchdown|field goal|safety/i.test(lp.text))) {
-                return cleanPlayByPlay(lp.text);
+            const tag = delta >= 6 ? 'TD' : (delta === 3 ? 'FG' : (delta === 2 ? '2PT' : ''));
+            const found = findScorerInRoster(g, team.id, rawName, rawName ? '' : athleteId);
+            return { play, scorer: formatScorerPayload(found, tag, 'SCORER') };
+        }
+        function resolveHockeyScoringAlert(g, side, prev) {
+            const team = g[side];
+            const plays = (g.scoringPlays || []).filter((p) => p.teamId === String(team.id));
+            const scoreOf = (p) => (side === 'away' ? p.away : p.home);
+            const match = plays.find((p) => p.away === g.away.score && p.home === g.home.score)
+                || plays.filter((p) => scoreOf(p) > prev[side]).pop()
+                || plays[plays.length - 1];
+            const lp = g.lastPlay;
+            const usePlay = match || (lp && lp.teamId === String(team.id) ? lp : null);
+            let play = '';
+            let rawName = '';
+            let athleteId = '';
+            if (usePlay) {
+                const when = [usePlay.period ? (usePlay.period <= 3 ? `P${usePlay.period}` : 'OT') : '', usePlay.clock || ''].filter(Boolean).join(' ');
+                const clean = String(usePlay.text || '').replace(/\s+/g, ' ').trim();
+                play = `${when ? when + ' • ' : ''}${clean.length > 120 ? clean.slice(0, 117) + '...' : clean}`;
+                athleteId = usePlay.athleteId || '';
+                rawName = usePlay.athleteName || '';
+                if (!rawName) {
+                    const gm = /^(.+?)\s+Goal\b/i.exec(clean);
+                    if (gm) rawName = gm[1].trim();
+                }
             }
-            return '';
+            const found = findScorerInRoster(g, team.id, rawName, athleteId);
+            return { play, scorer: formatScorerPayload(found, 'GOAL', 'SCORER') };
+        }
+        function resolveSoccerScoringAlert(g, side) {
+            const team = g[side];
+            const evts = (g.soccerEvents || []).filter((e) => e.kind === 'goal' && (!e.team || String(e.team).toUpperCase() === String(team.abbr).toUpperCase()));
+            const last = evts[evts.length - 1] || (g.soccerEvents || []).filter((e) => e.kind === 'goal').pop();
+            let play = '';
+            let rawName = '';
+            if (last) {
+                rawName = last.player || '';
+                play = [last.clk || '', rawName ? `${rawName} goal` : 'Goal scored'].filter(Boolean).join(' • ');
+            }
+            const found = findScorerInRoster(g, team.id, rawName, '');
+            return { play, scorer: formatScorerPayload(found, 'GOAL', 'SCORER') };
+        }
+        function parseBaseballScorerName(text, isHr) {
+            const t = String(text || '').trim();
+            if (!t) return '';
+            if (isHr) {
+                const m = /^(.+?)\s+(?:homered|hit a grand slam|inside-the-park)/i.exec(t);
+                if (m) return m[1].trim();
+            }
+            // Runner who crossed the plate ("Ian Happ singled to left, Pete Crow-Armstrong scored.")
+            const rs = /,\s*([^,]+?)\s+scored\b/i.exec(t);
+            if (rs) return rs[1].trim();
+            const lead = /^(.+?)\s+(?:homered|tripled|doubled|singled|scored|walked|grounded|flied|hit)/i.exec(t);
+            return lead ? lead[1].trim() : '';
+        }
+
+        function describeScoringPlay(g, side, prev) {
+            return resolveFootballScoringAlert(g, side, prev, 6).play;
         }
 
         function describeScoringDrive(g, side) {
@@ -6320,24 +6599,30 @@
             }
             const gainer = recTeam ? [g.away, g.home].find((x) => x.abbr.toUpperCase() === recTeam)
                 : [g.away, g.home].find((x) => lp.teamId && String(x.id) !== lp.teamId);
+            const defFound = gainer ? findScorerInRoster(g, gainer.id, player, '') : null;
             return {
                 kicker: 'TURNOVER',
                 meta: [g.leagueLabel, g.status].filter(Boolean).join(' • '),
                 title: isInt ? 'INTERCEPTION!' : 'FUMBLE RECOVERED!', name: gainer ? gainer.name : `${g.away.abbr} vs ${g.home.abbr}`,
                 logo: gainer ? gainer.logo : '', c1: gainer ? gainer.color : '#00f0ff', c2: '#ffea00',
                 line: player ? `${player} ${isInt ? 'PICKS IT OFF' : 'RECOVERS'}` : 'TURNOVER',
-                play: cleanPlayByPlay(lp.text), sound: 'cheer'
+                play: cleanPlayByPlay(lp.text), sound: 'cheer',
+                scorer: formatScorerPayload(defFound, isInt ? 'INT' : 'FUM', 'DEFENDER')
             };
         }
 
         // Baseball: home run vs run scoring, from the last play ("Seiya Suzuki homered to left (402 feet), Happ scored.")
-        function describeBaseballScore(g, delta) {
+        function describeBaseballScore(g, delta, side) {
             const lp = g.lastPlay;
             const txt = lp ? `${lp.type} ${lp.text}` : '';
             const hr = /home run|homered|grand slam/i.test(txt);
-            const title = hr ? (delta >= 4 || /grand slam/i.test(txt) ? 'GRAND SLAM!' : 'HOME RUN!') : (delta > 1 ? 'RUNS SCORE!' : 'RUN SCORES!');
+            const gs = delta >= 4 || /grand slam/i.test(txt);
+            const title = hr ? (gs ? 'GRAND SLAM!' : 'HOME RUN!') : (delta > 1 ? 'RUNS SCORE!' : 'RUN SCORES!');
             const play = lp && lp.text && (hr || /scored|scores|homered/i.test(lp.text)) ? (lp.text.length > 120 ? `${lp.text.slice(0, 117)}...` : lp.text) : '';
-            return { title, play, sound: hr ? 'roar' : 'cheer' };
+            const team = g[side];
+            const rawName = lp ? (parseBaseballScorerName(lp.text, hr) || lp.athleteName || '') : '';
+            const found = team ? findScorerInRoster(g, team.id, rawName, rawName ? '' : (lp && hr ? lp.athleteId : '')) : null;
+            return { title, play, sound: hr ? 'roar' : 'cheer', scorer: formatScorerPayload(found, gs ? 'GS' : (hr ? 'HR' : 'RUN'), 'SCORER') };
         }
 
         const ALERT_LEAGUES = new Set(['NFL', 'NCAAF', 'NHL', 'EPL', 'UCL', 'MLS', 'LALIGA', 'NWSL']);   // pop-up alerts for these leagues
@@ -6430,15 +6715,20 @@
                 const delta = g[side].score - prev[side];
                 if (delta > 0) {
                     const t = g[side];
-                    const bb = g.kind === 'baseball' ? describeBaseballScore(g, delta) : null;
+                    const fb = g.kind === 'football' ? resolveFootballScoringAlert(g, side, prev, delta) : null;
+                    const hk = g.kind === 'hockey' ? resolveHockeyScoringAlert(g, side, prev) : null;
+                    const sc = g.kind === 'soccer' ? resolveSoccerScoringAlert(g, side) : null;
+                    const bb = g.kind === 'baseball' ? describeBaseballScore(g, delta, side) : null;
+                    const detail = fb || hk || sc || bb;
                     queueAlert({
                         kicker: 'SCORING ALERT',
                         meta: [g.leagueLabel, g.status].filter(Boolean).join(' • '),
                         title: bb ? bb.title : scoreAlertTitle(g.kind, delta), name: t.name, logo: t.logo,
                         line: `+${delta} ${delta === 1 ? units[0] : units[1]}`, c1: t.color, c2: t.altColor,
                         sound: g.kind === 'hockey' ? 'horn' : (g.kind === 'football' ? (delta >= 6 ? 'roar' : 'cheer') : (bb ? bb.sound : '')),
-                        play: g.kind === 'football' ? describeScoringPlay(g, side, prev) : (bb ? bb.play : ''),
-                        drive: g.kind === 'football' ? describeScoringDrive(g, side) : ''
+                        play: detail ? detail.play : '',
+                        drive: g.kind === 'football' ? describeScoringDrive(g, side) : '',
+                        scorer: detail ? detail.scorer : null
                     });
                 }
             });
@@ -7256,13 +7546,19 @@
         }
 
         function normalizeLastPlay(lp) {
-            return lp ? {
+            if (!lp) return null;
+            const part = (Array.isArray(lp.participants) && lp.participants[0]?.athlete)
+                || (Array.isArray(lp.athletesInvolved) && lp.athletesInvolved[0])
+                || null;
+            return {
                 id: String(lp.id || ''),
                 teamId: String(lp.team?.id || ''),
                 text: lp.text || '',
                 type: lp.type?.text || '',
-                scoreValue: num(lp.scoreValue)
-            } : null;
+                scoreValue: num(lp.scoreValue),
+                athleteId: String(part?.id || lp.batter?.athlete?.id || ''),
+                athleteName: String(part?.displayName || part?.fullName || part?.shortName || lp.batter?.athlete?.displayName || '')
+            };
         }
 
         function sampleWinProbSeries(wp) {
@@ -7551,14 +7847,42 @@
             }
             if (isFootball && (summary || comp.situation)) {
                 const sm = summary || {};
-                g.scoringPlays = (sm.scoringPlays || []).map((sp) => ({
-                    teamId: String(sp.team?.id || ''), text: sp.text || '', away: num(sp.awayScore), home: num(sp.homeScore),
-                    period: sp.period?.number, clock: sp.clock?.displayValue || ''
-                }));
+                g.scoringPlays = (sm.scoringPlays || []).map((sp) => {
+                    const part = (Array.isArray(sp.participants) && sp.participants[0]?.athlete)
+                        || (Array.isArray(sp.athletesInvolved) && sp.athletesInvolved[0])
+                        || null;
+                    return {
+                        teamId: String(sp.team?.id || ''), text: sp.text || '', away: num(sp.awayScore), home: num(sp.homeScore),
+                        period: sp.period?.number, clock: sp.clock?.displayValue || '',
+                        athleteId: String(part?.id || ''),
+                        athleteName: String(part?.displayName || part?.fullName || part?.shortName || '')
+                    };
+                });
                 const drv = (x) => (x ? { teamId: String(x.team?.id || ''), description: x.description || '', isScore: x.isScore === true, result: x.result || x.displayResult || '' } : null);
                 g.drives = { previous: (sm.drives?.previous || []).map(drv), current: drv(sm.drives?.current) };
                 g.lastPlay = normalizeLastPlay(comp.situation?.lastPlay || sm.situation?.lastPlay);
             }
+            if (ep.kind === 'hockey' && summary) {
+                const hPlays = Array.isArray(summary.plays) ? summary.plays : [];
+                const goals = hPlays.filter((p) => p && (p.scoringPlay === true || /\bgoal\b/i.test(String(p.type?.text || ''))));
+                g.scoringPlays = goals.map((gp) => {
+                    const part = (Array.isArray(gp.participants) && gp.participants[0]?.athlete)
+                        || (Array.isArray(gp.athletesInvolved) && gp.athletesInvolved[0])
+                        || null;
+                    return {
+                        teamId: String(gp.team?.id || ''),
+                        text: gp.text || '',
+                        away: num(gp.awayScore),
+                        home: num(gp.homeScore),
+                        period: gp.period?.number,
+                        clock: gp.clock?.displayValue || '',
+                        athleteId: String(part?.id || ''),
+                        athleteName: String(part?.displayName || part?.fullName || part?.shortName || '')
+                    };
+                });
+                if (goals.length) g.lastPlay = normalizeLastPlay(goals[goals.length - 1]);
+            }
+            g.scorerRoster = summary ? extractScorerRoster(summary, ep) : {};
             away.fav = isFavoriteTeam(ep, awayC.team); home.fav = isFavoriteTeam(ep, homeC.team);
             g.isFavorite = away.fav || home.fav;
             g.dwellMs = gameDwellMs(g);
@@ -8027,6 +8351,7 @@
                 network: comp.broadcasts?.[0]?.names?.[0] || '',
                 odds: { spread: '', total: '', winProbText: '' }, field: null, linescores: null, winProb: null,
                 weather: buildWeatherInfo(ev, comp, summary?.gameInfo?.weather || null, ep, summary?.gameInfo?.venue),
+                scorerRoster: summary ? extractScorerRoster(summary, ep) : {},
                 away, home, timeCenter, vsText: 'VS',
                 subtitle: `${away.abbr} VS ${home.abbr}`,
                 tapeMetrics: tape,
@@ -10464,6 +10789,7 @@
             step: (d) => stepGame(d),
             togglePause: () => { setPaused(!isPaused); return isPaused; },
             alerts: () => alertHistory.slice(),
+            showAlert: (a) => queueAlert(a),
             sounds: () => soundHistory.slice(),
             lastUpdate: () => (lastDataAt ? new Date(lastDataAt).toISOString() : null),
             refresh: () => refreshAll(),
