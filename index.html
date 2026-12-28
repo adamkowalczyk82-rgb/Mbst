@@ -793,15 +793,15 @@
             background: conic-gradient(
                 from 0deg,
                 transparent 0deg,
-                var(--winning-color-1) 26deg,
-                #ffffff 40deg,
-                var(--winning-color-1) 54deg,
-                transparent 116deg,
+                var(--winning-color-1) 24deg,
+                var(--winning-color-1-hi, var(--winning-color-1)) 42deg,
+                var(--winning-color-1) 64deg,
+                transparent 124deg,
                 transparent 180deg,
-                var(--winning-color-2) 206deg,
-                #ffffff 220deg,
-                var(--winning-color-2) 234deg,
-                transparent 296deg,
+                var(--winning-color-2) 204deg,
+                var(--winning-color-2-hi, var(--winning-color-2)) 222deg,
+                var(--winning-color-2) 244deg,
+                transparent 304deg,
                 transparent 360deg
             );
             transform: translate3d(-50%, -50%, 0) rotate(0deg);
@@ -3091,6 +3091,113 @@
             0%   { opacity: 0.24; }
             100% { opacity: 0.50; }
         }
+
+        /* ===== Selectable Card Border Styles (body[data-border=...], zero color-mix / backdrop-filter) ===== */
+        .wp-split-badge {
+            display: none;
+            position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+            z-index: 12; pointer-events: none;
+            background: rgba(5, 10, 20, 0.94);
+            border: 1.5px solid var(--winning-color-1);
+            color: var(--winning-color-1-hi, #ffe885);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.62rem, 1.05vh, 0.85rem);
+            font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+            padding: 2px 10px; border-radius: 99px; white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.82);
+        }
+        body.settings-open .neon-card-wrapper::before,
+        body.settings-open .neon-card-wrapper::after,
+        body.settings-open .neon-card-wrapper {
+            animation-play-state: paused !important;
+        }
+        body[data-theme="oled"] .wp-split-badge,
+        body[data-theme="oled"] .neon-card-wrapper::before,
+        body[data-theme="oled"] .neon-card-wrapper::after { display: none !important; }
+
+        /* Option 1 (Default): Dual-Color Racing Tube */
+        body[data-border="racing"] .neon-ring { padding: 3.5px; }
+
+        /* Option 2: Broadcast Corner Brackets (ultra-light, no spinning mask) */
+        body[data-border="brackets"] .neon-ring { display: none; }
+        body[data-border="brackets"] .neon-card-wrapper {
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            box-shadow: none;
+            position: relative;
+        }
+        body[data-border="brackets"] .neon-card-wrapper::after {
+            content: ''; position: absolute; inset: -1px; pointer-events: none; z-index: 6; border-radius: inherit;
+            background:
+                linear-gradient(var(--winning-color-1), var(--winning-color-1)) left top / 52px 5px no-repeat,
+                linear-gradient(var(--winning-color-1), var(--winning-color-1)) left top / 5px 52px no-repeat,
+                linear-gradient(var(--winning-color-1), var(--winning-color-1)) left bottom / 52px 5px no-repeat,
+                linear-gradient(var(--winning-color-1), var(--winning-color-1)) left bottom / 5px 52px no-repeat,
+                linear-gradient(var(--winning-color-2), var(--winning-color-2)) right top / 52px 5px no-repeat,
+                linear-gradient(var(--winning-color-2), var(--winning-color-2)) right top / 5px 52px no-repeat,
+                linear-gradient(var(--winning-color-2), var(--winning-color-2)) right bottom / 52px 5px no-repeat,
+                linear-gradient(var(--winning-color-2), var(--winning-color-2)) right bottom / 5px 52px no-repeat;
+            animation: brdBracketPulse 3.6s ease-in-out infinite alternate;
+            will-change: opacity;
+        }
+        @keyframes brdBracketPulse {
+            0%   { opacity: 0.56; }
+            100% { opacity: 1; }
+        }
+
+        /* Option 3: Breathing Dual-Tone Frame (no spinning mask) */
+        body[data-border="breathe"] .neon-ring { padding: 3.5px; background: transparent; }
+        body[data-border="breathe"] .neon-ring::before {
+            width: 100%; height: 100%; aspect-ratio: auto;
+            transform: translate3d(-50%, -50%, 0);
+            animation: brdFrameBreath 4.2s ease-in-out infinite alternate;
+            background: linear-gradient(135deg, var(--winning-color-1) 0%, var(--winning-color-1-hi, var(--winning-color-1)) 34%, var(--winning-color-2) 66%, var(--winning-color-2-hi, var(--winning-color-2)) 100%);
+        }
+        @keyframes brdFrameBreath {
+            0%   { opacity: 0.48; }
+            100% { opacity: 1; }
+        }
+
+        /* Option 4: Top & Bottom Scorebug Accent Bars with sweeping glints */
+        body[data-border="bars"] .neon-ring { display: none; }
+        body[data-border="bars"] .neon-card-wrapper {
+            background: transparent;
+            border-top: 5px solid var(--winning-color-1);
+            border-bottom: 5px solid var(--winning-color-2);
+            border-left: 1px solid rgba(148, 163, 184, 0.22);
+            border-right: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.55);
+            position: relative;
+        }
+        body[data-border="bars"] .neon-card-wrapper::before {
+            content: ''; position: absolute; top: -5px; left: 0; width: 32%; height: 5px; z-index: 7; pointer-events: none;
+            background: linear-gradient(90deg, transparent, var(--winning-color-1-hi, var(--winning-color-1)), transparent);
+            border-radius: 3px; will-change: transform;
+            animation: brdBarSweepTop 3.8s linear infinite;
+        }
+        body[data-border="bars"] .neon-card-wrapper::after {
+            content: ''; position: absolute; bottom: -5px; right: 0; width: 32%; height: 5px; z-index: 7; pointer-events: none;
+            background: linear-gradient(90deg, transparent, var(--winning-color-2-hi, var(--winning-color-2)), transparent);
+            border-radius: 3px; will-change: transform;
+            animation: brdBarSweepBot 3.8s linear infinite;
+        }
+        @keyframes brdBarSweepTop {
+            0%   { transform: translate3d(-100%, 0, 0); }
+            100% { transform: translate3d(320%, 0, 0); }
+        }
+        @keyframes brdBarSweepBot {
+            0%   { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-320%, 0, 0); }
+        }
+
+        /* Option 5: Win-Prob Split Border (dynamic split ratio via --wp-split-pct) */
+        body[data-border="wp_split"] .neon-ring { padding: 4px; background: transparent; }
+        body[data-border="wp_split"] .neon-ring::before {
+            width: 100%; height: 100%; aspect-ratio: auto;
+            transform: translate3d(-50%, -50%, 0);
+            animation: none;
+            background: linear-gradient(90deg, var(--winning-color-1) 0%, var(--winning-color-1) calc(var(--wp-split-pct, 50%) - 1%), var(--winning-color-2) calc(var(--wp-split-pct, 50%) + 1%), var(--winning-color-2) 100%);
+        }
+        body[data-border="wp_split"] #matchupNeonWrap .wp-split-badge.active { display: block; }
         .tk-lg {
             font-size: 0.78em; font-weight: 700; letter-spacing: 0.9px;
             padding: 2px 6px; border-radius: 3px; line-height: 1.05;
@@ -3981,6 +4088,7 @@
 
         <main>
             <div class="neon-card-wrapper matchup-wrap" id="matchupNeonWrap">
+                <div class="wp-split-badge" id="wpSplitBadge" data-testid="wp-split-badge" aria-hidden="true"></div>
                 <div class="neon-ring" aria-hidden="true"></div>
                 <div class="matchup-card" id="matchupCard" data-testid="matchup-card">
                     <div class="lead-change-banner" id="leadChangeBanner" data-testid="lead-change-banner"></div>
@@ -4458,18 +4566,31 @@
                                 <span class="sm-hint">Restyles the ticker frame, borders, and glow for your room lighting.</span>
                             </div>
                         </div>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setBgStyle">Background Style</label>
-                            <select class="sm-select" id="setBgStyle">
-                                <option value="spotlights">Arena Spotlights (Recommended — ~0% CPU)</option>
-                                <option value="streaks">Broadcast Diagonal Streaks (~0% CPU)</option>
-                                <option value="blueprint">Sport Blueprint Watermark (Ultra-Light)</option>
-                                <option value="carbon">Carbon Desk + Rim Glow (OLED Friendly)</option>
-                                <option value="lite">Lite Bokeh Particles (18 Dots, 15fps)</option>
-                                <option value="classic">Classic Dots, Lines &amp; Rings (30fps)</option>
-                                <option value="off">Off (Solid Dark)</option>
-                            </select>
-                            <span class="sm-hint">CSS styles pause the 30fps background canvas loop (waking only for outdoor weather effects).</span>
+                        <div class="sm-grid" style="margin-top:10px;">
+                            <div class="sm-field">
+                                <label for="setBgStyle">Background Style</label>
+                                <select class="sm-select" id="setBgStyle">
+                                    <option value="spotlights">Arena Spotlights (Recommended — ~0% CPU)</option>
+                                    <option value="streaks">Broadcast Diagonal Streaks (~0% CPU)</option>
+                                    <option value="blueprint">Sport Blueprint Watermark (Ultra-Light)</option>
+                                    <option value="carbon">Carbon Desk + Rim Glow (OLED Friendly)</option>
+                                    <option value="lite">Lite Bokeh Particles (18 Dots, 15fps)</option>
+                                    <option value="classic">Classic Dots, Lines &amp; Rings (30fps)</option>
+                                    <option value="off">Off (Solid Dark)</option>
+                                </select>
+                                <span class="sm-hint">CSS styles pause the 30fps canvas loop (waking only for outdoor weather).</span>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setBorderStyle">Card Border Style</label>
+                                <select class="sm-select" id="setBorderStyle">
+                                    <option value="racing">Dual-Color Racing Tube (Default)</option>
+                                    <option value="brackets">Broadcast Corner Brackets (Ultra-Light)</option>
+                                    <option value="breathe">Breathing Dual-Tone Frame</option>
+                                    <option value="bars">Top &amp; Bottom Accent Bars</option>
+                                    <option value="wp_split">Win-Prob Split Border (Live %)</option>
+                                </select>
+                                <span class="sm-hint">Uses the team's two most vibrant colors (no white flash): home pregame, leader live/final.</span>
+                            </div>
                         </div>
                     </div>
 
@@ -4723,7 +4844,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #4</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #5</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -4852,6 +4973,7 @@
         ];
         const VALID_THEMES = ['midnight', 'broadcast', 'gold', 'oled'];
         const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
+        const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -4875,6 +4997,7 @@
             weatherFx: 'full',
             theme: 'midnight',
             bgStyle: 'spotlights',
+            borderStyle: 'racing',
             wakeLock: true,
             autoReload: true,
             quietHoursOn: false,
@@ -4915,6 +5038,7 @@
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
                 if (!VALID_BG_STYLES.includes(s.bgStyle)) s.bgStyle = DEFAULT_SETTINGS.bgStyle;
+                if (!VALID_BORDER_STYLES.includes(s.borderStyle)) s.borderStyle = DEFAULT_SETTINGS.borderStyle;
                 if (!TICKER_SPEED_MAP[s.tickerSpeed]) s.tickerSpeed = DEFAULT_SETTINGS.tickerSpeed;
                 if (!Array.isArray(s.alertTeams)) s.alertTeams = DEFAULT_ALERT_TEAMS.map((t) => ({ ...t }));
                 else s.alertTeams = s.alertTeams.filter((t) => t && t.league && t.id).map((t) => ({
@@ -5003,6 +5127,7 @@
             document.body.classList.toggle('hide-ticker', !settings.showTicker);
             document.body.dataset.theme = VALID_THEMES.includes(settings.theme) ? settings.theme : 'midnight';
             document.body.dataset.bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            document.body.dataset.border = VALID_BORDER_STYLES.includes(settings.borderStyle) ? settings.borderStyle : 'racing';
             if (window.__bgReady) {
                 if (typeof renderBgLayer === 'function') renderBgLayer();
                 if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
@@ -5226,6 +5351,87 @@
             g = Math.round(g + (255 - g) * t);
             b = Math.round(b + (255 - b) * t);
             return `#${[r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+        }
+        function hexToHsl(hex) {
+            const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+            if (!m) return null;
+            const n = parseInt(m[1], 16);
+            const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+            let h = 0, s = 0;
+            const l = (mx + mn) / 2;
+            if (d > 0) {
+                s = d / (1 - Math.abs(2 * l - 1));
+                if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (mx === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return { h, s, l };
+        }
+        function hslToHex(h, s, l) {
+            const hh = ((h % 360) + 360) % 360;
+            const ss = Math.max(0, Math.min(1, s));
+            const ll = Math.max(0, Math.min(1, l));
+            const c = (1 - Math.abs(2 * ll - 1)) * ss;
+            const x = c * (1 - Math.abs(((hh / 60) % 2) - 1));
+            const m = ll - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (hh < 60) { r = c; g = x; }
+            else if (hh < 120) { r = x; g = c; }
+            else if (hh < 180) { g = c; b = x; }
+            else if (hh < 240) { g = x; b = c; }
+            else if (hh < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return `#${[r + m, g + m, b + m].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')}`;
+        }
+        function hueDist(h1, h2) {
+            const d = Math.abs(h1 - h2) % 360;
+            return d > 180 ? 360 - d : d;
+        }
+        function isNeutralHsl(hsl) {
+            return !hsl || hsl.s < 0.16 || hsl.l <= 0.03 || hsl.l >= 0.88;
+        }
+        function liftVibrantColor(hex, targetMinL = 0.50, targetMaxL = 0.62, minS = 0.72) {
+            const hsl = hexToHsl(hex);
+            if (!hsl) return hex || '#38bdf8';
+            const l = Math.max(targetMinL, Math.min(targetMaxL, hsl.l < targetMinL ? targetMinL + hsl.l * 0.18 : hsl.l));
+            const s = hsl.s >= 0.16 ? Math.max(hsl.s, minS) : hsl.s;
+            return hslToHex(hsl.h, s, l);
+        }
+        // Returns a team's two most vibrant chromatic colors for glowing borders/backdrops (never white/black/gray).
+        function pickVibrantPair(primaryHex, altHex, fallback1 = '#38bdf8', fallback2 = '#ffd700') {
+            const rawList = [primaryHex, altHex].filter(Boolean);
+            const vivid = [];
+            for (const hx of rawList) {
+                const hsl = hexToHsl(hx);
+                if (isNeutralHsl(hsl)) continue;
+                const score = hsl.s * 1.4 - Math.abs(hsl.l - 0.52) * 0.8;
+                vivid.push({ hex: hx, hsl, score });
+            }
+            if (vivid.length >= 2) {
+                vivid.sort((a, b) => b.score - a.score);
+                const first = vivid[0];
+                const second = vivid.slice(1).find((v) => hueDist(first.hsl.h, v.hsl.h) >= 20 || Math.abs(first.hsl.l - v.hsl.l) >= 0.25);
+                if (second) {
+                    return [
+                        liftVibrantColor(first.hex, 0.50, 0.60, 0.80),
+                        liftVibrantColor(second.hex, 0.48, 0.58, 0.76)
+                    ];
+                }
+            }
+            if (vivid.length >= 1) {
+                const first = vivid[0];
+                const c1 = liftVibrantColor(first.hex, 0.50, 0.60, 0.80);
+                // Single chromatic color (e.g., team alternate is white/black): derive an analogous luminous companion
+                const c2 = hslToHex(first.hsl.h + 24, Math.max(0.75, first.hsl.s), Math.min(0.68, Math.max(0.46, first.hsl.l + 0.14)));
+                return [c1, c2];
+            }
+            // Truly achromatic team (e.g. black + silver): clean metallic broadcast accents
+            const fb1 = hexToHsl(fallback1), fb2 = hexToHsl(fallback2);
+            if (!isNeutralHsl(fb1) && !isNeutralHsl(fb2)) {
+                return [liftVibrantColor(fallback1, 0.52, 0.64, 0.78), liftVibrantColor(fallback2, 0.52, 0.64, 0.78)];
+            }
+            return ['#60a5fa', '#94a3b8'];
         }
         function hexToRgba(hex, alpha = 0.2) {
             const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
@@ -8772,6 +8978,7 @@
             const name = t.displayName || t.name || t.abbreviation || 'TBD';
             const primary = hexColor(t.color), alt = hexColor(t.alternateColor);
             const color = readable(primary, alt, fallbackColor);
+            const [vibrant1, vibrant2] = pickVibrantPair(primary, alt, fallbackColor, fallbackAlt);
             return {
                 id: t.id, name, abbr: t.abbreviation || name,
                 logo: safeUrl(t.logo || t.logos?.[0]?.href || ''),
@@ -8781,6 +8988,8 @@
                 color,
                 textColor: brightenForText(color, 0.48),
                 altColor: readable(alt, primary, fallbackAlt),
+                vibrant1,
+                vibrant2,
                 rank: (Number(c.curatedRank?.current) >= 1 && Number(c.curatedRank?.current) <= 25) ? Number(c.curatedRank.current) : 0
             };
         }
@@ -9069,11 +9278,8 @@
             const statusText = isLive ? (st.shortDetail || st.detail || 'LIVE') : (isFinal ? (st.shortDetail || 'FINAL') : (st.description === 'Postponed' || st.name === 'STATUS_POSTPONED' ? 'POSTPONED' : 'UPCOMING'));
             const timeCenter = isLive ? (st.shortDetail || st.detail || '') : (isFinal ? (st.shortDetail || 'FINAL') : formatCountdown(startTimeMs, ep.kind, baseTimeText));
 
-            const opponent = leader === home ? away : home;
-            const winC1 = leader.color;
-            const winC2 = (leader.altColor && leader.altColor.toLowerCase() !== winC1.toLowerCase())
-                ? leader.altColor
-                : ((opponent.color && opponent.color.toLowerCase() !== winC1.toLowerCase()) ? opponent.color : '#ffea00');
+            const winC1 = leader.vibrant1 || leader.color;
+            const winC2 = leader.vibrant2 || leader.altColor || '#ffea00';
             const g = {
                 id: ev.id, kind: ep.kind, isFight: false, isLive, isFinal, isPregame, isFootball,
                 dateLabel, startTimeMs, baseTimeText, clutchBadge,
@@ -9708,8 +9914,8 @@
                 dateLabel, startTimeMs, baseTimeText, clutchBadge: null,
                 league: `${ep.label} • ${isFinal ? 'FINAL' : (isLive ? 'LIVE' : 'MATCHDAY')}`,
                 leagueLabel: ep.label,
-                winningColor1: isLive ? '#00ff85' : leader.color,
-                winningColor2: '#00ff85',
+                winningColor1: (() => { const [s1] = pickVibrantPair(leader.rawColor, leader.altColor, '#00ff85', '#38bdf8'); return s1; })(),
+                winningColor2: (() => { const [, s2] = pickVibrantPair(leader.rawColor, leader.altColor, '#00ff85', '#38bdf8'); return s2; })(),
                 status: statusText, statusClass: isLive ? 'status-live' : (isFinal ? 'status-final' : 'status-pregame'),
                 network: comp.broadcasts?.[0]?.names?.[0] || '',
                 odds: { spread: '', total: '', winProbText: '' }, field: null, linescores: null, winProb: null,
@@ -11157,6 +11363,33 @@
                 root.style.setProperty('--team-primary', c1);
                 root.style.setProperty('--winning-color-1', c1);
                 root.style.setProperty('--winning-color-2', c2);
+                root.style.setProperty('--winning-color-1-hi', liftVibrantColor(c1, 0.68, 0.78, 0.85));
+                root.style.setProperty('--winning-color-2-hi', liftVibrantColor(c2, 0.68, 0.78, 0.85));
+                const wpBadge = $('wpSplitBadge');
+                if (!isSpecial && data.away && data.home) {
+                    const aSc = Number(data.away.score) || 0, hSc = Number(data.home.score) || 0;
+                    const tied = aSc === hSc;
+                    const leadTeam = (data.isPregame || tied) ? data.home : (aSc > hSc ? data.away : data.home);
+                    let splitPct = 50;
+                    if (data.winProb && Number.isFinite(data.winProb.away) && Number.isFinite(data.winProb.home)) {
+                        const rawPct = leadTeam === data.away ? data.winProb.away : data.winProb.home;
+                        splitPct = Math.round(Math.max(18, Math.min(85, rawPct)));
+                    } else if ((data.isLive || data.isFinal) && !tied) {
+                        const diff = Math.abs(aSc - hSc);
+                        const scale = data.kind === 'basketball' ? 18 : (data.kind === 'football' ? 14 : 3);
+                        splitPct = Math.round(Math.min(85, 50 + (diff / scale) * 32));
+                    }
+                    root.style.setProperty('--wp-split-pct', `${splitPct}%`);
+                    if (wpBadge) {
+                        if (data.isPregame) wpBadge.textContent = `${leadTeam.abbr || 'HOME'} • PREGAME 50/50`;
+                        else if (tied) wpBadge.textContent = 'TIED • 50/50 SPLIT';
+                        else wpBadge.textContent = `${leadTeam.abbr || 'LEAD'} ${splitPct}% CONTROL`;
+                        wpBadge.classList.add('active');
+                    }
+                } else {
+                    root.style.setProperty('--wp-split-pct', '50%');
+                    if (wpBadge) wpBadge.classList.remove('active');
+                }
                 root.style.setProperty('--stadium-glow', isClutchRoom ? 'rgba(255, 0, 68, 0.34)' : `${c1}35`);
                 setCanvasColors(c1, c2);
                 updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : 'generic'))) : (data.kind || 'generic'));
@@ -12446,6 +12679,7 @@
             if ($('setWeatherFx')) $('setWeatherFx').value = ['off', 'subtle', 'full'].includes(src.weatherFx) ? src.weatherFx : 'full';
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
             if ($('setBgStyle')) $('setBgStyle').value = VALID_BG_STYLES.includes(src.bgStyle) ? src.bgStyle : 'spotlights';
+            if ($('setBorderStyle')) $('setBorderStyle').value = VALID_BORDER_STYLES.includes(src.borderStyle) ? src.borderStyle : 'racing';
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
@@ -12527,6 +12761,7 @@
                 weatherFx: $('setWeatherFx') ? $('setWeatherFx').value : 'full',
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
                 bgStyle: ($('setBgStyle') && VALID_BG_STYLES.includes($('setBgStyle').value)) ? $('setBgStyle').value : 'spotlights',
+                borderStyle: ($('setBorderStyle') && VALID_BORDER_STYLES.includes($('setBorderStyle').value)) ? $('setBorderStyle').value : 'racing',
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
                 autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
@@ -12842,6 +13077,9 @@
             setTheme: (t) => { if (VALID_THEMES.includes(t)) { settings.theme = t; saveSettings(); syncSettingsDerived(); } },
             setBgStyle: (b) => { if (VALID_BG_STYLES.includes(b)) { settings.bgStyle = b; saveSettings(); syncSettingsDerived(); } },
             bgState: () => ({ style: settings.bgStyle, sport: bgActiveSport, rafActive: !!canvasRafId, needsLoop: needsCanvasLoop() }),
+            setBorderStyle: (b) => { if (VALID_BORDER_STYLES.includes(b)) { settings.borderStyle = b; saveSettings(); syncSettingsDerived(); } },
+            borderState: () => ({ style: settings.borderStyle, attr: document.body.dataset.border, c1: document.documentElement.style.getPropertyValue('--winning-color-1'), c2: document.documentElement.style.getPropertyValue('--winning-color-2'), c1hi: document.documentElement.style.getPropertyValue('--winning-color-1-hi'), c2hi: document.documentElement.style.getPropertyValue('--winning-color-2-hi'), wpSplit: document.documentElement.style.getPropertyValue('--wp-split-pct'), wpBadge: $('wpSplitBadge')?.textContent || '' }),
+            pickVibrantPair,
             step: (d) => stepGame(d),
             togglePause: () => { setPaused(!isPaused); return isPaused; },
             alerts: () => alertHistory.slice(),
