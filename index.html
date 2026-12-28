@@ -2598,6 +2598,29 @@
             font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase;
             color: #ffd700;
         }
+        .sm-sec-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        }
+        .sm-sec-actions { display: inline-flex; align-items: center; gap: 6px; }
+        .sm-mini-btn {
+            padding: 3px 9px; border-radius: 4px; cursor: pointer;
+            background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 215, 0, 0.45);
+            color: #ffe885; font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: 0.68rem; letter-spacing: 0.8px; text-transform: uppercase;
+            line-height: 1.25;
+        }
+        .sm-mini-btn:hover { background: rgba(255, 215, 0, 0.22); border-color: #ffe44d; color: #ffffff; }
+        .sm-mini-btn:focus {
+            background: #ffe44d; border-color: #ffffff; color: #161000;
+            outline: 3px solid #ffe44d; outline-offset: 2px;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+        }
+        /* Pause bottom ticker crawl & heavy background loops while Settings is open (snappier Smart TV D-pad) */
+        body.settings-open .ticker-move,
+        body.settings-open .neon-ring::before,
+        body.settings-open .stadium-flare {
+            animation-play-state: paused !important;
+        }
         .sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .sm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (max-width: 600px) {
@@ -2744,36 +2767,51 @@
         .ticker-track {
             position: relative; flex: 1 1 auto; min-width: 0;
             display: flex; align-items: center; overflow: hidden;
+            contain: layout style paint;
         }
         .ticker-fade-l, .ticker-fade-r {
             position: absolute; top: 0; bottom: 0; width: 32px; z-index: 3; pointer-events: none;
         }
         .ticker-fade-l { left: 0; background: linear-gradient(90deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
         .ticker-fade-r { right: 0; background: linear-gradient(270deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
-        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; }
-        .ticker-move { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform; transform: translate3d(0, 0, 0); }
+        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; contain: layout style paint; }
+        .ticker-move {
+            display: inline-flex; align-items: center; white-space: nowrap;
+            transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            will-change: transform;
+        }
+        .ticker-move.is-running {
+            animation-name: tickerMarquee;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-duration: var(--ticker-dur, 120s);
+            animation-delay: var(--ticker-delay, 0s);
+        }
+        @keyframes tickerMarquee {
+            0%   { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
         .ticker-item {
-            display: inline-flex; align-items: center; gap: 0;
+            display: inline-flex; align-items: center; gap: 0; flex-shrink: 0;
             padding: 0 8px; font-family: 'Oswald', sans-serif;
             font-size: clamp(0.84rem, 1.48vh, 1.24rem); font-weight: 500; color: #e8eef8;
         }
         .ticker-logo { width: clamp(18px, 2.5vh, 27px); height: clamp(18px, 2.5vh, 27px); object-fit: contain; flex-shrink: 0; }
-        /* Color-coded lower-third pills */
+        /* Color-coded lower-third pills (TV-optimized: crisp flat fills, zero box-shadow blur) */
         .tk-pill {
             display: inline-flex; align-items: center; gap: 7px;
             padding: clamp(3px, 0.45vh, 6px) clamp(9px, 0.95vw, 13px);
             border-radius: 5px; line-height: 1.08;
-            background: linear-gradient(135deg, rgba(16, 28, 52, 0.96) 0%, rgba(7, 13, 25, 0.98) 100%);
-            border: 1px solid rgba(168, 200, 255, 0.24);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+            background: #0d172a;
+            border: 1px solid rgba(168, 200, 255, 0.28);
             white-space: nowrap;
         }
-        .tk-pill.is-fav { border-color: #ffd700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.28); }
-        .tk-pill.is-rz { border-color: #ff0044; background: linear-gradient(135deg, rgba(112, 4, 28, 0.92) 0%, rgba(16, 10, 24, 0.98) 100%); }
-        .tk-pill.is-injury { border-color: #f59e0b; background: linear-gradient(135deg, rgba(92, 46, 6, 0.94) 0%, rgba(18, 12, 10, 0.98) 100%); }
-        .tk-pill.is-breaking { border-color: #ff0044; background: linear-gradient(135deg, rgba(108, 6, 30, 0.94) 0%, rgba(18, 8, 18, 0.98) 100%); }
-        .tk-pill.is-pbp { border-color: #38bdf8; background: linear-gradient(135deg, rgba(10, 38, 64, 0.94) 0%, rgba(6, 12, 24, 0.98) 100%); }
-        .tk-pill.is-venue { border-color: #ffd700; background: linear-gradient(135deg, rgba(66, 48, 6, 0.96) 0%, rgba(16, 12, 4, 0.98) 100%); box-shadow: 0 0 12px rgba(255, 215, 0, 0.35); }
+        .tk-pill.is-fav { border-color: #ffd700; background: #141c2c; }
+        .tk-pill.is-rz { border-color: #ff0044; background: #3b0a1a; }
+        .tk-pill.is-injury { border-color: #f59e0b; background: #331c08; }
+        .tk-pill.is-breaking { border-color: #ff0044; background: #38091b; }
+        .tk-pill.is-pbp { border-color: #38bdf8; background: #0a2036; }
+        .tk-pill.is-venue { border-color: #ffd700; background: #2d2105; }
         .tk-tag.venue { background: #ffd700; color: #161000; }
 
         /* ===== Pin / Watch-Party Lock Badge & Quiet Hours ===== */
@@ -4340,7 +4378,13 @@
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="leagues">
                     <div class="sm-section">
-                        <div class="sm-sec-title">Enabled Leagues</div>
+                        <div class="sm-sec-head">
+                            <div class="sm-sec-title">Enabled Leagues</div>
+                            <div class="sm-sec-actions">
+                                <button type="button" class="sm-mini-btn" id="smLeaguesAllBtn" data-testid="leagues-select-all">Select All</button>
+                                <button type="button" class="sm-mini-btn" id="smLeaguesNoneBtn" data-testid="leagues-clear-all">Clear All</button>
+                            </div>
+                        </div>
                         <div class="sm-chips" id="setLeaguesChips"></div>
                         <span class="sm-hint">Disabled leagues are skipped in rotation, scoreboard, standings, and ticker crawl.</span>
                     </div>
@@ -4497,8 +4541,19 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="sm-toggles">
-                            <label class="sm-toggle"><span>Show Bottom Ticker Crawl</span><input type="checkbox" id="setShowTicker"><span class="sm-switch" aria-hidden="true"></span></label>
+                        <div class="sm-grid">
+                            <div class="sm-field" style="justify-content: center;">
+                                <label class="sm-toggle"><span>Show Bottom Ticker Crawl</span><input type="checkbox" id="setShowTicker"><span class="sm-switch" aria-hidden="true"></span></label>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setTickerSpeed">Ticker Scroll Speed</label>
+                                <select class="sm-select" id="setTickerSpeed">
+                                    <option value="slow">Slow — Easy Read (60 px/s)</option>
+                                    <option value="normal">Broadcast — ESPN Pace (85 px/s)</option>
+                                    <option value="brisk">Brisk (115 px/s)</option>
+                                    <option value="fast">Fast (150 px/s)</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
@@ -4578,7 +4633,8 @@
         const MAX_LINK_DIST = 165;
         const MAX_LINK_DIST_SQ = MAX_LINK_DIST * MAX_LINK_DIST;
         const CANVAS_FRAME_MS = 1000 / 30;           // ambient background at 30fps
-        const TICKER_SPEED_PX_PER_SEC = 168;         // matches 2.8 px/frame at 60Hz
+        const TICKER_SPEED_MAP = { slow: 60, normal: 85, brisk: 115, fast: 150 };
+        let tickerSpeedPx = 85;                      // ESPN BottomLine broadcast pace (prev. 168 was too fast)
 
         // ★ Favorite teams: shown first in the ticker, and every FAV_EVERY games in the rotation.
         // Pro teams by ESPN team id (ids repeat across leagues, so they are listed per league).
@@ -4686,6 +4742,7 @@
             customMessages: '',
             showTicker: true,
             tickerMode: 'all',
+            tickerSpeed: 'normal',
             newsFilter: 'fav',
             burnInProtect: true
         };
@@ -4708,6 +4765,7 @@
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
+                if (!TICKER_SPEED_MAP[s.tickerSpeed]) s.tickerSpeed = DEFAULT_SETTINGS.tickerSpeed;
                 if (!Array.isArray(s.alertTeams)) s.alertTeams = DEFAULT_ALERT_TEAMS.map((t) => ({ ...t }));
                 else s.alertTeams = s.alertTeams.filter((t) => t && t.league && t.id).map((t) => ({
                     league: String(t.league), id: String(t.id), abbr: String(t.abbr || '').toUpperCase(), name: String(t.name || t.abbr || t.id)
@@ -4794,6 +4852,13 @@
             document.title = `${settings.barTitle || 'MONKEY BAR'} Sports Ticker`;
             document.body.classList.toggle('hide-ticker', !settings.showTicker);
             document.body.dataset.theme = VALID_THEMES.includes(settings.theme) ? settings.theme : 'midnight';
+            const nextSpeed = TICKER_SPEED_MAP[settings.tickerSpeed] || 85;
+            if (nextSpeed !== tickerSpeedPx) {
+                tickerSpeedPx = nextSpeed;
+                if (typeof measureTicker === 'function' && document.getElementById('tickerContent')) {
+                    requestAnimationFrame(() => measureTicker(false));
+                }
+            }
             applyQuietHoursUI();
             syncWakeLock();
             if (!settings.burnInProtect) {
@@ -9787,6 +9852,8 @@
         let tickerX = 0;
         let tickerThird = 0;
         let tickerAnimId = null;
+        let tickerLoopDur = 0;
+        let tickerLoopStartTs = 0;
         let lastTickerTs = 0;
         let lastGamesSnapshot = [];
         let lastHeadlinesSnapshot = [];
@@ -9878,49 +9945,48 @@
             if (isSettingsOpen() && $('setTickerMode')) $('setTickerMode').value = next;
         }
 
-        function measureTicker() {
+        function measureTicker(resetToStart = false) {
             const container = $('tickerContent');
             if (!container) return;
-            const w = container.scrollWidth / 3;
-            if (w > 0) {
-                tickerThird = w;
-                if (Math.abs(tickerX) >= tickerThird) {
-                    tickerX = -((-tickerX) % tickerThird);
-                }
+            const halfW = container.scrollWidth / 2;
+            if (!Number.isFinite(halfW) || halfW <= 0) return;
+            tickerThird = halfW;
+            const newDur = Math.max(12, halfW / Math.max(30, tickerSpeedPx));
+            const now = performance.now();
+            let frac = 0;
+            if (!resetToStart && tickerLoopDur > 0 && tickerLoopStartTs > 0) {
+                frac = (((now - tickerLoopStartTs) / 1000) % tickerLoopDur) / tickerLoopDur;
             }
+            tickerLoopDur = newDur;
+            tickerLoopStartTs = now - frac * newDur * 1000;
+            container.classList.remove('is-running');
+            container.style.setProperty('--ticker-dur', `${newDur.toFixed(2)}s`);
+            container.style.setProperty('--ticker-delay', `${(-frac * newDur).toFixed(2)}s`);
+            // Force animation restart cleanly once per content/speed update (never on card swaps)
+            void container.offsetWidth;
+            container.classList.add('is-running');
         }
 
         function updateTicker(items) {
             const one = items.map((it) => `<div class="ticker-item">${it}</div>`).join('');
             if (one === lastTickerHtml) return;
+            const hadContent = !!lastTickerHtml;
             lastTickerHtml = one;
             const container = $('tickerContent');
-            container.innerHTML = one + one + one;
-            requestAnimationFrame(measureTicker);
-            if (!tickerAnimId && !document.hidden) startTickerLoop();
+            // 2 copies (not 3) cuts GPU texture width & logo DOM nodes by 33% for Smart TVs
+            container.innerHTML = one + one;
+            const wantReset = tickerX === 0 && !hadContent;
+            tickerX = 1;
+            requestAnimationFrame(() => measureTicker(wantReset));
         }
         function startTickerLoop() {
-            if (tickerAnimId || document.hidden) return;
             const container = $('tickerContent');
-            lastTickerTs = 0;
-            function step(ts) {
-                if (document.hidden) { tickerAnimId = null; return; }
-                tickerAnimId = requestAnimationFrame(step);
-                if (!lastTickerTs) { lastTickerTs = ts; return; }
-                const dt = Math.min(ts - lastTickerTs, 100) / 1000;
-                lastTickerTs = ts;
-
-                if (tickerThird <= 0) measureTicker();
-                if (tickerThird <= 0) return;
-
-                tickerX -= TICKER_SPEED_PX_PER_SEC * dt;
-                if (-tickerX >= tickerThird) tickerX += tickerThird;
-                container.style.transform = `translate3d(${tickerX.toFixed(1)}px, 0, 0)`;
-            }
-            tickerAnimId = requestAnimationFrame(step);
+            if (!container || document.hidden) return;
+            if (tickerThird <= 0) requestAnimationFrame(() => measureTicker(false));
+            else container.classList.add('is-running');
         }
         if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => requestAnimationFrame(measureTicker));
+            document.fonts.ready.then(() => requestAnimationFrame(() => measureTicker(false)));
         }
 
         /* ================= RENDER ================= */
@@ -11508,7 +11574,7 @@
                     }
                 }
                 const heldByAutoOff = !!(cur && (cur.isStandings || cur.isSeason) && !stAutoCycle);
-                if (!liveMatchups.length || document.hidden || isPaused || heldByAutoOff) {
+                if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     lastRotateTs = performance.now();
                     return;
                 }
@@ -11970,6 +12036,7 @@
             if ($('setQuietMute')) $('setQuietMute').checked = src.quietMute !== false;
             $('setShowTicker').checked = src.showTicker !== false;
             if ($('setTickerMode')) $('setTickerMode').value = TICKER_MODE_META[src.tickerMode] ? src.tickerMode : 'all';
+            if ($('setTickerSpeed')) $('setTickerSpeed').value = TICKER_SPEED_MAP[src.tickerSpeed] ? src.tickerSpeed : 'normal';
             if ($('setNewsFilter')) $('setNewsFilter').value = ['fav', 'all', 'injuries'].includes(src.newsFilter) ? src.newsFilter : 'fav';
             if ($('setCustomMsgOn')) $('setCustomMsgOn').checked = !!src.customMsgOn;
             if ($('setCustomMsgTag')) $('setCustomMsgTag').value = src.customMsgTag || 'VENUE';
@@ -11978,9 +12045,11 @@
             syncFavModeUI();
             syncQuietModeUI();
         }
+        let settingsOpenedAt = 0;
         function openSettings(tabKey) {
             if (!isSettingsOpen()) {
                 lastFocusedBeforeSettings = document.activeElement;
+                settingsOpenedAt = performance.now();
             }
             populateSettingsForm(settings);
             switchSettingsTab(tabKey || 'display');
@@ -11996,6 +12065,10 @@
             $('settingsBtn').classList.remove('active');
             document.body.classList.remove('settings-open');
             if (wasOpen) {
+                if (settingsOpenedAt > 0 && tickerLoopStartTs > 0) {
+                    tickerLoopStartTs += Math.max(0, performance.now() - settingsOpenedAt);
+                }
+                settingsOpenedAt = 0;
                 const restore = (lastFocusedBeforeSettings && document.contains(lastFocusedBeforeSettings) && !$('settingsBackdrop').contains(lastFocusedBeforeSettings))
                     ? lastFocusedBeforeSettings
                     : $('settingsBtn');
@@ -12044,6 +12117,7 @@
                 customMessages: ($('setCustomMessages')?.value || '').trim(),
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
+                tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
                 newsFilter: $('setNewsFilter') ? $('setNewsFilter').value : 'fav',
                 burnInProtect: $('setBurnIn').checked
             };
@@ -12105,6 +12179,22 @@
             }
         }
         $('setFavMode').addEventListener('change', syncFavModeUI);
+        if ($('smLeaguesAllBtn')) {
+            $('smLeaguesAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('#setLeaguesChips .sm-chip input').forEach((inp) => {
+                    inp.checked = true;
+                    inp.closest('.sm-chip').classList.add('checked');
+                });
+            });
+        }
+        if ($('smLeaguesNoneBtn')) {
+            $('smLeaguesNoneBtn').addEventListener('click', () => {
+                document.querySelectorAll('#setLeaguesChips .sm-chip input').forEach((inp) => {
+                    inp.checked = false;
+                    inp.closest('.sm-chip').classList.remove('checked');
+                });
+            });
+        }
         if ($('setQuietHoursOn')) $('setQuietHoursOn').addEventListener('change', syncQuietModeUI);
         if ($('setAlertLeague')) $('setAlertLeague').addEventListener('change', () => refreshAlertTeamPicker(true));
         if ($('setAlertSearch')) $('setAlertSearch').addEventListener('input', () => renderAlertTeamGrid());
@@ -12218,7 +12308,6 @@
                 fitStatColumns();
                 fitTapeRows();
                 fitRedZoneText();
-                measureTicker();
             });
         };
         if (typeof ResizeObserver !== 'undefined') {
