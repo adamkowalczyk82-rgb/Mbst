@@ -4372,6 +4372,7 @@
                         </div>
                         <div class="sm-toggles">
                             <label class="sm-toggle"><span>Auto-Mute Audio in Quiet Hours</span><input type="checkbox" id="setQuietMute"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Auto-Reload on New Deploy</span><input type="checkbox" id="setAutoReload"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
                     </div>
                 </div>
@@ -4728,6 +4729,7 @@
             weatherFx: 'full',
             theme: 'midnight',
             wakeLock: true,
+            autoReload: true,
             quietHoursOn: false,
             quietStart: '01:00',
             quietEnd: '09:00',
@@ -11625,6 +11627,68 @@
         }
         setInterval(stepBurnInShift, BURN_IN_INTERVAL_MS);
 
+        /* ================= AUTO-RELOAD ON NEW DEPLOY ================= */
+        const UPDATE_CHECK_MS = 15 * 60000;
+        const UPDATE_RETRY_MS = 30 * 1000;
+        const UPDATE_COOLDOWN_MS = 10 * 60000;
+        const UPDATE_RELOAD_KEY = 'monkeybar-last-auto-reload';
+        let deployedSig = '';
+        let pendingUpdateReload = false;
+        let lastUpdateCheckAt = 0;
+        function isSafeToAutoReload() {
+            if (document.hidden) return false;
+            if (isSettingsOpen()) return false;
+            if (pinnedGameId) return false;
+            if (alertPlaying || alertQueue.length || pendingAlertTimers.length) return false;
+            const celeb = $('celebrationOverlay');
+            if (celeb && celeb.classList.contains('active')) return false;
+            const alertOv = $('scoreAlertOverlay');
+            if (alertOv && alertOv.classList.contains('active')) return false;
+            return true;
+        }
+        function tryApplyPendingReload() {
+            if (!pendingUpdateReload || settings.autoReload === false) return false;
+            if (!isSafeToAutoReload()) return false;
+            try {
+                const lastReload = Number(sessionStorage.getItem(UPDATE_RELOAD_KEY) || 0);
+                if (lastReload > 0 && Date.now() - lastReload < UPDATE_COOLDOWN_MS) {
+                    return false;
+                }
+                sessionStorage.setItem(UPDATE_RELOAD_KEY, String(Date.now()));
+            } catch (_) { /* sessionStorage blocked: proceed once */ }
+            pendingUpdateReload = false;
+            location.reload();
+            return true;
+        }
+        async function checkForDeployUpdate(force = false) {
+            if (!/^https?:$/.test(location.protocol)) return false;
+            if (settings.autoReload === false) return false;
+            if (!force && lastUpdateCheckAt && Date.now() - lastUpdateCheckAt < UPDATE_CHECK_MS - 1000) return false;
+            lastUpdateCheckAt = Date.now();
+            try {
+                const url = `${location.pathname || '/'}${location.search || ''}`;
+                const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+                if (!res.ok) return false;
+                const sig = String(res.headers.get('etag') || res.headers.get('last-modified') || res.headers.get('content-length') || '').trim();
+                if (!sig) return false;
+                if (!deployedSig) {
+                    deployedSig = sig;
+                    return false;
+                }
+                if (sig !== deployedSig) {
+                    pendingUpdateReload = true;
+                    tryApplyPendingReload();
+                    return true;
+                }
+            } catch (_) { /* offline / CORS: retry next cycle */ }
+            return false;
+        }
+        setTimeout(() => { checkForDeployUpdate(true); }, 10000);
+        setInterval(() => {
+            if (pendingUpdateReload) tryApplyPendingReload();
+            else checkForDeployUpdate(false);
+        }, UPDATE_RETRY_MS);
+
         /* ================= IN-APP SETTINGS MODAL ================= */
         function isSettingsOpen() {
             return $('settingsBackdrop').classList.contains('open');
@@ -12024,6 +12088,7 @@
             if ($('setWeatherFx')) $('setWeatherFx').value = ['off', 'subtle', 'full'].includes(src.weatherFx) ? src.weatherFx : 'full';
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
+            if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
             const safeSel = (id, val, fb) => {
                 const el = $(id);
@@ -12103,6 +12168,7 @@
                 weatherFx: $('setWeatherFx') ? $('setWeatherFx').value : 'full',
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
+                autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
                 quietStart: $('setQuietStart') ? $('setQuietStart').value : '01:00',
                 quietEnd: $('setQuietEnd') ? $('setQuietEnd').value : '09:00',
@@ -12236,6 +12302,7 @@
                 startTickerLoop();
                 syncWakeLock();
                 applyQuietHoursUI();
+                checkForDeployUpdate(false);
                 requestAnimationFrame(() => { measureTicker(); fitRedZoneText(); });
                 if (!refreshInFlight && (!lastDataAt || Date.now() - lastDataAt > REFRESH_MS)) {
                     refreshAll();
@@ -12410,6 +12477,8 @@
             togglePin: () => togglePinCurrentGame(),
             pinState: () => ({ pinnedGameId, active: !!pinnedGameId }),
             quietState: () => ({ active: quietModeActive, muted: isQuietMutedNow(), dim: settings.quietDim, wakeLock: !!wakeLockSentinel }),
+            updateState: () => ({ enabled: settings.autoReload !== false, deployedSig, pendingUpdateReload, safe: isSafeToAutoReload() }),
+            checkUpdate: () => checkForDeployUpdate(true),
             setTheme: (t) => { if (VALID_THEMES.includes(t)) { settings.theme = t; saveSettings(); syncSettingsDerived(); } },
             step: (d) => stepGame(d),
             togglePause: () => { setPaused(!isPaused); return isPaused; },
