@@ -5111,6 +5111,7 @@
                         </div>
                         <div class="hl-hdr-right">
                             <span class="hl-count-pill" id="hlCountPill">CLIP 1 / 1</span>
+                            <button type="button" class="hl-btn primary" id="hlAutoBtn" data-testid="hl-auto-btn" title="Toggle Hold / Auto-Next">HOLD</button>
                             <button type="button" class="hl-btn primary" id="hlMuteBtn" data-testid="hl-mute-btn">UNMUTE</button>
                             <button type="button" class="hl-btn" id="hlNextBtn" data-testid="hl-next-btn">NEXT ▸</button>
                             <button type="button" class="hl-btn" id="hlCloseBtn" data-testid="hl-close-btn">EXIT</button>
@@ -5727,7 +5728,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #12</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #13</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -6410,10 +6411,12 @@
             return g.isFavorite ? 5.5 : 6;
         }
         function gameDwellMs(g) {
-            if (g.isLive && (g.field?.isRedZone || g.clutchBadge || g.isFavorite)) return DWELL_HOT_MS;
-            if (g.isLive || (g.isPregame && g.isFavorite)) return DWELL_LIVE_MS;
-            if (g.isFinal && g.dateLabel === 'YESTERDAY') return DWELL_FINAL_OLD_MS;
-            return ROTATE_INTERVAL_MS;
+            let ms = ROTATE_INTERVAL_MS;
+            if (g.isLive && (g.field?.isRedZone || g.clutchBadge || g.isFavorite)) ms = DWELL_HOT_MS;
+            else if (g.isLive || (g.isPregame && g.isFavorite)) ms = DWELL_LIVE_MS;
+            else if (g.isFinal && g.dateLabel === 'YESTERDAY') ms = DWELL_FINAL_OLD_MS;
+            if (Array.isArray(g.highlights) && g.highlights.length > 0) ms = Math.max(ms, 14000);
+            return ms;
         }
         function baseLeagueKey(g) {
             return String(g?.league || g?.label || 'OTHER').split('•')[0].trim().toUpperCase();
@@ -7155,6 +7158,7 @@
         let hlActiveIdx = 0;
         let hlReturnIdx = 0;
         let hlOverlayOpen = false;
+        let hlAutoAdvance = false;
         let hlClipTimer = null;
         let hlStallTimer = null;
         let hlFallbackTimer = null;
@@ -11582,8 +11586,17 @@
                     }
                     // Keep the screen anchored to the current game even if rotation order changed,
                     // and refresh the card immediately in-place whenever its live data changed.
+                    const hlOpenNow = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights');
                     const foundIdx = findClosestMatchupIndex(liveMatchups, currentGameId, currentMatchupIndex);
-                    if (foundIdx !== -1) {
+                    if (hlOpenNow) {
+                        if (foundIdx !== -1) {
+                            currentMatchupIndex = foundIdx;
+                            hlReturnIdx = foundIdx;
+                        } else {
+                            currentMatchupIndex = currentMatchupIndex % liveMatchups.length;
+                            hlReturnIdx = currentMatchupIndex;
+                        }
+                    } else if (foundIdx !== -1) {
                         currentMatchupIndex = foundIdx;
                         if (gameFingerprint(liveMatchups[foundIdx]) !== currentGameFingerprint) {
                             renderMatchup(foundIdx, true);
@@ -13501,7 +13514,9 @@
                 if (vid) vid.classList.remove('ready');
                 syncHlMuteUI();
                 clearTimeout(hlFallbackTimer);
-                hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
+                if (hlAutoAdvance) {
+                    hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
+                }
             };
 
             if (vid && clip.url) {
@@ -13523,7 +13538,7 @@
                         : (Date.now() - hlClipStartedAt);
                     const pct = Math.max(0, Math.min(100, (curMs / Math.max(1000, maxMs)) * 100));
                     if ($('hlProgFill')) $('hlProgFill').style.width = `${pct.toFixed(1)}%`;
-                    if (capSec > 0 && curMs >= maxMs) {
+                    if (hlAutoAdvance && capSec > 0 && curMs >= maxMs) {
                         advanceHighlightClip(1);
                     }
                 }, 200);
@@ -13531,7 +13546,24 @@
                 enterFallback();
             }
         }
-        function openHighlightReel(clipsOverride, titleOverride) {
+        function syncHlAutoUI() {
+            const btn = $('hlAutoBtn');
+            if (!btn) return;
+            btn.textContent = hlAutoAdvance ? 'AUTO-NEXT' : 'HOLD';
+            btn.classList.toggle('primary', !hlAutoAdvance);
+            btn.setAttribute('aria-pressed', String(!hlAutoAdvance));
+        }
+        function toggleHlAutoAdvance() {
+            hlAutoAdvance = !hlAutoAdvance;
+            if (!hlAutoAdvance && hlFallbackTimer) {
+                clearTimeout(hlFallbackTimer);
+                hlFallbackTimer = null;
+            } else if (hlAutoAdvance && hlVideoError && !hlFallbackTimer) {
+                hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
+            }
+            syncHlAutoUI();
+        }
+        function openHighlightReel(clipsOverride, titleOverride, autoAdvanceOverride) {
             let clips = Array.isArray(clipsOverride) && clipsOverride.length
                 ? clipsOverride
                 : (lastHighlightSlide && Array.isArray(lastHighlightSlide.clips) ? lastHighlightSlide.clips : []);
@@ -13539,6 +13571,8 @@
             hlActiveClips = clips.slice(0, 5);
             hlReturnIdx = currentMatchupIndex;
             hlOverlayOpen = true;
+            hlAutoAdvance = autoAdvanceOverride === true; // manual opens default to HOLD
+            syncHlAutoUI();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.add('showing-highlights');
             if ($('highlightsBtn')) $('highlightsBtn').classList.add('active');
@@ -13561,11 +13595,12 @@
                 c1: g.winningColor1 || '#e31937',
                 c2: g.winningColor2 || '#ffd84d'
             }));
-            return openHighlightReel(mapped, g.away && g.home ? `${g.away.abbr} vs ${g.home.abbr}` : (g.league || 'GAME HIGHLIGHTS'));
+            return openHighlightReel(mapped, g.away && g.home ? `${g.away.abbr} vs ${g.home.abbr}` : (g.league || 'GAME HIGHLIGHTS'), false);
         }
         function closeHighlightReel() {
             const wasOpen = hlOverlayOpen || document.querySelector('main')?.classList.contains('showing-highlights');
             hlOverlayOpen = false;
+            hlAutoAdvance = false;
             stopHighlightVideo();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.remove('showing-highlights');
@@ -13591,14 +13626,19 @@
                 $('hlVideo').classList.add('ready');
                 syncHlMuteUI();
             });
-            $('hlVideo').addEventListener('ended', () => advanceHighlightClip(1));
+            $('hlVideo').addEventListener('ended', () => {
+                if (hlAutoAdvance) advanceHighlightClip(1);
+                else if ($('hlProgFill')) $('hlProgFill').style.width = '100%';
+            });
             $('hlVideo').addEventListener('error', () => {
                 if (!hlOverlayOpen && !document.querySelector('main')?.classList.contains('showing-highlights')) return;
                 hlVideoError = true;
                 $('hlVideo').classList.remove('ready');
                 syncHlMuteUI();
                 clearTimeout(hlFallbackTimer);
-                hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
+                if (hlAutoAdvance) {
+                    hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
+                }
             });
         }
 
@@ -13710,6 +13750,8 @@
                         hlActiveClips = clips.slice(0, 5);
                         hlReturnIdx = (currentMatchupIndex + 1) % Math.max(1, liveMatchups.length);
                         hlOverlayOpen = true;
+                        hlAutoAdvance = true; // auto-rotation reel auto-advances unless user toggles HOLD
+                        syncHlAutoUI();
                         playHighlightClip(0);
                     }
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
@@ -14538,7 +14580,9 @@
                         return;
                     }
                 }
-                const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights');
+                const hlStrip = $('hlGameStrip');
+                const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
+                const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
                 const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && !brAutoCycle))) || heldByHighlights;
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     lastRotateTs = performance.now();
@@ -14603,6 +14647,7 @@
             if (document.hidden) return false;
             if (isSettingsOpen()) return false;
             if (pinnedGameId) return false;
+            if (hlOverlayOpen || document.querySelector('main')?.classList.contains('showing-highlights')) return false;
             if (alertPlaying || alertQueue.length || pendingAlertTimers.length) return false;
             const celeb = $('celebrationOverlay');
             if (celeb && celeb.classList.contains('active')) return false;
@@ -15578,6 +15623,7 @@
                 else openHighlightReel();
             });
         }
+        if ($('hlAutoBtn')) $('hlAutoBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHlAutoAdvance(); });
         if ($('hlMuteBtn')) $('hlMuteBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHighlightMute(); });
         if ($('hlStatusChip')) $('hlStatusChip').addEventListener('click', (e) => { e.stopPropagation(); if (!hlVideoError) toggleHighlightMute(); });
         if ($('hlNextBtn')) $('hlNextBtn').addEventListener('click', (e) => { e.stopPropagation(); advanceHighlightClip(1); });
@@ -15616,11 +15662,12 @@
             showBracket: (g, reg, prev) => showBracketView(g || 'M', reg || 'MIDWEST', prev !== false),
             closeBracket: () => closeBracketView(),
             bracketState: () => ({ gender: bracketGender, region: bracketRegion, preview: bracketPreviewActive, auto: brAutoCycle, liveCount: lastBracketSlides.length, showing: !!document.querySelector('main')?.classList.contains('showing-bracket') }),
-            openHighlights: (clips, title) => openHighlightReel(clips, title),
+            openHighlights: (clips, title, autoAdv) => openHighlightReel(clips, title, autoAdv),
             closeHighlights: () => closeHighlightReel(),
             highlightsState: () => ({
                 showing: !!document.querySelector('main')?.classList.contains('showing-highlights'),
                 overlayOpen: hlOverlayOpen,
+                autoAdvance: hlAutoAdvance,
                 clipIdx: hlActiveIdx,
                 clipCount: hlActiveClips.length,
                 reelCount: lastHighlightSlide?.clips?.length || 0,
