@@ -3107,25 +3107,25 @@
 
         /* ===== ESPN-Style Broadcast Bottom Ticker (TV-safe, compositor-only) ===== */
         footer {
-            height: clamp(60px, 8.6vh, 80px);
+            height: clamp(38px, 4.8vh, 48px);
             background: linear-gradient(180deg, #060e1f 0%, #02050d 55%, #010308 100%);
-            border-top: 3px solid var(--winning-color-1);
-            display: flex; align-items: stretch; padding-bottom: 10px;
+            border-top: 2px solid var(--winning-color-1);
+            display: flex; align-items: stretch; padding-bottom: 0;
             overflow: hidden; position: relative; z-index: 10;
-            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.96), 0 0 18px var(--winning-color-1);
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.94), 0 0 14px var(--winning-color-1);
             flex-shrink: 0; contain: layout style;
         }
         .ticker-anchor {
             position: relative; z-index: 4; flex-shrink: 0; cursor: pointer;
             border: 0; outline: none;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-            min-width: clamp(92px, 11vw, 152px);
-            padding: 0 clamp(14px, 1.8vw, 24px) 0 clamp(12px, 1.4vw, 20px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+            min-width: clamp(82px, 9.5vw, 128px);
+            padding: 0 clamp(12px, 1.4vw, 18px) 0 clamp(10px, 1.1vw, 16px);
             background: linear-gradient(135deg, #c8002f 0%, #8c0020 100%);
             color: #ffffff;
             border-right: 3px solid #ffd700;
             box-shadow: 8px 0 22px rgba(0, 0, 0, 0.85);
-            clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
             font-family: 'Oswald', sans-serif; text-transform: uppercase;
             transition: opacity 0.2s ease;
         }
@@ -3135,26 +3135,26 @@
         .ticker-anchor.mode-news { background: linear-gradient(135deg, #b45309 0%, #5c2604 100%); }
         .ticker-anchor.is-standby { background: linear-gradient(135deg, #1b2a44 0%, #0d1626 100%); }
         .ta-top {
-            display: flex; align-items: center; gap: 6px;
-            font-size: clamp(0.76rem, 1.45vh, 1.2rem); font-weight: 700; line-height: 1; letter-spacing: 1.6px;
-            padding-right: 8px;
+            display: flex; align-items: center; gap: 5px;
+            font-size: clamp(0.68rem, 1.32vh, 0.96rem); font-weight: 700; line-height: 1; letter-spacing: 1.4px;
+            padding-right: 6px;
         }
         .ta-dot {
-            width: 0.56em; height: 0.56em; border-radius: 50%; background: #ffffff;
+            width: 0.54em; height: 0.54em; border-radius: 50%; background: #ffffff;
             box-shadow: 0 0 8px #ffffff, 0 0 14px #ffea00; flex-shrink: 0;
             animation: sirenBlink 0.65s steps(2, jump-none) infinite;
         }
         .ticker-anchor.is-standby .ta-dot { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; animation: none; }
         .ta-sub {
-            font-size: clamp(0.46rem, 0.85vh, 0.72rem); font-weight: 700; line-height: 1;
-            letter-spacing: 1.3px; color: #ffe885; padding-right: 8px; white-space: nowrap;
+            font-size: clamp(0.42rem, 0.72vh, 0.56rem); font-weight: 700; line-height: 1;
+            letter-spacing: 1.1px; color: #ffe885; padding-right: 6px; white-space: nowrap;
         }
         .ticker-track {
             position: relative; flex: 1 1 auto; min-width: 0;
             display: flex; align-items: center; overflow: hidden;
         }
         .ticker-fade-l, .ticker-fade-r {
-            position: absolute; top: 0; bottom: 0; width: 32px; z-index: 3; pointer-events: none;
+            position: absolute; top: 0; bottom: 0; width: 26px; z-index: 3; pointer-events: none;
         }
         .ticker-fade-l { left: 0; background: linear-gradient(90deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
         .ticker-fade-r { right: 0; background: linear-gradient(270deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
@@ -3177,15 +3177,15 @@
         }
         .ticker-item {
             display: inline-flex; align-items: center; gap: 0; flex-shrink: 0;
-            padding: 0 8px; font-family: 'Oswald', sans-serif;
-            font-size: clamp(0.84rem, 1.48vh, 1.24rem); font-weight: 500; color: #e8eef8;
+            padding: 0 5px; font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.78rem, 1.38vh, 1.06rem); font-weight: 500; color: #e8eef8;
         }
-        .ticker-logo { width: clamp(18px, 2.5vh, 27px); height: clamp(18px, 2.5vh, 27px); object-fit: contain; flex-shrink: 0; }
+        .ticker-logo { width: clamp(16px, 2.2vh, 22px); height: clamp(16px, 2.2vh, 22px); object-fit: contain; flex-shrink: 0; }
         /* Color-coded lower-third pills (TV-optimized: crisp flat fills, zero box-shadow blur) */
         .tk-pill {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: clamp(3px, 0.45vh, 6px) clamp(9px, 0.95vw, 13px);
-            border-radius: 5px; line-height: 1.08;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 2px clamp(8px, 0.8vw, 11px);
+            border-radius: 4px; line-height: 1.08;
             background: #0d172a;
             border: 1px solid rgba(168, 200, 255, 0.28);
             white-space: nowrap;
@@ -5365,7 +5365,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #8</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #9</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
