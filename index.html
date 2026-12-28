@@ -918,6 +918,10 @@
             body:not(.rotated-90) .last-play-ribbon { margin-top: 0; padding: 1px 8px; font-size: clamp(0.52rem, 1vh, 0.82rem); }
             body:not(.rotated-90) .wp-chart-box { margin-top: 0; padding: 2px 8px 3px; gap: 2px; }
             body:not(.rotated-90) .wp-plot { height: clamp(32px, 4.8vh, 58px); }
+            body.hide-land-wp:not(.rotated-90) #wpChartBox { display: none !important; }
+            body.hide-land-wp:not(.rotated-90) .logo-wrapper { width: clamp(60px, 11.4vh, 120px); height: clamp(60px, 11.4vh, 120px); }
+            body.hide-land-wp:not(.rotated-90) .team-name { font-size: clamp(1.12rem, 3.1vh, 2.25rem); }
+            body.hide-land-wp:not(.rotated-90) .score-display { font-size: clamp(2.1rem, 6.8vh, 4.35rem); }
             body:not(.rotated-90) .wx-bar { min-height: clamp(30px, 3.2vh, 46px); margin-top: 0; }
             body:not(.rotated-90) .odds-bar { margin-top: 0; padding: 2px 8px; font-size: clamp(0.52rem, 1vh, 0.8rem); }
             body:not(.rotated-90) .tape-metrics-grid.is-dense {
@@ -5028,6 +5032,7 @@
                             <label class="sm-toggle"><span>Show Betting Odds Bar</span><input type="checkbox" id="setShowOdds"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Outdoor Weather Bar</span><input type="checkbox" id="setShowWeather"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>OLED Burn-In Pixel Shift</span><input type="checkbox" id="setBurnIn"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Win-Prob Chart in Landscape</span><input type="checkbox" id="setShowLandscapeWp"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
                         <div class="sm-grid" style="margin-top:10px;">
                             <div class="sm-field">
@@ -5360,7 +5365,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #7</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #8</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -5512,6 +5517,7 @@
             spoilerDelaySec: 0,
             showOdds: true,
             showWeather: true,
+            showLandscapeWp: true,
             weatherFx: 'full',
             theme: 'midnight',
             bgStyle: 'spotlights',
@@ -5647,6 +5653,7 @@
             if (titleEl) titleEl.textContent = settings.barTitle || 'MONKEY BAR';
             document.title = `${settings.barTitle || 'MONKEY BAR'} Sports Ticker`;
             document.body.classList.toggle('hide-ticker', !settings.showTicker);
+            document.body.classList.toggle('hide-land-wp', settings.showLandscapeWp === false);
             document.body.dataset.theme = VALID_THEMES.includes(settings.theme) ? settings.theme : 'midnight';
             document.body.dataset.bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
             document.body.dataset.border = VALID_BORDER_STYLES.includes(settings.borderStyle) ? settings.borderStyle : 'racing';
@@ -5718,9 +5725,16 @@
             return (typeof u === 'string' && /^https?:\/\//i.test(u)) ? u : '';
         }
         const IMG_PROXY = (typeof window.__MONKEY_BAR_IMG_PROXY === 'string') ? window.__MONKEY_BAR_IMG_PROXY : '';
+        function capEspnLogoUrl(u) {
+            const m = u.match(/^https?:\/\/a\.espncdn\.com(\/i\/teamlogos\/[^\s?#]+\.png)(?:[?#].*)?$/i);
+            if (!m) return u;
+            return `https://a.espncdn.com/combiner/i?img=${m[1]}&w=500&h=500`;
+        }
         function imgUrl(u) {
-            const clean = safeUrl(u);
-            if (!clean || !IMG_PROXY) return clean;
+            let clean = safeUrl(u);
+            if (!clean) return '';
+            clean = capEspnLogoUrl(clean);
+            if (!IMG_PROXY) return clean;
             if (/^https?:\/\/([a-z0-9-]+\.)?espncdn\.com\//i.test(clean)) {
                 return IMG_PROXY + encodeURIComponent(clean.replace(/^http:\/\//i, 'https://'));
             }
@@ -12048,7 +12062,7 @@
         const bracketCache = { t: 0, slides: [], liveM: null, liveW: null };
 
         function espnNcaaLogo(id) {
-            return `https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
+            return imgUrl(`https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`);
         }
 
         function buildPreviewBracketData(gender) {
@@ -14027,6 +14041,7 @@
             if ($('setMilestoneAlerts')) $('setMilestoneAlerts').checked = src.milestoneAlerts !== false;
             $('setShowOdds').checked = src.showOdds !== false;
             $('setShowWeather').checked = src.showWeather !== false;
+            if ($('setShowLandscapeWp')) $('setShowLandscapeWp').checked = src.showLandscapeWp !== false;
             if ($('setWeatherFx')) $('setWeatherFx').value = ['off', 'subtle', 'full'].includes(src.weatherFx) ? src.weatherFx : 'full';
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
             if ($('setBgStyle')) $('setBgStyle').value = VALID_BG_STYLES.includes(src.bgStyle) ? src.bgStyle : 'spotlights';
@@ -14112,6 +14127,7 @@
                 spoilerDelaySec: Number($('setSpoilerDelay').value) || 0,
                 showOdds: $('setShowOdds').checked,
                 showWeather: $('setShowWeather').checked,
+                showLandscapeWp: $('setShowLandscapeWp') ? $('setShowLandscapeWp').checked : true,
                 weatherFx: $('setWeatherFx') ? $('setWeatherFx').value : 'full',
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
                 bgStyle: ($('setBgStyle') && VALID_BG_STYLES.includes($('setBgStyle').value)) ? $('setBgStyle').value : 'spotlights',
