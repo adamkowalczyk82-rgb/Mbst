@@ -2767,25 +2767,24 @@
         .ticker-track {
             position: relative; flex: 1 1 auto; min-width: 0;
             display: flex; align-items: center; overflow: hidden;
-            contain: layout style paint;
         }
         .ticker-fade-l, .ticker-fade-r {
             position: absolute; top: 0; bottom: 0; width: 32px; z-index: 3; pointer-events: none;
         }
         .ticker-fade-l { left: 0; background: linear-gradient(90deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
         .ticker-fade-r { right: 0; background: linear-gradient(270deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
-        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; contain: layout style paint; }
+        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; }
         .ticker-move {
             display: inline-flex; align-items: center; white-space: nowrap;
-            transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-            will-change: transform;
+            transform: translate3d(0, 0, 0);
         }
         .ticker-move.is-running {
+            will-change: transform;
             animation-name: tickerMarquee;
             animation-timing-function: linear;
             animation-iteration-count: infinite;
-            animation-duration: var(--ticker-dur, 120s);
-            animation-delay: var(--ticker-delay, 0s);
+            animation-duration: 120s;
+            animation-delay: 0s;
         }
         @keyframes tickerMarquee {
             0%   { transform: translate3d(0, 0, 0); }
@@ -4579,7 +4578,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #2</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #3</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9886,36 +9885,59 @@
             return `<span class="tk-pill is-pbp${g.isFavorite ? ' is-fav' : ''}"><span class="tk-tag play">● PLAY</span><span class="tk-lg ${lgClass(lg)}">${escapeHtml(lg)}</span><span class="tk-tm">${escapeHtml(g.away.abbr)} ${g.away.score}–${g.home.score} ${escapeHtml(g.home.abbr)}</span><span class="tk-hl">${escapeHtml(txt)}</span></span>`;
         }
 
+        const MAX_TICKER_PILLS = 38;
+        const MAX_VENUE_PILLS = 6;
+        function sortGamesForTicker(a, b) {
+            const rank = (g) => (g.isLive ? 0 : (g.isPregame ? 1 : 2));
+            return rank(a) - rank(b);
+        }
+
         function rebuildTicker() {
             const games = lastGamesSnapshot;
             const mode = TICKER_MODE_META[settings.tickerMode] ? settings.tickerMode : 'all';
             const hasLive = games.some((g) => g.isLive);
             updateTickerAnchor(hasLive);
 
-            const favGames = games.filter((g) => g.isFavorite);
-            const otherGames = games.filter((g) => !g.isFavorite);
+            const favGames = games.filter((g) => g.isFavorite).sort(sortGamesForTicker);
+            const otherGames = games.filter((g) => !g.isFavorite).sort(sortGamesForTicker);
             const scorePillsFav = favGames.map((g) => g.tickerHtml).filter(Boolean);
-            const scorePillsOther = otherGames.map((g) => g.tickerHtml).filter(Boolean);
+            const scorePillsOtherLive = otherGames.filter((g) => g.isLive).map((g) => g.tickerHtml).filter(Boolean);
+            const scorePillsOtherRest = otherGames.filter((g) => !g.isLive).map((g) => g.tickerHtml).filter(Boolean);
+            const scorePillsOther = [...scorePillsOtherLive, ...scorePillsOtherRest];
             const newsFiltered = filterAndSortNews(lastHeadlinesSnapshot, mode);
+            const newsPriority = newsFiltered.filter((n) => n.isInjury || n.isBreaking || n.isFav).map(buildNewsPillHtml);
+            const newsRegular = newsFiltered.filter((n) => !(n.isInjury || n.isBreaking || n.isFav)).map(buildNewsPillHtml);
             const newsPills = newsFiltered.map(buildNewsPillHtml);
 
             let items = [];
             if (mode === 'scores') {
-                items = [...scorePillsFav, ...scorePillsOther];
+                items = [...scorePillsFav, ...scorePillsOther].slice(0, MAX_TICKER_PILLS);
             } else if (mode === 'plays') {
                 const livePlays = games.filter((g) => g.isLive && g.pbpText).sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0));
-                items = livePlays.map(buildPlayPillHtml);
+                items = livePlays.map(buildPlayPillHtml).slice(0, MAX_TICKER_PILLS);
                 if (!items.length) {
-                    items = [...scorePillsFav, ...newsPills.slice(0, 6), ...scorePillsOther.slice(0, 8)];
+                    items = [...scorePillsFav, ...newsPills.slice(0, 6), ...scorePillsOther.slice(0, 8)].slice(0, MAX_TICKER_PILLS);
                 }
             } else if (mode === 'news') {
-                items = newsPills.length ? newsPills : [...scorePillsFav, ...scorePillsOther];
+                items = (newsPills.length ? newsPills : [...scorePillsFav, ...scorePillsOther]).slice(0, MAX_TICKER_PILLS);
             } else {
-                items = [...scorePillsFav, ...newsPills, ...scorePillsOther];
+                const totalAll = scorePillsFav.length + newsPills.length + scorePillsOther.length;
+                if (totalAll <= MAX_TICKER_PILLS) {
+                    items = [...scorePillsFav, ...newsPills, ...scorePillsOther];
+                } else {
+                    let budget = MAX_TICKER_PILLS;
+                    const keptFav = scorePillsFav.slice(0, budget); budget -= keptFav.length;
+                    const keptOtherLive = scorePillsOtherLive.slice(0, budget); budget -= keptOtherLive.length;
+                    const keptNewsPri = newsPriority.slice(0, budget); budget -= keptNewsPri.length;
+                    const keptNewsReg = newsRegular.slice(0, budget); budget -= keptNewsReg.length;
+                    const keptOtherRest = scorePillsOtherRest.slice(0, budget);
+                    // Preserve familiar fav → news → other order while ensuring live/fav/injury survive capping
+                    items = [...keptFav, ...keptNewsPri, ...keptNewsReg, ...keptOtherLive, ...keptOtherRest];
+                }
             }
             if (settings.customMsgOn) {
                 const rawMsgs = String(settings.customMessages || '')
-                    .split('|').map((m) => m.trim()).filter(Boolean);
+                    .split('|').map((m) => m.trim()).filter(Boolean).slice(0, MAX_VENUE_PILLS);
                 if (rawMsgs.length) {
                     const tagTxt = String(settings.customMsgTag || 'VENUE').trim().toUpperCase().slice(0, 14) || 'VENUE';
                     const venuePills = rawMsgs.map((msg) => `<span class="tk-pill is-venue"><span class="tk-tag venue">★ ${escapeHtml(tagTxt)}</span><span class="tk-hl">${escapeHtml(msg)}</span></span>`);
@@ -9951,6 +9973,17 @@
         function measureTicker(resetToStart = false) {
             const container = $('tickerContent');
             if (!container) return;
+            // Never animate the single un-duplicated placeholder pill (prevents slide-and-snap before data loads)
+            if (!lastTickerHtml || !container.children || container.children.length < 2) {
+                container.classList.remove('is-running');
+                container.style.animationDuration = '';
+                container.style.animationDelay = '';
+                container.style.transform = 'translate3d(0, 0, 0)';
+                tickerThird = 0;
+                tickerLoopDur = 0;
+                tickerLoopStartTs = 0;
+                return;
+            }
             const halfW = container.scrollWidth / 2;
             if (!Number.isFinite(halfW) || halfW <= 0) return;
             tickerThird = halfW;
@@ -9963,8 +9996,8 @@
             tickerLoopDur = newDur;
             tickerLoopStartTs = now - frac * newDur * 1000;
             container.classList.remove('is-running');
-            container.style.setProperty('--ticker-dur', `${newDur.toFixed(2)}s`);
-            container.style.setProperty('--ticker-delay', `${(-frac * newDur).toFixed(2)}s`);
+            container.style.animationDuration = `${newDur.toFixed(2)}s`;
+            container.style.animationDelay = `${(-frac * newDur).toFixed(2)}s`;
             // Force animation restart cleanly once per content/speed update (never on card swaps)
             void container.offsetWidth;
             container.classList.add('is-running');
@@ -9984,7 +10017,7 @@
         }
         function startTickerLoop() {
             const container = $('tickerContent');
-            if (!container || document.hidden) return;
+            if (!container || document.hidden || !lastTickerHtml || !container.children || container.children.length < 2) return;
             if (tickerThird <= 0) requestAnimationFrame(() => measureTicker(false));
             else container.classList.add('is-running');
         }
