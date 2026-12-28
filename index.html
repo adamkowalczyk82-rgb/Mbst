@@ -825,6 +825,118 @@
             body:not(.rotated-90) main { padding: 0.6vh 2vw; gap: 0.6vh; }
             body:not(.rotated-90) .neon-card-wrapper.spotlight-wrap { flex: 1.48; }
         }
+        /* ===== Landscape Broadcast Layout Fix (TV Bro & 720p/1080p Safe) ===== */
+        .landscape-sit-strip { display: none; }
+        @media (orientation: landscape) and (min-width: 760px) and (max-height: 1150px) {
+            body:not(.rotated-90) main { padding: 0.45vh 1.1vw; gap: 0.55vh; }
+            body:not(.rotated-90) .neon-card-wrapper.matchup-wrap { flex: 1.62; }
+            body:not(.rotated-90) .neon-card-wrapper.tape-wrap { flex: 1.12; }
+            body:not(.rotated-90) .neon-card-wrapper.spotlight-wrap { flex: 1.02; }
+            /* Hide tall field/court/rink/pitch/diamond graphics in landscape — replaced by compact 1-line strip */
+            body:not(.rotated-90) #footballFieldContainer,
+            body:not(.rotated-90) #basketballCourtContainer,
+            body:not(.rotated-90) #hockeyRinkContainer,
+            body:not(.rotated-90) #soccerPitchContainer,
+            body:not(.rotated-90) #baseballContainer { display: none !important; }
+            body:not(.rotated-90) .landscape-sit-strip.active {
+                display: flex; align-items: center; justify-content: space-between; gap: 10px;
+                flex-shrink: 0; width: 100%; margin-top: 0.25vh;
+                padding: 2px 10px; border-radius: 5px;
+                background: linear-gradient(90deg, rgba(11, 20, 36, 0.94) 0%, rgba(16, 28, 48, 0.9) 50%, rgba(11, 20, 36, 0.94) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                font-family: 'Oswald', sans-serif; font-size: clamp(0.58rem, 1.18vh, 0.92rem);
+                line-height: 1.18; letter-spacing: 0.7px; text-transform: uppercase;
+                white-space: nowrap; overflow: hidden;
+            }
+            body:not(.rotated-90) .lsit-pill {
+                flex-shrink: 0; padding: 1px 7px; border-radius: 3px;
+                background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+                color: #e6f1ff; font-weight: 700;
+            }
+            body:not(.rotated-90) .lsit-pill.is-hot {
+                background: linear-gradient(90deg, #b8002f 0%, #ff0044 100%);
+                border-color: var(--accent-gold); color: #ffffff;
+            }
+            body:not(.rotated-90) .lsit-mid {
+                flex: 1 1 auto; min-width: 0; text-align: center;
+                color: var(--accent-gold); font-weight: 700;
+                overflow: hidden; text-overflow: ellipsis;
+            }
+            body:not(.rotated-90) .matchup-card {
+                container-type: normal;
+                padding: 0.45vh 1.1vw;
+                justify-content: space-between;
+                gap: 0.25vh;
+            }
+            body:not(.rotated-90) .status-header {
+                margin-bottom: 0; padding-bottom: 2px; flex-wrap: nowrap;
+            }
+            body:not(.rotated-90) .teams-container {
+                flex: 1 1 auto; min-height: 0; margin: 0.15vh 0;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                align-items: center; gap: 1vw; overflow: hidden;
+            }
+            body:not(.rotated-90) .team-box {
+                flex-direction: row; align-items: center; justify-content: center;
+                gap: clamp(8px, 1.1vw, 18px); height: 100%; min-height: 0; overflow: hidden;
+            }
+            body:not(.rotated-90) .team-box.home-side { flex-direction: row-reverse; }
+            body:not(.rotated-90) .logo-wrapper {
+                flex: 0 0 auto; width: clamp(46px, 8.2vh, 88px); height: clamp(46px, 8.2vh, 88px);
+                min-height: 0; max-height: 100%; margin: 0;
+            }
+            body:not(.rotated-90) .team-logo {
+                max-width: 100%; max-height: 100%; width: auto; height: auto;
+            }
+            body:not(.rotated-90) .team-meta-col {
+                display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto;
+                align-items: flex-start; text-align: left; justify-content: center; gap: 1px;
+            }
+            body:not(.rotated-90) .team-box.home-side .team-meta-col {
+                align-items: flex-end; text-align: right;
+            }
+            body:not(.rotated-90) .team-name {
+                font-size: clamp(0.95rem, 2.55vh, 1.85rem); line-height: 0.96;
+                padding: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
+            body:not(.rotated-90) .team-record {
+                font-size: clamp(0.56rem, 1.15vh, 0.88rem); margin-top: 0;
+            }
+            body:not(.rotated-90) .score-display {
+                flex: 0 0 auto; font-size: clamp(1.65rem, 5.4vh, 3.35rem);
+                line-height: 0.95; margin: 0; padding: 0 2px;
+                font-variant-numeric: tabular-nums;
+            }
+            body:not(.rotated-90) .vs-divider { max-width: 14vw; gap: 0; }
+            body:not(.rotated-90) .vs-text { font-size: clamp(0.9rem, 2.2vh, 1.55rem); }
+            body:not(.rotated-90) .game-time { font-size: clamp(0.58rem, 1.25vh, 0.92rem); }
+            body:not(.rotated-90) .linescore-table-container { padding: 2px 8px; margin-top: 0; }
+            body:not(.rotated-90) .linescore-table { font-size: clamp(0.58rem, 1.15vh, 0.92rem); line-height: 1.12; }
+            body:not(.rotated-90) .linescore-table th { font-size: clamp(0.5rem, 0.92vh, 0.76rem); padding: 1px 4px; }
+            body:not(.rotated-90) .linescore-table td { padding: 1px 4px; }
+            body:not(.rotated-90) .linescore-table td.col-total { font-size: clamp(0.66rem, 1.26vh, 1rem); }
+            body:not(.rotated-90) .last-play-ribbon { margin-top: 0; padding: 1px 8px; font-size: clamp(0.52rem, 1vh, 0.82rem); }
+            body:not(.rotated-90) .wp-chart-box { margin-top: 0; padding: 2px 8px 3px; gap: 2px; }
+            body:not(.rotated-90) .wp-plot { height: clamp(32px, 4.8vh, 58px); }
+            body:not(.rotated-90) .wx-bar { min-height: clamp(30px, 3.2vh, 46px); margin-top: 0; }
+            body:not(.rotated-90) .odds-bar { margin-top: 0; padding: 2px 8px; font-size: clamp(0.52rem, 1vh, 0.8rem); }
+            body:not(.rotated-90) .tape-metrics-grid.is-dense {
+                display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr);
+                gap: 4px 12px; align-items: stretch;
+            }
+            body:not(.rotated-90) .tape-card { padding: 0.45vh 1vw; }
+            body:not(.rotated-90) .tape-header { padding-bottom: 3px; margin-bottom: 3px; }
+            body:not(.rotated-90) .tape-metric-row { min-height: 22px; padding: 2px 8px; }
+            body:not(.rotated-90) .tape-metric-val-away,
+            body:not(.rotated-90) .tape-metric-val-home {
+                font-size: clamp(0.76rem, 1.62vh, 1.32rem); line-height: 1.12; padding: 1px 7px;
+            }
+            body:not(.rotated-90) .tape-metric-label { font-size: clamp(0.56rem, 1.05vh, 0.92rem); line-height: 1.08; }
+            body:not(.rotated-90) .tape-bar-container { height: clamp(5px, 0.72vh, 9px); }
+            body:not(.rotated-90) .form-row { margin-top: 1px; font-size: clamp(0.42rem, 0.72vh, 0.65rem); }
+            body:not(.rotated-90) .to-pips { margin-top: 1px; }
+            body:not(.rotated-90) .hol-badge { top: 6px; padding: 2px 12px; font-size: clamp(0.54rem, 1vh, 0.78rem); }
+        }
 
         /* ===== Broadcast Tale of the Tape ===== */
         .tape-card {
@@ -855,14 +967,6 @@
         .tape-hdr-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .tape-hdr-sub { display: none; }
         .tape-metrics-grid { display: flex; flex-direction: column; justify-content: space-evenly; gap: 3px; flex: 1; min-height: 0; overflow: hidden; }
-        @media (orientation: landscape) and (min-width: 1000px) and (max-height: 1150px) {
-            body:not(.rotated-90) .tape-metrics-grid.is-dense {
-                display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr);
-                gap: 4px 12px; align-items: stretch;
-            }
-            body:not(.rotated-90) .tape-card { padding: 0.4vh 1vw; }
-            body:not(.rotated-90) .tape-header { padding-bottom: 3px; margin-bottom: 3px; }
-        }
         .tape-metric-row {
             flex: 1 1 0; min-height: 0;
             display: grid; grid-template-columns: minmax(78px, 16.5%) 1fr minmax(78px, 16.5%); align-items: center; gap: 10px;
@@ -962,6 +1066,25 @@
         .matchup-card { container-type: size; }
         .teams-container { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0.6vw; flex: 1 1 auto; min-height: 0; margin: 0.15vh 0; }
         .team-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-width: 0; min-height: 0; }
+        .team-meta-col { display: contents; }
+        .team-seed-pill {
+            display: none; align-items: center; justify-content: center;
+            padding: 0 5px; margin-right: 4px; border-radius: 3px;
+            background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.85);
+            color: #ffedd5; font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: 0.72em; line-height: 1.05; vertical-align: middle; letter-spacing: 0.4px;
+        }
+        .team-seed-pill.active { display: inline-flex; }
+        .mm-upset-pill {
+            display: none; align-items: center; gap: 4px; flex-shrink: 0;
+            padding: 1px 7px; border-radius: 3px;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.28) 0%, rgba(234, 88, 12, 0.34) 100%);
+            border: 1px solid #fbbf24; color: #fef3c7;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.86vh, 0.74rem); line-height: 1.18;
+            letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap;
+        }
+        .mm-upset-pill.active { display: inline-flex; }
         .logo-wrapper { width: 100%; flex: 1 1 auto; min-height: 52px; max-height: 62cqh; position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 0.25vh; z-index: 10; }
         .vs-divider { align-self: center; }
         img[src="data:,"] { visibility: hidden; }
@@ -1940,13 +2063,14 @@
         .settings-btn.active { background: rgba(0, 240, 255, 0.22); border-color: var(--primary-glow); color: var(--primary-glow); }
         body.hide-ticker footer { display: none; }
 
-        /* ===== Standings, Daily Leaders, Season Leaders, Golf, Racing & Tennis Visibility ===== */
+        /* ===== Standings, Daily Leaders, Season Leaders, Golf, Racing, Tennis & Bracket Visibility ===== */
         main.showing-overview .standings-wrap,
         main.showing-overview .leaders-wrap,
         main.showing-overview .season-wrap,
         main.showing-overview .golf-wrap,
         main.showing-overview .racing-wrap,
         main.showing-overview .tennis-wrap,
+        main.showing-overview .bracket-wrap,
         main.showing-standings .matchup-wrap,
         main.showing-standings .tape-wrap,
         main.showing-standings .spotlight-wrap,
@@ -1956,6 +2080,7 @@
         main.showing-standings .golf-wrap,
         main.showing-standings .racing-wrap,
         main.showing-standings .tennis-wrap,
+        main.showing-standings .bracket-wrap,
         main.showing-leaders .matchup-wrap,
         main.showing-leaders .tape-wrap,
         main.showing-leaders .spotlight-wrap,
@@ -1965,6 +2090,7 @@
         main.showing-leaders .golf-wrap,
         main.showing-leaders .racing-wrap,
         main.showing-leaders .tennis-wrap,
+        main.showing-leaders .bracket-wrap,
         main.showing-season .matchup-wrap,
         main.showing-season .tape-wrap,
         main.showing-season .spotlight-wrap,
@@ -1974,6 +2100,7 @@
         main.showing-season .golf-wrap,
         main.showing-season .racing-wrap,
         main.showing-season .tennis-wrap,
+        main.showing-season .bracket-wrap,
         main.showing-golf .matchup-wrap,
         main.showing-golf .tape-wrap,
         main.showing-golf .spotlight-wrap,
@@ -1983,6 +2110,7 @@
         main.showing-golf .season-wrap,
         main.showing-golf .racing-wrap,
         main.showing-golf .tennis-wrap,
+        main.showing-golf .bracket-wrap,
         main.showing-racing .matchup-wrap,
         main.showing-racing .tape-wrap,
         main.showing-racing .spotlight-wrap,
@@ -1992,6 +2120,7 @@
         main.showing-racing .season-wrap,
         main.showing-racing .golf-wrap,
         main.showing-racing .tennis-wrap,
+        main.showing-racing .bracket-wrap,
         main.showing-tennis .matchup-wrap,
         main.showing-tennis .tape-wrap,
         main.showing-tennis .spotlight-wrap,
@@ -2000,22 +2129,35 @@
         main.showing-tennis .leaders-wrap,
         main.showing-tennis .season-wrap,
         main.showing-tennis .golf-wrap,
-        main.showing-tennis .racing-wrap { display: none; }
+        main.showing-tennis .racing-wrap,
+        main.showing-tennis .bracket-wrap,
+        main.showing-bracket .matchup-wrap,
+        main.showing-bracket .tape-wrap,
+        main.showing-bracket .spotlight-wrap,
+        main.showing-bracket .overview-wrap,
+        main.showing-bracket .standings-wrap,
+        main.showing-bracket .leaders-wrap,
+        main.showing-bracket .season-wrap,
+        main.showing-bracket .golf-wrap,
+        main.showing-bracket .racing-wrap,
+        main.showing-bracket .tennis-wrap { display: none; }
 
         .neon-card-wrapper.standings-wrap,
         .neon-card-wrapper.leaders-wrap,
         .neon-card-wrapper.season-wrap,
         .neon-card-wrapper.golf-wrap,
         .neon-card-wrapper.racing-wrap,
-        .neon-card-wrapper.tennis-wrap { display: none; flex: 1 1 auto; min-height: 0; }
+        .neon-card-wrapper.tennis-wrap,
+        .neon-card-wrapper.bracket-wrap { display: none; flex: 1 1 auto; min-height: 0; }
         main.showing-standings .neon-card-wrapper.standings-wrap,
         main.showing-leaders .neon-card-wrapper.leaders-wrap,
         main.showing-season .neon-card-wrapper.season-wrap,
         main.showing-golf .neon-card-wrapper.golf-wrap,
         main.showing-racing .neon-card-wrapper.racing-wrap,
-        main.showing-tennis .neon-card-wrapper.tennis-wrap { display: flex; }
+        main.showing-tennis .neon-card-wrapper.tennis-wrap,
+        main.showing-bracket .neon-card-wrapper.bracket-wrap { display: flex; }
 
-        .standings-card, .leaders-card, .season-card, .golf-card, .racing-card, .tennis-card {
+        .standings-card, .leaders-card, .season-card, .golf-card, .racing-card, .tennis-card, .bracket-card {
             position: relative; z-index: 1;
             background:
                 radial-gradient(circle at 18% 0%, rgba(255, 196, 0, 0.14) 0%, transparent 42%),
@@ -2027,7 +2169,246 @@
             transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
             opacity: 1; transform: scale(1); contain: layout style;
         }
-        .standings-card.fade-out, .leaders-card.fade-out, .season-card.fade-out { opacity: 0; transform: scale(0.985); }
+        .standings-card.fade-out, .leaders-card.fade-out, .season-card.fade-out, .bracket-card.fade-out { opacity: 0; transform: scale(0.985); }
+
+        /* ===== March Madness Studio Bracket Screen (Men's & Women's) ===== */
+        .bracket-card {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.18) 0%, transparent 48%),
+                radial-gradient(ellipse at 10% 100%, rgba(180, 83, 9, 0.16) 0%, transparent 45%),
+                linear-gradient(180deg, #090d16 0%, #05070e 65%, #020306 100%);
+            padding: clamp(8px, 1.05vh, 16px) clamp(10px, 1.4vw, 20px);
+        }
+        .br-bg-img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center top; pointer-events: none; z-index: 0;
+            mix-blend-mode: screen; opacity: 0.42;
+        }
+        .br-trophy-img {
+            display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -44%);
+            width: min(560px, 68%); height: min(560px, 56%); object-fit: cover; object-position: center 4%;
+            pointer-events: none; z-index: 1; mix-blend-mode: screen; opacity: 0.64;
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 36%, rgba(0,0,0,0) 76%);
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 36%, rgba(0,0,0,0) 76%);
+        }
+        .bracket-card.is-ff .br-trophy-img { display: block; }
+        .br-hdr, .br-subnav, .br-body, .br-ff-body { position: relative; z-index: 2; }
+        .br-hdr {
+            display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+            padding-bottom: clamp(5px, 0.7vh, 10px); margin-bottom: clamp(5px, 0.7vh, 10px);
+            border-bottom: 2px solid transparent; flex-shrink: 0;
+            background-image: linear-gradient(90deg, #f97316 0%, #fbbf24 46%, rgba(251,146,60,0.4) 80%, transparent 100%);
+            background-repeat: no-repeat; background-position: bottom; background-size: 100% 2px;
+            flex-wrap: wrap;
+        }
+        .br-title-col { display: flex; flex-direction: column; min-width: 0; }
+        .br-eyebrow {
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.85vh, 0.76rem); letter-spacing: 2.2px;
+            color: #fbbf24; text-transform: uppercase; line-height: 1.1;
+            display: flex; align-items: center; gap: 7px;
+        }
+        .br-prev-tag {
+            padding: 1px 6px; border-radius: 3px;
+            background: rgba(249, 115, 22, 0.25); border: 1px solid #fb923c;
+            color: #ffedd5; font-size: 0.86em; letter-spacing: 1.2px;
+        }
+        .br-title {
+            font-family: 'Teko', sans-serif; font-weight: 700;
+            font-size: clamp(1.35rem, 3.2vh, 2.55rem); line-height: 0.9;
+            letter-spacing: 1.2px; color: #f8fafc; text-transform: uppercase;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+        }
+        .br-title em { font-style: normal; color: #fbbf24; }
+        .br-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .br-gender-group {
+            display: inline-flex; padding: 2px; border-radius: 5px;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(251, 146, 60, 0.38);
+        }
+        .br-g-btn {
+            border: 0; background: transparent; color: #cbd5e1; cursor: pointer;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.52rem, 0.9vh, 0.76rem); letter-spacing: 1.1px;
+            padding: 3px 9px; border-radius: 3px; text-transform: uppercase;
+        }
+        .br-g-btn.active {
+            background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+            color: #fff7ed; box-shadow: 0 0 10px rgba(249, 115, 22, 0.45);
+        }
+        .br-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .br-tab {
+            border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(15, 23, 42, 0.78);
+            color: #cbd5e1; cursor: pointer; border-radius: 4px;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.85vh, 0.72rem); letter-spacing: 1px;
+            padding: 3px 8px; text-transform: uppercase; white-space: nowrap;
+        }
+        .br-tab.active {
+            background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+            border-color: #fde68a; color: #0b0702;
+        }
+        .br-close-btn {
+            border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(15, 23, 42, 0.85);
+            color: #f8fafc; cursor: pointer; border-radius: 4px;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.85vh, 0.72rem); letter-spacing: 1px;
+            padding: 3px 8px; text-transform: uppercase;
+        }
+        .br-round-hdr {
+            display: grid; grid-template-columns: 1.06fr 1fr 1fr 0.92fr; gap: clamp(8px, 1.8vw, 28px);
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.52rem, 0.92vh, 0.78rem); letter-spacing: 1.8px;
+            color: #fbbf24; text-transform: uppercase; text-align: center;
+            padding-bottom: 3px; flex-shrink: 0;
+        }
+        .br-body {
+            flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+            overflow: hidden;
+        }
+        .br-region-stage {
+            position: relative; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: 1.06fr 1fr 1fr 0.92fr;
+            gap: clamp(8px, 1.8vw, 28px); align-items: stretch;
+        }
+        .br-lines-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .br-col {
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column; justify-content: space-around;
+            min-height: 0; gap: 2px;
+        }
+        .br-match {
+            background: linear-gradient(180deg, rgba(16, 22, 34, 0.94) 0%, rgba(9, 13, 22, 0.96) 100%);
+            border: 1px solid rgba(251, 146, 60, 0.28); border-radius: 5px;
+            overflow: hidden; position: relative;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+        }
+        .br-match.is-live {
+            border-color: #ff2e55;
+            box-shadow: 0 0 12px rgba(255, 0, 68, 0.45), 0 3px 10px rgba(0, 0, 0, 0.7);
+        }
+        .br-match.is-upset {
+            border-color: #f59e0b;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.35), 0 3px 10px rgba(0, 0, 0, 0.7);
+        }
+        .br-match-tag {
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.42rem, 0.68vh, 0.6rem); line-height: 1.1;
+            letter-spacing: 1px; text-transform: uppercase; text-align: center;
+            padding: 1px 4px; background: rgba(251, 146, 60, 0.22); color: #fde68a;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .br-match.is-live .br-match-tag { background: #dc2626; color: #ffffff; }
+        .br-match.is-upset .br-match-tag { background: #d97706; color: #090602; }
+        .br-team {
+            display: flex; align-items: center; gap: 5px;
+            padding: clamp(2px, 0.32vh, 5px) clamp(4px, 0.5vw, 8px);
+            font-family: 'Oswald', sans-serif; line-height: 1.05;
+            font-size: clamp(0.58rem, 1.08vh, 0.96rem); color: #e2e8f0;
+        }
+        .br-team + .br-team { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .br-team.is-win { color: #ffffff; font-weight: 700; background: rgba(255, 255, 255, 0.045); }
+        .br-team.is-loss { color: rgba(148, 163, 184, 0.65); }
+        .br-seed {
+            flex: 0 0 auto; min-width: clamp(14px, 1.35vw, 20px); text-align: center;
+            font-size: 0.78em; font-weight: 700; color: #fbbf24;
+            background: rgba(249, 115, 22, 0.16); border-radius: 2px; padding: 0 2px;
+        }
+        .br-logo {
+            width: clamp(13px, 1.55vh, 22px); height: clamp(13px, 1.55vh, 22px);
+            object-fit: contain; flex-shrink: 0;
+        }
+        .br-tname {
+            flex: 1 1 auto; min-width: 0; overflow: hidden;
+            text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.4px;
+        }
+        .br-sc {
+            flex: 0 0 auto; font-weight: 700; font-variant-numeric: tabular-nums;
+            margin-left: 3px;
+        }
+        .br-team.is-win .br-sc { color: #fde047; }
+        /* Final Four & Championship Centerpiece */
+        .br-ff-body {
+            flex: 1 1 auto; min-height: 0;
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: clamp(8px, 1.35vh, 22px); padding: clamp(2px, 0.5vh, 10px) 0;
+        }
+        .br-ff-semis {
+            display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4vw, 22px); flex-shrink: 0;
+        }
+        .br-semi-box {
+            background: linear-gradient(180deg, rgba(16, 22, 34, 0.9) 0%, rgba(7, 10, 18, 0.94) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.38); border-radius: 7px; overflow: hidden;
+        }
+        .br-semi-hdr {
+            background: linear-gradient(90deg, rgba(234, 88, 12, 0.35), rgba(251, 191, 36, 0.24));
+            border-bottom: 1px solid rgba(251, 191, 36, 0.32);
+            padding: 4px 10px; text-align: center;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.92vh, 0.84rem); letter-spacing: 1.5px; color: #fef3c7;
+        }
+        .br-semi-team {
+            display: flex; align-items: center; gap: 10px;
+            padding: clamp(6px, 1.15vh, 18px) clamp(8px, 1.2vw, 18px);
+            font-family: 'Teko', sans-serif; font-size: clamp(1.1rem, 2.8vh, 2.35rem);
+            line-height: 0.92; color: #f8fafc;
+        }
+        .br-semi-team + .br-semi-team { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .br-semi-team.is-loss { opacity: 0.55; }
+        .br-semi-logo { width: clamp(24px, 4.2vh, 56px); height: clamp(24px, 4.2vh, 56px); object-fit: contain; flex-shrink: 0; }
+        .br-semi-meta { flex: 1 1 auto; min-width: 0; }
+        .br-semi-reg { font-family: 'Oswald', sans-serif; font-size: clamp(0.46rem, 0.78vh, 0.68rem); letter-spacing: 1.2px; color: #fbbf24; }
+        .br-semi-sc { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.05rem, 2.6vh, 2.1rem); color: #fde047; font-variant-numeric: tabular-nums; }
+        .br-champ-box {
+            flex: 1 1 auto; min-height: 0;
+            display: flex; flex-direction: column; justify-content: space-between;
+            background: linear-gradient(180deg, rgba(16, 12, 8, 0.34) 0%, rgba(7, 9, 15, 0.44) 100%);
+            border: 1.5px solid #fbbf24; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 0 32px rgba(245, 158, 11, 0.28), inset 0 0 42px rgba(0, 0, 0, 0.45);
+        }
+        .br-champ-hdr {
+            background: linear-gradient(90deg, rgba(180, 83, 9, 0.72), rgba(251, 191, 36, 0.5), rgba(180, 83, 9, 0.72));
+            padding: clamp(4px, 0.65vh, 10px) 12px; text-align: center;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.6rem, 1.15vh, 1.05rem); letter-spacing: 2.4px; color: #fffbeb;
+        }
+        .br-champ-match {
+            flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+            gap: clamp(8px, 1.6vw, 28px); padding: clamp(8px, 1.5vh, 28px) clamp(12px, 2.2vw, 36px);
+        }
+        .br-champ-side {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 0.9vh, 12px); text-align: center;
+        }
+        .br-champ-seed {
+            padding: 2px 10px; border-radius: 4px;
+            background: rgba(251, 146, 60, 0.28); border: 1px solid rgba(251, 191, 36, 0.75);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.54rem, 1.02vh, 0.95rem);
+            font-weight: 700; letter-spacing: 1.2px; color: #fef3c7;
+        }
+        .br-champ-logo { width: clamp(54px, 13vh, 220px); height: clamp(54px, 13vh, 220px); object-fit: contain; filter: drop-shadow(0 8px 22px rgba(0,0,0,0.9)); }
+        .br-champ-name { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 4.8vh, 4.4rem); line-height: 0.88; color: #f8fafc; letter-spacing: 1.2px; text-shadow: 0 3px 18px rgba(0,0,0,0.95); }
+        .br-champ-rec { font-family: 'Oswald', sans-serif; font-size: clamp(0.6rem, 1.22vh, 1.15rem); color: #cbd5e1; letter-spacing: 0.8px; }
+        .br-champ-vs { text-align: center; font-family: 'Teko', sans-serif; }
+        .br-champ-vs strong { display: block; font-size: clamp(1.7rem, 4.6vh, 4.2rem); line-height: 0.88; color: #fbbf24; text-shadow: 0 2px 18px rgba(0,0,0,0.95); }
+        .br-champ-vs span { font-family: 'Oswald', sans-serif; font-size: clamp(0.5rem, 0.96vh, 0.88rem); color: #fef3c7; letter-spacing: 1.2px; }
+        .br-ff-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1vw, 14px); flex-shrink: 0;
+        }
+        .br-stat-pill {
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 146, 60, 0.35);
+            border-radius: 6px; padding: clamp(4px, 0.65vh, 10px) 10px; text-align: center;
+            font-family: 'Oswald', sans-serif;
+        }
+        .br-stat-lbl { font-size: clamp(0.46rem, 0.74vh, 0.64rem); letter-spacing: 1.5px; color: #94a3b8; }
+        .br-stat-val { font-size: clamp(0.68rem, 1.25vh, 1.12rem); font-weight: 700; color: #fef3c7; letter-spacing: 0.7px; }
+        .br-empty {
+            margin: auto; text-align: center; font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.85rem, 1.6vh, 1.25rem); letter-spacing: 1.4px; color: #cbd5e1;
+        }
+        .bracket-btn.active { background: rgba(249, 115, 22, 0.28); border-color: #fb923c; color: #ffedd5; }
 
         .bc-hdr {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -3248,6 +3629,9 @@
         body.holiday-active .spotlight-card {
             background: rgba(5, 8, 16, 0.76);
         }
+        body.holiday-active .matchup-card .status-header {
+            padding-top: clamp(26px, 2.2vh, 32px);
+        }
         /* Move WP control pill neatly below the holiday badge when both are visible */
         body.holiday-active[data-border="wp_split"] #matchupNeonWrap .wp-split-badge.active {
             top: 40px;
@@ -4122,6 +4506,11 @@
                             <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/>
                         </svg>
                     </button>
+                    <button class="rotate-btn-icon bracket-btn" id="bracketBtn" data-testid="bracket-toggle-button" title="March Madness Bracket (B)" aria-label="March Madness Bracket">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 4h6v5H3V4zm0 11h6v5H3v-5zm6-8.5h4v11H9v-11zM13 11h8v2h-8v-2z"/>
+                        </svg>
+                    </button>
                     <button class="rotate-btn-icon settings-btn" id="settingsBtn" data-testid="settings-toggle-button" title="Settings (S)" aria-label="Settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 13.9 2h-3.8a.49.49 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.8c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
@@ -4157,6 +4546,7 @@
                         <div class="status-left-group">
                             <div class="game-status status-pregame" id="gameStatus" data-testid="game-status">CONNECTING</div>
                             <div class="momentum-badge" id="momentumBadge" data-testid="redzone-game-badge"></div>
+                            <div class="mm-upset-pill" id="mmUpsetPill" data-testid="mm-upset-pill"></div>
                             <div class="pin-badge" id="pinBadge" data-testid="pin-badge">LOCKED</div>
                             <div class="pause-badge" id="pauseBadge" data-testid="pause-badge">PAUSED</div>
                         </div>
@@ -4167,11 +4557,13 @@
                     </div>
 
                     <div class="teams-container" id="teamsContainer">
-                        <div class="team-box">
+                        <div class="team-box away-side">
                             <div class="logo-wrapper"><img src="data:," decoding="async" class="team-logo" id="awayLogo" alt=""><div class="logo-sheen" id="awayLogoSheen" aria-hidden="true"></div></div>
-                            <div class="team-name" id="awayName" data-testid="away-team-name">...</div>
-                            <div class="team-record" id="awayRecord"></div>
-                            <div class="form-row" id="awayFormRow" data-testid="away-form-row"></div>
+                            <div class="team-meta-col">
+                                <div class="team-name" id="awayNameWrap"><span class="team-seed-pill" id="awaySeedPill"></span><span id="awayName" data-testid="away-team-name">...</span></div>
+                                <div class="team-record" id="awayRecord"></div>
+                                <div class="form-row" id="awayFormRow" data-testid="away-form-row"></div>
+                            </div>
                             <div class="score-display" id="awayScore" data-testid="away-score"></div>
                             <div class="to-pips" id="awayTimeouts" data-testid="away-timeouts"></div>
                         </div>
@@ -4179,11 +4571,13 @@
                             <div class="vs-text" id="vsText">VS</div>
                             <div class="game-time" id="gameTimeCenter" data-testid="game-time"></div>
                         </div>
-                        <div class="team-box">
+                        <div class="team-box home-side">
                             <div class="logo-wrapper"><img src="data:," decoding="async" class="team-logo" id="homeLogo" alt=""><div class="logo-sheen" id="homeLogoSheen" aria-hidden="true"></div></div>
-                            <div class="team-name" id="homeName" data-testid="home-team-name">...</div>
-                            <div class="team-record" id="homeRecord"></div>
-                            <div class="form-row" id="homeFormRow" data-testid="home-form-row"></div>
+                            <div class="team-meta-col">
+                                <div class="team-name" id="homeNameWrap"><span class="team-seed-pill" id="homeSeedPill"></span><span id="homeName" data-testid="home-team-name">...</span></div>
+                                <div class="team-record" id="homeRecord"></div>
+                                <div class="form-row" id="homeFormRow" data-testid="home-form-row"></div>
+                            </div>
                             <div class="score-display" id="homeScore" data-testid="home-score"></div>
                             <div class="to-pips" id="homeTimeouts" data-testid="home-timeouts"></div>
                         </div>
@@ -4216,6 +4610,12 @@
                             </div>
                             <div class="endzone right-ez" id="footballRightEz"><img src="data:," decoding="async" class="endzone-logo" id="footballRightLogoImg" alt=""></div>
                         </div>
+                    </div>
+
+                    <div class="landscape-sit-strip" id="landscapeSitStrip" data-testid="landscape-sit-strip">
+                        <span class="lsit-pill" id="lsitLeft"></span>
+                        <span class="lsit-mid" id="lsitMid"></span>
+                        <span class="lsit-pill" id="lsitRight"></span>
                     </div>
 
                     <div class="last-play-ribbon" id="lastPlayRibbon" data-testid="last-play-ribbon">
@@ -4413,6 +4813,29 @@
                         <div class="atl-summary" id="atlSummary"></div>
                     </div>
                     <div class="atl-grid" id="atlGrid" data-testid="overview-grid"></div>
+                </div>
+            </div>
+
+            <div class="neon-card-wrapper bracket-wrap" id="bracketNeonWrap">
+                <div class="neon-ring" aria-hidden="true"></div>
+                <div class="bracket-card" id="bracketCard" data-testid="bracket-card">
+                    <img class="br-bg-img" id="brBgImg" alt="" aria-hidden="true" decoding="async">
+                    <img class="br-trophy-img" id="brTrophyImg" alt="" aria-hidden="true" decoding="async">
+                    <div class="br-hdr">
+                        <div class="br-title-col">
+                            <div class="br-eyebrow" id="brEyebrow"><span>NCAA TOURNAMENT • MARCH MADNESS</span></div>
+                            <div class="br-title" id="brTitle">MIDWEST <em>REGION</em></div>
+                        </div>
+                        <div class="br-controls">
+                            <div class="br-gender-group" role="tablist" aria-label="Tournament Gender">
+                                <button type="button" class="br-g-btn active" id="brGenderMen" data-br-gender="M">Men's</button>
+                                <button type="button" class="br-g-btn" id="brGenderWomen" data-br-gender="W">Women's</button>
+                            </div>
+                            <div class="br-tabs" id="brTabs" role="tablist" aria-label="Bracket Regions"></div>
+                            <button type="button" class="br-close-btn" id="brCloseBtn" title="Close Bracket (Esc)">Exit</button>
+                        </div>
+                    </div>
+                    <div class="br-body" id="brBody"></div>
                 </div>
             </div>
 
@@ -4674,6 +5097,8 @@
                                     <option value="patriotic">Memorial / Veterans Day</option>
                                     <option value="stpat">St. Patrick's Day</option>
                                     <option value="halloween">Halloween Primetime</option>
+                                    <option value="marchmadness">March Madness (NCAA Tourney)</option>
+                                    <option value="finalfour">Final Four / National Title</option>
                                 </select>
                             </div>
                         </div>
@@ -4839,8 +5264,14 @@
                             <label class="sm-toggle"><span>Standings (L)</span><input type="checkbox" id="setShowStandings"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Daily Leaders Showcase (D)</span><input type="checkbox" id="setShowLeaders"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Season Leaders Showcase (Y)</span><input type="checkbox" id="setShowSeason"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>March Madness Brackets (B)</span><input type="checkbox" id="setShowBracket"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Hide Out-of-Season Sports</span><input type="checkbox" id="setHideOutOfSeason"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
+                        <div class="sm-grid" style="margin-top:10px;">
+                            <button type="button" class="sm-btn" id="smPreviewMmBtn" data-testid="preview-mm-btn">Preview Men's Bracket</button>
+                            <button type="button" class="sm-btn" id="smPreviewWmmBtn" data-testid="preview-wmm-btn">Preview Women's Bracket</button>
+                        </div>
+                        <span class="sm-hint">Brackets auto-show during March Madness (Men's &amp; Women's) and hide out of season. Use Preview anytime before Selection Sunday.</span>
                     </div>
                 </div>
 
@@ -4929,7 +5360,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #6</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #7</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -5059,7 +5490,7 @@
         const VALID_THEMES = ['midnight', 'broadcast', 'gold', 'oled'];
         const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
         const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
-        const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween'];
+        const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -5074,6 +5505,7 @@
             showStandings: true,
             showLeaders: true,
             showSeason: true,
+            showBracket: true,
             hideOutOfSeason: true,
             overviewEvery: 4,
             overviewDwellSec: 10,
@@ -6269,7 +6701,9 @@
 
         let stAutoCycle = true;
         try { stAutoCycle = localStorage.getItem('monkeybar-st-auto') !== 'off'; } catch (e) { /* storage blocked */ }
-        function buildFullRotation(orderedGames, overviewSlides, standingsSlides, leadersSlide, seasonSlides) {
+        let brAutoCycle = true;
+        try { brAutoCycle = localStorage.getItem('monkeybar-br-auto') !== 'off'; } catch (e) { /* storage blocked */ }
+        function buildFullRotation(orderedGames, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides) {
             let out = (settings.showOverview && overviewSlides.length)
                 ? insertOverviewSlides(orderedGames, overviewSlides)
                 : orderedGames.slice();
@@ -6282,6 +6716,9 @@
             }
             if (settings.showSeason && seasonSlides && seasonSlides.length) {
                 extras.push({ kind: 'season', pool: seasonSlides, idx: 0, burst: Math.min(2, seasonSlides.length) });
+            }
+            if (settings.showBracket && bracketSlides && bracketSlides.length) {
+                extras.push({ kind: 'bracket', pool: bracketSlides, idx: 0, burst: Math.min(2, bracketSlides.length) });
             }
             if (!extras.length) return out;
             const pushBurst = (arr, ex) => {
@@ -6317,7 +6754,8 @@
                 const present = withExtras.some((x) =>
                     (ex.kind === 'standings' && x.isStandings) ||
                     (ex.kind === 'leaders' && x.isLeaders) ||
-                    (ex.kind === 'season' && x.isSeason)
+                    (ex.kind === 'season' && x.isSeason) ||
+                    (ex.kind === 'bracket' && x.isBracket)
                 );
                 if (!present) pushBurst(withExtras, ex);
             });
@@ -10274,6 +10712,7 @@
             if (g.isGolf) return JSON.stringify([g.id, g.status, g.rows.slice(0, 5).map((r) => [r.pos, r.name, r.score, r.thru])]);
             if (g.isRacing) return JSON.stringify([g.id, g.status, g.laps, g.rows.slice(0, 5).map((r) => [r.pos, r.name, r.stat])]);
             if (g.isTennis) return JSON.stringify([g.id, g.status, g.players.map((p) => [p.name, p.sets])]);
+            if (g.isBracket) return JSON.stringify([g.id, g.gender, g.region, g.bracketData?.isPreview]);
             return JSON.stringify([
                 g.id, g.status, g.timeCenter, g.network, g.clutchBadge,
                 g.away.score, g.home.score, g.away.record, g.home.record,
@@ -10375,8 +10814,14 @@
                     if (settings.showSeason) {
                         try { seasonSlides = await fetchSeasonLeadersSlides(false); } catch (e) { console.warn('Season leaders fetch failed:', e); }
                     }
+                    let bracketSlides = lastBracketSlides;
+                    if (settings.showBracket && shouldAutoFetchBrackets(games)) {
+                        try { bracketSlides = await fetchBracketSlides(false); } catch (e) { console.warn('Bracket fetch failed:', e); }
+                    } else if (!shouldAutoFetchBrackets(games) && !bracketPreviewActive) {
+                        bracketSlides = [];
+                    }
                     const rot = buildRotation(games);
-                    liveMatchups = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides);
+                    liveMatchups = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides);
                 }
                 rebuildTicker();
 
@@ -11425,20 +11870,57 @@
 
         /* ================= STUDIO HOLIDAY & CHAMPIONSHIP EFFECTS ================= */
         const HOLIDAY_THEMES = {
-            xmas:        { asset: 'assets/holidays/xmas.jpg',        badge: 'CHRISTMAS DAY',           c1: '#15803d', c2: '#991b1b', hi: '#d4af37', txt: '#fef3c7', isTrophy: false },
-            tgiv:        { asset: 'assets/holidays/tgiv.jpg',        badge: 'THANKSGIVING CLASSIC',    c1: '#b45309', c2: '#7c2d12', hi: '#f59e0b', txt: '#fef3c7', isTrophy: false },
-            sb:          { asset: 'assets/holidays/sb.jpg',          badge: 'SUPER BOWL CHAMPIONSHIP', c1: '#d97706', c2: '#94a3b8', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
-            nbafinals:   { asset: 'assets/holidays/nbafinals.jpg',   badge: 'FINALS CHAMPIONSHIP',     c1: '#d97706', c2: '#78350f', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
-            worldseries: { asset: 'assets/holidays/worldseries.jpg', badge: 'WORLD SERIES',            c1: '#cbd5e1', c2: '#b45309', hi: '#fef08a', txt: '#f8fafc', isTrophy: true  },
-            stanleycup:  { asset: 'assets/holidays/stanleycup.jpg',  badge: 'STANLEY CUP FINAL',       c1: '#38bdf8', c2: '#cbd5e1', hi: '#e0f2fe', txt: '#f8fafc', isTrophy: true  },
-            opening:     { asset: 'assets/holidays/opening.jpg',     badge: 'OPENING DAY',             c1: '#b45309', c2: '#15803d', hi: '#fcd34d', txt: '#fef9c3', isTrophy: false },
-            nye:         { asset: 'assets/holidays/nye.jpg',         badge: "NEW YEAR'S DAY",          c1: '#eab308', c2: '#a16207', hi: '#fef08a', txt: '#fefce8', isTrophy: false },
-            july4:       { asset: 'assets/holidays/july4.jpg',       badge: 'JULY 4TH CLASSIC',        c1: '#dc2626', c2: '#2563eb', hi: '#e2e8f0', txt: '#ffffff', isTrophy: false },
-            patriotic:   { asset: 'assets/holidays/patriotic.jpg',   badge: 'SALUTE & REMEMBRANCE',    c1: '#1d4ed8', c2: '#991b1b', hi: '#cbd5e1', txt: '#f8fafc', isTrophy: false },
-            stpat:       { asset: 'assets/holidays/stpat.jpg',       badge: "ST. PATRICK'S DAY",       c1: '#059669', c2: '#b45309', hi: '#d4af37', txt: '#ecfdf5', isTrophy: false },
-            halloween:   { asset: 'assets/holidays/halloween.jpg',   badge: 'HALLOWEEN PRIMETIME',     c1: '#9333ea', c2: '#ea580c', hi: '#c084fc', txt: '#f3e8ff', isTrophy: false }
+            xmas:         { asset: 'assets/holidays/xmas.jpg',         badge: 'CHRISTMAS DAY',           c1: '#15803d', c2: '#991b1b', hi: '#d4af37', txt: '#fef3c7', isTrophy: false },
+            tgiv:         { asset: 'assets/holidays/tgiv.jpg',         badge: 'THANKSGIVING CLASSIC',    c1: '#b45309', c2: '#7c2d12', hi: '#f59e0b', txt: '#fef3c7', isTrophy: false },
+            sb:           { asset: 'assets/holidays/sb.jpg',           badge: 'SUPER BOWL CHAMPIONSHIP', c1: '#d97706', c2: '#94a3b8', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
+            nbafinals:    { asset: 'assets/holidays/nbafinals.jpg',    badge: 'FINALS CHAMPIONSHIP',     c1: '#d97706', c2: '#78350f', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
+            worldseries:  { asset: 'assets/holidays/worldseries.jpg',  badge: 'WORLD SERIES',            c1: '#cbd5e1', c2: '#b45309', hi: '#fef08a', txt: '#f8fafc', isTrophy: true  },
+            stanleycup:   { asset: 'assets/holidays/stanleycup.jpg',   badge: 'STANLEY CUP FINAL',       c1: '#38bdf8', c2: '#cbd5e1', hi: '#e0f2fe', txt: '#f8fafc', isTrophy: true  },
+            opening:      { asset: 'assets/holidays/opening.jpg',      badge: 'OPENING DAY',             c1: '#b45309', c2: '#15803d', hi: '#fcd34d', txt: '#fef9c3', isTrophy: false },
+            nye:          { asset: 'assets/holidays/nye.jpg',          badge: "NEW YEAR'S DAY",          c1: '#eab308', c2: '#a16207', hi: '#fef08a', txt: '#fefce8', isTrophy: false },
+            july4:        { asset: 'assets/holidays/july4.jpg',        badge: 'JULY 4TH CLASSIC',        c1: '#dc2626', c2: '#2563eb', hi: '#e2e8f0', txt: '#ffffff', isTrophy: false },
+            patriotic:    { asset: 'assets/holidays/patriotic.jpg',    badge: 'SALUTE & REMEMBRANCE',    c1: '#1d4ed8', c2: '#991b1b', hi: '#cbd5e1', txt: '#f8fafc', isTrophy: false },
+            stpat:        { asset: 'assets/holidays/stpat.jpg',        badge: "ST. PATRICK'S DAY",       c1: '#059669', c2: '#b45309', hi: '#d4af37', txt: '#ecfdf5', isTrophy: false },
+            halloween:    { asset: 'assets/holidays/halloween.jpg',    badge: 'HALLOWEEN PRIMETIME',     c1: '#9333ea', c2: '#ea580c', hi: '#c084fc', txt: '#f3e8ff', isTrophy: false },
+            marchmadness: { asset: 'assets/holidays/marchmadness.jpg', badge: 'MARCH MADNESS',           c1: '#ea580c', c2: '#b45309', hi: '#fbbf24', txt: '#fff7ed', isTrophy: false },
+            finalfour:    { asset: 'assets/holidays/nbafinals.jpg',    frameAsset: 'assets/holidays/marchmadness.jpg', badge: 'FINAL FOUR', c1: '#f59e0b', c2: '#c2410c', hi: '#fde047', txt: '#fffbeb', isTrophy: true }
         };
         let activeHolidayKey = '';
+
+        const MM_TOURNEY_RE = /\b(ncaa tournament|march madness|first four|first round|second round|sweet 16|elite eight|elite 8|final four|national championship)\b/i;
+        function parseTourneyMeta(data) {
+            const lg = String(data?.leagueSlug || '').toLowerCase();
+            if (lg !== 'mens-college-basketball' && lg !== 'womens-college-basketball') return null;
+            const meta = String(data?.eventMetaText || '');
+            const isTourney = MM_TOURNEY_RE.test(meta) || (data?.seasonType === 3 && /\b(south|east|west|midwest|region|tournament|championship)\b/i.test(meta));
+            if (!isTourney) return null;
+            let round = 'MARCH MADNESS';
+            let isFinalFour = false;
+            if (/national championship/i.test(meta)) { round = 'NATIONAL CHAMPIONSHIP'; isFinalFour = true; }
+            else if (/final four|national semifinal/i.test(meta)) { round = 'FINAL FOUR'; isFinalFour = true; }
+            else if (/elite (eight|8)|regional final/i.test(meta)) round = 'ELITE 8';
+            else if (/sweet (16|sixteen)|regional semifinal/i.test(meta)) round = 'SWEET 16';
+            else if (/second round|round of 32/i.test(meta)) round = 'ROUND OF 32';
+            else if (/first round|round of 64/i.test(meta)) round = 'ROUND OF 64';
+            else if (/first four/i.test(meta)) round = 'FIRST FOUR';
+            let region = '';
+            const rm = meta.match(/\b(south|east|west|midwest|albany|portland|spokane|birmingham)\b/i);
+            if (rm) region = rm[1].toUpperCase();
+            const label = region && !isFinalFour ? `${round} • ${region}` : round;
+            const aSeed = Number(data?.away?.rank) || 0;
+            const hSeed = Number(data?.home?.rank) || 0;
+            const validSeeds = aSeed >= 1 && aSeed <= 16 && hSeed >= 1 && hSeed <= 16;
+            let upsetText = '';
+            if (validSeeds && (data?.isLive || data?.isFinal)) {
+                const aSc = Number(data?.away?.score) || 0;
+                const hSc = Number(data?.home?.score) || 0;
+                const regEnd = lg === 'womens-college-basketball' ? 4 : 2;
+                const late = data.isFinal || Number(data.period) >= regEnd;
+                if (late && aSc > hSc && aSeed - hSeed >= 4) upsetText = `${data.isFinal ? 'UPSET FINAL' : 'UPSET WATCH'} • #${aSeed} LEADING #${hSeed}`;
+                else if (late && hSc > aSc && hSeed - aSeed >= 4) upsetText = `${data.isFinal ? 'UPSET FINAL' : 'UPSET WATCH'} • #${hSeed} LEADING #${aSeed}`;
+            }
+            return { round, region, label, isFinalFour, validSeeds, aSeed, hSeed, upsetText, gender: lg.startsWith('womens') ? 'W' : 'M' };
+        }
 
         function localDateParts(ms) {
             try {
@@ -11461,12 +11943,16 @@
             const override = settings.holidayPreview || 'auto';
             if (override !== 'auto' && HOLIDAY_THEMES[override]) return override;
 
-            const isSpecial = !!(data && (data.isOverview || data.isStandings || data.isLeaders || data.isSeason || data.isGolf || data.isRacing || data.isTennis));
+            const isSpecial = !!(data && (data.isOverview || data.isStandings || data.isLeaders || data.isSeason || data.isGolf || data.isRacing || data.isTennis || data.isBracket));
             const lg = String(data?.leagueSlug || '').toLowerCase();
             const meta = String(data?.eventMetaText || data?.subtitle || '').toLowerCase();
             const p = localDateParts(!isSpecial && Number.isFinite(data?.startTimeMs) ? data.startTimeMs : Date.now());
 
-            // 1. Sport-specific championships take top priority
+            // 1. Sport-specific championships & March Madness take top priority
+            if (!isSpecial) {
+                const mm = parseTourneyMeta(data);
+                if (mm) return mm.isFinalFour ? 'finalfour' : 'marchmadness';
+            }
             if (!isSpecial && meta) {
                 if (lg === 'nfl' && /super bowl/.test(meta)) return 'sb';
                 if ((lg === 'nba' || lg === 'wnba') && /\b(nba finals|the finals|wnba finals)\b/.test(meta)) return 'nbafinals';
@@ -11509,8 +11995,9 @@
             }
             // Load the single active studio image lazily (0 extra weight on normal days!)
             if (fImg) {
-                if (!theme.isTrophy) {
-                    if (fImg.dataset.hol !== key) { fImg.src = theme.asset; fImg.dataset.hol = key; }
+                const frameSrc = theme.frameAsset || (!theme.isTrophy ? theme.asset : '');
+                if (frameSrc) {
+                    if (fImg.dataset.hol !== `${key}:${frameSrc}`) { fImg.src = frameSrc; fImg.dataset.hol = `${key}:${frameSrc}`; }
                     fImg.classList.add('active');
                 } else {
                     fImg.classList.remove('active');
@@ -11531,7 +12018,10 @@
             }
             if (badge) {
                 let label = theme.badge;
-                if (key === 'nye' && String(data?.leagueSlug || '').toLowerCase() === 'college-football' && /bowl|cfp|playoff|championship/i.test(String(data?.eventMetaText || ''))) {
+                const mmInfo = !isSpecial ? parseTourneyMeta(data) : null;
+                if (mmInfo && (key === 'marchmadness' || key === 'finalfour')) {
+                    label = mmInfo.label;
+                } else if (key === 'nye' && String(data?.leagueSlug || '').toLowerCase() === 'college-football' && /bowl|cfp|playoff|championship/i.test(String(data?.eventMetaText || ''))) {
                     label = 'BOWL & PLAYOFF SPECIAL';
                 } else if (key === 'nbafinals' && String(data?.leagueSlug || '').toLowerCase() === 'wnba') {
                     label = 'WNBA FINALS';
@@ -11549,6 +12039,570 @@
             return theme;
         }
 
+        /* ================= MARCH MADNESS BRACKETS (MEN'S & WOMEN'S) ================= */
+        const BRACKET_REGIONS = ['SOUTH', 'EAST', 'WEST', 'MIDWEST', 'FINAL FOUR'];
+        let lastBracketSlides = [];
+        let bracketPreviewActive = false;
+        let bracketGender = 'M';
+        let bracketRegion = 'MIDWEST';
+        const bracketCache = { t: 0, slides: [], liveM: null, liveW: null };
+
+        function espnNcaaLogo(id) {
+            return `https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
+        }
+
+        function buildPreviewBracketData(gender) {
+            const isW = gender === 'W';
+            const mk = (id, seed, abbr, name, rec, score, win) => ({
+                id: String(id), seed, abbr, name, rec, score, logo: espnNcaaLogo(id), win: !!win
+            });
+            const mRegions = {
+                SOUTH: {
+                    r64: [
+                        { t1: mk(57, 1, 'FLA', 'FLORIDA', '32-4', 86, true), t2: mk(2450, 16, 'NORF', 'NORFOLK ST', '24-11', 62) },
+                        { t1: mk(41, 8, 'CONN', 'UCONN', '24-10', 71, true), t2: mk(201, 9, 'OKLA', 'OKLAHOMA', '20-13', 65) },
+                        { t1: mk(235, 5, 'MEM', 'MEMPHIS', '29-5', 70), t2: mk(36, 12, 'CSU', 'COLORADO ST', '26-9', 74, true), upset: true },
+                        { t1: mk(120, 4, 'MD', 'MARYLAND', '27-8', 81, true), t2: mk(2253, 13, 'GCU', 'GRAND CANYON', '26-7', 60) },
+                        { t1: mk(142, 6, 'MIZ', 'MISSOURI', '22-11', 64), t2: mk(2181, 11, 'DRAKE', 'DRAKE', '31-3', 71, true), upset: true },
+                        { t1: mk(2641, 3, 'TTU', 'TEXAS TECH', '27-8', 82, true), t2: mk(350, 14, 'UNCW', 'UNCW', '27-7', 67) },
+                        { t1: mk(2305, 7, 'KU', 'KANSAS', '21-12', 72), t2: mk(8, 10, 'ARK', 'ARKANSAS', '22-13', 79, true), upset: true },
+                        { t1: mk(2599, 2, 'SJU', "ST. JOHN'S", '31-4', 83, true), t2: mk(2437, 15, 'OMAHA', 'OMAHA', '22-12', 58) }
+                    ],
+                    r32: [
+                        { t1: mk(57, 1, 'FLA', 'FLORIDA', '32-4', 77, true), t2: mk(41, 8, 'CONN', 'UCONN', '24-10', 75) },
+                        { t1: mk(36, 12, 'CSU', 'COLORADO ST', '26-9', 71), t2: mk(120, 4, 'MD', 'MARYLAND', '27-8', 72, true) },
+                        { t1: mk(2181, 11, 'DRAKE', 'DRAKE', '31-3', 64), t2: mk(2641, 3, 'TTU', 'TEXAS TECH', '27-8', 77, true) },
+                        { t1: mk(8, 10, 'ARK', 'ARKANSAS', '22-13', 75, true), t2: mk(2599, 2, 'SJU', "ST. JOHN'S", '31-4', 66), upset: true }
+                    ],
+                    s16: [
+                        { t1: mk(57, 1, 'FLA', 'FLORIDA', '32-4', 87, true), t2: mk(120, 4, 'MD', 'MARYLAND', '27-8', 71) },
+                        { t1: mk(2641, 3, 'TTU', 'TEXAS TECH', '27-8', 85, true), t2: mk(8, 10, 'ARK', 'ARKANSAS', '22-13', 83) }
+                    ],
+                    e8: [
+                        { t1: mk(57, 1, 'FLA', 'FLORIDA', '32-4', 84, true), t2: mk(2641, 3, 'TTU', 'TEXAS TECH', '27-8', 79) }
+                    ]
+                },
+                EAST: {
+                    r64: [
+                        { t1: mk(150, 1, 'DUKE', 'DUKE', '33-3', 93, true), t2: mk(116, 16, 'MSM', 'MT ST MARY', '23-12', 49) },
+                        { t1: mk(344, 8, 'MSST', 'MISS ST', '21-12', 72), t2: mk(239, 9, 'BAY', 'BAYLOR', '20-14', 75, true) },
+                        { t1: mk(2483, 5, 'ORE', 'OREGON', '25-9', 81, true), t2: mk(2335, 12, 'LIB', 'LIBERTY', '28-6', 52) },
+                        { t1: mk(12, 4, 'ARIZ', 'ARIZONA', '24-12', 93, true), t2: mk(2006, 13, 'AKR', 'AKRON', '28-6', 65) },
+                        { t1: mk(252, 6, 'BYU', 'BYU', '26-9', 80, true), t2: mk(2670, 11, 'VCU', 'VCU', '28-6', 71) },
+                        { t1: mk(275, 3, 'WIS', 'WISCONSIN', '27-9', 85, true), t2: mk(149, 14, 'MONT', 'MONTANA', '25-9', 66) },
+                        { t1: mk(2608, 7, 'SMC', "ST MARY'S", '29-5', 59, true), t2: mk(238, 10, 'VAN', 'VANDY', '20-13', 56) },
+                        { t1: mk(333, 2, 'ALA', 'ALABAMA', '28-8', 90, true), t2: mk(2523, 15, 'RMU', 'ROB MORRIS', '26-8', 81) }
+                    ],
+                    r32: [
+                        { t1: mk(150, 1, 'DUKE', 'DUKE', '33-3', 89, true), t2: mk(239, 9, 'BAY', 'BAYLOR', '20-14', 66) },
+                        { t1: mk(2483, 5, 'ORE', 'OREGON', '25-9', 83), t2: mk(12, 4, 'ARIZ', 'ARIZONA', '24-12', 87, true) },
+                        { t1: mk(252, 6, 'BYU', 'BYU', '26-9', 91, true), t2: mk(275, 3, 'WIS', 'WISCONSIN', '27-9', 89) },
+                        { t1: mk(2608, 7, 'SMC', "ST MARY'S", '29-5', 66), t2: mk(333, 2, 'ALA', 'ALABAMA', '28-8', 80, true) }
+                    ],
+                    s16: [
+                        { t1: mk(150, 1, 'DUKE', 'DUKE', '33-3', 100, true), t2: mk(12, 4, 'ARIZ', 'ARIZONA', '24-12', 93) },
+                        { t1: mk(252, 6, 'BYU', 'BYU', '26-9', 88), t2: mk(333, 2, 'ALA', 'ALABAMA', '28-8', 113, true) }
+                    ],
+                    e8: [
+                        { t1: mk(150, 1, 'DUKE', 'DUKE', '33-3', 85, true), t2: mk(333, 2, 'ALA', 'ALABAMA', '28-8', 65) }
+                    ]
+                },
+                WEST: {
+                    r64: [
+                        { t1: mk(2, 1, 'AUB', 'AUBURN', '32-4', 83, true), t2: mk(2011, 16, 'ALST', 'ALABAMA ST', '20-15', 63) },
+                        { t1: mk(97, 8, 'LOU', 'LOUISVILLE', '27-8', 75), t2: mk(156, 9, 'CREI', 'CREIGHTON', '25-10', 89, true) },
+                        { t1: mk(130, 5, 'MICH', 'MICHIGAN', '27-9', 68, true), t2: mk(28, 12, 'UCSD', 'UC SD', '30-5', 65) },
+                        { t1: mk(245, 4, 'TAMU', 'TEXAS A&M', '23-10', 80, true), t2: mk(43, 13, 'YALE', 'YALE', '22-8', 71) },
+                        { t1: mk(145, 6, 'MISS', 'OLE MISS', '24-11', 71, true), t2: mk(153, 11, 'UNC', 'UNC', '23-14', 64) },
+                        { t1: mk(66, 3, 'ISU', 'IOWA ST', '25-10', 82, true), t2: mk(288, 14, 'LIP', 'LIPSCOMB', '25-9', 55) },
+                        { t1: mk(269, 7, 'MARQ', 'MARQUETTE', '23-11', 66), t2: mk(167, 10, 'UNM', 'NEW MEXICO', '27-7', 75, true) },
+                        { t1: mk(127, 2, 'MSU', 'MICHIGAN ST', '30-6', 87, true), t2: mk(2803, 15, 'BRY', 'BRYANT', '23-12', 62) }
+                    ],
+                    r32: [
+                        { t1: mk(2, 1, 'AUB', 'AUBURN', '32-4', 82, true), t2: mk(156, 9, 'CREI', 'CREIGHTON', '25-10', 70) },
+                        { t1: mk(130, 5, 'MICH', 'MICHIGAN', '27-9', 91, true), t2: mk(245, 4, 'TAMU', 'TEXAS A&M', '23-10', 79) },
+                        { t1: mk(145, 6, 'MISS', 'OLE MISS', '24-11', 91, true), t2: mk(66, 3, 'ISU', 'IOWA ST', '25-10', 78) },
+                        { t1: mk(167, 10, 'UNM', 'NEW MEXICO', '27-7', 63), t2: mk(127, 2, 'MSU', 'MICHIGAN ST', '30-6', 71, true) }
+                    ],
+                    s16: [
+                        { t1: mk(2, 1, 'AUB', 'AUBURN', '32-4', 78, true), t2: mk(130, 5, 'MICH', 'MICHIGAN', '27-9', 65) },
+                        { t1: mk(145, 6, 'MISS', 'OLE MISS', '24-11', 70), t2: mk(127, 2, 'MSU', 'MICHIGAN ST', '30-6', 73, true) }
+                    ],
+                    e8: [
+                        { t1: mk(2, 1, 'AUB', 'AUBURN', '32-4', 70, true), t2: mk(127, 2, 'MSU', 'MICHIGAN ST', '30-6', 64) }
+                    ]
+                },
+                MIDWEST: {
+                    r64: [
+                        { t1: mk(248, 1, 'HOU', 'HOUSTON', '33-4', 78, true), t2: mk(2565, 16, 'SIUE', 'SIUE', '22-12', 40) },
+                        { t1: mk(2250, 8, 'GONZ', 'GONZAGA', '26-9', 89, true), t2: mk(61, 9, 'UGA', 'GEORGIA', '20-13', 68) },
+                        { t1: mk(228, 5, 'CLEM', 'CLEMSON', '27-7', 67), t2: mk(2377, 12, 'MCNS', 'MCNEESE', '28-6', 69, true), upset: true },
+                        { t1: mk(2509, 4, 'PUR', 'PURDUE', '24-11', 75, true), t2: mk(2272, 13, 'HPU', 'HIGH POINT', '29-6', 63) },
+                        { t1: mk(356, 6, 'ILL', 'ILLINOIS', '26-9', 86, true), t2: mk(2752, 11, 'XAV', 'XAVIER', '22-12', 73) },
+                        { t1: mk(96, 3, 'UK', 'KENTUCKY', '24-11', 76, true), t2: mk(2653, 14, 'TROY', 'TROY', '23-11', 57) },
+                        { t1: mk(26, 7, 'UCLA', 'UCLA', '23-11', 72, true), t2: mk(328, 10, 'USU', 'UTAH ST', '26-8', 47) },
+                        { t1: mk(2633, 2, 'TENN', 'TENNESSEE', '30-7', 77, true), t2: mk(2747, 15, 'WOF', 'WOFFORD', '19-16', 62) }
+                    ],
+                    r32: [
+                        { t1: mk(248, 1, 'HOU', 'HOUSTON', '33-4', 81, true), t2: mk(2250, 8, 'GONZ', 'GONZAGA', '26-9', 76) },
+                        { t1: mk(2377, 12, 'MCNS', 'MCNEESE', '28-6', 62), t2: mk(2509, 4, 'PUR', 'PURDUE', '24-11', 76, true) },
+                        { t1: mk(356, 6, 'ILL', 'ILLINOIS', '26-9', 75), t2: mk(96, 3, 'UK', 'KENTUCKY', '24-11', 84, true) },
+                        { t1: mk(26, 7, 'UCLA', 'UCLA', '23-11', 58), t2: mk(2633, 2, 'TENN', 'TENNESSEE', '30-7', 67, true) }
+                    ],
+                    s16: [
+                        { t1: mk(248, 1, 'HOU', 'HOUSTON', '33-4', 64), t2: mk(356, 6, 'ILL', 'ILLINOIS', '26-9', 66, true), live: true, tag: 'LIVE • 2H 1:42', upset: true },
+                        { t1: mk(96, 3, 'UK', 'KENTUCKY', '24-11', 65), t2: mk(2633, 2, 'TENN', 'TENNESSEE', '30-7', 78, true) }
+                    ],
+                    e8: [
+                        { t1: mk(356, 6, 'ILL', 'ILLINOIS', '26-9', null), t2: mk(2633, 2, 'TENN', 'TENNESSEE', '30-7', null), tag: 'ELITE 8 • SUN' }
+                    ]
+                }
+            };
+            const wRegions = {
+                SOUTH: {
+                    r64: [
+                        { t1: mk(26, 1, 'UCLA', 'UCLA', '34-2', 84, true), t2: mk(2582, 16, 'SOU', 'SOUTHERN', '21-15', 46) },
+                        { t1: mk(2520, 8, 'RICH', 'RICHMOND', '28-7', 74, true), t2: mk(242, 9, 'GT', 'GEORGIA TECH', '22-11', 67) },
+                        { t1: mk(145, 5, 'MISS', 'OLE MISS', '22-10', 83, true), t2: mk(2050, 12, 'BALL', 'BALL ST', '27-8', 65) },
+                        { t1: mk(239, 4, 'BAY', 'BAYLOR', '28-7', 73, true), t2: mk(2253, 13, 'GCU', 'GRAND CANYON', '32-3', 60) },
+                        { t1: mk(52, 6, 'FSU', 'FLORIDA ST', '24-9', 94, true), t2: mk(2244, 11, 'GMU', 'GEO MASON', '27-6', 59) },
+                        { t1: mk(99, 3, 'LSU', 'LSU', '31-5', 103, true), t2: mk(21, 14, 'SDSU', 'SAN DIEGO ST', '25-10', 48) },
+                        { t1: mk(127, 7, 'MSU', 'MICHIGAN ST', '22-10', 64, true), t2: mk(108, 10, 'HARV', 'HARVARD', '24-5', 50) },
+                        { t1: mk(152, 2, 'NCST', 'NC STATE', '28-6', 75, true), t2: mk(261, 15, 'UVM', 'VERMONT', '21-13', 55) }
+                    ],
+                    r32: [
+                        { t1: mk(26, 1, 'UCLA', 'UCLA', '34-2', 84, true), t2: mk(2520, 8, 'RICH', 'RICHMOND', '28-7', 67) },
+                        { t1: mk(145, 5, 'MISS', 'OLE MISS', '22-10', 69, true), t2: mk(239, 4, 'BAY', 'BAYLOR', '28-7', 63) },
+                        { t1: mk(52, 6, 'FSU', 'FLORIDA ST', '24-9', 71), t2: mk(99, 3, 'LSU', 'LSU', '31-5', 101, true) },
+                        { t1: mk(127, 7, 'MSU', 'MICHIGAN ST', '22-10', 49), t2: mk(152, 2, 'NCST', 'NC STATE', '28-6', 83, true) }
+                    ],
+                    s16: [
+                        { t1: mk(26, 1, 'UCLA', 'UCLA', '34-2', 76, true), t2: mk(145, 5, 'MISS', 'OLE MISS', '22-10', 62) },
+                        { t1: mk(99, 3, 'LSU', 'LSU', '31-5', 80, true), t2: mk(152, 2, 'NCST', 'NC STATE', '28-6', 73) }
+                    ],
+                    e8: [
+                        { t1: mk(26, 1, 'UCLA', 'UCLA', '34-2', 72, true), t2: mk(99, 3, 'LSU', 'LSU', '31-5', 65) }
+                    ]
+                },
+                EAST: {
+                    r64: [
+                        { t1: mk(2579, 1, 'SC', 'S CAROLINA', '35-3', 108, true), t2: mk(2635, 16, 'TTU', 'TENN TECH', '26-6', 48) },
+                        { t1: mk(264, 8, 'UTAH', 'UTAH', '22-9', 68), t2: mk(84, 9, 'IND', 'INDIANA', '20-13', 76, true) },
+                        { t1: mk(333, 5, 'ALA', 'ALABAMA', '24-9', 81, true), t2: mk(2739, 12, 'GB', 'GREEN BAY', '29-6', 67) },
+                        { t1: mk(120, 4, 'MD', 'MARYLAND', '25-8', 82, true), t2: mk(2450, 13, 'NORF', 'NORFOLK ST', '30-5', 69) },
+                        { t1: mk(277, 6, 'WVU', 'W VIRGINIA', '25-8', 78, true), t2: mk(171, 11, 'COL', 'COLUMBIA', '24-7', 59) },
+                        { t1: mk(153, 3, 'UNC', 'UNC', '29-8', 70, true), t2: mk(204, 14, 'ORST', 'OREGON ST', '19-16', 49) },
+                        { t1: mk(238, 7, 'VAN', 'VANDY', '22-11', 73), t2: mk(2483, 10, 'ORE', 'OREGON', '20-12', 77, true) },
+                        { t1: mk(150, 2, 'DUKE', 'DUKE', '29-7', 86, true), t2: mk(2329, 15, 'LEH', 'LEHIGH', '27-7', 25) }
+                    ],
+                    r32: [
+                        { t1: mk(2579, 1, 'SC', 'S CAROLINA', '35-3', 64, true), t2: mk(84, 9, 'IND', 'INDIANA', '20-13', 53) },
+                        { t1: mk(333, 5, 'ALA', 'ALABAMA', '24-9', 108), t2: mk(120, 4, 'MD', 'MARYLAND', '25-8', 111, true) },
+                        { t1: mk(277, 6, 'WVU', 'W VIRGINIA', '25-8', 47), t2: mk(153, 3, 'UNC', 'UNC', '29-8', 58, true) },
+                        { t1: mk(2483, 10, 'ORE', 'OREGON', '20-12', 53), t2: mk(150, 2, 'DUKE', 'DUKE', '29-7', 59, true) }
+                    ],
+                    s16: [
+                        { t1: mk(2579, 1, 'SC', 'S CAROLINA', '35-3', 71, true), t2: mk(120, 4, 'MD', 'MARYLAND', '25-8', 67) },
+                        { t1: mk(153, 3, 'UNC', 'UNC', '29-8', 38), t2: mk(150, 2, 'DUKE', 'DUKE', '29-7', 47, true) }
+                    ],
+                    e8: [
+                        { t1: mk(2579, 1, 'SC', 'S CAROLINA', '35-3', 54, true), t2: mk(150, 2, 'DUKE', 'DUKE', '29-7', 50) }
+                    ]
+                },
+                WEST: {
+                    r64: [
+                        { t1: mk(251, 1, 'TEX', 'TEXAS', '35-3', 105, true), t2: mk(2737, 16, 'W&M', 'WM & MARY', '16-19', 61) },
+                        { t1: mk(356, 8, 'ILL', 'ILLINOIS', '22-10', 66, true), t2: mk(156, 9, 'CREI', 'CREIGHTON', '26-7', 57) },
+                        { t1: mk(2633, 5, 'TENN', 'TENNESSEE', '24-10', 101, true), t2: mk(58, 12, 'USF', 'S FLORIDA', '23-11', 66) },
+                        { t1: mk(194, 4, 'OSU', 'OHIO ST', '26-7', 71, true), t2: mk(147, 13, 'MSU', 'MONTANA ST', '30-4', 51) },
+                        { t1: mk(130, 6, 'MICH', 'MICHIGAN', '23-11', 80, true), t2: mk(66, 11, 'ISU', 'IOWA ST', '23-12', 74) },
+                        { t1: mk(87, 3, 'ND', 'NOTRE DAME', '28-6', 106, true), t2: mk(2617, 14, 'SFA', 'SFA', '29-6', 54) },
+                        { t1: mk(97, 7, 'LOU', 'LOUISVILLE', '22-11', 63, true), t2: mk(158, 10, 'NEB', 'NEBRASKA', '21-12', 58) },
+                        { t1: mk(2628, 2, 'TCU', 'TCU', '34-3', 73, true), t2: mk(161, 15, 'FDU', 'FDU', '29-4', 51) }
+                    ],
+                    r32: [
+                        { t1: mk(251, 1, 'TEX', 'TEXAS', '35-3', 65, true), t2: mk(356, 8, 'ILL', 'ILLINOIS', '22-10', 48) },
+                        { t1: mk(2633, 5, 'TENN', 'TENNESSEE', '24-10', 82, true), t2: mk(194, 4, 'OSU', 'OHIO ST', '26-7', 67) },
+                        { t1: mk(130, 6, 'MICH', 'MICHIGAN', '23-11', 55), t2: mk(87, 3, 'ND', 'NOTRE DAME', '28-6', 76, true) },
+                        { t1: mk(97, 7, 'LOU', 'LOUISVILLE', '22-11', 70), t2: mk(2628, 2, 'TCU', 'TCU', '34-3', 85, true) }
+                    ],
+                    s16: [
+                        { t1: mk(251, 1, 'TEX', 'TEXAS', '35-3', 67, true), t2: mk(2633, 5, 'TENN', 'TENNESSEE', '24-10', 59) },
+                        { t1: mk(87, 3, 'ND', 'NOTRE DAME', '28-6', 62), t2: mk(2628, 2, 'TCU', 'TCU', '34-3', 71, true) }
+                    ],
+                    e8: [
+                        { t1: mk(251, 1, 'TEX', 'TEXAS', '35-3', 58, true), t2: mk(2628, 2, 'TCU', 'TCU', '34-3', 47) }
+                    ]
+                },
+                MIDWEST: {
+                    r64: [
+                        { t1: mk(30, 1, 'USC', 'USC', '31-4', 71, true), t2: mk(2430, 16, 'UNCG', 'UNC G', '25-7', 25) },
+                        { t1: mk(25, 8, 'CAL', 'CALIFORNIA', '25-9', 46), t2: mk(344, 9, 'MSST', 'MISS ST', '22-12', 59, true) },
+                        { t1: mk(2306, 5, 'KSU', 'KANSAS ST', '28-8', 85, true), t2: mk(2217, 12, 'FAIR', 'FAIRFIELD', '28-5', 41) },
+                        { t1: mk(96, 4, 'UK', 'KENTUCKY', '23-8', 79, true), t2: mk(2335, 13, 'LIB', 'LIBERTY', '26-7', 78) },
+                        { t1: mk(2294, 6, 'IOWA', 'IOWA', '23-11', 92, true), t2: mk(93, 11, 'MUR', 'MURRAY ST', '25-8', 57) },
+                        { t1: mk(201, 3, 'OKLA', 'OKLAHOMA', '27-8', 81, true), t2: mk(526, 14, 'FGCU', 'FGCU', '30-4', 58) },
+                        { t1: mk(197, 7, 'OKST', 'OKLA ST', '25-7', 68), t2: mk(2571, 10, 'SDSU', 'S DAKOTA ST', '30-4', 74, true), upset: true },
+                        { t1: mk(41, 2, 'CONN', 'UCONN', '35-3', 103, true), t2: mk(2031, 15, 'ARST', 'ARK ST', '21-11', 34) }
+                    ],
+                    r32: [
+                        { t1: mk(30, 1, 'USC', 'USC', '31-4', 96, true), t2: mk(344, 9, 'MSST', 'MISS ST', '22-12', 59) },
+                        { t1: mk(2306, 5, 'KSU', 'KANSAS ST', '28-8', 80, true), t2: mk(96, 4, 'UK', 'KENTUCKY', '23-8', 79) },
+                        { t1: mk(2294, 6, 'IOWA', 'IOWA', '23-11', 62), t2: mk(201, 3, 'OKLA', 'OKLAHOMA', '27-8', 96, true) },
+                        { t1: mk(2571, 10, 'SDSU', 'S DAKOTA ST', '30-4', 57), t2: mk(41, 2, 'CONN', 'UCONN', '35-3', 91, true) }
+                    ],
+                    s16: [
+                        { t1: mk(30, 1, 'USC', 'USC', '31-4', 67, true), t2: mk(2306, 5, 'KSU', 'KANSAS ST', '28-8', 61) },
+                        { t1: mk(201, 3, 'OKLA', 'OKLAHOMA', '27-8', 59), t2: mk(41, 2, 'CONN', 'UCONN', '35-3', 82, true) }
+                    ],
+                    e8: [
+                        { t1: mk(30, 1, 'USC', 'USC', '31-4', 66), t2: mk(41, 2, 'CONN', 'UCONN', '35-3', 78, true) }
+                    ]
+                }
+            };
+            const ff = isW
+                ? {
+                    semis: [
+                        { hdr: 'NATIONAL SEMIFINAL 1 • FRI 7:00 PM ET • ESPN', t1: { reg: 'SOUTH', ...mk(26, 1, 'UCLA', 'UCLA', '34-2', 51) }, t2: { reg: 'MIDWEST', ...mk(41, 2, 'CONN', 'UCONN', '36-3', 85, true) } },
+                        { hdr: 'NATIONAL SEMIFINAL 2 • FRI 9:30 PM ET • ESPN', t1: { reg: 'EAST', ...mk(2579, 1, 'SC', 'S CAROLINA', '35-3', 74, true) }, t2: { reg: 'WEST', ...mk(251, 1, 'TEX', 'TEXAS', '35-4', 57) } }
+                    ],
+                    champ: { hdr: 'NATIONAL CHAMPIONSHIP • SUN 3:00 PM ET • ABC', venue: 'AMALIE ARENA', t1: { reg: 'EAST', ...mk(2579, 1, 'SC', 'S CAROLINA', '35-3', null) }, t2: { reg: 'MIDWEST', ...mk(41, 2, 'CONN', 'UCONN', '36-3', null) } },
+                    stats: [
+                        { lbl: 'BIGGEST UPSET', val: '#10 SDSU OVER #7 OKST' },
+                        { lbl: 'TOURNAMENT UPSETS', val: '8 SO FAR' },
+                        { lbl: 'TIP-OFF', val: 'SUN 3:00 PM ET' }
+                    ]
+                }
+                : {
+                    semis: [
+                        { hdr: 'NATIONAL SEMIFINAL 1 • SAT 6:09 PM ET • CBS', t1: { reg: 'SOUTH', ...mk(57, 1, 'FLA', 'FLORIDA', '34-4', 78, true) }, t2: { reg: 'WEST', ...mk(2, 1, 'AUB', 'AUBURN', '32-5', 72) } },
+                        { hdr: 'NATIONAL SEMIFINAL 2 • SAT 8:49 PM ET • CBS', t1: { reg: 'EAST', ...mk(150, 1, 'DUKE', 'DUKE', '35-4', 69) }, t2: { reg: 'MIDWEST', ...mk(356, 6, 'ILL', 'ILLINOIS', '28-9', 74, true) } }
+                    ],
+                    champ: { hdr: 'NATIONAL CHAMPIONSHIP • MON 9:20 PM ET • CBS', venue: 'LUCAS OIL STADIUM', t1: { reg: 'SOUTH', ...mk(57, 1, 'FLA', 'FLORIDA', '34-4', null) }, t2: { reg: 'MIDWEST', ...mk(356, 6, 'ILL', 'ILLINOIS', '28-9', null) } },
+                    stats: [
+                        { lbl: 'BIGGEST UPSET', val: '#12 MCNS OVER #5 CLEM' },
+                        { lbl: 'TOURNAMENT UPSETS', val: '11 SO FAR' },
+                        { lbl: 'NEXT TIP', val: 'MON 9:20 PM ET' }
+                    ]
+                };
+            return { gender, label: isW ? "WOMEN'S" : "MEN'S", isPreview: true, regions: isW ? wRegions : mRegions, ff };
+        }
+
+        function shouldAutoFetchBrackets(games) {
+            const p = localDateParts(Date.now());
+            const inWindow = (p.month === 3 && p.day >= 15) || (p.month === 4 && p.day <= 10);
+            if (inWindow) return true;
+            return Array.isArray(games) && games.some((g) => !!parseTourneyMeta(g));
+        }
+
+        function parseEspnBracketEvents(events, gender) {
+            const regions = { SOUTH: { r64: [], r32: [], s16: [], e8: [] }, EAST: { r64: [], r32: [], s16: [], e8: [] }, WEST: { r64: [], r32: [], s16: [], e8: [] }, MIDWEST: { r64: [], r32: [], s16: [], e8: [] } };
+            const semis = [];
+            let champ = null;
+            let totalUpsets = 0;
+            let biggestUpset = null;
+            const normRegion = (txt) => {
+                const m = String(txt || '').match(/\b(south|east|west|midwest)\b/i);
+                return m ? m[1].toUpperCase() : '';
+            };
+            const mapTeam = (c, isFinal, oppScore) => {
+                const t = c?.team || {};
+                const sc = (c?.score !== undefined && c?.score !== '') ? Number(c.score) : null;
+                const seed = (Number(c?.curatedRank?.current) >= 1 && Number(c?.curatedRank?.current) <= 16) ? Number(c.curatedRank.current) : 0;
+                return {
+                    id: String(t.id || ''), seed, abbr: t.abbreviation || t.shortDisplayName || 'TBD',
+                    name: t.shortDisplayName || t.location || t.abbreviation || 'TBD',
+                    rec: c?.records?.[0]?.summary || '', score: Number.isFinite(sc) ? sc : null,
+                    logo: safeUrl(t.logo || ''), win: !!(isFinal && Number.isFinite(sc) && Number.isFinite(oppScore) && sc > oppScore)
+                };
+            };
+            (events || []).forEach((ev) => {
+                const comp = ev?.competitions?.[0];
+                if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return;
+                const note = (comp.notes || []).map((n) => n?.headline || '').join(' ');
+                if (!MM_TOURNEY_RE.test(note)) return;
+                const st = comp.status?.type || {};
+                const isLive = st.state === 'in';
+                const isFinal = st.state === 'post';
+                const c0 = comp.competitors[0], c1 = comp.competitors[1];
+                const s0 = Number(c0.score), s1 = Number(c1.score);
+                const t1 = mapTeam(c0, isFinal, s1), t2 = mapTeam(c1, isFinal, s0);
+                const gap = (t1.win && t1.seed && t2.seed) ? (t1.seed - t2.seed) : ((t2.win && t1.seed && t2.seed) ? (t2.seed - t1.seed) : 0);
+                const isUpset = gap >= 4;
+                if (isUpset) {
+                    totalUpsets++;
+                    if (!biggestUpset || gap > biggestUpset.gap) {
+                        const w = t1.win ? t1 : t2, l = t1.win ? t2 : t1;
+                        biggestUpset = { gap, text: `#${w.seed} ${w.abbr} OVER #${l.seed} ${l.abbr}` };
+                    }
+                }
+                const match = {
+                    t1, t2, live: isLive, upset: isUpset,
+                    tag: isLive ? `LIVE • ${(st.shortDetail || '').toUpperCase()}` : (isUpset ? 'UPSET' : '')
+                };
+                if (/national championship/i.test(note)) {
+                    champ = { hdr: `NATIONAL CHAMPIONSHIP • ${(st.shortDetail || 'TBD').toUpperCase()}`, venue: comp.venue?.fullName || '', t1, t2 };
+                } else if (/final four|national semifinal/i.test(note)) {
+                    semis.push({ hdr: (note || 'NATIONAL SEMIFINAL').toUpperCase(), t1, t2 });
+                } else {
+                    const reg = normRegion(note);
+                    if (!reg || !regions[reg]) return;
+                    if (/elite (eight|8)|regional final/i.test(note)) regions[reg].e8.push(match);
+                    else if (/sweet (16|sixteen)|regional semifinal/i.test(note)) regions[reg].s16.push(match);
+                    else if (/second round|round of 32/i.test(note)) regions[reg].r32.push(match);
+                    else if (/first round|round of 64/i.test(note)) regions[reg].r64.push(match);
+                }
+            });
+            const hasAny = Object.values(regions).some((r) => r.r64.length || r.r32.length || r.s16.length || r.e8.length) || semis.length || !!champ;
+            if (!hasAny) return null;
+            return {
+                gender, label: gender === 'W' ? "WOMEN'S" : "MEN'S", isPreview: false, regions,
+                ff: {
+                    semis: semis.slice(0, 2), champ,
+                    stats: [
+                        { lbl: 'BIGGEST UPSET', val: biggestUpset ? biggestUpset.text : 'NONE YET' },
+                        { lbl: 'TOURNAMENT UPSETS', val: `${totalUpsets}` },
+                        { lbl: 'STATUS', val: champ ? 'CHAMPIONSHIP SET' : 'IN PROGRESS' }
+                    ]
+                }
+            };
+        }
+
+        function buildBracketSlidesFromData(data) {
+            if (!data) return [];
+            return BRACKET_REGIONS.map((reg) => ({
+                id: `br-${data.gender}-${reg.toLowerCase().replace(/\s+/g, '-')}`,
+                isBracket: true,
+                kind: 'bracket',
+                league: `${data.label} MARCH MADNESS`,
+                leagueSlug: data.gender === 'W' ? 'womens-college-basketball' : 'mens-college-basketball',
+                gender: data.gender,
+                region: reg,
+                bracketData: data,
+                subtitle: `${data.label} • ${reg}`,
+                dwellMs: Math.max(10000, Number(settings.overviewDwellSec || 10) * 1000)
+            }));
+        }
+
+        async function fetchBracketSlides(force) {
+            if (!force && bracketCache.t && Date.now() - bracketCache.t < 5 * 60000) return bracketCache.slides;
+            const urls = [
+                { g: 'M', url: 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=100&limit=100' },
+                { g: 'W', url: 'https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?groups=100&limit=100' }
+            ];
+            let liveM = null, liveW = null;
+            await Promise.all(urls.map(async (u) => {
+                try {
+                    const j = await fetchJSON(u.url);
+                    const parsed = parseEspnBracketEvents(j?.events || [], u.g);
+                    if (u.g === 'M') liveM = parsed;
+                    else liveW = parsed;
+                } catch (_) { /* out of season or offline */ }
+            }));
+            bracketCache.t = Date.now();
+            bracketCache.liveM = liveM;
+            bracketCache.liveW = liveW;
+            const slides = [...buildBracketSlidesFromData(liveM), ...buildBracketSlidesFromData(liveW)];
+            bracketCache.slides = slides;
+            lastBracketSlides = slides;
+            return slides;
+        }
+
+        function drawBracketConnectors(stage) {
+            const svg = stage?.querySelector('.br-lines-svg');
+            if (!svg) return;
+            const sr = stage.getBoundingClientRect();
+            if (!sr.width || !sr.height) return;
+            svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+            const cols = Array.from(stage.querySelectorAll('.br-col'));
+            const paths = [];
+            for (let c = 0; c < cols.length - 1; c++) {
+                const leftCards = Array.from(cols[c].querySelectorAll('.br-match'));
+                const rightCards = Array.from(cols[c + 1].querySelectorAll('.br-match'));
+                for (let j = 0; j < rightCards.length; j++) {
+                    const rc = rightCards[j].getBoundingClientRect();
+                    const rx = rc.left - sr.left;
+                    const ry = rc.top - sr.top + rc.height / 2;
+                    const a = leftCards[j * 2];
+                    const b = leftCards[j * 2 + 1];
+                    [a, b].forEach((el) => {
+                        if (!el) return;
+                        const lr = el.getBoundingClientRect();
+                        const lx = lr.right - sr.left;
+                        const ly = lr.top - sr.top + lr.height / 2;
+                        const mx = (lx + rx) / 2;
+                        const hot = el.classList.contains('is-live') || el.classList.contains('is-upset');
+                        paths.push(`<path d="M ${lx.toFixed(1)} ${ly.toFixed(1)} H ${mx.toFixed(1)} V ${ry.toFixed(1)} H ${rx.toFixed(1)}" fill="none" stroke="${hot ? 'rgba(251,191,36,0.72)' : 'rgba(251,146,60,0.42)'}" stroke-width="${hot ? '1.8' : '1.3'}"/>`);
+                    });
+                }
+            }
+            svg.innerHTML = paths.join('');
+        }
+
+        function renderBracketMatchHtml(m) {
+            if (!m) return '';
+            const cls = ['br-match'];
+            if (m.live) cls.push('is-live');
+            else if (m.upset) cls.push('is-upset');
+            const teamHtml = (t) => {
+                const tCls = ['br-team'];
+                if (t.win) tCls.push('is-win');
+                else if (m.t1.win || m.t2.win) tCls.push('is-loss');
+                const sc = Number.isFinite(t.score) ? String(t.score) : '—';
+                const logo = t.logo ? `<img class="br-logo" src="${escapeHtml(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '';
+                return `<div class="${tCls.join(' ')}">${t.seed ? `<span class="br-seed">${t.seed}</span>` : ''}${logo}<span class="br-tname">${escapeHtml(t.abbr || t.name)}</span><span class="br-sc">${sc}</span></div>`;
+            };
+            const tag = m.tag ? `<div class="br-match-tag">${escapeHtml(m.tag)}</div>` : '';
+            return `<div class="${cls.join(' ')}">${tag}${teamHtml(m.t1)}${teamHtml(m.t2)}</div>`;
+        }
+
+        function renderBracket(slide) {
+            const card = $('bracketCard');
+            const body = $('brBody');
+            if (!card || !body) return;
+            const bgImg = $('brBgImg');
+            if (bgImg && bgImg.dataset.loaded !== '1') { bgImg.src = 'assets/holidays/marchmadness.jpg'; bgImg.dataset.loaded = '1'; }
+            const tImg = $('brTrophyImg');
+            if (tImg && tImg.dataset.loaded !== '1') { tImg.src = 'assets/holidays/nbafinals.jpg'; tImg.dataset.loaded = '1'; }
+
+            const data = slide?.bracketData || (bracketGender === 'W' ? bracketCache.liveW : bracketCache.liveM) || buildPreviewBracketData(bracketGender);
+            const g = data.gender || bracketGender;
+            const reg = (slide?.region || bracketRegion || 'MIDWEST').toUpperCase();
+            bracketGender = g;
+            bracketRegion = reg;
+            const isFF = reg === 'FINAL FOUR';
+            card.classList.toggle('is-ff', isFF);
+
+            if ($('brGenderMen')) $('brGenderMen').classList.toggle('active', g === 'M');
+            if ($('brGenderWomen')) $('brGenderWomen').classList.toggle('active', g === 'W');
+            $('brEyebrow').innerHTML = `<span>${g === 'W' ? "WOMEN'S" : "MEN'S"} NCAA TOURNAMENT • ${isFF ? 'CHAMPIONSHIP WEEKEND' : 'MARCH MADNESS'}</span>${data.isPreview ? '<span class="br-prev-tag">PREVIEW</span>' : ''}`;
+            $('brTitle').innerHTML = isFF ? 'FINAL FOUR &amp; <em>CHAMPIONSHIP</em>' : `${escapeHtml(reg)} <em>REGION</em>`;
+
+            const tabsEl = $('brTabs');
+            if (tabsEl) {
+                const autoPill = `<button type="button" class="st-auto-pill${brAutoCycle ? '' : ' paused'}" id="brAutoBtn">${brAutoCycle ? 'AUTO ON' : 'AUTO OFF'}</button>`;
+                tabsEl.innerHTML = BRACKET_REGIONS.map((r) =>
+                    `<button type="button" class="br-tab${r === reg ? ' active' : ''}" data-br-reg="${r}">${r === 'FINAL FOUR' ? 'Final Four' : r[0] + r.slice(1).toLowerCase()}</button>`
+                ).join('') + autoPill;
+                tabsEl.querySelectorAll('.br-tab').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        showBracketView(g, btn.dataset.brReg, data.isPreview);
+                    });
+                });
+                const autoBtn = $('brAutoBtn');
+                if (autoBtn) {
+                    autoBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        brAutoCycle = !brAutoCycle;
+                        store.set('monkeybar-br-auto', brAutoCycle ? 'on' : 'off');
+                        renderBracket(slide);
+                    });
+                }
+            }
+
+            if (isFF) {
+                const ff = data.ff || { semis: [], champ: null, stats: [] };
+                const semiHtml = (s) => {
+                    if (!s) return '';
+                    const row = (t) => `<div class="br-semi-team${(s.t1.win || s.t2.win) && !t.win ? ' is-loss' : ''}">${t.logo ? `<img class="br-semi-logo" src="${escapeHtml(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : ''}<div class="br-semi-meta"><div class="br-semi-reg">${escapeHtml(t.reg || '')} • #${t.seed || '—'} SEED</div><div>${escapeHtml(t.name)}</div></div><div class="br-semi-sc">${Number.isFinite(t.score) ? t.score : '—'}</div></div>`;
+                    return `<div class="br-semi-box"><div class="br-semi-hdr">${escapeHtml(s.hdr)}</div>${row(s.t1)}${row(s.t2)}</div>`;
+                };
+                const ch = ff.champ;
+                const champHtml = ch ? `
+                    <div class="br-champ-box">
+                        <div class="br-champ-hdr">${escapeHtml(ch.hdr)}</div>
+                        <div class="br-champ-match">
+                            <div class="br-champ-side">
+                                <span class="br-champ-seed">#${ch.t1.seed || '—'} ${escapeHtml(ch.t1.reg || '')}</span>
+                                <img class="br-champ-logo" src="${escapeHtml(ch.t1.logo)}" alt="" onerror="this.style.visibility='hidden'">
+                                <div class="br-champ-name">${escapeHtml(ch.t1.name)}</div>
+                                <div class="br-champ-rec">${escapeHtml(ch.t1.rec || '')}</div>
+                            </div>
+                            <div class="br-champ-vs"><strong>VS</strong><span>${escapeHtml(ch.venue || 'NATIONAL TITLE')}</span></div>
+                            <div class="br-champ-side">
+                                <span class="br-champ-seed">#${ch.t2.seed || '—'} ${escapeHtml(ch.t2.reg || '')}</span>
+                                <img class="br-champ-logo" src="${escapeHtml(ch.t2.logo)}" alt="" onerror="this.style.visibility='hidden'">
+                                <div class="br-champ-name">${escapeHtml(ch.t2.name)}</div>
+                                <div class="br-champ-rec">${escapeHtml(ch.t2.rec || '')}</div>
+                            </div>
+                        </div>
+                    </div>` : '<div class="br-empty">CHAMPIONSHIP MATCHUP TBD</div>';
+                const statsHtml = (ff.stats || []).map((st) => `<div class="br-stat-pill"><div class="br-stat-lbl">${escapeHtml(st.lbl)}</div><div class="br-stat-val">${escapeHtml(st.val)}</div></div>`).join('');
+                body.innerHTML = `<div class="br-ff-body"><div class="br-ff-semis">${(ff.semis || []).map(semiHtml).join('')}</div>${champHtml}<div class="br-ff-stats">${statsHtml}</div></div>`;
+                return;
+            }
+
+            const rData = (data.regions && data.regions[reg]) || { r64: [], r32: [], s16: [], e8: [] };
+            const hasGames = rData.r64.length || rData.r32.length || rData.s16.length || rData.e8.length;
+            if (!hasGames) {
+                body.innerHTML = '<div class="br-empty">WAITING FOR SELECTION SUNDAY BRACKET</div>';
+                return;
+            }
+            body.innerHTML = `
+                <div class="br-round-hdr"><span>ROUND OF 64</span><span>ROUND OF 32</span><span>SWEET 16</span><span>ELITE 8</span></div>
+                <div class="br-region-stage" id="brRegionStage">
+                    <svg class="br-lines-svg" aria-hidden="true"></svg>
+                    <div class="br-col">${rData.r64.map(renderBracketMatchHtml).join('')}</div>
+                    <div class="br-col">${rData.r32.map(renderBracketMatchHtml).join('')}</div>
+                    <div class="br-col">${rData.s16.map(renderBracketMatchHtml).join('')}</div>
+                    <div class="br-col">${rData.e8.map(renderBracketMatchHtml).join('')}</div>
+                </div>`;
+            requestAnimationFrame(() => {
+                const stage = $('brRegionStage');
+                if (stage) drawBracketConnectors(stage);
+            });
+        }
+
+        function showBracketView(gender, region, forcePreview) {
+            const g = gender === 'W' ? 'W' : 'M';
+            const reg = BRACKET_REGIONS.includes(String(region || '').toUpperCase()) ? String(region).toUpperCase() : 'MIDWEST';
+            const liveData = g === 'W' ? bracketCache.liveW : bracketCache.liveM;
+            const usePreview = !!forcePreview || !liveData;
+            bracketPreviewActive = usePreview;
+            const data = usePreview ? buildPreviewBracketData(g) : liveData;
+            const slides = buildBracketSlidesFromData(data);
+            const targetSlide = slides.find((s) => s.region === reg) || slides[0];
+            // Replace any prior ad-hoc bracket preview slides so rotation stays clean
+            liveMatchups = liveMatchups.filter((x) => !x.isBracketPreview);
+            slides.forEach((s) => { s.isBracketPreview = usePreview; liveMatchups.push(s); });
+            const idx = liveMatchups.findIndex((x) => x.id === targetSlide.id);
+            rotatorElapsed = 0; lastRotateTs = performance.now();
+            currentMatchupIndex = idx >= 0 ? idx : liveMatchups.length - 1;
+            renderMatchup(currentMatchupIndex, true);
+            return true;
+        }
+
+        function closeBracketView() {
+            bracketPreviewActive = false;
+            liveMatchups = liveMatchups.filter((x) => !x.isBracketPreview);
+            const firstGame = firstRegularGameIndex();
+            const target = firstGame >= 0 ? firstGame : 0;
+            if (liveMatchups.length) {
+                rotatorElapsed = 0; lastRotateTs = performance.now();
+                currentMatchupIndex = target;
+                renderMatchup(target, true);
+            }
+        }
+
+        async function showNextBracket() {
+            const cur = liveMatchups[currentMatchupIndex];
+            if (cur && cur.isBracket) {
+                const idx = BRACKET_REGIONS.indexOf(cur.region);
+                if (idx >= 0 && idx < BRACKET_REGIONS.length - 1) {
+                    return showBracketView(cur.gender, BRACKET_REGIONS[idx + 1], cur.isBracketPreview);
+                }
+                if (cur.gender === 'M') return showBracketView('W', 'SOUTH', cur.isBracketPreview);
+                closeBracketView();
+                return true;
+            }
+            if (!lastBracketSlides.length && shouldAutoFetchBrackets(lastGamesSnapshot)) {
+                try { await fetchBracketSlides(false); } catch (_) {}
+            }
+            const hasLive = !!(bracketCache.liveM || bracketCache.liveW);
+            return showBracketView('M', 'MIDWEST', !hasLive);
+        }
+
         function renderMatchup(index, instant = false) {
             if (!liveMatchups.length) return;
             // Cancel any pending fade-out swap so rapid calls / rotation ticks never race
@@ -11563,7 +12617,7 @@
             currentGameId = data.id;
             currentGameFingerprint = gameFingerprint(data);
             const mainEl = document.querySelector('main');
-            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('golfCard'), $('racingCard'), $('tennisCard')];
+            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('golfCard'), $('racingCard'), $('tennisCard'), $('bracketCard')];
 
             const apply = () => {
                 if (seq !== renderSeq) return;
@@ -11576,12 +12630,18 @@
                 const isGolf = !!data.isGolf;
                 const isRacing = !!data.isRacing;
                 const isTennis = !!data.isTennis;
+                const isBracket = !!data.isBracket;
                 const isSoccer = !!data.isSoccer;
-                const isSpecial = isOverview || isStandings || isLeaders || isSeason || isGolf || isRacing || isTennis;
+                const isSpecial = isOverview || isStandings || isLeaders || isSeason || isGolf || isRacing || isTennis || isBracket;
                 const isClutchRoom = !!(data.isLive && !isSpecial && (data.field?.isRedZone || data.clutchBadge));
-                const holTheme = applyHolidayOverlay(data, isSpecial);
-                const c1 = isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1);
-                const c2 = isClutchRoom ? '#ffea00' : (holTheme ? holTheme.c2 : data.winningColor2);
+                const holTheme = isBracket ? null : applyHolidayOverlay(data, isSpecial);
+                const c1 = isBracket ? '#ea580c' : (isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1));
+                const c2 = isBracket ? '#fbbf24' : (isClutchRoom ? '#ffea00' : (holTheme ? holTheme.c2 : data.winningColor2));
+                if (isBracket) {
+                    document.body.classList.remove('holiday-active');
+                    if ($('holidayBadge')) $('holidayBadge').classList.remove('active');
+                    if ($('holidayTopRule')) $('holidayTopRule').classList.remove('active');
+                }
                 $('tvFrame').classList.toggle('clutch-room', isClutchRoom);
                 root.style.setProperty('--team-primary', c1);
                 root.style.setProperty('--winning-color-1', c1);
@@ -11615,8 +12675,8 @@
                 }
                 root.style.setProperty('--stadium-glow', isClutchRoom ? 'rgba(255, 0, 68, 0.34)' : `${c1}35`);
                 setCanvasColors(c1, c2);
-                updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : 'generic'))) : (data.kind || 'generic'));
-                const isWeatherSlide = !isOverview && !isStandings && !isLeaders && !isSeason;
+                updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : (isBracket ? 'basketball' : 'generic')))) : (data.kind || 'generic'));
+                const isWeatherSlide = !isOverview && !isStandings && !isLeaders && !isSeason && !isBracket;
                 const wxTargetEl = isGolf ? $('golfCard') : (isRacing ? $('racingCard') : (isTennis ? $('tennisCard') : $('matchupNeonWrap')));
                 setCanvasWeather(isWeatherSlide ? data.weather : null, wxTargetEl);
                 mainEl.classList.toggle('showing-overview', isOverview);
@@ -11626,12 +12686,20 @@
                 mainEl.classList.toggle('showing-golf', isGolf);
                 mainEl.classList.toggle('showing-racing', isRacing);
                 mainEl.classList.toggle('showing-tennis', isTennis);
+                mainEl.classList.toggle('showing-bracket', isBracket);
                 mainEl.classList.toggle('showing-soccer', isSoccer && !!(data.soccerEvents && data.soccerEvents.length));
                 $('overviewBtn').classList.toggle('active', isOverview);
                 if ($('standingsBtn')) $('standingsBtn').classList.toggle('active', isStandings);
                 if ($('leadersBtn')) $('leadersBtn').classList.toggle('active', isLeaders);
                 if ($('seasonBtn')) $('seasonBtn').classList.toggle('active', isSeason);
+                if ($('bracketBtn')) $('bracketBtn').classList.toggle('active', isBracket);
                 syncPinUI(data);
+
+                if (isBracket) {
+                    renderBracket(data);
+                    cards.forEach((c) => c && c.classList.remove('fade-out'));
+                    return;
+                }
 
                 if (isOverview) {
                     renderOverview(data);
@@ -11702,7 +12770,7 @@
                 $('tapeHomeHdr').innerHTML = `<span class="tape-hdr-dot" style="background:${data.home.color};"></span>${escapeHtml(data.home.abbr || data.home.name)}`;
                 const LOWER_BETTER_RE = /turnover|loss|foul|penalt|giveaway|error|int\b/i;
                 const grid = $('tapeMetricsGrid');
-                grid.classList.toggle('is-dense', data.tapeMetrics.length >= 8);
+                grid.classList.toggle('is-dense', data.tapeMetrics.length >= 5);
                 grid.innerHTML = data.tapeMetrics.length ? data.tapeMetrics.map((m) => {
                     if (m.noBar) {
                         if (hasVal(m.awayVal) && hasVal(m.homeVal)) {
@@ -11781,6 +12849,17 @@
                 } else {
                     ufcBox.classList.remove('active');
                     teamsBox.style.display = 'grid';
+                    const mmMeta = parseTourneyMeta(data);
+                    const upsetEl = $('mmUpsetPill');
+                    if (upsetEl) {
+                        if (mmMeta && mmMeta.upsetText) {
+                            upsetEl.textContent = mmMeta.upsetText;
+                            upsetEl.classList.add('active');
+                        } else {
+                            upsetEl.textContent = '';
+                            upsetEl.classList.remove('active');
+                        }
+                    }
                     ['away', 'home'].forEach((side) => {
                         const t = data[side];
                         const logoEl = $(`${side}Logo`);
@@ -11788,6 +12867,17 @@
                         const hasPoss = !!(data.isLive && data.possSide === side);
                         logoEl.classList.toggle('has-poss', hasPoss);
                         if (hasPoss) logoEl.style.setProperty('--poss-glow', t.color);
+                        const seedEl = $(`${side}SeedPill`);
+                        if (seedEl) {
+                            const seedVal = mmMeta ? (side === 'away' ? mmMeta.aSeed : mmMeta.hSeed) : 0;
+                            if (seedVal >= 1 && seedVal <= 16) {
+                                seedEl.textContent = `#${seedVal}`;
+                                seedEl.classList.add('active');
+                            } else {
+                                seedEl.textContent = '';
+                                seedEl.classList.remove('active');
+                            }
+                        }
                         $(`${side}Name`).textContent = t.name;
                         $(`${side}Record`).textContent = t.record;
 
@@ -11987,6 +13077,43 @@
                 }
                 renderSoccerPitch(data);
                 renderSoccerEvents(data);
+
+                // Compact 1-line situation strip (shown only in landscape when bulky sport graphics are hidden)
+                const lsit = $('landscapeSitStrip');
+                if (lsit) {
+                    let lTxt = '', mTxt = '', rTxt = '', rHot = false;
+                    if (data.isLive && data.field) {
+                        lTxt = data.field.possAbbr ? `${data.field.possAbbr} BALL` : '';
+                        mTxt = data.field.text || '';
+                        if (data.field.isRedZone) { rTxt = 'RED ZONE'; rHot = true; }
+                        else if (data.field.targetAbbr) rTxt = data.field.goingRight ? `TO ${data.field.targetAbbr} ▶` : `◀ TO ${data.field.targetAbbr}`;
+                    } else if (data.isLive && data.court) {
+                        lTxt = data.court.awayFg || '';
+                        mTxt = data.court.run ? data.court.run.text : (data.court.center || data.court.fallbackPill || '');
+                        rTxt = data.court.homeFg || '';
+                        rHot = !!data.court.run;
+                    } else if (data.isLive && data.rink) {
+                        lTxt = data.rink.awaySog || '';
+                        mTxt = data.rink.center || '';
+                        rTxt = data.rink.label || data.rink.homeSog || '';
+                        rHot = !!data.rink.isPP;
+                    } else if (data.isLive && data.baseball) {
+                        const b = data.baseball;
+                        const bases = [b.first ? '1ST' : '', b.second ? '2ND' : '', b.third ? '3RD' : ''].filter(Boolean).join(' & ') || 'BASES EMPTY';
+                        lTxt = `${b.inning || 'LIVE'} • ${b.balls}-${b.strikes} • ${b.outs} OUT`;
+                        mTxt = b.batter ? `AB: ${b.batter}` : '';
+                        rTxt = bases;
+                        rHot = b.first && b.second && b.third;
+                    }
+                    const hasSit = !!(lTxt || mTxt || rTxt);
+                    lsit.classList.toggle('active', hasSit);
+                    if (hasSit) {
+                        const lEl = $('lsitLeft'), mEl = $('lsitMid'), rEl = $('lsitRight');
+                        if (lEl) { lEl.textContent = lTxt; lEl.style.display = lTxt ? '' : 'none'; }
+                        if (mEl) { mEl.textContent = mTxt; }
+                        if (rEl) { rEl.textContent = rTxt; rEl.style.display = rTxt ? '' : 'none'; rEl.classList.toggle('is-hot', rHot); }
+                    }
+                }
 
                 // Outdoor weather bar
                 const wxBar = $('weatherBar');
@@ -12389,7 +13516,7 @@
                         return;
                     }
                 }
-                const heldByAutoOff = !!(cur && (cur.isStandings || cur.isSeason) && !stAutoCycle);
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && !brAutoCycle)));
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     lastRotateTs = performance.now();
                     return;
@@ -12891,6 +14018,7 @@
             if ($('setShowStandings')) $('setShowStandings').checked = src.showStandings !== false;
             if ($('setShowLeaders')) $('setShowLeaders').checked = src.showLeaders !== false;
             if ($('setShowSeason')) $('setShowSeason').checked = src.showSeason !== false;
+            if ($('setShowBracket')) $('setShowBracket').checked = src.showBracket !== false;
             if ($('setHideOutOfSeason')) $('setHideOutOfSeason').checked = src.hideOutOfSeason !== false;
             $('setRotated').checked = $('bodyEl').classList.contains('rotated-90');
             $('setSpoilerDelay').value = String(src.spoilerDelaySec || 0);
@@ -12979,6 +14107,7 @@
                 showStandings: $('setShowStandings') ? $('setShowStandings').checked : true,
                 showLeaders: $('setShowLeaders') ? $('setShowLeaders').checked : true,
                 showSeason: $('setShowSeason') ? $('setShowSeason').checked : true,
+                showBracket: $('setShowBracket') ? $('setShowBracket').checked : true,
                 hideOutOfSeason: $('setHideOutOfSeason') ? $('setHideOutOfSeason').checked : true,
                 spoilerDelaySec: Number($('setSpoilerDelay').value) || 0,
                 showOdds: $('setShowOdds').checked,
@@ -13169,6 +14298,56 @@
             });
         }
 
+        if ($('bracketBtn')) {
+            $('bracketBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (pinnedGameId) clearPin();
+                showNextBracket();
+            });
+        }
+        if ($('brGenderMen')) {
+            $('brGenderMen').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const cur = liveMatchups[currentMatchupIndex];
+                showBracketView('M', cur?.isBracket ? cur.region : 'MIDWEST', cur?.isBracketPreview ?? true);
+            });
+        }
+        if ($('brGenderWomen')) {
+            $('brGenderWomen').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const cur = liveMatchups[currentMatchupIndex];
+                showBracketView('W', cur?.isBracket ? cur.region : 'MIDWEST', cur?.isBracketPreview ?? true);
+            });
+        }
+        if ($('brCloseBtn')) {
+            $('brCloseBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeBracketView();
+            });
+        }
+        if ($('smPreviewMmBtn')) {
+            $('smPreviewMmBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (pinnedGameId) clearPin();
+                closeSettings();
+                showBracketView('M', 'MIDWEST', true);
+            });
+        }
+        if ($('smPreviewWmmBtn')) {
+            $('smPreviewWmmBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (pinnedGameId) clearPin();
+                closeSettings();
+                showBracketView('W', 'MIDWEST', true);
+            });
+        }
+        window.addEventListener('resize', () => {
+            const stage = $('brRegionStage');
+            if (stage && document.querySelector('main')?.classList.contains('showing-bracket')) {
+                requestAnimationFrame(() => drawBracketConnectors(stage));
+            }
+        });
+
         $('rotateBtn').addEventListener('click', (e) => {
             e.stopPropagation();
             applyRotation(!$('bodyEl').classList.contains('rotated-90'));
@@ -13249,6 +14428,13 @@
                 e.preventDefault();
                 if (pinnedGameId) clearPin();
                 showNextSeason();
+            } else if (k === 'b' || k === 'B') {
+                e.preventDefault();
+                if (pinnedGameId) clearPin();
+                showNextBracket();
+            } else if (k === 'Escape' && document.querySelector('main')?.classList.contains('showing-bracket')) {
+                e.preventDefault();
+                closeBracketView();
             } else if (k === 't' || k === 'T') {
                 e.preventDefault();
                 cycleTickerMode();
@@ -13269,7 +14455,7 @@
         window.__monkeyBar = {
             games: () => liveMatchups.map((g, i) => ({
                 i, id: g.id, league: g.league, kind: g.kind, status: g.status,
-                isOverview: !!g.isOverview, isStandings: !!g.isStandings, isLeaders: !!g.isLeaders, isSeason: !!g.isSeason,
+                isOverview: !!g.isOverview, isStandings: !!g.isStandings, isLeaders: !!g.isLeaders, isSeason: !!g.isSeason, isBracket: !!g.isBracket,
                 page: g.page || null, pages: g.pages || null,
                 isLive: g.isLive, isFinal: g.isFinal, isPregame: g.isPregame,
                 isFavorite: !!g.isFavorite, isNextUp: !!g.isNextUp,
@@ -13281,6 +14467,10 @@
             showStandings: () => showNextStandings(),
             showLeaders: () => showLeadersSlide(),
             showSeason: () => showNextSeason(),
+            showBracket: (g, reg, prev) => showBracketView(g || 'M', reg || 'MIDWEST', prev !== false),
+            closeBracket: () => closeBracketView(),
+            bracketState: () => ({ gender: bracketGender, region: bracketRegion, preview: bracketPreviewActive, auto: brAutoCycle, liveCount: lastBracketSlides.length, showing: !!document.querySelector('main')?.classList.contains('showing-bracket') }),
+            parseTourneyMeta,
             standingsCount: () => lastStandingsSlides.length,
             leadersCount: () => (lastLeadersSlide?.cards || []).length,
             seasonCount: () => lastSeasonSlides.length,
