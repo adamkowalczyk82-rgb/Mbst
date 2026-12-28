@@ -3198,6 +3198,63 @@
             background: linear-gradient(90deg, var(--winning-color-1) 0%, var(--winning-color-1) calc(var(--wp-split-pct, 50%) - 1%), var(--winning-color-2) calc(var(--wp-split-pct, 50%) + 1%), var(--winning-color-2) 100%);
         }
         body[data-border="wp_split"] #matchupNeonWrap .wp-split-badge.active { display: block; }
+
+        /* ===== Studio Holiday & Championship Overlays (zero-CPU screen-blended assets) ===== */
+        .hol-frame-img {
+            display: none;
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; pointer-events: none; z-index: 4;
+            mix-blend-mode: screen; opacity: 0.88;
+        }
+        .hol-frame-img.active { display: block; }
+        .hol-hero-img {
+            display: none;
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center top;
+            pointer-events: none; z-index: 1;
+            mix-blend-mode: screen; opacity: 0.36;
+        }
+        .hol-hero-img.active { display: block; }
+        .hol-hero-img.is-trophy {
+            left: 50%; top: 6%; right: auto; bottom: auto; transform: translateX(-50%);
+            width: min(440px, 56%); height: min(410px, 88%);
+            object-fit: cover; object-position: center 4%;
+            opacity: 0.56;
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 34%, rgba(0,0,0,0) 74%);
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 34%, rgba(0,0,0,0) 74%);
+        }
+        .hol-top-rule {
+            display: none;
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            z-index: 13; pointer-events: none; border-radius: inherit;
+        }
+        .hol-top-rule.active { display: block; }
+        .hol-badge {
+            display: none;
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            z-index: 14; pointer-events: none;
+            align-items: center; gap: 10px;
+            padding: 3px 16px; border-radius: 4px;
+            background: linear-gradient(180deg, rgba(16, 20, 30, 0.96) 0%, rgba(7, 9, 15, 0.98) 100%);
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.62rem, 1.08vh, 0.88rem);
+            letter-spacing: 2.5px; text-transform: uppercase; white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+        }
+        .hol-badge.active { display: inline-flex; }
+        .hol-badge .hol-dash { width: 14px; height: 1px; opacity: 0.88; flex-shrink: 0; }
+        body.holiday-active .matchup-card,
+        body.holiday-active .tape-card,
+        body.holiday-active .spotlight-card {
+            background: rgba(5, 8, 16, 0.76);
+        }
+        /* Move WP control pill neatly below the holiday badge when both are visible */
+        body.holiday-active[data-border="wp_split"] #matchupNeonWrap .wp-split-badge.active {
+            top: 40px;
+        }
+        body[data-theme="oled"] .hol-frame-img,
+        body[data-theme="oled"] .hol-hero-img { opacity: 0.16; }
+        body[data-theme="oled"] .hol-hero-img.is-trophy { opacity: 0.24; }
         .tk-lg {
             font-size: 0.78em; font-weight: 700; letter-spacing: 0.9px;
             padding: 2px 6px; border-radius: 3px; line-height: 1.05;
@@ -4026,6 +4083,7 @@
     <div class="tv-frame" id="tvFrame">
         <div class="stadium-flare" id="stadiumFlare"></div>
         <div id="bgLayer" aria-hidden="true"></div>
+        <img id="holidayFrameImg" class="hol-frame-img" alt="" aria-hidden="true" decoding="async">
         <canvas id="cyberCanvas"></canvas>
         <canvas id="wxFxCanvas" aria-hidden="true"></canvas>
         <div id="quietDimOverlay" aria-hidden="true"></div>
@@ -4088,9 +4146,12 @@
 
         <main>
             <div class="neon-card-wrapper matchup-wrap" id="matchupNeonWrap">
+                <div class="hol-top-rule" id="holidayTopRule" aria-hidden="true"></div>
+                <div class="hol-badge" id="holidayBadge" data-testid="holiday-badge" aria-hidden="true"></div>
                 <div class="wp-split-badge" id="wpSplitBadge" data-testid="wp-split-badge" aria-hidden="true"></div>
                 <div class="neon-ring" aria-hidden="true"></div>
                 <div class="matchup-card" id="matchupCard" data-testid="matchup-card">
+                    <img id="holidayHeroImg" class="hol-hero-img" alt="" aria-hidden="true" decoding="async">
                     <div class="lead-change-banner" id="leadChangeBanner" data-testid="lead-change-banner"></div>
                     <div class="status-header">
                         <div class="status-left-group">
@@ -4592,6 +4653,30 @@
                                 <span class="sm-hint">Uses the team's two most vibrant colors (no white flash): home pregame, leader live/final.</span>
                             </div>
                         </div>
+                        <div class="sm-grid" style="margin-top:10px;">
+                            <div class="sm-field" style="justify-content:center;">
+                                <label class="sm-toggle"><span>Holiday &amp; Championship Effects</span><input type="checkbox" id="setHolidayFx"><span class="sm-switch" aria-hidden="true"></span></label>
+                                <span class="sm-hint">Auto-triggers studio overlays on USA holidays &amp; championship games (0% CPU).</span>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setHolidayPreview">Holiday Theme Preview</label>
+                                <select class="sm-select" id="setHolidayPreview">
+                                    <option value="auto">Auto (By Game Date / Event)</option>
+                                    <option value="xmas">Christmas Day</option>
+                                    <option value="tgiv">Thanksgiving Classic</option>
+                                    <option value="sb">Super Bowl (NFL)</option>
+                                    <option value="nbafinals">NBA / WNBA Finals</option>
+                                    <option value="worldseries">World Series (MLB)</option>
+                                    <option value="stanleycup">Stanley Cup Final (NHL)</option>
+                                    <option value="opening">MLB Opening Day</option>
+                                    <option value="nye">New Year's / Bowl Game</option>
+                                    <option value="july4">Independence Day (July 4)</option>
+                                    <option value="patriotic">Memorial / Veterans Day</option>
+                                    <option value="stpat">St. Patrick's Day</option>
+                                    <option value="halloween">Halloween Primetime</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="sm-section">
@@ -4844,7 +4929,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #5</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #6</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -4974,6 +5059,7 @@
         const VALID_THEMES = ['midnight', 'broadcast', 'gold', 'oled'];
         const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
         const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
+        const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -4998,6 +5084,8 @@
             theme: 'midnight',
             bgStyle: 'spotlights',
             borderStyle: 'racing',
+            holidayFx: true,
+            holidayPreview: 'auto',
             wakeLock: true,
             autoReload: true,
             quietHoursOn: false,
@@ -5039,6 +5127,8 @@
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
                 if (!VALID_BG_STYLES.includes(s.bgStyle)) s.bgStyle = DEFAULT_SETTINGS.bgStyle;
                 if (!VALID_BORDER_STYLES.includes(s.borderStyle)) s.borderStyle = DEFAULT_SETTINGS.borderStyle;
+                if (typeof s.holidayFx !== 'boolean') s.holidayFx = true;
+                if (!VALID_HOLIDAY_KEYS.includes(s.holidayPreview)) s.holidayPreview = 'auto';
                 if (!TICKER_SPEED_MAP[s.tickerSpeed]) s.tickerSpeed = DEFAULT_SETTINGS.tickerSpeed;
                 if (!Array.isArray(s.alertTeams)) s.alertTeams = DEFAULT_ALERT_TEAMS.map((t) => ({ ...t }));
                 else s.alertTeams = s.alertTeams.filter((t) => t && t.league && t.id).map((t) => ({
@@ -9280,9 +9370,15 @@
 
             const winC1 = leader.vibrant1 || leader.color;
             const winC2 = leader.vibrant2 || leader.altColor || '#ffea00';
+            const eventMetaText = [
+                ev.name, ev.shortName, ev.season?.slug,
+                ...(Array.isArray(comp.notes) ? comp.notes.map((n) => n?.headline) : []),
+                ...(Array.isArray(summary?.header?.competitions?.[0]?.notes) ? summary.header.competitions[0].notes.map((n) => n?.headline) : [])
+            ].filter(Boolean).join(' | ');
             const g = {
                 id: ev.id, kind: ep.kind, isFight: false, isLive, isFinal, isPregame, isFootball,
                 dateLabel, startTimeMs, baseTimeText, clutchBadge,
+                eventMetaText, seasonType: Number(ev.season?.type) || 0,
                 league: `${ep.label} • ${dateLabel}`, leagueLabel: ep.label,
                 sport: ep.sport, leagueSlug: ep.league,
                 winningColor1: winC1, winningColor2: winC2,
@@ -11327,6 +11423,132 @@
             }
         }
 
+        /* ================= STUDIO HOLIDAY & CHAMPIONSHIP EFFECTS ================= */
+        const HOLIDAY_THEMES = {
+            xmas:        { asset: 'assets/holidays/xmas.jpg',        badge: 'CHRISTMAS DAY',           c1: '#15803d', c2: '#991b1b', hi: '#d4af37', txt: '#fef3c7', isTrophy: false },
+            tgiv:        { asset: 'assets/holidays/tgiv.jpg',        badge: 'THANKSGIVING CLASSIC',    c1: '#b45309', c2: '#7c2d12', hi: '#f59e0b', txt: '#fef3c7', isTrophy: false },
+            sb:          { asset: 'assets/holidays/sb.jpg',          badge: 'SUPER BOWL CHAMPIONSHIP', c1: '#d97706', c2: '#94a3b8', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
+            nbafinals:   { asset: 'assets/holidays/nbafinals.jpg',   badge: 'FINALS CHAMPIONSHIP',     c1: '#d97706', c2: '#78350f', hi: '#fde047', txt: '#fffbeb', isTrophy: true  },
+            worldseries: { asset: 'assets/holidays/worldseries.jpg', badge: 'WORLD SERIES',            c1: '#cbd5e1', c2: '#b45309', hi: '#fef08a', txt: '#f8fafc', isTrophy: true  },
+            stanleycup:  { asset: 'assets/holidays/stanleycup.jpg',  badge: 'STANLEY CUP FINAL',       c1: '#38bdf8', c2: '#cbd5e1', hi: '#e0f2fe', txt: '#f8fafc', isTrophy: true  },
+            opening:     { asset: 'assets/holidays/opening.jpg',     badge: 'OPENING DAY',             c1: '#b45309', c2: '#15803d', hi: '#fcd34d', txt: '#fef9c3', isTrophy: false },
+            nye:         { asset: 'assets/holidays/nye.jpg',         badge: "NEW YEAR'S DAY",          c1: '#eab308', c2: '#a16207', hi: '#fef08a', txt: '#fefce8', isTrophy: false },
+            july4:       { asset: 'assets/holidays/july4.jpg',       badge: 'JULY 4TH CLASSIC',        c1: '#dc2626', c2: '#2563eb', hi: '#e2e8f0', txt: '#ffffff', isTrophy: false },
+            patriotic:   { asset: 'assets/holidays/patriotic.jpg',   badge: 'SALUTE & REMEMBRANCE',    c1: '#1d4ed8', c2: '#991b1b', hi: '#cbd5e1', txt: '#f8fafc', isTrophy: false },
+            stpat:       { asset: 'assets/holidays/stpat.jpg',       badge: "ST. PATRICK'S DAY",       c1: '#059669', c2: '#b45309', hi: '#d4af37', txt: '#ecfdf5', isTrophy: false },
+            halloween:   { asset: 'assets/holidays/halloween.jpg',   badge: 'HALLOWEEN PRIMETIME',     c1: '#9333ea', c2: '#ea580c', hi: '#c084fc', txt: '#f3e8ff', isTrophy: false }
+        };
+        let activeHolidayKey = '';
+
+        function localDateParts(ms) {
+            try {
+                const dt = new Date(Number.isFinite(ms) ? ms : Date.now());
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: TZ, month: 'numeric', day: 'numeric', weekday: 'short'
+                }).formatToParts(dt);
+                const map = {};
+                parts.forEach((p) => { map[p.type] = p.value; });
+                const dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                return { month: Number(map.month) || 0, day: Number(map.day) || 0, dow: dowMap[map.weekday] ?? -1 };
+            } catch (_) {
+                const dt = new Date(Number.isFinite(ms) ? ms : Date.now());
+                return { month: dt.getMonth() + 1, day: dt.getDate(), dow: dt.getDay() };
+            }
+        }
+
+        function detectHolidayTheme(data) {
+            if (settings.holidayFx === false) return '';
+            const override = settings.holidayPreview || 'auto';
+            if (override !== 'auto' && HOLIDAY_THEMES[override]) return override;
+
+            const isSpecial = !!(data && (data.isOverview || data.isStandings || data.isLeaders || data.isSeason || data.isGolf || data.isRacing || data.isTennis));
+            const lg = String(data?.leagueSlug || '').toLowerCase();
+            const meta = String(data?.eventMetaText || data?.subtitle || '').toLowerCase();
+            const p = localDateParts(!isSpecial && Number.isFinite(data?.startTimeMs) ? data.startTimeMs : Date.now());
+
+            // 1. Sport-specific championships take top priority
+            if (!isSpecial && meta) {
+                if (lg === 'nfl' && /super bowl/.test(meta)) return 'sb';
+                if ((lg === 'nba' || lg === 'wnba') && /\b(nba finals|the finals|wnba finals)\b/.test(meta)) return 'nbafinals';
+                if (lg === 'mlb' && /world series/.test(meta)) return 'worldseries';
+                if (lg === 'nhl' && /stanley cup/.test(meta)) return 'stanleycup';
+                if (lg === 'mlb' && /opening day/.test(meta)) return 'opening';
+                if (lg === 'college-football' && /\b(bowl|cfp|playoff|national championship|rose|sugar|orange|fiesta|peach|cotton)\b/.test(meta)) return 'nye';
+            }
+            // MLB regular-season Opening Day window (Mar 25–30)
+            if (!isSpecial && lg === 'mlb' && data?.seasonType === 2 && p.month === 3 && p.day >= 25 && p.day <= 30) {
+                return 'opening';
+            }
+            // 2. USA calendar holidays (in configured venue timezone)
+            if (p.month === 12 && p.day === 25) return 'xmas';
+            if (p.month === 11 && p.dow === 4 && p.day >= 22 && p.day <= 28) return 'tgiv';
+            if ((p.month === 12 && p.day === 31) || (p.month === 1 && p.day === 1)) return 'nye';
+            if (p.month === 7 && p.day === 4) return 'july4';
+            if ((p.month === 5 && p.dow === 1 && p.day >= 25) || (p.month === 11 && p.day === 11)) return 'patriotic';
+            if (p.month === 3 && p.day === 17) return 'stpat';
+            if (p.month === 10 && p.day === 31) return 'halloween';
+            return '';
+        }
+
+        function applyHolidayOverlay(data, isSpecial) {
+            const key = detectHolidayTheme(data);
+            activeHolidayKey = key;
+            const theme = key ? HOLIDAY_THEMES[key] : null;
+            const fImg = $('holidayFrameImg');
+            const hImg = $('holidayHeroImg');
+            const badge = $('holidayBadge');
+            const rule = $('holidayTopRule');
+            document.body.classList.toggle('holiday-active', !!theme);
+
+            if (!theme) {
+                if (fImg) { fImg.classList.remove('active'); fImg.removeAttribute('src'); fImg.dataset.hol = ''; }
+                if (hImg) { hImg.classList.remove('active', 'is-trophy'); hImg.removeAttribute('src'); hImg.dataset.hol = ''; }
+                if (badge) badge.classList.remove('active');
+                if (rule) rule.classList.remove('active');
+                return null;
+            }
+            // Load the single active studio image lazily (0 extra weight on normal days!)
+            if (fImg) {
+                if (!theme.isTrophy) {
+                    if (fImg.dataset.hol !== key) { fImg.src = theme.asset; fImg.dataset.hol = key; }
+                    fImg.classList.add('active');
+                } else {
+                    fImg.classList.remove('active');
+                }
+            }
+            if (hImg) {
+                if (!isSpecial) {
+                    if (hImg.dataset.hol !== key) { hImg.src = theme.asset; hImg.dataset.hol = key; }
+                    hImg.classList.toggle('is-trophy', !!theme.isTrophy);
+                    hImg.classList.add('active');
+                } else {
+                    hImg.classList.remove('active', 'is-trophy');
+                }
+            }
+            if (rule) {
+                rule.style.background = `linear-gradient(90deg, transparent 0%, ${theme.c1} 22%, ${theme.hi} 50%, ${theme.c2} 78%, transparent 100%)`;
+                rule.classList.toggle('active', !isSpecial);
+            }
+            if (badge) {
+                let label = theme.badge;
+                if (key === 'nye' && String(data?.leagueSlug || '').toLowerCase() === 'college-football' && /bowl|cfp|playoff|championship/i.test(String(data?.eventMetaText || ''))) {
+                    label = 'BOWL & PLAYOFF SPECIAL';
+                } else if (key === 'nbafinals' && String(data?.leagueSlug || '').toLowerCase() === 'wnba') {
+                    label = 'WNBA FINALS';
+                } else if (key === 'nbafinals' && String(data?.leagueSlug || '').toLowerCase() === 'nba') {
+                    label = 'NBA FINALS';
+                }
+                badge.style.borderTop = `1px solid ${theme.hi}`;
+                badge.style.borderBottom = `1px solid ${theme.hi}`;
+                badge.style.borderLeft = `3px solid ${theme.c1}`;
+                badge.style.borderRight = `3px solid ${theme.c2}`;
+                badge.style.color = theme.txt;
+                badge.innerHTML = `<span class="hol-dash" style="background:${theme.hi};"></span><span>${escapeHtml(label)}</span><span class="hol-dash" style="background:${theme.hi};"></span>`;
+                badge.classList.toggle('active', !isSpecial);
+            }
+            return theme;
+        }
+
         function renderMatchup(index, instant = false) {
             if (!liveMatchups.length) return;
             // Cancel any pending fade-out swap so rapid calls / rotation ticks never race
@@ -11357,14 +11579,15 @@
                 const isSoccer = !!data.isSoccer;
                 const isSpecial = isOverview || isStandings || isLeaders || isSeason || isGolf || isRacing || isTennis;
                 const isClutchRoom = !!(data.isLive && !isSpecial && (data.field?.isRedZone || data.clutchBadge));
-                const c1 = isClutchRoom ? '#ff0044' : data.winningColor1;
-                const c2 = isClutchRoom ? '#ffea00' : data.winningColor2;
+                const holTheme = applyHolidayOverlay(data, isSpecial);
+                const c1 = isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1);
+                const c2 = isClutchRoom ? '#ffea00' : (holTheme ? holTheme.c2 : data.winningColor2);
                 $('tvFrame').classList.toggle('clutch-room', isClutchRoom);
                 root.style.setProperty('--team-primary', c1);
                 root.style.setProperty('--winning-color-1', c1);
                 root.style.setProperty('--winning-color-2', c2);
-                root.style.setProperty('--winning-color-1-hi', liftVibrantColor(c1, 0.68, 0.78, 0.85));
-                root.style.setProperty('--winning-color-2-hi', liftVibrantColor(c2, 0.68, 0.78, 0.85));
+                root.style.setProperty('--winning-color-1-hi', holTheme && !isClutchRoom ? holTheme.hi : liftVibrantColor(c1, 0.68, 0.78, 0.85));
+                root.style.setProperty('--winning-color-2-hi', holTheme && !isClutchRoom ? holTheme.txt : liftVibrantColor(c2, 0.68, 0.78, 0.85));
                 const wpBadge = $('wpSplitBadge');
                 if (!isSpecial && data.away && data.home) {
                     const aSc = Number(data.away.score) || 0, hSc = Number(data.home.score) || 0;
@@ -12680,6 +12903,8 @@
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
             if ($('setBgStyle')) $('setBgStyle').value = VALID_BG_STYLES.includes(src.bgStyle) ? src.bgStyle : 'spotlights';
             if ($('setBorderStyle')) $('setBorderStyle').value = VALID_BORDER_STYLES.includes(src.borderStyle) ? src.borderStyle : 'racing';
+            if ($('setHolidayFx')) $('setHolidayFx').checked = src.holidayFx !== false;
+            if ($('setHolidayPreview')) $('setHolidayPreview').value = VALID_HOLIDAY_KEYS.includes(src.holidayPreview) ? src.holidayPreview : 'auto';
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
@@ -12762,6 +12987,8 @@
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
                 bgStyle: ($('setBgStyle') && VALID_BG_STYLES.includes($('setBgStyle').value)) ? $('setBgStyle').value : 'spotlights',
                 borderStyle: ($('setBorderStyle') && VALID_BORDER_STYLES.includes($('setBorderStyle').value)) ? $('setBorderStyle').value : 'racing',
+                holidayFx: $('setHolidayFx') ? $('setHolidayFx').checked : true,
+                holidayPreview: ($('setHolidayPreview') && VALID_HOLIDAY_KEYS.includes($('setHolidayPreview').value)) ? $('setHolidayPreview').value : 'auto',
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
                 autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
@@ -13079,6 +13306,10 @@
             bgState: () => ({ style: settings.bgStyle, sport: bgActiveSport, rafActive: !!canvasRafId, needsLoop: needsCanvasLoop() }),
             setBorderStyle: (b) => { if (VALID_BORDER_STYLES.includes(b)) { settings.borderStyle = b; saveSettings(); syncSettingsDerived(); } },
             borderState: () => ({ style: settings.borderStyle, attr: document.body.dataset.border, c1: document.documentElement.style.getPropertyValue('--winning-color-1'), c2: document.documentElement.style.getPropertyValue('--winning-color-2'), c1hi: document.documentElement.style.getPropertyValue('--winning-color-1-hi'), c2hi: document.documentElement.style.getPropertyValue('--winning-color-2-hi'), wpSplit: document.documentElement.style.getPropertyValue('--wp-split-pct'), wpBadge: $('wpSplitBadge')?.textContent || '' }),
+            setHolidayFx: (on) => { settings.holidayFx = !!on; saveSettings(); if (liveMatchups.length) renderMatchup(currentMatchupIndex, true); },
+            setHolidayPreview: (k) => { if (VALID_HOLIDAY_KEYS.includes(k)) { settings.holidayPreview = k; saveSettings(); if (liveMatchups.length) renderMatchup(currentMatchupIndex, true); } },
+            detectHolidayTheme,
+            holidayState: () => ({ enabled: settings.holidayFx !== false, preview: settings.holidayPreview, activeKey: activeHolidayKey, badge: $('holidayBadge')?.textContent || '', frameActive: $('holidayFrameImg')?.classList.contains('active'), heroActive: $('holidayHeroImg')?.classList.contains('active'), isTrophy: $('holidayHeroImg')?.classList.contains('is-trophy') }),
             pickVibrantPair,
             step: (d) => stepGame(d),
             togglePause: () => { setPaused(!isPaused); return isPaused; },
