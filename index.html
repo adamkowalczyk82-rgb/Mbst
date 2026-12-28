@@ -2960,6 +2960,137 @@
         body[data-theme="oled"] .ticker-fade-l { background: linear-gradient(90deg, #000000 0%, rgba(0,0,0,0) 100%); }
         body[data-theme="oled"] .ticker-fade-r { background: linear-gradient(270deg, #000000 0%, rgba(0,0,0,0) 100%); }
 
+        /* ===== Selectable Background Styles (#bgLayer, zero color-mix / backdrop-filter) ===== */
+        #bgLayer {
+            position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
+            opacity: 1; transition: opacity 0.45s ease;
+        }
+        #bgLayer > * { position: absolute; pointer-events: none; }
+        body[data-bg="spotlights"] #cyberCanvas,
+        body[data-bg="streaks"] #cyberCanvas,
+        body[data-bg="blueprint"] #cyberCanvas,
+        body[data-bg="carbon"] #cyberCanvas,
+        body[data-bg="off"] #cyberCanvas { opacity: 0; }
+        body[data-bg="spotlights"] #stadiumFlare,
+        body[data-bg="streaks"] #stadiumFlare,
+        body[data-bg="blueprint"] #stadiumFlare,
+        body[data-bg="carbon"] #stadiumFlare,
+        body[data-bg="off"] #stadiumFlare { opacity: 0.10; animation: none; }
+        body[data-bg="off"] #bgLayer,
+        body[data-bg="classic"] #bgLayer,
+        body[data-bg="lite"] #bgLayer { display: none; }
+        body[data-bg="off"] .tv-frame { background: #03060e; }
+        body[data-bg="spotlights"] .matchup-card,
+        body[data-bg="spotlights"] .tape-card,
+        body[data-bg="spotlights"] .spotlight-card,
+        body[data-bg="streaks"] .matchup-card,
+        body[data-bg="streaks"] .tape-card,
+        body[data-bg="streaks"] .spotlight-card,
+        body[data-bg="blueprint"] .matchup-card,
+        body[data-bg="blueprint"] .tape-card,
+        body[data-bg="blueprint"] .spotlight-card,
+        body[data-bg="carbon"] .matchup-card,
+        body[data-bg="carbon"] .tape-card,
+        body[data-bg="carbon"] .spotlight-card {
+            background: rgba(4, 8, 18, 0.72);
+        }
+        body[data-theme="oled"] #bgLayer { opacity: 0.22; }
+        body.settings-open #bgLayer * { animation-play-state: paused !important; }
+
+        /* Option 1: Arena Spotlights (feathered team-colored sweeping cones, pure CSS transform + opacity) */
+        .bg-spot-l, .bg-spot-r {
+            top: -10%; width: 112%; height: 92%;
+            will-change: transform, opacity;
+            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 46%, rgba(0,0,0,0) 94%);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 46%, rgba(0,0,0,0) 94%);
+        }
+        .bg-spot-l {
+            left: -28%; transform-origin: 20% 0%;
+            opacity: 0.56;
+            background: conic-gradient(from 122deg at 20% 0%, transparent 0deg, var(--winning-color-1) 20deg, transparent 42deg);
+            animation: bgSweepLeft 14s ease-in-out infinite alternate;
+        }
+        .bg-spot-r {
+            right: -28%; transform-origin: 80% 0%;
+            opacity: 0.54;
+            background: conic-gradient(from 196deg at 80% 0%, transparent 0deg, var(--winning-color-2) 20deg, transparent 42deg);
+            animation: bgSweepRight 16s ease-in-out infinite alternate;
+        }
+        .bg-spot-core {
+            top: 0; left: 0; right: 0; height: 42%;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(255,245,215,0.52) 0%, rgba(255,245,215,0.08) 14%, transparent 36%),
+                radial-gradient(circle at 88% 0%, rgba(225,242,255,0.52) 0%, rgba(225,242,255,0.08) 14%, transparent 36%);
+            opacity: 0.78;
+        }
+        .bg-spot-floor {
+            bottom: -6%; left: -4%; right: -4%; height: 34%; opacity: 0.34;
+            background:
+                radial-gradient(ellipse at 26% 100%, var(--winning-color-1) 0%, transparent 58%),
+                radial-gradient(ellipse at 74% 100%, var(--winning-color-2) 0%, transparent 58%);
+            animation: bgFloorDrift 15s ease-in-out infinite alternate;
+        }
+        @keyframes bgSweepLeft {
+            0%   { transform: rotate(-16deg); opacity: 0.44; }
+            50%  { opacity: 0.68; }
+            100% { transform: rotate(12deg); opacity: 0.48; }
+        }
+        @keyframes bgSweepRight {
+            0%   { transform: rotate(16deg); opacity: 0.46; }
+            50%  { opacity: 0.66; }
+            100% { transform: rotate(-12deg); opacity: 0.44; }
+        }
+        @keyframes bgFloorDrift {
+            0%   { transform: translate3d(-3%, 0, 0); opacity: 0.28; }
+            100% { transform: translate3d(3%, 0, 0); opacity: 0.42; }
+        }
+
+        /* Option 2: Broadcast Diagonal Color Streaks */
+        .bg-streaks-wrap {
+            inset: -26%; transform: rotate(-24deg);
+            animation: bgStreakDrift 18s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .bg-streak { position: absolute; left: -12%; right: -12%; opacity: 0.30; }
+        .bg-streak.s1 { top: 14%; height: 120px; background: linear-gradient(90deg, transparent 0%, var(--winning-color-1) 46%, transparent 100%); opacity: 0.34; }
+        .bg-streak.s2 { top: 20%; height: 6px;   background: linear-gradient(90deg, transparent 0%, #ffe885 50%, transparent 100%); opacity: 0.56; }
+        .bg-streak.s3 { top: 34%; height: 170px; background: linear-gradient(90deg, transparent 0%, var(--winning-color-1) 50%, transparent 100%); opacity: 0.20; }
+        .bg-streak.s4 { top: 50%; height: 5px;   background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%); opacity: 0.36; }
+        .bg-streak.s5 { top: 58%; height: 185px; background: linear-gradient(90deg, transparent 0%, var(--winning-color-2) 50%, transparent 100%); opacity: 0.28; }
+        .bg-streak.s6 { top: 72%; height: 8px;   background: linear-gradient(90deg, transparent 0%, var(--winning-color-2) 50%, transparent 100%); opacity: 0.58; }
+        @keyframes bgStreakDrift {
+            0%   { transform: rotate(-24deg) translate3d(-4%, -2%, 0); }
+            100% { transform: rotate(-24deg) translate3d(4%, 2%, 0); }
+        }
+
+        /* Option 3: Sport-Matched Ambient Blueprint Watermark */
+        .bg-blueprint-svg { inset: 0; width: 100%; height: 100%; opacity: 0.36; }
+        .bg-bp-tint {
+            inset: 0; opacity: 0.22;
+            background: radial-gradient(circle at 50% 42%, var(--winning-color-1) 0%, transparent 65%);
+        }
+
+        /* Option 4: Carbon / Halftone Broadcast Desk + Rim Breath */
+        .bg-carbon-tex {
+            inset: 0; background-color: #060a12;
+            background-image:
+                linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%),
+                linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        .bg-carbon-rim {
+            inset: 0; opacity: 0.42;
+            background:
+                radial-gradient(ellipse at 50% 0%, var(--winning-color-1) 0%, transparent 48%),
+                radial-gradient(ellipse at 50% 100%, var(--winning-color-2) 0%, transparent 46%);
+            animation: bgRimBreath 9s ease-in-out infinite alternate;
+            will-change: opacity;
+        }
+        @keyframes bgRimBreath {
+            0%   { opacity: 0.24; }
+            100% { opacity: 0.50; }
+        }
         .tk-lg {
             font-size: 0.78em; font-weight: 700; letter-spacing: 0.9px;
             padding: 2px 6px; border-radius: 3px; line-height: 1.05;
@@ -3787,6 +3918,7 @@
 
     <div class="tv-frame" id="tvFrame">
         <div class="stadium-flare" id="stadiumFlare"></div>
+        <div id="bgLayer" aria-hidden="true"></div>
         <canvas id="cyberCanvas"></canvas>
         <canvas id="wxFxCanvas" aria-hidden="true"></canvas>
         <div id="quietDimOverlay" aria-hidden="true"></div>
@@ -4326,6 +4458,19 @@
                                 <span class="sm-hint">Restyles the ticker frame, borders, and glow for your room lighting.</span>
                             </div>
                         </div>
+                        <div class="sm-field" style="margin-top:10px;">
+                            <label for="setBgStyle">Background Style</label>
+                            <select class="sm-select" id="setBgStyle">
+                                <option value="spotlights">Arena Spotlights (Recommended — ~0% CPU)</option>
+                                <option value="streaks">Broadcast Diagonal Streaks (~0% CPU)</option>
+                                <option value="blueprint">Sport Blueprint Watermark (Ultra-Light)</option>
+                                <option value="carbon">Carbon Desk + Rim Glow (OLED Friendly)</option>
+                                <option value="lite">Lite Bokeh Particles (18 Dots, 15fps)</option>
+                                <option value="classic">Classic Dots, Lines &amp; Rings (30fps)</option>
+                                <option value="off">Off (Solid Dark)</option>
+                            </select>
+                            <span class="sm-hint">CSS styles pause the 30fps background canvas loop (waking only for outdoor weather effects).</span>
+                        </div>
                     </div>
 
                     <div class="sm-section">
@@ -4578,7 +4723,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #3</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #4</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -4706,6 +4851,7 @@
             { league: 'mlb', id: '10', abbr: 'NYY', name: 'New York Yankees' }
         ];
         const VALID_THEMES = ['midnight', 'broadcast', 'gold', 'oled'];
+        const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -4728,6 +4874,7 @@
             showWeather: true,
             weatherFx: 'full',
             theme: 'midnight',
+            bgStyle: 'spotlights',
             wakeLock: true,
             autoReload: true,
             quietHoursOn: false,
@@ -4767,6 +4914,7 @@
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
+                if (!VALID_BG_STYLES.includes(s.bgStyle)) s.bgStyle = DEFAULT_SETTINGS.bgStyle;
                 if (!TICKER_SPEED_MAP[s.tickerSpeed]) s.tickerSpeed = DEFAULT_SETTINGS.tickerSpeed;
                 if (!Array.isArray(s.alertTeams)) s.alertTeams = DEFAULT_ALERT_TEAMS.map((t) => ({ ...t }));
                 else s.alertTeams = s.alertTeams.filter((t) => t && t.league && t.id).map((t) => ({
@@ -4854,6 +5002,11 @@
             document.title = `${settings.barTitle || 'MONKEY BAR'} Sports Ticker`;
             document.body.classList.toggle('hide-ticker', !settings.showTicker);
             document.body.dataset.theme = VALID_THEMES.includes(settings.theme) ? settings.theme : 'midnight';
+            document.body.dataset.bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            if (window.__bgReady) {
+                if (typeof renderBgLayer === 'function') renderBgLayer();
+                if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
+            }
             const nextSpeed = TICKER_SPEED_MAP[settings.tickerSpeed] || 85;
             if (nextSpeed !== tickerSpeedPx) {
                 tickerSpeedPx = nextSpeed;
@@ -6266,6 +6419,7 @@
                 wxBolts = [];
                 syncWxFrameClasses();
                 clearWxCanvas();
+                if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
                 return;
             }
             const c = String(wx.cond || '').toLowerCase();
@@ -6289,6 +6443,7 @@
                 }
             }
             syncWxFrameClasses();
+            if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
         }
 
         function drawGlassDropShape(c, d, aMult) {
@@ -6668,6 +6823,135 @@
             }
         }
 
+        const LITE_PARTICLE_COUNT = 18;
+        const LITE_FRAME_MS = 1000 / 15;
+        const liteParticles = [];
+        let bgLastStyle = '';
+        let bgLastSport = '';
+        let bgActiveSport = 'football';
+
+        function buildBgBlueprintSvg(kind) {
+            const k = String(kind || 'generic').toLowerCase();
+            let shapes = '';
+            if (k === 'football') {
+                const ys = [160, 360, 560, 760, 960, 1160, 1360, 1560, 1760];
+                shapes = `<line x1="60" y1="0" x2="60" y2="1920" stroke-width="6"/><line x1="1020" y1="0" x2="1020" y2="1920" stroke-width="6"/>`
+                    + ys.map((y) => `<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke-width="${y === 960 ? 7 : 3}"/>`).join('')
+                    + `<circle cx="540" cy="960" r="190" stroke-width="5" stroke-dasharray="18 14"/>`
+                    + Array.from({ length: 32 }, (_, i) => {
+                        const y = 80 + i * 56;
+                        return `<line x1="396" y1="${y}" x2="424" y2="${y}" stroke-width="2.5"/><line x1="656" y1="${y}" x2="684" y2="${y}" stroke-width="2.5"/>`;
+                    }).join('');
+            } else if (k === 'basketball') {
+                shapes = `<rect x="64" y="60" width="952" height="1800" stroke-width="6"/>`
+                    + `<line x1="64" y1="960" x2="1016" y2="960" stroke-width="5"/>`
+                    + `<circle cx="540" cy="960" r="165" stroke-width="5"/><circle cx="540" cy="960" r="65" stroke-width="3"/>`
+                    + `<rect x="340" y="60" width="400" height="390" stroke-width="4"/><circle cx="540" cy="450" r="145" stroke-width="4"/>`
+                    + `<path d="M 140 60 A 420 420 0 0 0 940 60" stroke-width="4"/>`
+                    + `<rect x="340" y="1470" width="400" height="390" stroke-width="4"/><circle cx="540" cy="1470" r="145" stroke-width="4"/>`
+                    + `<path d="M 140 1860 A 420 420 0 0 1 940 1860" stroke-width="4"/>`;
+            } else if (k === 'hockey') {
+                shapes = `<rect x="74" y="60" width="932" height="1800" rx="180" stroke-width="6"/>`
+                    + `<line x1="74" y1="960" x2="1006" y2="960" stroke-width="8"/>`
+                    + `<line x1="74" y1="680" x2="1006" y2="680" stroke-width="5" stroke-dasharray="14 10"/>`
+                    + `<line x1="74" y1="1240" x2="1006" y2="1240" stroke-width="5" stroke-dasharray="14 10"/>`
+                    + `<circle cx="540" cy="960" r="185" stroke-width="5"/>`
+                    + `<circle cx="300" cy="420" r="110" stroke-width="4"/><circle cx="780" cy="420" r="110" stroke-width="4"/>`
+                    + `<circle cx="300" cy="1500" r="110" stroke-width="4"/><circle cx="780" cy="1500" r="110" stroke-width="4"/>`;
+            } else if (k === 'baseball') {
+                shapes = `<path d="M 120 1320 Q 540 180 960 1320 L 540 1700 Z" stroke-width="5"/>`
+                    + `<polygon points="540,860 800,1120 540,1380 280,1120" stroke-width="5"/>`
+                    + `<circle cx="540" cy="1120" r="240" stroke-width="3" stroke-dasharray="16 12"/>`
+                    + `<circle cx="540" cy="1120" r="52" stroke-width="4"/>`;
+            } else if (k === 'soccer') {
+                shapes = `<rect x="70" y="70" width="940" height="1780" stroke-width="6"/>`
+                    + `<line x1="70" y1="960" x2="1010" y2="960" stroke-width="5"/>`
+                    + `<circle cx="540" cy="960" r="195" stroke-width="5"/><circle cx="540" cy="960" r="18" stroke-width="4"/>`
+                    + `<rect x="240" y="70" width="600" height="290" stroke-width="4"/><rect x="380" y="70" width="320" height="110" stroke-width="3"/>`
+                    + `<rect x="240" y="1560" width="600" height="290" stroke-width="4"/><rect x="380" y="1740" width="320" height="110" stroke-width="3"/>`;
+            } else if (k === 'tennis') {
+                shapes = `<rect x="110" y="120" width="860" height="1680" stroke-width="6"/>`
+                    + `<line x1="210" y1="120" x2="210" y2="1800" stroke-width="4"/><line x1="870" y1="120" x2="870" y2="1800" stroke-width="4"/>`
+                    + `<line x1="110" y1="960" x2="970" y2="960" stroke-width="7"/>`
+                    + `<line x1="210" y1="540" x2="870" y2="540" stroke-width="4"/><line x1="210" y1="1380" x2="870" y2="1380" stroke-width="4"/>`
+                    + `<line x1="540" y1="540" x2="540" y2="1380" stroke-width="4"/>`;
+            } else if (k === 'racing') {
+                shapes = `<path d="M 140 1650 C 140 1120, 940 1120, 940 600 C 940 240, 220 200, 180 620 C 140 1040, 900 1320, 880 1700" stroke-width="18" opacity="0.45"/>`
+                    + `<path d="M 140 1650 C 140 1120, 940 1120, 940 600 C 940 240, 220 200, 180 620 C 140 1040, 900 1320, 880 1700" stroke-width="3" stroke-dasharray="22 18"/>`
+                    + `<line x1="60" y1="960" x2="1020" y2="960" stroke-width="4" stroke-dasharray="16 16" opacity="0.4"/>`;
+            } else if (k === 'fight') {
+                shapes = `<polygon points="320,460 760,460 980,740 980,1180 760,1460 320,1460 100,1180 100,740" stroke-width="7"/>`
+                    + `<polygon points="360,540 720,540 900,775 900,1145 720,1380 360,1380 180,1145 180,775" stroke-width="3" stroke-dasharray="16 12"/>`
+                    + `<circle cx="540" cy="960" r="140" stroke-width="4"/>`;
+            } else {
+                shapes = `<circle cx="540" cy="960" r="410" stroke-width="5" stroke-dasharray="24 14"/>`
+                    + `<circle cx="540" cy="960" r="270" stroke-width="3.5"/>`
+                    + `<line x1="0" y1="960" x2="1080" y2="960" stroke-width="3" opacity="0.5"/>`
+                    + `<line x1="540" y1="0" x2="540" y2="1920" stroke-width="3" opacity="0.5"/>`;
+            }
+            return `<svg class="bg-blueprint-svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`
+                + `<defs><linearGradient id="bgBpGrad" x1="0" y1="0" x2="1" y2="1">`
+                + `<stop offset="0%" stop-color="var(--winning-color-1)" stop-opacity="0.85"/>`
+                + `<stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.45"/>`
+                + `<stop offset="100%" stop-color="var(--winning-color-2)" stop-opacity="0.85"/>`
+                + `</linearGradient></defs>`
+                + `<g stroke="url(#bgBpGrad)" fill="none">${shapes}</g></svg>`;
+        }
+
+        function renderBgLayer() {
+            const layer = $('bgLayer');
+            if (!layer) return;
+            const style = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            const sport = bgActiveSport || 'generic';
+            if (style === bgLastStyle && (style !== 'blueprint' || sport === bgLastSport)) return;
+            bgLastStyle = style;
+            bgLastSport = sport;
+            if (style === 'spotlights') {
+                layer.innerHTML = '<div class="bg-spot-l"></div><div class="bg-spot-r"></div><div class="bg-spot-core"></div><div class="bg-spot-floor"></div>';
+            } else if (style === 'streaks') {
+                layer.innerHTML = '<div class="bg-streaks-wrap"><div class="bg-streak s1"></div><div class="bg-streak s2"></div><div class="bg-streak s3"></div><div class="bg-streak s4"></div><div class="bg-streak s5"></div><div class="bg-streak s6"></div></div>';
+            } else if (style === 'blueprint') {
+                layer.innerHTML = `<div class="bg-bp-tint"></div>${buildBgBlueprintSvg(sport)}`;
+            } else if (style === 'carbon') {
+                layer.innerHTML = '<div class="bg-carbon-tex"></div><div class="bg-carbon-rim"></div>';
+            } else {
+                layer.innerHTML = '';
+            }
+        }
+
+        function updateBgLayerSport(kind) {
+            const next = kind || 'generic';
+            if (next === bgActiveSport) return;
+            bgActiveSport = next;
+            if ((settings.bgStyle || 'spotlights') === 'blueprint') renderBgLayer();
+        }
+
+        function needsCanvasLoop() {
+            const bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            const hasParticles = (bg === 'classic' || bg === 'lite');
+            const hasWeather = settings.weatherFx !== 'off' && !!(wxMode || wxWind);
+            return hasParticles || hasWeather;
+        }
+
+        function clearBgCanvas() {
+            if (canvas && ctx) ctx.clearRect(0, 0, canvas.width || 0, canvas.height || 0);
+        }
+
+        function syncCanvasLoopState() {
+            if (!needsCanvasLoop()) {
+                if (canvasRafId) {
+                    cancelAnimationFrame(canvasRafId);
+                    canvasRafId = null;
+                }
+                lastCanvasTs = 0;
+                clearBgCanvas();
+                return;
+            }
+            const bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            if (bg !== 'classic' && bg !== 'lite') clearBgCanvas();
+            startCanvasLoop();
+        }
+
         for (let i = 0; i < PARTICLE_COUNT; i++) {
             particles.push({
                 x: Math.random() * canvas.width, y: Math.random() * canvas.height,
@@ -6676,97 +6960,134 @@
                 useAlt: i % 3 === 0
             });
         }
+        for (let i = 0; i < LITE_PARTICLE_COUNT; i++) {
+            liteParticles.push({
+                x: Math.random() * (canvas.width || 1080), y: Math.random() * (canvas.height || 1920),
+                vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+                radius: Math.random() * 14 + 8, alpha: Math.random() * 0.22 + 0.14,
+                useAlt: i % 2 === 1
+            });
+        }
 
         function drawCyberAnimation(ts) {
-            if (document.hidden) { canvasRafId = null; return; }
+            if (document.hidden || !needsCanvasLoop()) {
+                canvasRafId = null;
+                lastCanvasTs = 0;
+                if (!needsCanvasLoop()) clearBgCanvas();
+                return;
+            }
             canvasRafId = requestAnimationFrame(drawCyberAnimation);
             if (!lastCanvasTs) { lastCanvasTs = ts; return; }
             const elapsedMs = ts - lastCanvasTs;
-            if (elapsedMs < CANVAS_FRAME_MS) return;          // cap ambient loop at ~30fps
+            const bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
+            const hasWeather = settings.weatherFx !== 'off' && !!(wxMode || wxWind);
+            const targetMs = (bg === 'lite' && !hasWeather) ? LITE_FRAME_MS : CANVAS_FRAME_MS;
+            if (elapsedMs < targetMs) return;
             const dt = Math.min(elapsedMs, 100) / 1000;
-            const step60 = dt * 60;                            // normalize speeds to original 60fps tuning
+            const step60 = dt * 60;
             lastCanvasTs = ts;
 
-            const cw = canvas.clientWidth || window.innerWidth;
-            const ch = canvas.clientHeight || window.innerHeight;
-            if (cw && ch && (canvas.width !== cw || canvas.height !== ch)) {
-                canvas.width = cw;
-                canvas.height = ch;
-            }
-            const w = canvas.width, h = canvas.height;
-            if (!w || !h) return;
-            ctx.clearRect(0, 0, w, h);
+            if (bg === 'classic' || bg === 'lite') {
+                const cw = canvas.clientWidth || window.innerWidth;
+                const ch = canvas.clientHeight || window.innerHeight;
+                if (cw && ch && (canvas.width !== cw || canvas.height !== ch)) {
+                    canvas.width = cw;
+                    canvas.height = ch;
+                }
+                const w = canvas.width, h = canvas.height;
+                if (w && h) {
+                    ctx.clearRect(0, 0, w, h);
+                    const [r1, g1, b1] = canvasRgb1;
+                    const [r2, g2, b2] = canvasRgb2;
 
-            const [r1, g1, b1] = canvasRgb1;
-            const [r2, g2, b2] = canvasRgb2;
-            const baseR = Math.min(w, h);
+                    if (bg === 'lite') {
+                        for (let i = 0; i < liteParticles.length; i++) {
+                            const p = liteParticles[i];
+                            p.x += p.vx * step60; p.y += p.vy * step60;
+                            if (p.x < -p.radius) p.x = w + p.radius; else if (p.x > w + p.radius) p.x = -p.radius;
+                            if (p.y < -p.radius) p.y = h + p.radius; else if (p.y > h + p.radius) p.y = -p.radius;
+                            const pr = p.useAlt ? r2 : r1;
+                            const pg = p.useAlt ? g2 : g1;
+                            const pb = p.useAlt ? b2 : b1;
+                            ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${(p.alpha * 0.42).toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius * 2.1, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${p.alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius * 0.72, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    } else {
+                        const baseR = Math.min(w, h);
+                        // Team-colored concentric rotating rings (solid primary, dashed counter-rotating secondary, thin inner primary)
+                        angle += 0.003 * step60;
+                        ctx.save();
+                        ctx.translate(w * 0.5, h * 0.48);
 
-            // Team-colored concentric rotating rings (solid primary, dashed counter-rotating secondary, thin inner primary)
-            angle += 0.003 * step60;
-            ctx.save();
-            ctx.translate(w * 0.5, h * 0.48);
-
-            ctx.rotate(angle);
-            ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, 0.24)`;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(0, 0, baseR * 0.47, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.rotate(-angle * 2.2);
-            ctx.strokeStyle = `rgba(${r2}, ${g2}, ${b2}, 0.22)`;
-            ctx.lineWidth = 2;
-            ctx.setLineDash([24, 16]);
-            ctx.beginPath();
-            ctx.arc(0, 0, baseR * 0.41, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, 0.14)`;
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.arc(0, 0, baseR * 0.33, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-
-            ctx.lineWidth = 1.2;
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx * step60; p.y += p.vy * step60;
-                if (p.x < 0) { p.x = 0; p.vx *= -1; } else if (p.x > w) { p.x = w; p.vx *= -1; }
-                if (p.y < 0) { p.y = 0; p.vy *= -1; } else if (p.y > h) { p.y = h; p.vy *= -1; }
-
-                const pr = p.useAlt ? r2 : r1;
-                const pg = p.useAlt ? g2 : g1;
-                const pb = p.useAlt ? b2 : b1;
-
-                // Soft outer halo + crisp core (much faster than per-frame createRadialGradient on Smart TVs)
-                ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${(p.alpha * 0.22).toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius * 3.4, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${p.alpha.toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dx = p.x - p2.x;
-                    const dy = p.y - p2.y;
-                    const distSq = dx * dx + dy * dy;
-                    if (distSq < MAX_LINK_DIST_SQ) {
-                        const dist = Math.sqrt(distSq);
-                        const altLink = p.useAlt || p2.useAlt;
-                        const lr = altLink ? r2 : r1;
-                        const lg = altLink ? g2 : g1;
-                        const lb = altLink ? b2 : b1;
-                        ctx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${(0.34 * (1 - dist / MAX_LINK_DIST)).toFixed(3)})`;
+                        ctx.rotate(angle);
+                        ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, 0.24)`;
+                        ctx.lineWidth = 3;
                         ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
+                        ctx.arc(0, 0, baseR * 0.47, 0, Math.PI * 2);
                         ctx.stroke();
+
+                        ctx.rotate(-angle * 2.2);
+                        ctx.strokeStyle = `rgba(${r2}, ${g2}, ${b2}, 0.22)`;
+                        ctx.lineWidth = 2;
+                        ctx.setLineDash([24, 16]);
+                        ctx.beginPath();
+                        ctx.arc(0, 0, baseR * 0.41, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, 0.14)`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, baseR * 0.33, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+
+                        ctx.lineWidth = 1.2;
+                        for (let i = 0; i < particles.length; i++) {
+                            const p = particles[i];
+                            p.x += p.vx * step60; p.y += p.vy * step60;
+                            if (p.x < 0) { p.x = 0; p.vx *= -1; } else if (p.x > w) { p.x = w; p.vx *= -1; }
+                            if (p.y < 0) { p.y = 0; p.vy *= -1; } else if (p.y > h) { p.y = h; p.vy *= -1; }
+
+                            const pr = p.useAlt ? r2 : r1;
+                            const pg = p.useAlt ? g2 : g1;
+                            const pb = p.useAlt ? b2 : b1;
+
+                            ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${(p.alpha * 0.22).toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius * 3.4, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${p.alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            for (let j = i + 1; j < particles.length; j++) {
+                                const p2 = particles[j];
+                                const dx = p.x - p2.x;
+                                const dy = p.y - p2.y;
+                                const distSq = dx * dx + dy * dy;
+                                if (distSq < MAX_LINK_DIST_SQ) {
+                                    const dist = Math.sqrt(distSq);
+                                    const altLink = p.useAlt || p2.useAlt;
+                                    const lr = altLink ? r2 : r1;
+                                    const lg = altLink ? g2 : g1;
+                                    const lb = altLink ? b2 : b1;
+                                    ctx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${(0.34 * (1 - dist / MAX_LINK_DIST)).toFixed(3)})`;
+                                    ctx.beginPath();
+                                    ctx.moveTo(p.x, p.y);
+                                    ctx.lineTo(p2.x, p2.y);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -6775,12 +7096,14 @@
             drawWeatherForeground(ts, step60, dt);
         }
         function startCanvasLoop() {
-            if (!canvasRafId && !document.hidden) {
+            if (!canvasRafId && !document.hidden && needsCanvasLoop()) {
                 lastCanvasTs = 0;
                 canvasRafId = requestAnimationFrame(drawCyberAnimation);
             }
         }
-        startCanvasLoop();
+        window.__bgReady = true;
+        renderBgLayer();
+        syncCanvasLoopState();
 
         /* ================= FOOTBALL FIELD YARD LINES ================= */
         (function buildYardLines() {
@@ -10836,6 +11159,7 @@
                 root.style.setProperty('--winning-color-2', c2);
                 root.style.setProperty('--stadium-glow', isClutchRoom ? 'rgba(255, 0, 68, 0.34)' : `${c1}35`);
                 setCanvasColors(c1, c2);
+                updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : 'generic'))) : (data.kind || 'generic'));
                 const isWeatherSlide = !isOverview && !isStandings && !isLeaders && !isSeason;
                 const wxTargetEl = isGolf ? $('golfCard') : (isRacing ? $('racingCard') : (isTennis ? $('tennisCard') : $('matchupNeonWrap')));
                 setCanvasWeather(isWeatherSlide ? data.weather : null, wxTargetEl);
@@ -12121,6 +12445,7 @@
             $('setShowWeather').checked = src.showWeather !== false;
             if ($('setWeatherFx')) $('setWeatherFx').value = ['off', 'subtle', 'full'].includes(src.weatherFx) ? src.weatherFx : 'full';
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
+            if ($('setBgStyle')) $('setBgStyle').value = VALID_BG_STYLES.includes(src.bgStyle) ? src.bgStyle : 'spotlights';
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
@@ -12201,6 +12526,7 @@
                 showWeather: $('setShowWeather').checked,
                 weatherFx: $('setWeatherFx') ? $('setWeatherFx').value : 'full',
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
+                bgStyle: ($('setBgStyle') && VALID_BG_STYLES.includes($('setBgStyle').value)) ? $('setBgStyle').value : 'spotlights',
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
                 autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
@@ -12514,6 +12840,8 @@
             updateState: () => ({ enabled: settings.autoReload !== false, deployedSig, pendingUpdateReload, safe: isSafeToAutoReload() }),
             checkUpdate: () => checkForDeployUpdate(true),
             setTheme: (t) => { if (VALID_THEMES.includes(t)) { settings.theme = t; saveSettings(); syncSettingsDerived(); } },
+            setBgStyle: (b) => { if (VALID_BG_STYLES.includes(b)) { settings.bgStyle = b; saveSettings(); syncSettingsDerived(); } },
+            bgState: () => ({ style: settings.bgStyle, sport: bgActiveSport, rafActive: !!canvasRafId, needsLoop: needsCanvasLoop() }),
             step: (d) => stepGame(d),
             togglePause: () => { setPaused(!isPaused); return isPaused; },
             alerts: () => alertHistory.slice(),
