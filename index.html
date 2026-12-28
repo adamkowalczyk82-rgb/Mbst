@@ -5298,6 +5298,8 @@
                                     <option value="3">Every 3 games</option>
                                     <option value="4">Every 4 games</option>
                                     <option value="5">Every 5 games</option>
+                                    <option value="6">Every 6 games</option>
+                                    <option value="8">Every 8 games</option>
                                 </select>
                             </div>
                             <div class="sm-field">
@@ -5441,7 +5443,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #10</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #11</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -5464,8 +5466,8 @@
         let DWELL_HOT_MS = 18000;        // live Red Zone / OT / clutch / live favorite
         let DWELL_LIVE_MS = 14000;       // other live games & upcoming favorites
         let DWELL_FINAL_OLD_MS = 8000;   // yesterday's finals
-        let OVERVIEW_EVERY = 4;          // insert a Live Scoreboard burst after every 4 game spotlights
-        const OVERVIEW_BURST_PAGES = 2;  // show up to 2 scoreboard pages back-to-back per burst
+        let OVERVIEW_EVERY = 6;          // insert a Live Scoreboard burst after every 6 game spotlights
+        const OVERVIEW_BURST_PAGES = 1;  // show 1 scoreboard page per burst (keeps focus on live games)
         const OVERVIEW_PAGE_SIZE = 8;    // max games per Live Scoreboard page (keeps tiles TV-readable)
         let DWELL_OVERVIEW_MS = 10000;   // dwell time on each Live Scoreboard page in a burst
         const OFFSEASON_SKIP_MS = 4 * 60 * 60000;    // skip leagues empty on both today & yesterday for 4h
@@ -5500,7 +5502,8 @@
         const TICKER_SPEED_MAP = { slow: 60, normal: 85, brisk: 115, fast: 150 };
         let tickerSpeedPx = 85;                      // ESPN BottomLine broadcast pace (prev. 168 was too fast)
 
-        // ★ Favorite teams: shown first in the ticker, and every FAV_EVERY games in the rotation.
+        // ★ Favorite teams: shown first in the ticker; in-progress favorite games repeat every FAV_EVERY other games.
+        // Completed and upcoming favorite games appear once per rotation cycle (prioritized inside their status group).
         // Pro teams by ESPN team id (ids repeat across leagues, so they are listed per league).
         const FAVORITE_IDS = {
             nfl: ['3'],          // Chicago Bears
@@ -5511,7 +5514,7 @@
         };
         const FAVORITE_COLLEGE = /\bChicago\b|DePaul/i;   // Chicago State, Loyola Chicago, DePaul
         let FAVORITE_LABEL = '★ CHICAGO';
-        const FAV_EVERY = 2;                               // a favorite game after every 2 other games
+        const FAV_EVERY = 2;                               // a live favorite game after every 2 other games
 
         const ENDPOINTS = [
             { sport: 'basketball', league: 'nba', label: 'NBA', kind: 'basketball', cdn: 'nba' },
@@ -5588,7 +5591,7 @@
             showSeason: true,
             showBracket: true,
             hideOutOfSeason: true,
-            overviewEvery: 4,
+            overviewEvery: 6,
             overviewDwellSec: 10,
             spoilerDelaySec: 0,
             showOdds: true,
@@ -5725,7 +5728,7 @@
             DWELL_HOT_MS = Math.max(base + 6000, Math.round(base * 1.4));
             DWELL_LIVE_MS = base + 2000;
             DWELL_FINAL_OLD_MS = Math.max(5000, base - 4000);
-            OVERVIEW_EVERY = Math.max(2, Math.min(10, Number(settings.overviewEvery) || 4));
+            OVERVIEW_EVERY = Math.max(2, Math.min(10, Number(settings.overviewEvery) || 6));
             DWELL_OVERVIEW_MS = Math.max(6, Number(settings.overviewDwellSec) || 10) * 1000;
             const titleEl = document.getElementById('barTitle');
             if (titleEl) titleEl.textContent = settings.barTitle || 'MONKEY BAR';
@@ -6117,8 +6120,8 @@
             if (g.isLive) return 2;
             if (g.isPregame && g.isFavorite) return 3;
             if (g.isPregame) return 4;
-            if (g.isFinal && g.dateLabel !== 'YESTERDAY') return 5;
-            return 6;
+            if (g.isFinal && g.dateLabel !== 'YESTERDAY') return g.isFavorite ? 4.5 : 5;
+            return g.isFavorite ? 5.5 : 6;
         }
         function gameDwellMs(g) {
             if (g.isLive && (g.field?.isRedZone || g.clutchBadge || g.isFavorite)) return DWELL_HOT_MS;
@@ -6126,30 +6129,90 @@
             if (g.isFinal && g.dateLabel === 'YESTERDAY') return DWELL_FINAL_OLD_MS;
             return ROTATE_INTERVAL_MS;
         }
-        function sortByPriority(list) {
-            return list.slice().sort((a, b) => {
-                const pa = gamePriorityRank(a), pb = gamePriorityRank(b);
-                if (pa !== pb) return pa - pb;
-                if (a.isPregame && b.isPregame) {
-                    return (a.startTimeMs || Infinity) - (b.startTimeMs || Infinity);
-                }
-                return 0;
-            });
+        function baseLeagueKey(g) {
+            return String(g?.league || g?.label || 'OTHER').split('•')[0].trim().toUpperCase();
         }
-        // Favorites first, then a favorite after every FAV_EVERY other games (sorted by priority inside each bucket).
+        function roundRobinByLeague(list) {
+            if (list.length <= 2) return list.slice();
+            const buckets = new Map();
+            list.forEach((g) => {
+                const k = baseLeagueKey(g);
+                if (!buckets.has(k)) buckets.set(k, []);
+                buckets.get(k).push(g);
+            });
+            if (buckets.size <= 1) return list.slice();
+            const queues = Array.from(buckets.values());
+            const out = [];
+            let round = 0;
+            while (out.length < list.length) {
+                let added = false;
+                for (let q = 0; q < queues.length; q++) {
+                    if (round < queues[q].length) {
+                        out.push(queues[q][round]);
+                        added = true;
+                    }
+                }
+                if (!added) break;
+                round++;
+            }
+            return out;
+        }
+        function sortByPriority(list) {
+            if (!Array.isArray(list) || list.length <= 1) return (list || []).slice();
+            const groups = new Map();
+            list.forEach((g) => {
+                const r = gamePriorityRank(g);
+                if (!groups.has(r)) groups.set(r, []);
+                groups.get(r).push(g);
+            });
+            const ranks = Array.from(groups.keys()).sort((a, b) => a - b);
+            const out = [];
+            ranks.forEach((r) => {
+                const bucket = groups.get(r);
+                if (r === 3 || r === 4) {
+                    // Pregame games stay sorted chronologically (already mixes sports naturally).
+                    bucket.sort((a, b) => (a.startTimeMs || Infinity) - (b.startTimeMs || Infinity));
+                    out.push(...bucket);
+                } else {
+                    // Live & completed games interleave round-robin across active leagues.
+                    out.push(...roundRobinByLeague(bucket));
+                }
+            });
+            return out;
+        }
+        // In-progress favorites first, repeated after every FAV_EVERY other games.
+        // Upcoming (pregame) and completed (final) favorites stay in `others` so they show ONCE per cycle.
         function buildRotation(games) {
-            const favs = sortByPriority(games.filter((g) => g.isFavorite));
-            const others = sortByPriority(games.filter((g) => !g.isFavorite));
-            if (!favs.length) return others;
-            if (!others.length) return favs;
-            const out = [favs[0]];
+            const liveFavs = sortByPriority(games.filter((g) => g.isFavorite && g.isLive));
+            const others = sortByPriority(games.filter((g) => !(g.isFavorite && g.isLive)));
+            if (!liveFavs.length) return others;
+            if (!others.length) return liveFavs;
+            const out = [liveFavs[0]];
             let k = 1;
             others.forEach((g, i) => {
                 out.push(g);
-                if ((i + 1) % FAV_EVERY === 0) out.push(favs[k++ % favs.length]);
+                if ((i + 1) % FAV_EVERY === 0) out.push(liveFavs[k++ % liveFavs.length]);
             });
-            while (k < favs.length) out.push(favs[k++]);   // every favorite at least once per cycle
+            while (k < liveFavs.length) out.push(liveFavs[k++]);   // every live favorite at least once per cycle
             return out;
+        }
+        // Re-anchor to the matching slide CLOSEST to currentMatchupIndex so repeated slides
+        // (live favorites or overview page-1 bursts) never rewind the rotation back to the start.
+        function findClosestMatchupIndex(list, id, targetIdx) {
+            if (!id || !Array.isArray(list) || !list.length) return -1;
+            const anchor = Number.isFinite(targetIdx) ? targetIdx : 0;
+            let best = -1;
+            let bestDist = Infinity;
+            for (let i = 0; i < list.length; i++) {
+                if (list[i] && list[i].id === id) {
+                    const d = Math.abs(i - anchor);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = i;
+                    }
+                }
+            }
+            return best;
         }
         function buildOverviewSlides(games) {
             const matchupGames = games.filter((g) => g && g.away && g.home && !g.isGolf && !g.isRacing && !g.isTennis);
@@ -6188,10 +6251,15 @@
             const pool = active.length ? active : overviewSlides;
             const head = pool[0];
             const rest = pool.slice(1);
+            let restIdx = 0;
             const pushBurst = (out, burstIdx) => {
-                out.push(head);
-                if (OVERVIEW_BURST_PAGES >= 2 && rest.length) {
-                    out.push(rest[burstIdx % rest.length]);
+                if (OVERVIEW_BURST_PAGES >= 2) {
+                    out.push(head);
+                    if (rest.length) out.push(rest[burstIdx % rest.length]);
+                } else if (!rest.length || burstIdx % 2 === 0) {
+                    out.push(head);
+                } else {
+                    out.push(rest[restIdx++ % rest.length]);
                 }
             };
             const out = [];
@@ -6822,19 +6890,24 @@
             const withExtras = [];
             let exPtr = 0;
             let gamesSince = 0;
+            let ovBurstsSeen = 0;
             out.forEach((item, i) => {
                 withExtras.push(item);
                 const next = out[i + 1];
                 if (item.isOverview) {
                     if (!next || !next.isOverview) {
-                        const ex = extras[exPtr % extras.length];
-                        pushBurst(withExtras, ex);
-                        exPtr++;
+                        ovBurstsSeen++;
+                        // Insert an extra burst every 2nd overview burst (1st, 3rd, 5th...)
+                        if (ovBurstsSeen % 2 === 1) {
+                            const ex = extras[exPtr % extras.length];
+                            pushBurst(withExtras, ex);
+                            exPtr++;
+                        }
                         gamesSince = 0;
                     }
                 } else if (!settings.showOverview) {
                     gamesSince++;
-                    if (gamesSince >= Math.max(3, OVERVIEW_EVERY)) {
+                    if (gamesSince >= Math.max(6, OVERVIEW_EVERY * 2)) {
                         const ex = extras[exPtr % extras.length];
                         pushBurst(withExtras, ex);
                         exPtr++;
@@ -11103,7 +11176,7 @@
                     }
                     // Keep the screen anchored to the current game even if rotation order changed,
                     // and refresh the card immediately in-place whenever its live data changed.
-                    const foundIdx = currentGameId ? liveMatchups.findIndex((g) => g.id === currentGameId) : -1;
+                    const foundIdx = findClosestMatchupIndex(liveMatchups, currentGameId, currentMatchupIndex);
                     if (foundIdx !== -1) {
                         currentMatchupIndex = foundIdx;
                         if (gameFingerprint(liveMatchups[foundIdx]) !== currentGameFingerprint) {
@@ -13612,7 +13685,7 @@
         }
 
         function firstRegularGameIndex() {
-            return liveMatchups.findIndex((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason);
+            return liveMatchups.findIndex((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason && !g.isBracket);
         }
 
         function showNextOverview() {
@@ -14422,15 +14495,15 @@
 
             // Always update visible card immediately (so odds/ticker/title/theme toggles feel instant)
             if (liveMatchups.length) {
-                const rawGames = liveMatchups.filter((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason);
+                const rawGames = liveMatchups.filter((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason && !g.isBracket);
                 const seenIds = new Set();
                 const uniqueGames = rawGames.filter((g) => !seenIds.has(g.id) && seenIds.add(g.id));
                 uniqueGames.forEach((g) => { g.dwellMs = gameDwellMs(g); });
                 const rot = buildRotation(uniqueGames);
                 const ov = buildOverviewSlides(uniqueGames);
                 const ld = buildLeadersSlide(uniqueGames);
-                liveMatchups = buildFullRotation(rot, ov, lastStandingsSlides, ld, lastSeasonSlides);
-                const found = currentGameId ? liveMatchups.findIndex((g) => g.id === currentGameId) : -1;
+                liveMatchups = buildFullRotation(rot, ov, lastStandingsSlides, ld, lastSeasonSlides, lastBracketSlides);
+                const found = findClosestMatchupIndex(liveMatchups, currentGameId, currentMatchupIndex);
                 currentMatchupIndex = found !== -1 ? found : 0;
                 renderMatchup(currentMatchupIndex, true);
                 requestAnimationFrame(() => { resizeCanvas(); fitStatColumns(); fitTapeRows(); fitRedZoneText(); measureTicker(); });
@@ -14832,6 +14905,24 @@
             }),
             soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '' }),
             shouldPlayCustomScoreSound,
+            buildRotation,
+            findClosestMatchupIndex,
+            rotationState: () => {
+                const leagueCounts = {};
+                const gameCounts = {};
+                const specialCounts = { overview: 0, standings: 0, leaders: 0, season: 0, bracket: 0 };
+                liveMatchups.forEach((g) => {
+                    if (g.isOverview) { specialCounts.overview++; return; }
+                    if (g.isStandings) { specialCounts.standings++; return; }
+                    if (g.isLeaders) { specialCounts.leaders++; return; }
+                    if (g.isSeason) { specialCounts.season++; return; }
+                    if (g.isBracket) { specialCounts.bracket++; return; }
+                    const lg = g.league || 'UNKNOWN';
+                    leagueCounts[lg] = (leagueCounts[lg] || 0) + 1;
+                    gameCounts[g.id] = (gameCounts[g.id] || 0) + 1;
+                });
+                return { totalSlides: liveMatchups.length, currentMatchupIndex, currentGameId, leagueCounts, specialCounts, uniqueGameIds: Object.keys(gameCounts).length };
+            },
             weatherState: () => ({
                 mode: wxMode, wind: wxWind, fx: settings.weatherFx, showBar: settings.showWeather !== false,
                 activeWx: wxLastInfo ? { cond: wxLastInfo.cond, temp: wxLastInfo.temp, precip: wxLastInfo.precip, wind: wxLastInfo.wind, theme: wxLastInfo.theme, venue: wxLastInfo.venue } : null,
