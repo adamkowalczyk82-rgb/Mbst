@@ -3198,6 +3198,47 @@
         .tk-pill.is-venue { border-color: #ffd700; background: #2d2105; }
         .tk-tag.venue { background: #ffd700; color: #161000; }
 
+        /* ===== Option A: Sound Unlock Corner Pill (shown only while autoplay is blocked) ===== */
+        .sound-unlock-pill {
+            display: none; position: fixed; right: clamp(14px, 1.5vw, 24px);
+            bottom: clamp(46px, 5.8vh, 58px); z-index: 940; cursor: pointer;
+            align-items: center; gap: clamp(8px, 0.9vw, 12px);
+            padding: clamp(6px, 0.75vh, 10px) clamp(12px, 1.3vw, 18px) clamp(6px, 0.75vh, 10px) clamp(10px, 1vw, 14px);
+            border-radius: 9px; text-align: left;
+            background: linear-gradient(135deg, #0f172a 0%, #1c1917 100%);
+            border: 2px solid #ffd700;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 215, 0, 0.42);
+            font-family: 'Oswald', sans-serif; text-transform: uppercase; color: #fff8dc;
+            animation: soundPillPulse 2.2s ease-in-out infinite;
+        }
+        .sound-unlock-pill.active { display: inline-flex; }
+        body.settings-open .sound-unlock-pill.active { display: none; }
+        .sup-icon {
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+            width: clamp(26px, 2.4vh, 34px); height: clamp(26px, 2.4vh, 34px);
+            border-radius: 50%; background: rgba(255, 215, 0, 0.18);
+            border: 1.5px solid #ffd700; color: #ffd700;
+        }
+        .sup-icon svg { width: 62%; height: 62%; display: block; }
+        .sup-copy { display: flex; flex-direction: column; line-height: 1.05; }
+        .sup-top { font-size: clamp(0.62rem, 0.9vh, 0.8rem); letter-spacing: 1.4px; color: #ffd700; font-weight: 700; }
+        .sup-main { font-size: clamp(0.84rem, 1.3vh, 1.12rem); letter-spacing: 1px; color: #ffffff; font-weight: 700; white-space: nowrap; }
+        .sup-key {
+            display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 3px;
+            background: #ffd700; color: #111111; font-size: 0.88em; line-height: 1.15;
+        }
+        @keyframes soundPillPulse {
+            0%, 100% { opacity: 0.88; }
+            50% { opacity: 1; }
+        }
+        .sm-audio-status {
+            display: block; margin-top: 4px;
+            font-family: 'Oswald', sans-serif; font-size: 0.78rem;
+            letter-spacing: 0.6px; color: #93c5fd;
+        }
+        .sm-audio-status.is-ready { color: #86efac; }
+        .sm-audio-status.is-err { color: #fda4af; }
+
         /* ===== Pin / Watch-Party Lock Badge & Quiet Hours ===== */
         .pin-badge {
             font-family: 'Oswald', sans-serif; font-size: clamp(0.5rem, 0.8vh, 0.72rem); line-height: 1.18; font-weight: 700;
@@ -4982,6 +5023,15 @@
                 <div class="ticker-fade-r" aria-hidden="true"></div>
             </div>
         </footer>
+        <button type="button" class="sound-unlock-pill" id="soundUnlockPill" data-testid="sound-unlock-pill" aria-label="Press OK to enable sound">
+            <span class="sup-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+            </span>
+            <span class="sup-copy">
+                <span class="sup-top">AUDIO STANDBY</span>
+                <span class="sup-main">PRESS <span class="sup-key">OK</span> FOR SOUND</span>
+            </span>
+        </button>
     </div>
 
     <div class="settings-backdrop" id="settingsBackdrop" data-testid="settings-modal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
@@ -5345,6 +5395,32 @@
                     </div>
 
                     <div class="sm-section">
+                        <div class="sm-sec-title">Custom Score Sound (e.g. Bears Fight Song)</div>
+                        <div class="sm-grid">
+                            <div class="sm-field">
+                                <label for="setCustomSoundTrigger">Play On</label>
+                                <select class="sm-select" id="setCustomSoundTrigger">
+                                    <option value="bears_td">Chicago Bears Touchdown / Win (Default)</option>
+                                    <option value="bears_score">Chicago Bears Any Score (TD / FG / Win)</option>
+                                    <option value="all_scores">Any Scoring Alert Popup</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setCustomSoundUrl">Direct Audio URL (Optional)</label>
+                                <input class="sm-input" id="setCustomSoundUrl" type="url" placeholder="https://example.com/bears-score.mp3">
+                            </div>
+                        </div>
+                        <div class="sm-grid-3" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smCustomSoundFileBtn" data-testid="custom-sound-pick-btn">Choose Local MP3</button>
+                            <button type="button" class="sm-btn" id="smCustomSoundTestBtn" data-testid="custom-sound-test-btn">Test Sound</button>
+                            <button type="button" class="sm-btn danger" id="smCustomSoundClearBtn" data-testid="custom-sound-clear-btn">Clear</button>
+                        </div>
+                        <input type="file" id="smCustomSoundFile" accept="audio/*" style="display:none;">
+                        <span class="sm-audio-status" id="smCustomSoundStatus">No custom audio saved yet — falls back to stadium crowd roar.</span>
+                        <span class="sm-hint">Saves your MP3 privately inside this TV/browser (IndexedDB, up to 12 MB). Never uploaded to GitHub or Vercel.</span>
+                    </div>
+
+                    <div class="sm-section">
                         <div class="sm-sec-title">Venue / Bar Marquee Messages</div>
                         <div class="sm-toggles">
                             <label class="sm-toggle"><span>Show Custom Ticker Messages</span><input type="checkbox" id="setCustomMsgOn"><span class="sm-switch" aria-hidden="true"></span></label>
@@ -5365,7 +5441,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #9</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #10</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -5538,6 +5614,8 @@
             customMsgOn: false,
             customMsgTag: 'VENUE',
             customMessages: '',
+            customSoundTrigger: 'bears_td',
+            customSoundUrl: '',
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -6877,8 +6955,148 @@
                 o.connect(lp); o.start(t); o.stop(t + dur);
             });
         }
-        function playAlertSound(kind) {
-            if (!kind || !soundOn || isQuietMutedNow()) return;
+        // ===== Custom Score Sound (IndexedDB local MP3 or optional direct URL — never uploaded to GitHub/Vercel) =====
+        const CUSTOM_AUDIO_DB = 'monkeybar-audio-db';
+        const CUSTOM_AUDIO_STORE = 'clips';
+        const CUSTOM_AUDIO_KEY = 'score-sound';
+        const CUSTOM_AUDIO_MAX_BYTES = 12 * 1024 * 1024;
+        const CUSTOM_AUDIO_MAX_MS = 25000;
+        let customAudioMeta = null; // { name, size, type }
+        let customAudioEl = null;
+        let customAudioObjUrl = '';
+        let customAudioStopTimer = null;
+
+        function openCustomAudioDb() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') { reject(new Error('IndexedDB unavailable')); return; }
+                const req = indexedDB.open(CUSTOM_AUDIO_DB, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(CUSTOM_AUDIO_STORE)) db.createObjectStore(CUSTOM_AUDIO_STORE);
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error || new Error('DB open failed'));
+            });
+        }
+        async function saveCustomAudioBlob(file) {
+            const db = await openCustomAudioDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(CUSTOM_AUDIO_STORE, 'readwrite');
+                tx.objectStore(CUSTOM_AUDIO_STORE).put({ blob: file, name: file.name || 'custom-sound.mp3', size: file.size || 0, type: file.type || 'audio/mpeg' }, CUSTOM_AUDIO_KEY);
+                tx.oncomplete = () => {
+                    customAudioMeta = { name: file.name || 'custom-sound.mp3', size: file.size || 0, type: file.type || 'audio/mpeg' };
+                    db.close();
+                    resolve(customAudioMeta);
+                };
+                tx.onerror = () => { db.close(); reject(tx.error || new Error('Save failed')); };
+            });
+        }
+        async function loadCustomAudioRecord() {
+            try {
+                const db = await openCustomAudioDb();
+                return await new Promise((resolve) => {
+                    const tx = db.transaction(CUSTOM_AUDIO_STORE, 'readonly');
+                    const req = tx.objectStore(CUSTOM_AUDIO_STORE).get(CUSTOM_AUDIO_KEY);
+                    req.onsuccess = () => {
+                        const rec = req.result || null;
+                        if (rec && rec.blob) customAudioMeta = { name: rec.name || 'custom-sound.mp3', size: rec.size || rec.blob.size || 0, type: rec.type || rec.blob.type || 'audio/mpeg' };
+                        db.close();
+                        resolve(rec);
+                    };
+                    req.onerror = () => { db.close(); resolve(null); };
+                });
+            } catch (_) { return null; }
+        }
+        async function clearCustomAudioBlob() {
+            stopCustomScoreAudio();
+            customAudioMeta = null;
+            try {
+                const db = await openCustomAudioDb();
+                await new Promise((resolve) => {
+                    const tx = db.transaction(CUSTOM_AUDIO_STORE, 'readwrite');
+                    tx.objectStore(CUSTOM_AUDIO_STORE).delete(CUSTOM_AUDIO_KEY);
+                    tx.oncomplete = () => { db.close(); resolve(); };
+                    tx.onerror = () => { db.close(); resolve(); };
+                });
+            } catch (_) {}
+        }
+        function stopCustomScoreAudio() {
+            clearTimeout(customAudioStopTimer);
+            customAudioStopTimer = null;
+            if (customAudioEl) {
+                try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch (_) {}
+            }
+            if (customAudioObjUrl) {
+                try { URL.revokeObjectURL(customAudioObjUrl); } catch (_) {}
+                customAudioObjUrl = '';
+            }
+        }
+        function updateCustomSoundStatusUI(msg, cls) {
+            const el = $('smCustomSoundStatus');
+            if (!el) return;
+            el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
+            if (msg) { el.textContent = msg; return; }
+            if (customAudioMeta) {
+                const kb = Math.max(1, Math.round((customAudioMeta.size || 0) / 1024));
+                const sz = kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
+                el.textContent = `Saved locally: ${customAudioMeta.name} (${sz})`;
+                el.classList.add('is-ready');
+            } else if (safeUrl(settings.customSoundUrl || '')) {
+                el.textContent = 'Using direct audio URL (backup to local MP3).';
+                el.classList.add('is-ready');
+            } else {
+                el.textContent = 'No custom audio saved yet — falls back to stadium crowd roar.';
+            }
+        }
+        function shouldPlayCustomScoreSound(alertObj) {
+            if (!alertObj) return false;
+            const trig = settings.customSoundTrigger || 'bears_td';
+            const nm = String(alertObj.name || '');
+            const ti = String(alertObj.title || '');
+            const ki = String(alertObj.kicker || '');
+            const isBears = /\bchicago bears\b|\bbears\b/i.test(nm) && !/baylor|california|golden bears|black bears/i.test(nm);
+            const isNonScore = !!alertObj.isRedZone || /red zone|final|result|turnover|interception|fumble|quarter|halftime|overtime|shootout/i.test(ki);
+            const isTd = /touchdown/i.test(ti) || /touchdown/i.test(ki) || alertObj.sound === 'roar';
+            const isWin = !!alertObj.celebrate;
+            if (trig === 'all_scores') return isWin || (!isNonScore && (alertObj.sound === 'roar' || alertObj.sound === 'cheer' || alertObj.sound === 'horn'));
+            if (trig === 'bears_score') return isBears && (isWin || (!isNonScore && (alertObj.sound === 'roar' || alertObj.sound === 'cheer')));
+            return isBears && (isWin || (!isNonScore && isTd));
+        }
+        async function playCustomScoreAudio(fallbackKind, isTest) {
+            const rec = await loadCustomAudioRecord();
+            const urlVal = safeUrl(settings.customSoundUrl || $('setCustomSoundUrl')?.value || '');
+            let src = '';
+            stopCustomScoreAudio();
+            if (rec && rec.blob) {
+                customAudioObjUrl = URL.createObjectURL(rec.blob);
+                src = customAudioObjUrl;
+            } else if (urlVal) {
+                src = urlVal;
+            }
+            if (!src) {
+                if (!isTest && fallbackKind) playStandardAlertSound(fallbackKind);
+                return false;
+            }
+            try {
+                if (!customAudioEl) customAudioEl = new Audio();
+                customAudioEl.src = src;
+                customAudioEl.volume = 1.0;
+                const p = customAudioEl.play();
+                soundHistory.push('custom-audio');
+                if (soundHistory.length > 50) soundHistory.shift();
+                customAudioStopTimer = setTimeout(stopCustomScoreAudio, CUSTOM_AUDIO_MAX_MS);
+                customAudioEl.onended = () => stopCustomScoreAudio();
+                if (p && typeof p.catch === 'function') {
+                    await p;
+                }
+                return true;
+            } catch (_) {
+                stopCustomScoreAudio();
+                if (!isTest && fallbackKind) playStandardAlertSound(fallbackKind);
+                return false;
+            }
+        }
+        function playStandardAlertSound(kind) {
             const ctx = ensureAudio();
             if (!ctx || ctx.state !== 'running') return;
             soundHistory.push(kind);
@@ -6889,6 +7107,16 @@
             else if (kind === 'final-horn') playHorn(ctx, 1.4);
             else if (kind === 'celebrate') { playCrowd(ctx, 5, 1.0); playHorn(ctx, 1.6); }
         }
+        function playAlertSound(kind, alertObj) {
+            if (!kind || !soundOn || isQuietMutedNow()) return;
+            const hasCustom = !!(customAudioMeta || safeUrl(settings.customSoundUrl || ''));
+            if (hasCustom && shouldPlayCustomScoreSound(alertObj)) {
+                playCustomScoreAudio(kind, false);
+                return;
+            }
+            playStandardAlertSound(kind);
+        }
+        loadCustomAudioRecord().then(() => updateCustomSoundStatusUI());
         const SVG_SOUND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
         const SVG_SOUND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
         function updateSoundBtn() {
@@ -6903,6 +7131,8 @@
             btn.classList.toggle('needs-tap', blocked);
             btn.title = !soundOn ? 'Sound off (tap to turn on)' : (blocked ? 'Tap to enable sound' : 'Sound on (tap to mute)');
             btn.dataset.state = nextState;
+            const pill = $('soundUnlockPill');
+            if (pill) pill.classList.toggle('active', blocked && !isQuietMutedNow());
         }
 
         /* ================= BACKGROUND ANIMATION (TV-optimized: 30fps, delta-time, DPR=1, squared dist) ================= */
@@ -7998,7 +8228,7 @@
             if (a.celebrate) {
                 alertHistory.push({ at: new Date().toISOString(), title: a.title, name: a.name, line: a.line, play: '', drive: '', celebrate: true });
                 if (alertHistory.length > 50) alertHistory.shift();
-                playAlertSound(a.sound);
+                playAlertSound(a.sound, a);
                 showCelebration(a);
                 return;
             }
@@ -8144,7 +8374,7 @@
             }
             setImg($('alertTeamLogo'), a.logo, a.fallbackLogo);
             setImg($('alertLogoBg'), a.logo, a.fallbackLogo);
-            playAlertSound(a.sound);
+            playAlertSound(a.sound, a);
             overlay.style.setProperty('--alert-dur', `${ALERT_SHOW_MS}ms`);
             overlay.classList.remove('active');
             void overlay.offsetWidth;
@@ -14067,6 +14297,9 @@
             if ($('setCustomMsgOn')) $('setCustomMsgOn').checked = !!src.customMsgOn;
             if ($('setCustomMsgTag')) $('setCustomMsgTag').value = src.customMsgTag || 'VENUE';
             if ($('setCustomMessages')) $('setCustomMessages').value = src.customMessages || '';
+            if ($('setCustomSoundTrigger')) $('setCustomSoundTrigger').value = ['bears_td', 'bears_score', 'all_scores'].includes(src.customSoundTrigger) ? src.customSoundTrigger : 'bears_td';
+            if ($('setCustomSoundUrl')) $('setCustomSoundUrl').value = src.customSoundUrl || '';
+            updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             syncFavModeUI();
             syncQuietModeUI();
@@ -14148,6 +14381,8 @@
                 customMsgOn: $('setCustomMsgOn') ? $('setCustomMsgOn').checked : false,
                 customMsgTag: ($('setCustomMsgTag')?.value || '').trim() || 'VENUE',
                 customMessages: ($('setCustomMessages')?.value || '').trim(),
+                customSoundTrigger: ($('setCustomSoundTrigger') && ['bears_td', 'bears_score', 'all_scores'].includes($('setCustomSoundTrigger').value)) ? $('setCustomSoundTrigger').value : 'bears_td',
+                customSoundUrl: safeUrl(($('setCustomSoundUrl')?.value || '').trim()),
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -14374,6 +14609,62 @@
             toggleSound();
         });
 
+        if ($('soundUnlockPill')) {
+            $('soundUnlockPill').addEventListener('click', (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                setTimeout(updateSoundBtn, 80);
+            });
+        }
+        if ($('smCustomSoundFileBtn') && $('smCustomSoundFile')) {
+            $('smCustomSoundFileBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                $('smCustomSoundFile').click();
+            });
+            $('smCustomSoundFile').addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                if (!file) return;
+                if (file.size > CUSTOM_AUDIO_MAX_BYTES) {
+                    updateCustomSoundStatusUI('File is too large (max 12 MB). Trim clip or compress MP3.', 'is-err');
+                    return;
+                }
+                try {
+                    await saveCustomAudioBlob(file);
+                    updateCustomSoundStatusUI();
+                } catch (_) {
+                    updateCustomSoundStatusUI('Could not save audio in this browser (try Direct Audio URL instead).', 'is-err');
+                }
+            });
+        }
+        if ($('smCustomSoundTestBtn')) {
+            $('smCustomSoundTestBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                const ok = await playCustomScoreAudio('roar', true);
+                if (ok) {
+                    updateCustomSoundStatusUI('Playing custom score sound preview...', 'is-ready');
+                } else {
+                    playStandardAlertSound('roar');
+                    updateCustomSoundStatusUI('No custom MP3/URL loaded — played default stadium crowd roar.', '');
+                }
+            });
+        }
+        if ($('smCustomSoundClearBtn')) {
+            $('smCustomSoundClearBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                await clearCustomAudioBlob();
+                if ($('setCustomSoundUrl')) $('setCustomSoundUrl').value = '';
+                settings.customSoundUrl = '';
+                saveSettings();
+                updateCustomSoundStatusUI('Cleared custom score sound — using default crowd roar.', '');
+            });
+        }
+
         if ($('tickerAnchor')) {
             $('tickerAnchor').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -14539,7 +14830,8 @@
                 currentGameId,
                 gamesCount: liveMatchups.length
             }),
-            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0 }),
+            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '' }),
+            shouldPlayCustomScoreSound,
             weatherState: () => ({
                 mode: wxMode, wind: wxWind, fx: settings.weatherFx, showBar: settings.showWeather !== false,
                 activeWx: wxLastInfo ? { cond: wxLastInfo.cond, temp: wxLastInfo.temp, precip: wxLastInfo.precip, wind: wxLastInfo.wind, theme: wxLastInfo.theme, venue: wxLastInfo.venue } : null,
