@@ -9304,6 +9304,7 @@
         const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
         const VALID_FINAL_STYLES = ['cbs_stacked', 'cbs_split', 'classic'];
         const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour', 'titlefight_mma', 'titlefight_boxing'];
+        const DEFAULT_CUSTOM_SOUND_URL = 'https://www.dropbox.com/scl/fi/ejwag8luqn87gych7yths/bears_fight_song.mp3?rlkey=n5wdvccuzittvbagb0j7doi36&st=h638elcf&raw=1';
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -9367,7 +9368,8 @@
             customMsgTag: 'VENUE',
             customMessages: '',
             customSoundTrigger: 'bears_td',
-            customSoundUrl: '',
+            customSoundUrl: DEFAULT_CUSTOM_SOUND_URL,
+            customSoundV1: true,
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -9392,6 +9394,10 @@
                 s.leaguesV2 = true;
                 s.leaguesV3 = true;
                 s.leaguesV4 = true;
+                if (!parsed?.customSoundV1 && !String(s.customSoundUrl || '').trim()) {
+                    s.customSoundUrl = DEFAULT_CUSTOM_SOUND_URL;
+                }
+                s.customSoundV1 = true;
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
@@ -11306,7 +11312,9 @@
                 el.textContent = `Saved locally: ${customAudioMeta.name} (${sz})`;
                 el.classList.add('is-ready');
             } else if (safeUrl(settings.customSoundUrl || '')) {
-                el.textContent = 'Using direct audio URL (backup to local MP3).';
+                el.textContent = settings.customSoundUrl === DEFAULT_CUSTOM_SOUND_URL
+                    ? 'Using Bears Fight Song default URL (all setups).' 
+                    : 'Using direct audio URL (backup to local MP3).';
                 el.classList.add('is-ready');
             } else {
                 el.textContent = 'No custom audio saved yet — falls back to stadium crowd roar.';
@@ -23976,6 +23984,7 @@
                 customMessages: ($('setCustomMessages')?.value || '').trim(),
                 customSoundTrigger: ($('setCustomSoundTrigger') && ['bears_td', 'bears_score', 'all_scores'].includes($('setCustomSoundTrigger').value)) ? $('setCustomSoundTrigger').value : 'bears_td',
                 customSoundUrl: safeUrl(($('setCustomSoundUrl')?.value || '').trim()),
+                customSoundV1: true,
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -24352,6 +24361,7 @@
                 await clearCustomAudioBlob();
                 if ($('setCustomSoundUrl')) $('setCustomSoundUrl').value = '';
                 settings.customSoundUrl = '';
+                settings.customSoundV1 = true;
                 saveSettings();
                 updateCustomSoundStatusUI('Cleared custom score sound — using default crowd roar.', '');
             });
