@@ -9087,7 +9087,7 @@
                     </div>
 
                     <div class="sm-section">
-                        <div class="sm-sec-title">Custom Score Songs (Bears, Blackhawks, White Sox &amp; Cubs)</div>
+                        <div class="sm-sec-title">Custom Score Songs (Chicago Teams)</div>
                         <div class="sm-grid">
                             <div class="sm-field">
                                 <label for="setCustomSoundTrigger">Bears / Local MP3 Trigger</label>
@@ -9145,7 +9145,16 @@
                             <button type="button" class="sm-btn danger" id="smCubsWinClearBtn" data-testid="cubs-win-clear-btn">Clear Cubs Win</button>
                         </div>
                         <span class="sm-audio-status" id="smCubsWinStatus">Using Cubs Win default URL (all setups).</span>
-                        <span class="sm-hint">Plays automatically on Bears TD/win, Blackhawks goals/wins, White Sox HRs/grand slams (Thunderstruck), White Sox wins (Go Go White Sox), &amp; Cubs wins (Harry Caray). Local MP3 saves privately in IndexedDB (up to 12 MB).</span>
+                        <div class="sm-field" style="margin-top:10px;">
+                            <label for="setBullsWinSoundUrl">Bulls Win Song URL (Drive Home Safely)</label>
+                            <input class="sm-input" id="setBullsWinSoundUrl" type="url" placeholder="https://example.com/drive-home-safely.mp3">
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smBullsWinTestBtn" data-testid="bulls-win-test-btn">Test Bulls Win</button>
+                            <button type="button" class="sm-btn danger" id="smBullsWinClearBtn" data-testid="bulls-win-clear-btn">Clear Bulls Win</button>
+                        </div>
+                        <span class="sm-audio-status" id="smBullsWinStatus">Using Bulls Win default URL (all setups).</span>
+                        <span class="sm-hint">Plays automatically on Bears TD/win, Blackhawks goals/wins, White Sox HRs/grand slams (Thunderstruck), White Sox wins (Go Go White Sox), Cubs wins (Harry Caray), &amp; Bulls wins (Drive Home Safely). Local MP3 saves privately in IndexedDB (up to 12 MB).</span>
                     </div>
 
                     <div class="sm-section">
@@ -9345,6 +9354,7 @@
         const DEFAULT_SOX_HR_SOUND_URL = 'https://www.dropbox.com/scl/fi/25rpzg8hu7sgo8uyqdub1/thunderstruck.mp3?rlkey=i16tn7r7tdh6duoe116653jqx&st=nzuphma7&raw=1';
         const DEFAULT_SOX_WIN_SOUND_URL = 'https://www.dropbox.com/scl/fi/wmkmyrlx6wunewsfulk0o/go_go_white_sox.mp3?rlkey=ojxyv0xzhv8swnum0tfqe4w5z&st=1kfegzzd&raw=1';
         const DEFAULT_CUBS_WIN_SOUND_URL = 'https://www.dropbox.com/scl/fi/kjc2e0jpp26lljgs1fynp/harry_carey_cubs.mp3?rlkey=cqz3giu23mggv6kt9s81qw7wt&st=8vug4g5j&raw=1';
+        const DEFAULT_BULLS_WIN_SOUND_URL = 'https://www.dropbox.com/scl/fi/rld5enza673blfeoy3re2/drive-home-safely-b-1.mp3?rlkey=v8dxal4n6sz1017xv9tyr6gj0&st=7y4am4k9&raw=1';
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -9418,6 +9428,8 @@
             soxWinSoundV1: true,
             cubsWinSoundUrl: DEFAULT_CUBS_WIN_SOUND_URL,
             cubsWinSoundV1: true,
+            bullsWinSoundUrl: DEFAULT_BULLS_WIN_SOUND_URL,
+            bullsWinSoundV1: true,
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -9462,6 +9474,10 @@
                     s.cubsWinSoundUrl = DEFAULT_CUBS_WIN_SOUND_URL;
                 }
                 s.cubsWinSoundV1 = true;
+                if (!parsed?.bullsWinSoundV1 && !String(s.bullsWinSoundUrl || '').trim()) {
+                    s.bullsWinSoundUrl = DEFAULT_BULLS_WIN_SOUND_URL;
+                }
+                s.bullsWinSoundV1 = true;
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
@@ -11414,11 +11430,20 @@
                 msg, cls
             );
         }
+        function updateBullsWinSoundStatusUI(msg, cls) {
+            updateTeamUrlStatusUI(
+                'smBullsWinStatus', settings.bullsWinSoundUrl, DEFAULT_BULLS_WIN_SOUND_URL,
+                'Using Bulls Win default URL (all setups).',
+                'Using custom Bulls Win URL.',
+                'No Bulls Win song set — falls back to win celebration audio.',
+                msg, cls
+            );
+        }
         function updateCustomSoundStatusUI(msg, cls) {
             const el = $('smCustomSoundStatus');
             if (!el) return;
             el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
-            if (msg) { el.textContent = msg; updateBlackhawksSoundStatusUI(); updateSoxHrSoundStatusUI(); updateSoxWinSoundStatusUI(); updateCubsWinSoundStatusUI(); return; }
+            if (msg) { el.textContent = msg; updateBlackhawksSoundStatusUI(); updateSoxHrSoundStatusUI(); updateSoxWinSoundStatusUI(); updateCubsWinSoundStatusUI(); updateBullsWinSoundStatusUI(); return; }
             if (customAudioMeta) {
                 const kb = Math.max(1, Math.round((customAudioMeta.size || 0) / 1024));
                 const sz = kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
@@ -11436,6 +11461,15 @@
             updateSoxHrSoundStatusUI();
             updateSoxWinSoundStatusUI();
             updateCubsWinSoundStatusUI();
+            updateBullsWinSoundStatusUI();
+        }
+        function shouldPlayBullsWinSong(alertObj) {
+            if (!alertObj) return false;
+            const nm = String(alertObj.name || '');
+            const ti = String(alertObj.title || '');
+            if (!/\bchicago bulls\b|\bbulls\b/i.test(nm)) return false;
+            if (/\b(south florida|usf|buffalo|red bulls|new york red bulls|windy city)\b/i.test(nm)) return false;
+            return !!alertObj.celebrate || /^final\s*\/\s*winner$/i.test(ti);
         }
         function shouldPlayCubsWinSong(alertObj) {
             if (!alertObj) return false;
@@ -11538,6 +11572,11 @@
         }
         function playAlertSound(kind, alertObj) {
             if (!kind || !soundOn || isQuietMutedNow()) return;
+            const bullsWinUrl = safeUrl(settings.bullsWinSoundUrl || '');
+            if (bullsWinUrl && shouldPlayBullsWinSong(alertObj)) {
+                playCustomScoreAudio(kind, false, bullsWinUrl);
+                return;
+            }
             const cubsWinUrl = safeUrl(settings.cubsWinSoundUrl || '');
             if (cubsWinUrl && shouldPlayCubsWinSong(alertObj)) {
                 playCustomScoreAudio(kind, false, cubsWinUrl);
@@ -24054,6 +24093,7 @@
             if ($('setSoxHrSoundUrl')) $('setSoxHrSoundUrl').value = src.soxHrSoundUrl || '';
             if ($('setSoxWinSoundUrl')) $('setSoxWinSoundUrl').value = src.soxWinSoundUrl || '';
             if ($('setCubsWinSoundUrl')) $('setCubsWinSoundUrl').value = src.cubsWinSoundUrl || '';
+            if ($('setBullsWinSoundUrl')) $('setBullsWinSoundUrl').value = src.bullsWinSoundUrl || '';
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             syncFavModeUI();
@@ -24174,6 +24214,8 @@
                 soxWinSoundV1: true,
                 cubsWinSoundUrl: safeUrl(($('setCubsWinSoundUrl')?.value || '').trim()),
                 cubsWinSoundV1: true,
+                bullsWinSoundUrl: safeUrl(($('setBullsWinSoundUrl')?.value || '').trim()),
+                bullsWinSoundV1: true,
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -24659,6 +24701,32 @@
                 updateCubsWinSoundStatusUI('Cleared Cubs Win song — using default win celebration.', '');
             });
         }
+        if ($('smBullsWinTestBtn')) {
+            $('smBullsWinTestBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                const u = safeUrl(($('setBullsWinSoundUrl')?.value || settings.bullsWinSoundUrl || '').trim());
+                const ok = u ? await playCustomScoreAudio('celebrate', true, u) : false;
+                if (ok) {
+                    updateBullsWinSoundStatusUI('Playing Bulls Win song preview...', 'is-ready');
+                } else {
+                    playStandardAlertSound('celebrate');
+                    updateBullsWinSoundStatusUI('No Bulls Win URL loaded — played default win celebration.', '');
+                }
+            });
+        }
+        if ($('smBullsWinClearBtn')) {
+            $('smBullsWinClearBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if ($('setBullsWinSoundUrl')) $('setBullsWinSoundUrl').value = '';
+                settings.bullsWinSoundUrl = '';
+                settings.bullsWinSoundV1 = true;
+                saveSettings();
+                updateBullsWinSoundStatusUI('Cleared Bulls Win song — using default win celebration.', '');
+            });
+        }
 
         if ($('tickerAnchor')) {
             $('tickerAnchor').addEventListener('click', (e) => {
@@ -25111,12 +25179,13 @@
                 currentGameId,
                 gamesCount: liveMatchups.length
             }),
-            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '', blackhawksSoundUrl: settings.blackhawksSoundUrl || '', soxHrSoundUrl: settings.soxHrSoundUrl || '', soxWinSoundUrl: settings.soxWinSoundUrl || '', cubsWinSoundUrl: settings.cubsWinSoundUrl || '' }),
+            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '', blackhawksSoundUrl: settings.blackhawksSoundUrl || '', soxHrSoundUrl: settings.soxHrSoundUrl || '', soxWinSoundUrl: settings.soxWinSoundUrl || '', cubsWinSoundUrl: settings.cubsWinSoundUrl || '', bullsWinSoundUrl: settings.bullsWinSoundUrl || '' }),
             shouldPlayCustomScoreSound,
             shouldPlayBlackhawksSong,
             shouldPlayWhiteSoxHrSong,
             shouldPlayWhiteSoxWinSong,
             shouldPlayCubsWinSong,
+            shouldPlayBullsWinSong,
             buildRotation,
             findClosestMatchupIndex,
             rotationState: () => {
