@@ -1388,7 +1388,7 @@
             background: rgba(255, 255, 255, 0.035);
             padding-left: 6px; padding-right: 4px;
         }
-        .linescore-table tr.is-leading td.col-total { color: var(--accent-gold); }
+        .linescore-table tr.is-leading td.col-total { color: #ffffff; }
         .linescore-table td:first-child, .linescore-table th:first-child { text-align: left; padding-left: 2px; padding-right: 5px; font-weight: 700; width: auto; }
         .linescore-table-container.is-many-periods { padding: 1px 4px; overflow-x: auto; }
         .linescore-table-container.is-many-periods .linescore-table { font-size: clamp(0.42rem, 0.82vh, 0.66rem); }
@@ -1603,7 +1603,7 @@
             color: #f8fbff; background: rgba(255, 255, 255, 0.04);
         }
         .mlb-bs-table td.rhe-r { color: #ffffff; background: rgba(255, 255, 255, 0.065); }
-        .mlb-bs-table tr.is-leading td.rhe-r { color: var(--accent-gold); text-shadow: 0 0 10px rgba(255, 234, 0, 0.35); }
+        .mlb-bs-table tr.is-leading td.rhe-r { color: #ffffff; text-shadow: none; }
         .mlb-bs-table td.rhe-e { color: #cbd5e1; }
         .mlb-bs-table th.col-team, .mlb-bs-table td.col-team {
             width: 118px; text-align: left; padding-left: 10px; padding-right: 4px;
@@ -2253,22 +2253,8 @@
             -webkit-mask-image: none;
             mask-image: none;
         }
-        /* Compact team abbreviation pill (top-left of photo panel) */
-        .bp-team-pill {
-            position: absolute; top: 8px; left: 8px; z-index: 5;
-            display: inline-flex; align-items: center; gap: 4px;
-            padding: 2px 7px; border-radius: 3px;
-            background: rgba(5, 8, 15, 0.78); border: 1px solid rgba(255, 255, 255, 0.22);
-            font-family: 'Oswald', sans-serif; font-weight: 700;
-            font-size: clamp(0.5rem, 0.95vh, 0.82rem); line-height: 1.15;
-            letter-spacing: 1px; color: #ffffff; text-transform: uppercase;
-            white-space: nowrap; max-width: 72%; overflow: hidden; text-overflow: ellipsis;
-        }
-        .bp-team-pill::before {
-            content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
-            background: var(--p-accent);
-        }
-        .bp-team-pill:empty { display: none; }
+        /* Corner team-abbr pills hidden on all player pictures */
+        .bp-team-pill { display: none !important; }
         /* Shift headshot slightly left so face centers inside the visible trapezoid */
         .bp-headshot {
             position: absolute; z-index: 2; left: 0; bottom: 0; height: 100%; width: 100%;
@@ -2586,7 +2572,7 @@
             font-variant-numeric: tabular-nums; color: #f6f9ff; flex-shrink: 0;
             padding-left: 6px;
         }
-        .atl-team-row.is-leading .atl-score { color: #ffd700; text-shadow: 0 0 12px rgba(255, 215, 0, 0.42); }
+        .atl-team-row.is-leading .atl-score { color: #ffffff; text-shadow: none; }
         .atl-score.is-dash { color: #647794; font-size: clamp(1rem, min(9cqw, 21cqh), 2.3rem); }
 
         .atl-tile-foot {
@@ -4606,15 +4592,7 @@
             object-fit: contain; opacity: 0.92; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
             pointer-events: none; z-index: 1;
         }
-        .cf-tpill {
-            position: absolute; top: 7px; left: 7px; z-index: 6;
-            display: inline-flex; align-items: center; gap: 4px;
-            padding: 2px 7px; border-radius: 3px;
-            background: rgba(5, 8, 15, 0.85); border: 1px solid rgba(255, 255, 255, 0.26);
-            font-size: clamp(0.46rem, 4.4cqh, 0.82rem); font-weight: 700;
-            letter-spacing: 0.9px; color: #fff; text-transform: uppercase;
-        }
-        .cf-tpill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--cf-acc, #ffd700); }
+        .cf-tpill { display: none !important; }
         .cf-hs {
             position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: 100%;
             object-fit: cover; object-position: center top;
@@ -4663,7 +4641,7 @@
             border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.22);
             background: linear-gradient(90deg, var(--tc) 0%, var(--tc-mid) 44%, #101724 88%);
         }
-        .cf-slab.is-winner { border-color: #facc15; box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45); }
+        .cf-slab.is-winner { border-color: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
         .cf-slab.is-loser { opacity: 0.78; }
         .cf-slab-bar { width: 9px; align-self: stretch; background: var(--bar); flex-shrink: 0; }
         .cf-slab-wm {
@@ -4685,15 +4663,15 @@
         .cf-slab-city { font-size: clamp(0.6rem, 1.45vh, 1.05rem); font-weight: 600; letter-spacing: 1.8px; color: rgba(255, 255, 255, 0.84); text-transform: uppercase; white-space: nowrap; }
         .cf-slab-name { font-family: 'Teko', sans-serif; font-size: clamp(2rem, 6.2vh, 4.4rem); font-weight: 700; line-height: 0.84; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cf-slab-rec { font-size: clamp(0.58rem, 1.35vh, 1rem); color: #e2e8f0; letter-spacing: 0.9px; margin-top: 2px; }
-        .cf-win-tag { display: inline-block; margin-left: 8px; background: #ffd700; color: #0b1220; font-size: 0.82em; font-weight: 700; padding: 1px 7px; border-radius: 3px; letter-spacing: 1px; vertical-align: middle; }
+        .cf-win-tag { display: inline-block; margin-left: 8px; background: #ffffff; color: #0b1220; font-size: 0.82em; font-weight: 700; padding: 1px 7px; border-radius: 3px; letter-spacing: 1px; vertical-align: middle; }
         .cf-slab-score-box {
             margin-left: auto; align-self: stretch; width: clamp(86px, 11.5vw, 165px); flex-shrink: 0;
             display: flex; align-items: center; justify-content: center;
             background: rgba(4, 7, 14, 0.88); border-left: 2px solid rgba(255, 255, 255, 0.22); position: relative; z-index: 2;
         }
-        .cf-slab.is-winner .cf-slab-score-box { border-left: 3px solid #ffd700; }
+        .cf-slab.is-winner .cf-slab-score-box { border-left: 3px solid rgba(255, 255, 255, 0.55); }
         .cf-slab-score { font-size: clamp(2.6rem, 8.2vh, 6.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-        .cf-slab.is-winner .cf-slab-score { color: #ffd700; text-shadow: 0 0 18px rgba(255, 215, 0, 0.36); }
+        .cf-slab.is-winner .cf-slab-score { color: #ffffff; text-shadow: none; }
         .cf-slab.is-loser .cf-slab-score { color: #cbd5e1; }
 
         .cf-side { display: flex; flex-direction: column; gap: clamp(6px, 0.9vh, 11px); min-height: 0; }
@@ -4704,12 +4682,12 @@
         .cf-ls-tbl td { padding: 4px 5px; font-weight: 600; color: #cbd5e1; }
         .cf-ls-tbl td.tm { text-align: left; padding-left: 10px; color: #fff; font-weight: 700; }
         .cf-ls-tbl td.tot { font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.05); }
-        .cf-ls-tbl tr.win td.tot { color: #ffd700; }
+        .cf-ls-tbl tr.win td.tot { color: #ffffff; }
         .cf-stat-row { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; padding: clamp(3px, 0.52vh, 8px) 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: clamp(0.6rem, 1.4vh, 1.05rem); }
         .cf-stat-row:last-child { border-bottom: 0; }
         .cf-stat-row .lbl { text-align: center; font-size: clamp(0.44rem, 0.96vh, 0.74rem); letter-spacing: 1px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
         .cf-stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; color: #e2e8f0; }
-        .cf-stat-row .v.hi { color: #ffd700; }
+        .cf-stat-row .v.hi { color: #ffffff; }
         .cf-stat-row .v.r { text-align: right; }
         .cf-players-stacked { flex: 1 1 auto; min-height: clamp(104px, 19vh, 190px); display: flex; flex-direction: column; gap: 8px; }
         .cf-players-stacked .cf-pcard { flex: 1 1 0; }
@@ -4746,7 +4724,7 @@
             font-size: clamp(2.4rem, 7.6vh, 5.4rem); font-weight: 700; font-variant-numeric: tabular-nums;
             background: linear-gradient(180deg, #1f2937 0%, #090d16 100%); border: 2.5px solid #94a3b8;
         }
-        .cf-b-num.win { border-color: #ffd700; color: #ffd700; box-shadow: 0 0 22px rgba(255, 215, 0, 0.36); }
+        .cf-b-num.win { border-color: #ffffff; color: #ffffff; box-shadow: none; }
         .cf-b-num.lose { color: #cbd5e1; }
         .cf-b-ls { background: rgba(5, 9, 18, 0.88); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 6px; padding: 3px 10px; }
         .cf-b-bottom {
@@ -4821,6 +4799,18 @@
         #bettingBtn { display: none; }
         body.betting-mode-on #bettingBtn { display: inline-flex; }
         .betting-btn.active { background: rgba(255, 215, 0, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
+        .rotate-btn-icon.trivia-btn.active { background: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(220, 38, 38, 0.34)); border-color: #facc15; color: #fef08a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
+        .tr-exit-btn {
+            display: none; align-items: center; gap: 5px; cursor: pointer;
+            font-family: 'Oswald', sans-serif; font-weight: 800; font-size: clamp(0.62rem, 1.55cqh, 0.82rem);
+            letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap;
+            padding: 3px 10px; border-radius: 6px;
+            background: #dc2626; border: 1.5px solid #fef08a; color: #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+        }
+        .tr-exit-btn:hover { background: #b91c1c; }
+        body.trivia-night-on .tour-card.is-trivia .tr-exit-btn,
+        body.trivia-night-on .tour-card.is-trivia-lb .tr-exit-btn { display: inline-flex; }
         .betting-card {
             position: relative; z-index: 1; width: 100%; height: 100%;
             border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
@@ -5468,6 +5458,217 @@
         }
         .bracket-btn.active { background: rgba(249, 115, 22, 0.28); border-color: #fb923c; color: #ffedd5; }
 
+        /* ===== Multi-Sport Playoff Brackets & Picker Popover ===== */
+        .bracket-card { --br-a1: #ea580c; --br-a2: #fbbf24; }
+        .bracket-card[data-br-sport="nfl"] { --br-a1: #dc2626; --br-a2: #fbbf24; background: radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.22) 0%, transparent 48%), linear-gradient(180deg, #090b12 0%, #05070e 65%, #020306 100%); }
+        .bracket-card[data-br-sport="nba"] { --br-a1: #ea580c; --br-a2: #fbbf24; background: radial-gradient(ellipse at 50% 0%, rgba(234,88,12,0.22) 0%, transparent 48%), linear-gradient(180deg, #0c0909 0%, #05070e 65%, #020306 100%); }
+        .bracket-card[data-br-sport="nhl"] { --br-a1: #94a3b8; --br-a2: #fbbf24; background: radial-gradient(ellipse at 50% 0%, rgba(148,163,184,0.20) 0%, transparent 48%), linear-gradient(180deg, #080c12 0%, #04070d 65%, #020306 100%); }
+        .bracket-card[data-br-sport="mlb"] { --br-a1: #dc2626; --br-a2: #e2e8f0; background: radial-gradient(ellipse at 50% 0%, rgba(185,28,28,0.22) 0%, transparent 48%), linear-gradient(180deg, #090c14 0%, #04070d 65%, #020306 100%); }
+        .bracket-card[data-br-sport="wnba"] { --br-a1: #f97316; --br-a2: #fde047; background: radial-gradient(ellipse at 50% 0%, rgba(249,115,22,0.22) 0%, transparent 48%), linear-gradient(180deg, #0d0907 0%, #05070e 65%, #020306 100%); }
+        .bracket-card[data-br-sport="mls"] { --br-a1: #16a34a; --br-a2: #fbbf24; background: radial-gradient(ellipse at 50% 0%, rgba(22,163,74,0.20) 0%, transparent 48%), linear-gradient(180deg, #060e09 0%, #040806 65%, #020306 100%); }
+        .bracket-card .br-hdr { background-image: linear-gradient(90deg, var(--br-a1) 0%, var(--br-a2) 46%, rgba(255,255,255,0.22) 80%, transparent 100%); }
+        .bracket-card .br-eyebrow, .bracket-card .br-title em, .bracket-card .br-round-hdr { color: var(--br-a2); }
+        .bracket-card .br-tab.active { background: linear-gradient(180deg, var(--br-a2) 0%, var(--br-a1) 100%); border-color: #ffffff; color: #090602; }
+        .bracket-card.is-pro .br-bg-img { opacity: 0.28; }
+        .bracket-card.is-pro.is-ff .br-trophy-img { opacity: 0.56; }
+
+        .br-switch-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            border: 1px solid rgba(251, 191, 36, 0.7); background: rgba(251, 191, 36, 0.16);
+            color: #fef3c7; cursor: pointer; border-radius: 4px;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 0.86vh, 0.74rem); letter-spacing: 1px;
+            padding: 3px 9px; text-transform: uppercase; white-space: nowrap;
+        }
+        .br-switch-btn:hover, .br-switch-btn:focus { background: #fbbf24; color: #120c00; outline: 2px solid #fff; outline-offset: 1px; }
+
+        /* Header Bracket Picker Popover (opaque, TV-remote ready, zero blur) */
+        .bracket-picker {
+            position: absolute; top: clamp(50px, 6.2vh, 68px); right: clamp(8px, 1.5vw, 22px);
+            width: min(94%, 560px); z-index: 1060;
+            display: none; flex-direction: column; gap: 8px;
+            padding: 12px 13px; border-radius: 10px;
+            background: #060b16; border: 2px solid #fbbf24;
+            contain: layout style paint; transform: translateZ(0);
+        }
+        .bracket-picker.open { display: flex; }
+        .bp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .bp-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 1.5px; color: #fbbf24; text-transform: uppercase; }
+        .bp-close { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; border-radius: 4px; width: 26px; height: 26px; cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+        .bp-close:focus, .bp-close:hover { background: #fbbf24; color: #120c00; outline: 2px solid #fff; }
+        .bp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+        .bp-item {
+            display: flex; align-items: center; gap: 8px; text-align: left;
+            padding: 8px 9px; border-radius: 6px; cursor: pointer;
+            background: #0c1424; border: 1px solid rgba(255,255,255,0.14);
+            color: #f1f5f9; font-family: 'Oswald', sans-serif;
+        }
+        .bp-item:hover, .bp-item:focus { background: #17233b; border-color: #fbbf24; outline: 2px solid #fbbf24; outline-offset: 1px; }
+        .bp-item.active { border-color: #fbbf24; background: rgba(251,191,36,0.16); }
+        .bp-badge {
+            flex: 0 0 42px; text-align: center; padding: 3px 0; border-radius: 4px;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; color: #fff;
+            background: var(--bp-c, #dc2626); border: 1px solid rgba(255,255,255,0.25);
+        }
+        .bp-meta { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+        .bp-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+        .bp-sub { font-family: 'Roboto Condensed', sans-serif; font-size: 0.66rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bp-tag { flex: 0 0 auto; font-size: 0.54rem; font-weight: 700; letter-spacing: 0.8px; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; background: rgba(255,255,255,0.08); color: #cbd5e1; }
+        .bp-tag.is-live { background: #dc2626; color: #fff; }
+        .bp-tag.is-proj { background: rgba(251,191,36,0.22); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); }
+        .bp-tag.is-final { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+        .bp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .bp-foot-btn { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.07); color: #e2e8f0; border-radius: 4px; padding: 4px 10px; font-family: 'Oswald', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; }
+        .bp-foot-btn:hover, .bp-foot-btn:focus { background: #dc2626; border-color: #fff; color: #fff; outline: 2px solid #fbbf24; }
+        .bp-hint { font-family: 'Oswald', sans-serif; font-size: 0.6rem; color: #64748b; letter-spacing: 0.8px; text-transform: uppercase; }
+
+        /* Pro Mirror Bracket (Landscape 7-column) */
+        .br-pro-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(4px, 0.7vh, 10px); }
+        .br-pro-mirror {
+            position: relative; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: 1.05fr 0.98fr 0.95fr 1.18fr 0.95fr 0.98fr 1.05fr;
+            gap: clamp(4px, 0.8vw, 14px); align-items: stretch;
+        }
+        .br-pro-mirror.is-wnba { grid-template-columns: 1.12fr 1.02fr 1.24fr 1.02fr 1.12fr; }
+        .br-pro-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .br-center-svg {
+            width: clamp(32px, 5.5vh, 66px); height: clamp(32px, 5.5vh, 66px);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; border: 2px solid var(--br-a2);
+            background: radial-gradient(circle at 50% 35%, rgba(251,191,36,0.28), rgba(6,14,9,0.95) 75%);
+            color: var(--br-a2); flex-shrink: 0;
+        }
+        .br-center-svg svg { width: 62%; height: 62%; fill: currentColor; }
+        .br-pro-conf-hdr {
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; flex-shrink: 0;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.5rem, 0.85vh, 0.76rem);
+            letter-spacing: 2px; text-transform: uppercase; padding-bottom: 2px;
+        }
+        .br-pro-conf-hdr .c-l { color: var(--br-a2); text-align: left; }
+        .br-pro-conf-hdr .c-m { color: #f8fafc; text-align: center; background: rgba(255,255,255,0.08); padding: 1px 10px; border-radius: 99px; border: 1px solid rgba(251,191,36,0.45); }
+        .br-pro-conf-hdr .c-r { color: var(--br-a2); text-align: right; }
+        .br-pcol { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-around; min-height: 0; gap: clamp(3px, 0.55vh, 8px); }
+        .br-pcol-lbl {
+            position: absolute; top: -2px; left: 0; right: 0; text-align: center;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.42rem, 0.66vh, 0.58rem);
+            font-weight: 700; letter-spacing: 1px; color: #94a3b8; text-transform: uppercase; pointer-events: none;
+        }
+        .br-pmatch {
+            background: #0c1220; border: 1px solid rgba(255,255,255,0.18); border-left: 3px solid var(--br-a1);
+            border-radius: 5px; overflow: hidden; flex-shrink: 0;
+        }
+        .br-pmatch.is-r { border-left: 1px solid rgba(255,255,255,0.18); border-right: 3px solid var(--br-a1); }
+        .br-pmatch.is-live { border-color: #ef4444; }
+        .br-pmatch.is-bye { border-style: dashed; border-color: rgba(251,191,36,0.55); border-left-style: solid; }
+        .br-pmatch.is-bye.is-r { border-right-style: solid; border-left-style: dashed; }
+        .br-pm-tag {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.38rem, 0.6vh, 0.54rem); font-weight: 700;
+            letter-spacing: 0.9px; text-transform: uppercase; text-align: center; padding: 1px 4px;
+            background: rgba(255,255,255,0.08); color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .br-pmatch.is-live .br-pm-tag { background: #dc2626; color: #fff; }
+        .br-pmatch.is-bye .br-pm-tag { background: rgba(251,191,36,0.2); color: #fef08a; }
+        .br-pteam {
+            display: flex; align-items: center; gap: clamp(3px, 0.4vw, 6px);
+            padding: clamp(2px, 0.4vh, 6px) clamp(4px, 0.45vw, 7px);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.56rem, 1.04vh, 0.92rem);
+            line-height: 1.05; color: #f1f5f9;
+        }
+        .br-pteam + .br-pteam { border-top: 1px solid rgba(255,255,255,0.08); }
+        .br-pteam.is-win { background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; }
+        .br-pteam.is-loss { color: rgba(148,163,184,0.58); }
+        .br-pteam.is-tbd { color: #64748b; font-style: italic; }
+        .br-pseed {
+            flex: 0 0 auto; min-width: clamp(13px, 1.25vw, 19px); text-align: center;
+            font-size: 0.78em; font-weight: 700; color: var(--br-a2);
+            background: rgba(255,255,255,0.07); border-radius: 2px; padding: 0 2px;
+        }
+        .br-plogo { width: clamp(13px, 1.65vh, 24px); height: clamp(13px, 1.65vh, 24px); object-fit: contain; flex-shrink: 0; }
+        .br-pname { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.4px; }
+        .br-pval { flex: 0 0 auto; font-size: 0.8em; font-weight: 700; color: #cbd5e1; font-variant-numeric: tabular-nums; margin-left: 2px; }
+        .br-pteam.is-win .br-pval { color: #fde047; }
+
+        /* Center Championship Column */
+        .br-center-box {
+            position: relative; z-index: 2; align-self: center; width: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 0.8vh, 10px);
+            padding: clamp(8px, 1.4vh, 18px) clamp(6px, 0.8vw, 12px);
+            border-radius: 10px; background: linear-gradient(180deg, rgba(16,14,10,0.92) 0%, rgba(7,9,15,0.95) 100%);
+            border: 1.5px solid var(--br-a2); text-align: center;
+        }
+        .br-center-kicker {
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.46rem, 0.78vh, 0.68rem); letter-spacing: 1.6px; color: var(--br-a2); text-transform: uppercase;
+        }
+        .br-center-title {
+            font-family: 'Teko', sans-serif; font-weight: 700;
+            font-size: clamp(1.15rem, 2.5vh, 2.2rem); line-height: 0.9; letter-spacing: 1px; color: #ffffff; text-transform: uppercase;
+        }
+        .br-center-trophy {
+            width: clamp(32px, 5.5vh, 66px); height: clamp(32px, 5.5vh, 66px); object-fit: cover;
+            border-radius: 50%; border: 2px solid var(--br-a2);
+        }
+        .br-center-match { width: 100%; }
+        .br-center-foot { font-family: 'Oswald', sans-serif; font-size: clamp(0.44rem, 0.72vh, 0.64rem); color: #94a3b8; letter-spacing: 0.9px; text-transform: uppercase; }
+
+        /* Play-In Strip */
+        .br-playin-bar {
+            flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1vw, 14px); flex-wrap: wrap;
+            padding: 4px 10px; border-radius: 6px;
+            background: rgba(12,18,32,0.88); border: 1px solid rgba(255,255,255,0.14);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.48rem, 0.78vh, 0.68rem); letter-spacing: 0.8px; color: #cbd5e1;
+        }
+        .br-playin-lbl { color: var(--br-a2); font-weight: 700; letter-spacing: 1.3px; }
+        .br-pi-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,0.06); }
+        .br-pi-pill img { width: 14px; height: 14px; object-fit: contain; }
+
+        /* Single-Conference Zoom View (big readable logos) */
+        .br-single-stage {
+            position: relative; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(12px, 2.2vw, 34px); align-items: stretch;
+        }
+        .br-single-stage.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .br-single-stage .br-pteam { font-size: clamp(0.76rem, 1.45vh, 1.25rem); padding: clamp(5px, 0.8vh, 12px) clamp(7px, 0.8vw, 12px); }
+        .br-single-stage .br-plogo { width: clamp(20px, 2.8vh, 36px); height: clamp(20px, 2.8vh, 36px); }
+        .br-single-hdr {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.2vw, 34px);
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.56rem, 0.95vh, 0.82rem);
+            letter-spacing: 1.8px; color: var(--br-a2); text-transform: uppercase; text-align: center; flex-shrink: 0;
+        }
+        .br-single-hdr.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        /* Portrait / Vertical TV: stack Conf A → Championship → Conf B cleanly */
+        body.rotated-90 .br-pro-mirror,
+        body.rotated-90 .br-pro-mirror.is-wnba {
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr auto 1fr;
+            gap: 6px;
+        }
+        .br-port-conf { display: flex; flex-direction: column; min-height: 0; gap: 3px; }
+        .br-port-conf-lbl {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem;
+            letter-spacing: 1.8px; color: var(--br-a2); text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 1px; flex-shrink: 0;
+        }
+        .br-port-grid {
+            flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px; align-items: stretch;
+        }
+        .br-port-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .br-port-grid .br-pteam { font-size: clamp(0.6rem, 1.1vh, 0.95rem); padding: 3px 5px; }
+        .br-port-grid .br-plogo { width: clamp(14px, 1.8vh, 24px); height: clamp(14px, 1.8vh, 24px); }
+        .br-port-champ {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 8px 12px; border-radius: 8px;
+            background: linear-gradient(90deg, rgba(16,14,10,0.94), rgba(24,18,8,0.96), rgba(16,14,10,0.94));
+            border: 1.5px solid var(--br-a2); flex-shrink: 0;
+        }
+        .br-port-champ-txt { display: flex; flex-direction: column; text-align: left; }
+        .br-port-champ-txt strong { font-family: 'Teko', sans-serif; font-size: 1.4rem; line-height: 0.9; color: #fff; letter-spacing: 1px; }
+        .br-port-champ-txt span { font-family: 'Oswald', sans-serif; font-size: 0.6rem; color: var(--br-a2); letter-spacing: 1.3px; text-transform: uppercase; }
+        .br-port-champ .br-center-match { max-width: 280px; }
+
         .bc-hdr {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
             padding: 0 2px clamp(6px, 0.75vh, 12px); margin-bottom: clamp(6px, 0.85vh, 12px);
@@ -5756,16 +5957,7 @@
             position: absolute; left: -12%; top: -18%; width: 92%; height: 92%;
             object-fit: contain; opacity: 0.92; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); pointer-events: none;
         }
-        .bl-tpill {
-            position: absolute; top: 8px; left: 8px; z-index: 6;
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 3px 8px; border-radius: 3px;
-            background: rgba(5, 8, 15, 0.85); border: 1px solid rgba(255, 255, 255, 0.28);
-            font-family: 'Oswald', sans-serif; font-weight: 700;
-            font-size: clamp(0.5rem, 3.8cqh, 0.84rem); line-height: 1.1;
-            letter-spacing: 1px; color: #ffffff; text-transform: uppercase;
-        }
-        .bl-tpill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-acc, #ffd700); }
+        .bl-tpill { display: none !important; }
         .bl-hs {
             position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: 100%;
             object-fit: cover; object-position: center top;
@@ -5876,23 +6068,25 @@
             margin-top: clamp(4px, 2cqh, 8px);
         }
         .bl-hero-box {
-            width: 39%; flex-shrink: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column;
+            width: 39%; flex-shrink: 0; min-width: 0; overflow: hidden; box-sizing: border-box;
+            display: flex; flex-direction: column;
             align-items: center; justify-content: center; gap: 2px;
-            padding: 4px 6px; border-radius: 6px;
+            padding: 6px 8px; border-radius: 6px;
             background: linear-gradient(145deg, rgba(255, 215, 0, 0.18) 0%, rgba(16, 24, 42, 0.88) 100%);
             border: 1.5px solid rgba(255, 215, 0, 0.65);
             box-shadow: inset 0 0 18px rgba(255, 215, 0, 0.12);
         }
         .bl-hero-val {
             font-family: 'Teko', sans-serif; font-weight: 700;
-            font-size: clamp(1.65rem, min(9.6cqw, 33cqh), 4.15rem); line-height: 0.88;
+            font-size: clamp(1.35rem, min(7.8cqw, 25cqh), 3.05rem); line-height: 0.98;
             color: #ffd700; font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 16px rgba(255, 215, 0, 0.5), 0 3px 10px rgba(0, 0, 0, 0.85);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
             white-space: nowrap; max-width: 100%; text-align: center;
+            padding: 1px 2px;
         }
-        .bl-hero-val.is-len-5 { font-size: clamp(1.32rem, min(7.6cqw, 28cqh), 3.35rem); }
-        .bl-hero-val.is-len-6 { font-size: clamp(1.12rem, min(6.3cqw, 24cqh), 2.75rem); }
-        .bl-hero-val.is-len-7 { font-size: clamp(0.92rem, min(5.2cqw, 20cqh), 2.25rem); }
+        .bl-hero-val.is-len-5 { font-size: clamp(1.18rem, min(6.6cqw, 22cqh), 2.55rem); }
+        .bl-hero-val.is-len-6 { font-size: clamp(1.02rem, min(5.6cqw, 19cqh), 2.15rem); }
+        .bl-hero-val.is-len-7 { font-size: clamp(0.88rem, min(4.8cqw, 16cqh), 1.8rem); }
         .bl-hero-lbl {
             font-family: 'Oswald', sans-serif; font-weight: 700;
             font-size: clamp(0.5rem, 4.6cqh, 0.92rem); letter-spacing: 1.2px;
@@ -5956,24 +6150,27 @@
         }
         .standings-btn, .leaders-btn, .season-btn { line-height: 1; padding: 0; }
 
-        /* ===== Broadcast Polish Settings Modal (TV-remote & pointer friendly, no backdrop-filter) ===== */
+        /* ===== Broadcast Polish Settings Modal (TV-remote & pointer friendly, zero-flicker opaque layer) ===== */
         body.settings-open, body.settings-open * { cursor: auto !important; user-select: text; -webkit-user-select: text; }
+        body.settings-open #tvFrame { visibility: hidden; }
         .settings-backdrop {
             position: absolute; inset: 0; z-index: 1100;
             display: none; align-items: center; justify-content: center;
             padding: clamp(10px, 2vh, 24px) clamp(10px, 2vw, 24px);
-            background: rgba(2, 6, 14, 0.9);
+            background: #030712;
+            contain: layout style paint;
         }
         .settings-backdrop.open { display: flex; }
         .settings-modal {
-            width: min(94%, 820px); max-height: 92%;
+            width: min(94%, 840px); max-height: 92%;
             display: flex; flex-direction: column; overflow: hidden;
             border-radius: 10px;
             background: linear-gradient(180deg, #0c1424 0%, #050a14 100%);
             border: 2px solid #ffd700;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.18);
             color: #eef4fc; font-family: 'Roboto Condensed', sans-serif;
-            contain: layout style;
+            contain: layout style paint;
+            transform: translateZ(0);
         }
         .sm-header {
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -6000,25 +6197,24 @@
             color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
             display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .sm-close:hover, .sm-close:focus { border-color: #ffe44d; background: rgba(255, 215, 0, 0.28); outline: 3px solid #ffe44d; outline-offset: 2px; box-shadow: 0 0 14px rgba(255, 215, 0, 0.65); }
+        .sm-close:hover, .sm-close:focus { border-color: #ffe44d; background: rgba(255, 215, 0, 0.28); outline: 3px solid #ffe44d; outline-offset: 2px; box-shadow: none; }
         .sm-tabs {
-            display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-            background: rgba(2, 6, 14, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+            background: #02060e; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             flex-shrink: 0;
         }
         .sm-tab {
-            padding: 11px 6px; cursor: pointer; border: 0; border-bottom: 3px solid transparent;
+            padding: 11px 4px; cursor: pointer; border: 0; border-bottom: 3px solid transparent;
             background: transparent; color: #8da2be;
-            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem;
-            letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap;
-            transition: color 0.15s ease, background-color 0.15s ease;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.8rem;
+            letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
         }
         .sm-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
         .sm-tab:focus {
             color: #161000; background: #ffe44d;
             border-bottom-color: #ffffff;
             outline: 3px solid #ffffff; outline-offset: -3px;
-            box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.35), 0 0 16px rgba(255, 215, 0, 0.6);
+            box-shadow: none;
         }
         .sm-tab.active {
             color: #ffd700; border-bottom-color: #ffd700;
@@ -6028,7 +6224,7 @@
         .sm-remote-bar {
             display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
             padding: 5px 14px; flex-shrink: 0;
-            background: rgba(6, 12, 24, 0.92); border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+            background: #060c18; border-bottom: 1px solid rgba(255, 215, 0, 0.18);
             font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
             letter-spacing: 1.1px; text-transform: uppercase; color: #9ab0cc;
         }
@@ -6040,11 +6236,13 @@
         .sm-body {
             flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; scroll-padding: 18px;
             display: flex; flex-direction: column; gap: 14px;
+            contain: layout style paint;
+            transform: translateZ(0);
         }
         .sm-panel { display: none; flex-direction: column; gap: 14px; }
         .sm-panel.active { display: flex; }
         .sm-section {
-            background: rgba(14, 24, 44, 0.72); border: 1px solid rgba(168, 200, 255, 0.14);
+            background: #0e182c; border: 1px solid rgba(168, 200, 255, 0.14);
             border-left: 3px solid #ffd700;
             border-radius: 7px; padding: 13px 16px;
             display: flex; flex-direction: column; gap: 11px;
@@ -6069,7 +6267,7 @@
         .sm-mini-btn:focus {
             background: #ffe44d; border-color: #ffffff; color: #161000;
             outline: 3px solid #ffe44d; outline-offset: 2px;
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+            box-shadow: none;
         }
         /* Pause bottom ticker crawl & heavy background loops while Settings is open (snappier Smart TV D-pad) */
         body.settings-open .ticker-move,
@@ -6090,7 +6288,7 @@
         .sm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (max-width: 600px) {
             .sm-grid, .sm-grid-3 { grid-template-columns: 1fr; }
-            .sm-tab { font-size: 0.7rem; letter-spacing: 0.8px; padding: 10px 4px; }
+            .sm-tab { font-size: 0.68rem; letter-spacing: 0.5px; padding: 10px 2px; }
         }
         .sm-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
         .sm-field label {
@@ -6121,7 +6319,7 @@
         .sm-input:focus, .sm-select:focus {
             border-color: #ffe44d; outline: 3px solid #ffe44d; outline-offset: 2px;
             background: #0a1428;
-            box-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+            box-shadow: none;
         }
         .sm-hint { font-size: 0.72rem; color: #879db5; line-height: 1.25; }
         .sm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -6144,14 +6342,14 @@
             outline: 3px solid #ffe44d; outline-offset: 2px;
             border-color: #ffffff; color: #ffffff;
             background: rgba(255, 215, 0, 0.28);
-            box-shadow: 0 0 16px rgba(255, 215, 0, 0.65);
+            box-shadow: none;
         }
         .sm-toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         @media (max-width: 560px) { .sm-toggles { grid-template-columns: 1fr; } }
         .sm-toggle {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
             padding: 8px 12px; border-radius: 6px; cursor: pointer;
-            background: rgba(5, 10, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #060b16; border: 1px solid rgba(255, 255, 255, 0.14);
             font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600;
             letter-spacing: 0.7px; text-transform: uppercase; color: #e2ebf8;
             position: relative;
@@ -6160,25 +6358,23 @@
         .sm-switch {
             position: relative; width: 38px; height: 22px; flex-shrink: 0;
             border-radius: 12px; background: #26354d; border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: background-color 0.18s ease, border-color 0.18s ease;
         }
         .sm-switch::after {
             content: ''; position: absolute; top: 2px; left: 2px;
             width: 16px; height: 16px; border-radius: 50%; background: #c7d5e8;
-            transition: transform 0.18s ease, background-color 0.18s ease;
         }
         .sm-toggle input:checked + .sm-switch { background: #ffd700; border-color: #fff3a0; }
         .sm-toggle input:checked + .sm-switch::after { transform: translateX(16px); background: #140e00; }
         .sm-toggle:focus-within {
             border-color: #ffe44d; outline: 3px solid #ffe44d; outline-offset: 2px;
             background: rgba(255, 215, 0, 0.16); color: #ffffff;
-            box-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+            box-shadow: none;
         }
         .sm-footer {
             display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
             padding: 12px 20px; flex-shrink: 0;
             border-top: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(3, 6, 12, 0.94);
+            background: #03060c;
         }
         .sm-footer-right { display: flex; align-items: center; gap: 10px; }
         .sm-btn {
@@ -6190,14 +6386,14 @@
         .sm-btn:hover { border-color: #ffd700; }
         .sm-btn:focus {
             border-color: #ffffff; outline: 3px solid #ffe44d; outline-offset: 2px;
-            box-shadow: 0 0 16px rgba(255, 215, 0, 0.7);
+            box-shadow: none;
         }
         .sm-btn.primary {
             background: linear-gradient(180deg, #ffef70 0%, #ffc400 100%);
             border-color: #fff6b0; color: #161100;
-            box-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
+            box-shadow: none;
         }
-        .sm-btn.primary:focus { outline-color: #ffffff; box-shadow: 0 0 0 3px #ffe44d, 0 0 22px rgba(255, 215, 0, 0.9); }
+        .sm-btn.primary:focus { outline: 3px solid #ffffff; outline-offset: 2px; border-color: #ffe44d; box-shadow: none; }
         .sm-btn.danger { color: #ff8aa3; border-color: rgba(255, 0, 68, 0.5); background: rgba(120, 8, 36, 0.35); }
         .sm-btn.danger:focus { color: #ffffff; background: rgba(200, 12, 60, 0.55); border-color: #ff8aa3; outline-color: #ffe44d; }
 
@@ -6383,6 +6579,7 @@
             display: flex; flex-wrap: wrap; gap: 6px;
             max-height: 170px; overflow-y: auto; padding: 4px 2px;
             scroll-padding: 12px;
+            contain: layout style paint;
         }
         .sm-team-chip {
             display: inline-flex; align-items: center; gap: 5px;
@@ -6403,7 +6600,7 @@
             outline: 3px solid #ffe44d; outline-offset: 2px;
             border-color: #ffffff; color: #ffffff;
             background: rgba(255, 215, 0, 0.28);
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+            box-shadow: none;
         }
 
         /* ===== Broadcast Visual Themes ===== */
@@ -6842,7 +7039,7 @@
             padding: 1px 6px; border-radius: 3px; line-height: 1.05;
             background: rgba(255, 255, 255, 0.09); color: #cbd8ea;
         }
-        .tk-sc.win { background: rgba(255, 215, 0, 0.22); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.55); }
+        .tk-sc.win { background: rgba(255, 255, 255, 0.18); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.55); }
         .tk-sep { color: #647794; font-weight: 700; font-size: 0.85em; }
         .tk-clk { color: #9fb4ce; font-size: 0.82em; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
         .tk-clk.live { color: #ffea00; }
@@ -6850,7 +7047,7 @@
         .ticker-item span.fav-tag { color: #ffd700; font-weight: 700; }
         .ticker-item span.league-tag { color: var(--accent-gold); font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; }
         .ticker-item span.breaking-tag { background: #ff0044; color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 700; padding: 2px 6px; border-radius: 3px; font-size: 0.9rem; margin-right: 4px; }
-        .ticker-item span.score-num { color: #ffea00; font-weight: 700; }
+        .ticker-item span.score-num { color: #ffffff; font-weight: 700; }
         .ticker-item span.divider { color: rgba(255, 255, 255, 0.16); margin-left: 10px; font-weight: 700; }
         /* ===== Standings & Season Leaders Auto-Cycle Indicator ===== */
         .st-auto-pill {
@@ -7735,7 +7932,7 @@
                             <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
                         </svg>
                     </button>
-                    <button class="rotate-btn-icon bracket-btn" id="bracketBtn" data-testid="bracket-toggle-button" title="March Madness Bracket (B)" aria-label="March Madness Bracket">
+                    <button class="rotate-btn-icon bracket-btn" id="bracketBtn" data-testid="bracket-toggle-button" title="Playoff Brackets (B)" aria-label="Playoff Brackets" aria-haspopup="true" aria-expanded="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 4h6v5H3V4zm0 11h6v5H3v-5zm6-8.5h4v11H9v-11zM13 11h8v2h-8v-2z"/>
                         </svg>
@@ -7743,6 +7940,11 @@
                     <button class="rotate-btn-icon highlights-btn" id="highlightsBtn" data-testid="highlights-toggle-button" title="Highlight Reel (H)" aria-label="Highlight Reel">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4.5v7l6-3.5-6-3.5z"/>
+                        </svg>
+                    </button>
+                    <button class="rotate-btn-icon trivia-btn" id="triviaBtn" data-testid="trivia-toggle-button" title="Trivia Night Mode (Q)" aria-label="Trivia Night Mode">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 1 0-4 0H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/>
                         </svg>
                     </button>
                     <button class="rotate-btn-icon settings-btn" id="settingsBtn" data-testid="settings-toggle-button" title="Settings (S)" aria-label="Settings">
@@ -7766,6 +7968,17 @@
                 <div class="rotator-progress" id="rotatorProgress"></div>
             </div>
         </header>
+        <div class="bracket-picker" id="bracketPicker" data-testid="bracket-picker" role="dialog" aria-label="Choose Playoff Bracket">
+            <div class="bp-hdr">
+                <span class="bp-title">Playoff &amp; Tournament Brackets</span>
+                <button type="button" class="bp-close" id="bpCloseBtn" aria-label="Close bracket menu">✕</button>
+            </div>
+            <div class="bp-grid" id="bpGrid"></div>
+            <div class="bp-foot">
+                <span class="bp-hint">▲▼◄► Move • OK Open • Esc Close</span>
+                <button type="button" class="bp-foot-btn" id="bpExitViewBtn" style="display:none;">Exit Bracket</button>
+            </div>
+        </div>
 
         <main>
             <div class="neon-card-wrapper matchup-wrap" id="matchupNeonWrap">
@@ -8102,7 +8315,8 @@
                             <div class="br-title" id="brTitle">MIDWEST <em>REGION</em></div>
                         </div>
                         <div class="br-controls">
-                            <div class="br-gender-group" role="tablist" aria-label="Tournament Gender">
+                            <button type="button" class="br-switch-btn" id="brSportSwitchBtn" data-testid="br-switch-btn">Brackets ▾</button>
+                            <div class="br-gender-group" id="brGenderGroup" role="tablist" aria-label="Tournament Gender">
                                 <button type="button" class="br-g-btn active" id="brGenderMen" data-br-gender="M">Men's</button>
                                 <button type="button" class="br-g-btn" id="brGenderWomen" data-br-gender="W">Women's</button>
                             </div>
@@ -8417,7 +8631,8 @@
                 <button class="sm-tab active" type="button" role="tab" aria-selected="true" data-sm-tab="display" id="smTabDisplay">Display</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="leagues" id="smTabLeagues">Leagues</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="rotation" id="smTabRotation">Rotation</button>
-                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="alerts" id="smTabAlerts">Alerts &amp; Ticker</button>
+                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="trivia" id="smTabTrivia">Trivia</button>
+                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="alerts" id="smTabAlerts" aria-label="Alerts and Ticker">Alerts</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="betting" id="smTabBetting">Betting</button>
             </div>
             <div class="sm-remote-bar" aria-hidden="true">
@@ -8450,7 +8665,7 @@
                         <div class="sm-sec-title">Screen &amp; Overlay Display</div>
                         <div class="sm-toggles">
                             <label class="sm-toggle"><span>Portrait Mode (90°)</span><input type="checkbox" id="setRotated"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>Show Betting Odds Bar</span><input type="checkbox" id="setShowOdds"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Highlight Strip on Game Cards</span><input type="checkbox" id="setShowCardHighlights"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Outdoor Weather Bar</span><input type="checkbox" id="setShowWeather"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>OLED Burn-In Pixel Shift</span><input type="checkbox" id="setBurnIn"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Win-Prob Chart in Landscape</span><input type="checkbox" id="setShowLandscapeWp"><span class="sm-switch" aria-hidden="true"></span></label>
@@ -8641,39 +8856,6 @@
                         </div>
                     </div>
 
-                    <div class="sm-section">
-                        <div class="sm-sec-title">Score Alert Teams &amp; Confetti Picker</div>
-                        <div class="sm-alert-picker-head">
-                            <div class="sm-field">
-                                <label for="setAlertLeague">League</label>
-                                <select class="sm-select" id="setAlertLeague">
-                                    <option value="nfl">NFL</option>
-                                    <option value="nba">NBA</option>
-                                    <option value="mlb">MLB</option>
-                                    <option value="nhl">NHL</option>
-                                    <option value="wnba">WNBA</option>
-                                    <option value="college-football">NCAAF</option>
-                                    <option value="mens-college-basketball">NCAAM</option>
-                                    <option value="eng.1">EPL</option>
-                                    <option value="usa.1">MLS</option>
-                                    <option value="pwhl">PWHL</option>
-                                </select>
-                            </div>
-                            <div class="sm-field">
-                                <label for="setAlertSearch">Filter Teams</label>
-                                <input class="sm-input" id="setAlertSearch" type="text" maxlength="40" placeholder="Search team (e.g. Red Sox, Lakers, Bills)">
-                            </div>
-                        </div>
-                        <div class="sm-team-grid" id="setAlertTeamGrid"></div>
-                        <div class="sm-field">
-                            <label>Active Alert Teams (click or press OK to remove)</label>
-                            <div class="sm-alert-selected" id="setAlertSelected"></div>
-                        </div>
-                        <div class="sm-toggles">
-                            <label class="sm-toggle"><span>Win Confetti for Alert Teams</span><input type="checkbox" id="setAlertConfetti"><span class="sm-switch" aria-hidden="true"></span></label>
-                        </div>
-                        <span class="sm-hint">Triggers scoring popups (incl. MLB teams) without altering favorite rotation priority.</span>
-                    </div>
                 </div>
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="rotation">
@@ -8719,34 +8901,22 @@
                             <label class="sm-toggle"><span>Standings (L)</span><input type="checkbox" id="setShowStandings"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Daily Leaders Showcase (D)</span><input type="checkbox" id="setShowLeaders"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Season Leaders Showcase (Y)</span><input type="checkbox" id="setShowSeason"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>March Madness Brackets (B)</span><input type="checkbox" id="setShowBracket"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>Sports Trivia Cards</span><input type="checkbox" id="setShowTrivia"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>Phone Trivia QR &amp; Leaderboard</span><input type="checkbox" id="setShowTriviaPlay"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>Highlight Reel in Rotation (H)</span><input type="checkbox" id="setShowHighlights"><span class="sm-switch" aria-hidden="true"></span></label>
-                            <label class="sm-toggle"><span>Highlight Strip on Game Cards</span><input type="checkbox" id="setShowCardHighlights"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Playoff &amp; Tournament Brackets (B)</span><input type="checkbox" id="setShowBracket"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Hide Out-of-Season Sports</span><input type="checkbox" id="setHideOutOfSeason"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <div class="sm-field">
-                                <label for="setTriviaRoom">Trivia Room Code</label>
-                                <input class="sm-input" id="setTriviaRoom" maxlength="6" placeholder="MB82" style="text-transform:uppercase;">
-                            </div>
-                            <div class="sm-field">
-                                <label for="setTriviaDurSec">Trivia Answer Timer</label>
-                                <select class="sm-select" id="setTriviaDurSec">
-                                    <option value="10">10s (Fast)</option>
-                                    <option value="15">15s (Default — Phones)</option>
-                                    <option value="20">20s (Relaxed)</option>
-                                </select>
-                            </div>
-                            <div class="sm-field" style="display:flex;flex-direction:column;justify-content:flex-end;gap:6px;">
-                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                    <button class="sm-btn" id="trvCopyBtn" type="button" style="flex:1;">Copy Phone Link</button>
-                                    <button class="sm-btn danger" id="trvResetBtn" type="button" style="flex:1;">Reset Scores</button>
-                                </div>
-                            </div>
+                        <div class="sm-grid-3" style="margin-top:8px;">
+                            <button type="button" class="sm-btn primary" id="smOpenBracketPickerBtn" data-testid="open-bracket-picker-btn">All Brackets (B)</button>
+                            <button type="button" class="sm-btn" id="smPreviewMmBtn" data-testid="preview-mm-btn">Men's NCAA</button>
+                            <button type="button" class="sm-btn" id="smPreviewWmmBtn" data-testid="preview-wmm-btn">Women's NCAA</button>
                         </div>
-                        <div class="sm-grid" style="margin-top:10px;">
+                    </div>
+
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Highlight Reel Video</div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Highlight Reel in Rotation (H)</span><input type="checkbox" id="setShowHighlights"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <div class="sm-grid" style="margin-top:6px;">
                             <div class="sm-field">
                                 <label for="setHighlightMaxSec">Highlight Clip Length Cap</label>
                                 <select class="sm-select" id="setHighlightMaxSec">
@@ -8767,14 +8937,53 @@
                                 </select>
                             </div>
                         </div>
-                        <div style="margin-top:10px;">
+                        <div style="margin-top:8px;">
                             <button type="button" class="sm-btn" id="smOpenHighlightsBtn" data-testid="open-highlights-btn" style="width:100%;">Open Highlight Reel (H)</button>
                         </div>
-                        <div class="sm-grid" style="margin-top:10px;">
-                            <button type="button" class="sm-btn" id="smPreviewMmBtn" data-testid="preview-mm-btn">Preview Men's Bracket</button>
-                            <button type="button" class="sm-btn" id="smPreviewWmmBtn" data-testid="preview-wmm-btn">Preview Women's Bracket</button>
-                        </div>
                         <span class="sm-hint">720p 30fps HLS (~3.7 Mbps); drop to 480p/360p for older Smart TVs. Ticker &amp; score alerts pause automatically during highlights.</span>
+                    </div>
+                </div>
+
+                <div class="sm-panel" role="tabpanel" data-sm-panel="trivia">
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Live Sports Trivia &amp; Phone Play</div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Sports Trivia Cards in Rotation</span><input type="checkbox" id="setShowTrivia"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Phone Trivia QR &amp; Leaderboard</span><input type="checkbox" id="setShowTriviaPlay"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <div class="sm-grid" style="margin-top:6px;">
+                            <div class="sm-field">
+                                <label for="setTriviaRoom">Trivia Room Code</label>
+                                <input class="sm-input" id="setTriviaRoom" maxlength="6" placeholder="MB82" style="text-transform:uppercase;">
+                            </div>
+                            <div class="sm-field">
+                                <label for="setTriviaDurSec">Trivia Answer Timer</label>
+                                <select class="sm-select" id="setTriviaDurSec">
+                                    <option value="10">10s (Fast)</option>
+                                    <option value="15">15s (Default — Phones)</option>
+                                    <option value="20">20s (Relaxed)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top:8px;">
+                            <div class="sm-sec-head" style="margin-bottom:6px;">
+                                <label style="font-family:'Oswald',sans-serif;font-size:0.7rem;letter-spacing:0.9px;text-transform:uppercase;color:#9ab0cc;">Trivia Night Categories</label>
+                                <div class="sm-sec-actions">
+                                    <button type="button" class="sm-mini-btn" id="smTriviaCatsAllBtn" data-testid="trivia-cats-all">All</button>
+                                    <button type="button" class="sm-mini-btn" id="smTriviaCatsSportsBtn" data-testid="trivia-cats-sports">Sports Only</button>
+                                </div>
+                            </div>
+                            <div class="sm-chips" id="setTriviaCatsChips" data-testid="trivia-cats-chips"></div>
+                            <span class="sm-hint" style="margin-top:4px;display:block;">Pick any mix for Trivia Night (e.g. Sports + Movies + Music + Pop Culture). Sports-only keeps regular bar rotation focused on sports.</span>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <button type="button" class="sm-btn primary" id="smLaunchTriviaNightBtn" data-testid="launch-trivia-night-btn" style="width:100%;">Launch Trivia Night Mode (Q)</button>
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button class="sm-btn" id="trvCopyBtn" type="button">Copy Phone Link</button>
+                            <button class="sm-btn danger" id="trvResetBtn" type="button">Reset Scores</button>
+                        </div>
+                        <span class="sm-hint">Trivia Night Mode pauses game rotation and loops Question → Reveal → Leaderboard continuously. Guests scan the on-screen QR code to answer from their phones.</span>
                     </div>
                 </div>
 
@@ -8803,6 +9012,40 @@
                             <label class="sm-toggle"><span>Player Milestone Popups</span><input type="checkbox" id="setMilestoneAlerts"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
                         <span class="sm-hint">Milestones: 30/40/50 PTS, Triple-Double, Hat Trick, 10+ Ks, 2+ HR, 300+ Pass / 150+ Rush-Rec Yds, 4+ Pass TD.</span>
+                    </div>
+
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Score Alert Teams &amp; Confetti Picker</div>
+                        <div class="sm-alert-picker-head">
+                            <div class="sm-field">
+                                <label for="setAlertLeague">League</label>
+                                <select class="sm-select" id="setAlertLeague">
+                                    <option value="nfl">NFL</option>
+                                    <option value="nba">NBA</option>
+                                    <option value="mlb">MLB</option>
+                                    <option value="nhl">NHL</option>
+                                    <option value="wnba">WNBA</option>
+                                    <option value="college-football">NCAAF</option>
+                                    <option value="mens-college-basketball">NCAAM</option>
+                                    <option value="eng.1">EPL</option>
+                                    <option value="usa.1">MLS</option>
+                                    <option value="pwhl">PWHL</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setAlertSearch">Filter Teams</label>
+                                <input class="sm-input" id="setAlertSearch" type="text" maxlength="40" placeholder="Search team (e.g. Red Sox, Lakers, Bills)">
+                            </div>
+                        </div>
+                        <div class="sm-team-grid" id="setAlertTeamGrid"></div>
+                        <div class="sm-field">
+                            <label>Active Alert Teams (click or press OK to remove)</label>
+                            <div class="sm-alert-selected" id="setAlertSelected"></div>
+                        </div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Win Confetti for Alert Teams</span><input type="checkbox" id="setAlertConfetti"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <span class="sm-hint">Triggers scoring popups (incl. MLB teams) without altering favorite rotation priority.</span>
                     </div>
 
                     <div class="sm-section">
@@ -8898,6 +9141,7 @@
                     <div class="sm-section">
                         <div class="sm-sec-title">Betting Features (Toggle Individually)</div>
                         <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Show Betting Odds Bar</span><input type="checkbox" id="setShowOdds"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Key Matchup Lines Board in Rotation (O)</span><input type="checkbox" id="setBettingBoard"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Expanded Pregame Odds Strip (Spread • ML • O/U)</span><input type="checkbox" id="setBettingCardOdds"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Live Cover &amp; Over/Under Pace Tracker</span><input type="checkbox" id="setBettingLiveTracker"><span class="sm-switch" aria-hidden="true"></span></label>
@@ -8924,7 +9168,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #43</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #47</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -8955,6 +9199,7 @@
         const BURN_IN_INTERVAL_MS = 4 * 60000;       // subtle 1-2px OLED/TV pixel shift every 4m
         const RENDER_FADE_MS = 350;
         const REFRESH_MS = 15000;          // wait this long AFTER a refresh finishes before the next one
+        const PINNED_REFRESH_MS = 5000;    // faster refresh while a live game is pinned (3x quicker)
         const FETCH_TIMEOUT_MS = 8000;     // a slow ESPN response is abandoned, never freezes the screen
         const CONCURRENCY = 6;             // parallel requests
         const MAX_GAMES_PER_FEED = 12;     // cap heavy feeds (college slates) per league per day
@@ -9079,6 +9324,7 @@
             showTriviaPlay: true,
             triviaRoom: 'MB82',
             triviaDurSec: 15,
+            triviaCategories: ['sports'],
             showHighlights: false,
             showCardHighlights: true,
             highlightMaxSec: 30,
@@ -13853,7 +14099,6 @@
                 <div class="cf-photo-wrap">
                     <div class="cf-photo${isLogo ? ' is-logo' : ''}">
                         ${wm ? `<img class="cf-wm" src="${escapeHtml(imgUrl(wm))}" alt="" decoding="async" onerror="this.style.display='none'">` : ''}
-                        <span class="cf-tpill">${escapeHtml(team?.abbr || '')}</span>
                         ${img ? `<img class="cf-hs" src="${escapeHtml(imgUrl(img))}" alt="" decoding="async" onerror="this.onerror=null;this.closest('.cf-photo')?.classList.add('is-logo');this.src='${escapeHtml(imgUrl(fb))}'">` : ''}
                     </div>
                 </div>
@@ -14068,7 +14313,7 @@
                 : '';
             if ($('cfFoot')) {
                 const leftScore = wt
-                    ? `<span class="gold">${escapeHtml(wt.abbr)} ${wt.score}</span>, ${escapeHtml(lt.abbr)} ${lt.score}`
+                    ? `<span style="color:#ffffff;">${escapeHtml(wt.abbr)} ${wt.score}</span>, ${escapeHtml(lt.abbr)} ${lt.score}`
                     : `${escapeHtml(data.away.abbr)} ${aSc}, ${escapeHtml(data.home.abbr)} ${hSc}`;
                 $('cfFoot').innerHTML = `<span>FINAL &nbsp;•&nbsp; ${leftScore}</span><span class="cf-foot-right">${betHtml}${hlBtnHtml}</span>`;
                 const cfHlBtn = $('cfHlBtn');
@@ -15927,7 +16172,18 @@
                     const highlightSlide = buildHighlightReelSlide(games);
                     if (typeof updateHighlightsBtnState === 'function') updateHighlightsBtnState();
                     const rot = buildRotation(games);
-                    liveMatchups = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide, bettingSlides, lastTourSlides);
+                    const nextRot = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide, bettingSlides, lastTourSlides);
+                    if (typeof triviaNightMode !== 'undefined' && triviaNightMode) {
+                        triviaSavedMatchups = nextRot;
+                    } else {
+                        const prevBr = liveMatchups.filter((x) => x.isBracketPreview);
+                        const curBrId = liveMatchups[currentMatchupIndex]?.isBracketPreview ? liveMatchups[currentMatchupIndex].id : '';
+                        liveMatchups = prevBr.length ? [...nextRot, ...prevBr] : nextRot;
+                        if (curBrId) {
+                            const kept = liveMatchups.findIndex((x) => x.id === curBrId);
+                            if (kept >= 0) currentMatchupIndex = kept;
+                        }
+                    }
                 } else {
                     const [pbrSlides, nascarTourSlides, pgaTourSlides, lpgaTourSlides, tennisTourSlides, favTeamSlides] = await Promise.all([
                         fetchPbrSlides(false).catch(() => []),
@@ -15938,7 +16194,19 @@
                         fetchFavTeamSlides(false).catch(() => [])
                     ]);
                     lastTourSlides = [...favTeamSlides, ...pbrSlides, ...nascarTourSlides, ...pgaTourSlides, ...lpgaTourSlides, ...tennisTourSlides];
-                    if (lastTourSlides.length) liveMatchups = lastTourSlides.slice();
+                    if (lastTourSlides.length) {
+                        if (typeof triviaNightMode !== 'undefined' && triviaNightMode) {
+                            triviaSavedMatchups = lastTourSlides.slice();
+                        } else {
+                            const prevBr = liveMatchups.filter((x) => x.isBracketPreview);
+                            const curBrId = liveMatchups[currentMatchupIndex]?.isBracketPreview ? liveMatchups[currentMatchupIndex].id : '';
+                            liveMatchups = prevBr.length ? [...lastTourSlides, ...prevBr] : lastTourSlides.slice();
+                            if (curBrId) {
+                                const kept = liveMatchups.findIndex((x) => x.id === curBrId);
+                                if (kept >= 0) currentMatchupIndex = kept;
+                            }
+                        }
+                    }
                 }
                 rebuildTicker();
 
@@ -16004,7 +16272,9 @@
                 console.error('Refresh failed:', err);
             } finally {
                 refreshInFlight = false;
-                scheduleRefresh(REFRESH_MS);
+                const pinnedCur = pinnedGameId ? liveMatchups.find((x) => x.id === pinnedGameId) : null;
+                const nextMs = (pinnedCur && !pinnedCur.isFinal) ? PINNED_REFRESH_MS : REFRESH_MS;
+                scheduleRefresh(nextMs);
             }
         }
 
@@ -16673,7 +16943,6 @@
                             `<div class="bl-photo-wrap">` +
                                 `<div class="${wrapCls}">` +
                                     (tLogoSrc ? `<img class="bl-wm" src="${escapeHtml(tLogoSrc)}" alt="" decoding="async">` : '') +
-                                    `<span class="bl-tpill">${escapeHtml(c.teamAbbr || '')}</span>` +
                                     `<img class="bl-hs" src="${escapeHtml(imgSrc)}" data-fb="${escapeHtml(fbSrc)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.parentElement.classList.add('is-logo');}" alt="" decoding="async">` +
                                 `</div>` +
                             `</div>` +
@@ -16737,17 +17006,36 @@
                 }
                 return `<div class="bl-group is-single">${cardHtml(g.items[0])}</div>`;
             }).join('');
-            grid.querySelectorAll('.bl-hero-val, .bl-kpi-val').forEach((el) => {
-                const box = el.parentElement;
-                if (!box) return;
-                const pad = el.classList.contains('bl-hero-val') ? 14 : 8;
-                const avail = box.clientWidth - pad;
-                if (avail > 0 && el.scrollWidth > avail) {
-                    const cur = parseFloat(getComputedStyle(el).fontSize) || 24;
-                    const next = Math.max(12, Math.floor(cur * (avail / el.scrollWidth) * 0.94));
-                    el.style.fontSize = `${next}px`;
-                }
-            });
+            const fitLeaderStats = () => {
+                grid.querySelectorAll('.bl-hero-val, .bl-kpi-val').forEach((el) => {
+                    const box = el.parentElement;
+                    if (!box) return;
+                    const isHero = el.classList.contains('bl-hero-val');
+                    el.style.fontSize = '';
+                    const padX = isHero ? 18 : 10;
+                    const availW = box.clientWidth - padX;
+                    let cur = parseFloat(getComputedStyle(el).fontSize) || 24;
+                    if (availW > 0 && el.scrollWidth > availW) {
+                        cur = Math.max(12, Math.floor(cur * (availW / el.scrollWidth) * 0.92));
+                        el.style.fontSize = `${cur}px`;
+                    }
+                    if (isHero && box.clientHeight > 0) {
+                        const lbl = box.querySelector('.bl-hero-lbl');
+                        const bar = box.querySelector('.bl-hero-bar');
+                        const reservedH = 16 + (lbl ? lbl.offsetHeight : 14) + (bar ? bar.offsetHeight + 4 : 0);
+                        const availH = Math.max(16, box.clientHeight - reservedH);
+                        if (el.offsetHeight > availH) {
+                            cur = Math.max(12, Math.floor(cur * (availH / el.offsetHeight) * 0.92));
+                            el.style.fontSize = `${cur}px`;
+                        }
+                    }
+                });
+            };
+            fitLeaderStats();
+            requestAnimationFrame(fitLeaderStats);
+            if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+                document.fonts.ready.then(fitLeaderStats).catch(() => {});
+            }
         }
 
         function renderLeaders(slide) {
@@ -17773,7 +18061,31 @@
             if (c === 'UFC') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5"><polygon points="34,12 66,12 88,34 88,66 66,88 34,88 12,66 12,34"/><polygon points="38,24 62,24 76,38 76,62 62,76 38,76 24,62 24,38" opacity="0.5"/></svg>';
             if (c === 'SOCCER') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5"><circle cx="50" cy="50" r="36"/><polygon points="50,32 66,44 60,62 40,62 34,44" fill="currentColor" opacity="0.65"/><path d="M50 14v18M84 40l-18 4M71 79L60 62M29 79l11-17M16 40l18 4"/></svg>';
             if (c === 'TENNIS') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="36"/><path d="M22 28c18 10 18 34 0 44M78 28c-18 10-18 34 0 44"/></svg>';
+            if (c.includes('MOVIE') || c.includes('TV')) return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="14" y="34" width="72" height="50" rx="6"/><path d="M14 34l8-18h60l-8 18M32 16l8 18M54 16l8 18"/><polygon points="44,50 64,60 44,70" fill="currentColor"/></svg>';
+            if (c === 'MUSIC') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M38 70V28l42-10v42"/><circle cx="28" cy="72" r="10" fill="currentColor"/><circle cx="70" cy="62" r="10" fill="currentColor"/></svg>';
+            if (c.includes('POP')) return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><polygon points="50,12 61,36 88,39 68,57 74,84 50,70 26,84 32,57 12,39 39,36" fill="currentColor" opacity="0.72"/></svg>';
+            if (c === 'HISTORY') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M18 36l32-18 32 18zM24 36v36M41 36v36M59 36v36M76 36v36M16 74h68M12 84h76"/></svg>';
+            if (c === 'GEOGRAPHY') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="35"/><ellipse cx="50" cy="50" rx="16" ry="35"/><line x1="15" y1="50" x2="85" y2="50"/><line x1="21" y1="32" x2="79" y2="32"/><line x1="21" y1="68" x2="79" y2="68"/></svg>';
+            if (c === 'SCIENCE') return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5"><ellipse cx="50" cy="50" rx="38" ry="15"/><ellipse cx="50" cy="50" rx="38" ry="15" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="15" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>';
+            if (c.includes('FOOD')) return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M24 32h40v40a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14V32z"/><path d="M64 42h12a8 8 0 0 1 0 16H64"/><path d="M22 24c4-8 14-10 22-4 8-6 18-4 22 4" opacity="0.8"/></svg>';
             return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="34"/><path d="M40 39c0-6 5-11 11-11s11 5 11 10c0 6-5 8-9 11-3 2-3 5-3 9" stroke-linecap="round"/><circle cx="50" cy="70" r="3.5" fill="currentColor"/></svg>';
+        }
+        const TRIVIA_CAT_CATALOG = [
+            { key: 'sports',      label: 'Sports',       api: 'sport_and_leisure',   badge: 'SPORTS' },
+            { key: 'movies',      label: 'Movies & TV',  api: 'film_and_tv',         badge: 'MOVIES & TV' },
+            { key: 'music',       label: 'Music',        api: 'music',               badge: 'MUSIC' },
+            { key: 'pop_culture', label: 'Pop Culture',  api: 'society_and_culture', badge: 'POP CULTURE' },
+            { key: 'history',     label: 'History',      api: 'history',             badge: 'HISTORY' },
+            { key: 'geography',   label: 'Geography',    api: 'geography',           badge: 'GEOGRAPHY' },
+            { key: 'science',     label: 'Science',      api: 'science',             badge: 'SCIENCE' },
+            { key: 'food_drink',  label: 'Food & Drink', api: 'food_and_drink',      badge: 'FOOD & DRINK' },
+            { key: 'general',     label: 'General',      api: 'general_knowledge',   badge: 'GENERAL' }
+        ];
+        function getSelectedTriviaCats() {
+            const valid = new Set(TRIVIA_CAT_CATALOG.map((c) => c.key));
+            const raw = Array.isArray(settings.triviaCategories) ? settings.triviaCategories : ['sports'];
+            const out = raw.map((x) => String(x || '').toLowerCase()).filter((k) => valid.has(k));
+            return out.length ? Array.from(new Set(out)) : ['sports'];
         }
         const _LG = 'https://a.espncdn.com/i/teamlogos/leagues/500/';
         const _TM = 'https://a.espncdn.com/i/teamlogos/';
@@ -17845,8 +18157,16 @@
         function isTriviaUnused(qText) {
             return !usedTriviaKeys.has(String(qText || '').toLowerCase().trim().slice(0, 120));
         }
-        function mapCloudTriviaCat(tags, text) {
+        function mapCloudTriviaCat(tags, text, apiCat = '') {
             const hay = `${(tags || []).join(' ')} ${text || ''}`.toLowerCase();
+            if (apiCat === 'film_and_tv') return 'MOVIES & TV';
+            if (apiCat === 'music') return 'MUSIC';
+            if (apiCat === 'society_and_culture') return 'POP CULTURE';
+            if (apiCat === 'history') return 'HISTORY';
+            if (apiCat === 'geography') return 'GEOGRAPHY';
+            if (apiCat === 'science') return 'SCIENCE';
+            if (apiCat === 'food_and_drink') return 'FOOD & DRINK';
+            if (apiCat === 'general_knowledge') return 'GENERAL';
             if (/american[-_ ]football|\bnfl\b|super bowl|quarterback|touchdown/.test(hay)) return 'NFL';
             if (/\bbasketball\b|\bnba\b|\bwnba\b|slam dunk|three[- ]point/.test(hay)) return 'NBA';
             if (/\bbaseball\b|\bmlb\b|world series|home run|inning/.test(hay)) return 'MLB';
@@ -17858,16 +18178,19 @@
             if (/\bmma\b|\bufc\b|\bboxing\b|heavyweight/.test(hay)) return 'UFC';
             return 'SPORTS';
         }
-        function normalizeDirectTriviaApi(arr) {
+        function normalizeDirectTriviaApi(arr, sportsOnly = true) {
             const out = [];
             for (const item of (Array.isArray(arr) ? arr : [])) {
                 const qText = String(item?.question?.text || '').trim();
                 const correct = String(item?.correctAnswer || '').trim();
                 const wrong = Array.isArray(item?.incorrectAnswers) ? item.incorrectAnswers.map((x) => String(x || '').trim()).filter(Boolean) : [];
                 const tags = Array.isArray(item?.tags) ? item.tags : [];
+                const apiCat = String(item?.category || '').toLowerCase();
                 if (!qText || !correct || wrong.length < 3 || qText.length > 145) continue;
-                if (tags.some((t) => TRV_BAD_TAG_RE.test(String(t)))) continue;
-                if (TRV_BAD_TXT_RE.test(qText) || TRV_BAD_TXT_RE.test(correct)) continue;
+                if (sportsOnly || apiCat === 'sport_and_leisure') {
+                    if (tags.some((t) => TRV_BAD_TAG_RE.test(String(t)))) continue;
+                    if (TRV_BAD_TXT_RE.test(qText) || TRV_BAD_TXT_RE.test(correct)) continue;
+                }
                 if (!isTriviaUnused(qText)) continue;
                 const opts = [correct, wrong[0], wrong[1], wrong[2]];
                 for (let i = opts.length - 1; i > 0; i--) {
@@ -17876,7 +18199,9 @@
                 }
                 const diffRaw = String(item?.difficulty || 'medium').toUpperCase();
                 const diff = (diffRaw === 'EASY' || diffRaw === 'HARD') ? diffRaw : 'MEDIUM';
-                const cat = mapCloudTriviaCat(tags, `${qText} ${correct}`);
+                const cat = apiCat && apiCat !== 'sport_and_leisure'
+                    ? (({ film_and_tv: 'MOVIES & TV', music: 'MUSIC', society_and_culture: 'POP CULTURE', history: 'HISTORY', geography: 'GEOGRAPHY', science: 'SCIENCE', food_and_drink: 'FOOD & DRINK', general_knowledge: 'GENERAL' })[apiCat] || 'GENERAL')
+                    : mapCloudTriviaCat(tags, `${qText} ${correct}`);
                 out.push({
                     cat, diff,
                     pts: diff === 'HARD' ? 500 : (diff === 'MEDIUM' ? 250 : 100),
@@ -17885,14 +18210,23 @@
                     logo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
                     revealLogo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
                     logoLbl: cat,
-                    fact: `Correct answer: ${correct}. (Live Sports Trivia Feed)`,
+                    fact: `Correct answer: ${correct}. (${sportsOnly ? 'Live Sports Trivia Feed' : 'Live Trivia Night Feed'})`,
                     source: 'cloud'
                 });
                 if (!/^(NFL|NBA|MLB|NHL|UFC)$/.test(cat)) { out[out.length - 1].logo = ''; out[out.length - 1].revealLogo = ''; }
             }
             return out;
         }
+        let cloudTriviaCatKey = '';
         async function fetchCloudTriviaQuestions(force = false) {
+            const selKeys = getSelectedTriviaCats().slice().sort();
+            const catKey = selKeys.join(',');
+            const sportsOnly = selKeys.length === 1 && selKeys[0] === 'sports';
+            if (catKey !== cloudTriviaCatKey) {
+                cloudTriviaPool = [];
+                cloudTriviaLastFetch = 0;
+                cloudTriviaCatKey = catKey;
+            }
             if (cloudTriviaFetching) return cloudTriviaPool.length;
             if (!force && cloudTriviaPool.length >= 10 && Date.now() - cloudTriviaLastFetch < 10 * 60000) return cloudTriviaPool.length;
             cloudTriviaFetching = true;
@@ -17900,7 +18234,7 @@
                 let fresh = [];
                 if (location.protocol !== 'file:') {
                     try {
-                        const r = await fetch('/api/trivia?action=questions&limit=30', { cache: 'no-store' });
+                        const r = await fetch(`/api/trivia?action=questions&limit=30&categories=${encodeURIComponent(catKey)}`, { cache: 'no-store' });
                         if (r.ok) {
                             const j = await r.json();
                             if (j && j.ok && Array.isArray(j.questions) && j.questions.length) {
@@ -17910,9 +18244,10 @@
                     } catch (_) {}
                 }
                 if (!fresh.length) {
-                    const r2 = await fetch('https://the-trivia-api.com/v2/questions?categories=sport_and_leisure&limit=40');
+                    const apiCats = selKeys.map((k) => TRIVIA_CAT_CATALOG.find((c) => c.key === k)?.api).filter(Boolean).join(',') || 'sport_and_leisure';
+                    const r2 = await fetch(`https://the-trivia-api.com/v2/questions?categories=${encodeURIComponent(apiCats)}&limit=40`);
                     if (r2.ok) {
-                        fresh = normalizeDirectTriviaApi(await r2.json());
+                        fresh = normalizeDirectTriviaApi(await r2.json(), sportsOnly);
                     }
                 }
                 if (fresh.length) {
@@ -18072,35 +18407,42 @@
         function buildTriviaSlide(forceIdx = null) {
             triviaRound += 1;
             const dur = getTriviaDurSec();
+            const selCats = getSelectedTriviaCats();
+            const sportsOnly = selCats.length === 1 && selCats[0] === 'sports';
+            const includesSports = selCats.includes('sports');
+            const deckTitle = sportsOnly ? 'BAR SPORTS TRIVIA' : 'BAR TRIVIA NIGHT';
+            const catSummary = selCats.length === TRIVIA_CAT_CATALOG.length ? 'ALL CATEGORIES' : selCats.map((k) => TRIVIA_CAT_CATALOG.find((c) => c.key === k)?.label || k).slice(0, 3).join(' • ').toUpperCase() + (selCats.length > 3 ? ` +${selCats.length - 3}` : '');
             if (forceIdx !== null) {
                 const it = TRIVIA_BANK[((forceIdx % TRIVIA_BANK.length) + TRIVIA_BANK.length) % TRIVIA_BANK.length];
-                return { id: `trivia:${forceIdx}`, isTour: true, brand: 'trivia', mode: 'trivia_card', leagueLabel: 'TRIVIA', status: 'SHOWDOWN', title: 'BAR SPORTS TRIVIA', subtitle: 'THINK FAST • CALL IT OUT', seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it };
+                return { id: `trivia:${forceIdx}`, isTour: true, brand: 'trivia', mode: 'trivia_card', leagueLabel: 'TRIVIA', status: 'SHOWDOWN', title: deckTitle, subtitle: 'THINK FAST • CALL IT OUT', seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it };
             }
-            // Refill cloud sports trivia pool proactively in background
+            // Refill cloud trivia pool proactively in background
             if (cloudTriviaPool.length < 8) fetchCloudTriviaQuestions(false);
-            // 1. Live ESPN dynamic question every 3rd round when available
-            const liveQs = buildLiveTriviaQuestions();
-            if (liveQs.length && triviaRound % 3 === 0) {
-                const it = liveQs[Math.floor(Math.random() * liveQs.length)];
-                markTriviaUsed(it.q);
-                return {
-                    id: `trivia:live:${triviaRound}:${Date.now()}`,
-                    isTour: true, brand: 'trivia', mode: 'trivia_card',
-                    leagueLabel: 'TRIVIA', status: 'LIVE STATS',
-                    title: 'BAR SPORTS TRIVIA', subtitle: 'FRESH FROM TODAY’S SCORES',
-                    seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
-                };
+            // 1. Live ESPN dynamic question every 3rd round when sports is enabled
+            if (includesSports && triviaRound % 3 === 0) {
+                const liveQs = buildLiveTriviaQuestions();
+                if (liveQs.length) {
+                    const it = liveQs[Math.floor(Math.random() * liveQs.length)];
+                    markTriviaUsed(it.q);
+                    return {
+                        id: `trivia:live:${triviaRound}:${Date.now()}`,
+                        isTour: true, brand: 'trivia', mode: 'trivia_card',
+                        leagueLabel: 'TRIVIA', status: 'LIVE STATS',
+                        title: deckTitle, subtitle: 'FRESH FROM TODAY’S SCORES',
+                        seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
+                    };
+                }
             }
-            // 2. Cloud endless sports trivia pool (2 of every 3 rounds when populated!)
-            if (cloudTriviaPool.length && triviaRound % 3 !== 1) {
+            // 2. Cloud endless trivia pool (preferred every round when non-sports Trivia Night categories are selected!)
+            if (cloudTriviaPool.length && (!sportsOnly || triviaRound % 3 !== 1)) {
                 const it = cloudTriviaPool.pop();
                 if (it && isTriviaUnused(it.q)) {
                     markTriviaUsed(it.q);
                     return {
                         id: `trivia:cloud:${triviaRound}:${Date.now()}`,
                         isTour: true, brand: 'trivia', mode: 'trivia_card',
-                        leagueLabel: 'TRIVIA', status: 'LIVE FEED',
-                        title: 'BAR SPORTS TRIVIA', subtitle: 'ENDLESS SPORTS DECK',
+                        leagueLabel: 'TRIVIA', status: sportsOnly ? 'LIVE FEED' : 'TRIVIA NIGHT',
+                        title: deckTitle, subtitle: sportsOnly ? 'ENDLESS SPORTS DECK' : catSummary,
                         seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
                     };
                 }
@@ -18390,6 +18732,69 @@
                 round: st.round || triviaRound || 1
             };
         }
+        let triviaNightMode = false;
+        let triviaSavedMatchups = null;
+        let triviaSavedIdx = 0;
+        let triviaNightLastKind = '';
+        function syncTriviaNightBtnUI() {
+            const btn = $('triviaBtn');
+            if (btn) {
+                btn.classList.toggle('active', triviaNightMode);
+                btn.setAttribute('aria-pressed', triviaNightMode ? 'true' : 'false');
+            }
+            document.body.classList.toggle('trivia-night-on', triviaNightMode);
+        }
+        function enterTriviaNightMode() {
+            if (triviaNightMode) return;
+            if (typeof hlOverlayOpen !== 'undefined' && hlOverlayOpen) closeHighlightReel();
+            triviaSavedMatchups = liveMatchups.slice();
+            triviaSavedIdx = currentMatchupIndex;
+            triviaNightMode = true;
+            triviaNightLastKind = 'question';
+            syncTriviaNightBtnUI();
+            if (typeof fetchCloudTriviaQuestions === 'function') fetchCloudTriviaQuestions(false).catch(() => {});
+            const slide = buildTriviaSlide();
+            liveMatchups = [slide];
+            currentMatchupIndex = 0;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            renderMatchup(0, true);
+        }
+        function exitTriviaNightMode() {
+            if (!triviaNightMode) return;
+            clearTriviaTimers();
+            triviaNightMode = false;
+            triviaNightLastKind = '';
+            syncTriviaNightBtnUI();
+            if (Array.isArray(triviaSavedMatchups) && triviaSavedMatchups.length) {
+                liveMatchups = triviaSavedMatchups.slice();
+                currentMatchupIndex = triviaSavedIdx % liveMatchups.length;
+            }
+            triviaSavedMatchups = null;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            if (liveMatchups.length) renderMatchup(currentMatchupIndex, true);
+        }
+        function toggleTriviaNightMode() {
+            if (triviaNightMode) exitTriviaNightMode();
+            else enterTriviaNightMode();
+        }
+        function advanceTriviaNight() {
+            if (!triviaNightMode) return;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            if (triviaNightLastKind === 'question') {
+                triviaNightLastKind = 'leaderboard';
+                const lb = buildTriviaLeaderboardSlide();
+                lb.dwellMs = 10000;
+                liveMatchups = [lb];
+            } else {
+                triviaNightLastKind = 'question';
+                liveMatchups = [buildTriviaSlide()];
+            }
+            currentMatchupIndex = 0;
+            renderMatchup(0, true);
+        }
         function clearTriviaTimers() {
             if (triviaTimer) { clearTimeout(triviaTimer); triviaTimer = null; }
             if (triviaTickInt) { clearInterval(triviaTickInt); triviaTickInt = null; }
@@ -18536,6 +18941,7 @@
                 <div class="tr-hdr-r">
                     ${slide.seasonPill ? `<span class="tr-tour-pill">${escapeHtml(slide.seasonPill)}</span>` : ''}
                     <span class="tr-status-pill ${statusCls}">${escapeHtml(slide.status || '')}</span>
+                    ${(isTrivia || isTriviaLb) ? `<button class="tr-exit-btn" type="button" id="trExitBtn" aria-label="Exit Trivia Night Mode">✕ EXIT</button>` : ''}
                 </div>
             </div>`;
             const footHtml = `<div class="tr-foot"><span>${escapeHtml(slide.footLeft || (isTrivia ? `MONKEY BAR TRIVIA • TAP CARD OR WAIT ${getTriviaDurSec()}S TO REVEAL` : ''))}</span><span>${escapeHtml(slide.footRight || (isTrivia ? 'CATEGORY: ' + (slide.trivia?.cat || 'SPORTS') : ''))}</span></div>`;
@@ -18857,6 +19263,8 @@
                 </div>`;
             }
             card.innerHTML = hdrHtml + bodyHtml + footHtml + wmHtml;
+            const exitBtn = card.querySelector('#trExitBtn');
+            if (exitBtn) exitBtn.onclick = (e) => { e.stopPropagation(); exitTriviaNightMode(); };
             if (isTrivia) {
                 activeTriviaSlide = slide;
                 if (slide.forceReveal) revealTriviaCard(true);
@@ -19928,17 +20336,564 @@
             return `<div class="${cls.join(' ')}">${tag}${teamHtml(m.t1)}${teamHtml(m.t2)}</div>`;
         }
 
-        function renderBracket(slide) {
+        /* ================= PRO PLAYOFF BRACKETS & PICKER HUB ================= */
+        const PRO_BRACKET_CATALOG = [
+            { key: 'nfl',   badge: 'NFL',   name: 'NFL Playoffs',     sub: 'AFC • NFC → Super Bowl',    color: '#b91c1c', sport: 'football',   league: 'nfl', sportKind: 'football',   accent1: '#dc2626', accent2: '#fbbf24', bgImg: 'assets/holidays/sb.jpg',          trophyImg: 'assets/holidays/sb_trophy.jpg',          format: 'bye7',    confL: 'AFC',  confR: 'NFC',  rounds: ['WILD CARD', 'DIVISIONAL', 'CONF CHAMP'], champTitle: 'SUPER BOWL',       champShort: 'SUPER BOWL' },
+            { key: 'nba',   badge: 'NBA',   name: 'NBA Playoffs',     sub: 'East • West → Finals',      color: '#c2410c', sport: 'basketball', league: 'nba', sportKind: 'basketball', accent1: '#ea580c', accent2: '#fbbf24', bgImg: 'assets/holidays/nbafinals.jpg',   trophyImg: 'assets/holidays/nbafinals_trophy.jpg',   format: 'full8',   confL: 'EAST', confR: 'WEST', rounds: ['ROUND 1',   'CONF SEMIS', 'CONF FINALS'], champTitle: 'NBA FINALS',       champShort: 'FINALS' },
+            { key: 'nhl',   badge: 'NHL',   name: 'Stanley Cup',      sub: 'East • West → Cup Final',   color: '#334155', sport: 'hockey',     league: 'nhl', sportKind: 'hockey',     accent1: '#94a3b8', accent2: '#fbbf24', bgImg: 'assets/holidays/stanleycup.jpg',  trophyImg: 'assets/holidays/stanleycup_trophy.jpg',  format: 'full8',   confL: 'EAST', confR: 'WEST', rounds: ['ROUND 1',   'ROUND 2',    'CONF FINALS'], champTitle: 'STANLEY CUP FINAL', champShort: 'CUP FINAL' },
+            { key: 'mlb',   badge: 'MLB',   name: 'MLB Postseason',   sub: 'AL • NL → World Series',    color: '#1d4ed8', sport: 'baseball',   league: 'mlb', sportKind: 'baseball',   accent1: '#dc2626', accent2: '#e2e8f0', bgImg: 'assets/holidays/worldseries.jpg', trophyImg: 'assets/holidays/worldseries_trophy.jpg', format: 'bye6',    confL: 'AL',   confR: 'NL',   rounds: ['WILD CARD', 'DIV SERIES', 'CS'],          champTitle: 'WORLD SERIES',     champShort: 'WORLD SERIES' },
+            { key: 'wnba',  badge: 'WNBA',  name: 'WNBA Playoffs',    sub: 'Top 8 Overall → Finals',    color: '#ea580c', sport: 'basketball', league: 'wnba', sportKind: 'basketball', accent1: '#f97316', accent2: '#fde047', bgImg: 'assets/holidays/nbafinals.jpg',   trophyImg: 'assets/holidays/nbafinals_trophy.jpg',   format: 'single8', confL: 'TOP',  confR: 'BOT',  rounds: ['ROUND 1',   'SEMIFINALS'],                champTitle: 'WNBA FINALS',      champShort: 'FINALS' },
+            { key: 'mls',   badge: 'MLS',   name: 'MLS Cup Playoffs', sub: 'East • West → MLS Cup',     color: '#15803d', sport: 'soccer',     league: 'usa.1', sportKind: 'soccer',   accent1: '#16a34a', accent2: '#fbbf24', bgImg: 'assets/holidays/opening.jpg',     trophyImg: 'assets/holidays/opening.jpg',            format: 'full8',   confL: 'EAST', confR: 'WEST', rounds: ['ROUND ONE', 'CONF SEMIS', 'CONF FINALS'], champTitle: 'MLS CUP',          champShort: 'MLS CUP' },
+            { key: 'ncaam', badge: 'NCAAM', name: "Men's Madness",    sub: '64 Teams → Final Four',     color: '#9a3412', isNcaa: true, gender: 'M', sportKind: 'basketball', accent1: '#ea580c', accent2: '#fbbf24', bgImg: 'assets/holidays/marchmadness.jpg', trophyImg: 'assets/holidays/nbafinals.jpg' },
+            { key: 'ncaaw', badge: 'NCAAW', name: "Women's Madness",  sub: '64 Teams → Final Four',     color: '#9d174d', isNcaa: true, gender: 'W', sportKind: 'basketball', accent1: '#db2777', accent2: '#fbbf24', bgImg: 'assets/holidays/marchmadness.jpg', trophyImg: 'assets/holidays/nbafinals.jpg' }
+        ];
+        const proBracketCache = {};
+        let activeBracketSport = 'ncaam';
+        let activeProView = 'FULL';
+
+        function getProCfg(key) {
+            return PRO_BRACKET_CATALOG.find((x) => x.key === key) || null;
+        }
+        function isBracketPickerOpen() {
+            return !!$('bracketPicker')?.classList.contains('open');
+        }
+        function renderBracketPicker() {
+            const grid = $('bpGrid');
+            if (!grid) return;
+            const cur = liveMatchups[currentMatchupIndex];
+            const curKey = cur?.isBracket ? (cur.proKey || (cur.gender === 'W' ? 'ncaaw' : 'ncaam')) : '';
+            grid.innerHTML = PRO_BRACKET_CATALOG.map((c) => {
+                const active = curKey === c.key;
+                let tagCls = 'is-proj', tagTxt = 'SEEDED';
+                if (c.isNcaa) {
+                    const live = c.gender === 'W' ? bracketCache.liveW : bracketCache.liveM;
+                    tagCls = live ? 'is-live' : 'is-proj';
+                    tagTxt = live ? 'LIVE' : 'PREVIEW';
+                } else {
+                    const cached = proBracketCache[c.key]?.data;
+                    if (cached) {
+                        if (cached.isLive) { tagCls = 'is-live'; tagTxt = 'LIVE'; }
+                        else if (cached.statusLabel === 'PLAYOFFS') { tagCls = 'is-live'; tagTxt = 'PLAYOFFS'; }
+                        else if (cached.statusLabel === 'FINAL SEEDS') { tagCls = 'is-final'; tagTxt = 'FINAL'; }
+                        else { tagCls = 'is-proj'; tagTxt = 'PROJ'; }
+                    } else if (c.key === 'mlb' || c.key === 'wnba' || c.key === 'mls') {
+                        tagCls = 'is-final'; tagTxt = 'FINAL';
+                    } else {
+                        tagCls = 'is-proj'; tagTxt = 'PROJ';
+                    }
+                }
+                return `<button type="button" class="bp-item${active ? ' active' : ''}" data-bp-key="${c.key}" data-testid="bp-item-${c.key}" style="--bp-c:${c.color}">
+                    <span class="bp-badge">${escapeHtml(c.badge)}</span>
+                    <span class="bp-meta"><span class="bp-name">${escapeHtml(c.name)}</span><span class="bp-sub">${escapeHtml(c.sub)}</span></span>
+                    <span class="bp-tag ${tagCls}">${tagTxt}</span>
+                </button>`;
+            }).join('');
+            grid.querySelectorAll('.bp-item').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = btn.dataset.bpKey;
+                    closeBracketPicker();
+                    if (pinnedGameId) clearPin();
+                    if (key === 'ncaam') showBracketView('M', 'MIDWEST', !bracketCache.liveM);
+                    else if (key === 'ncaaw') showBracketView('W', 'MIDWEST', !bracketCache.liveW);
+                    else showProBracketView(key, 'FULL');
+                });
+            });
+            const exitBtn = $('bpExitViewBtn');
+            if (exitBtn) exitBtn.style.display = document.querySelector('main')?.classList.contains('showing-bracket') ? 'inline-flex' : 'none';
+        }
+        function openBracketPicker() {
+            const el = $('bracketPicker');
+            if (!el) return;
+            renderBracketPicker();
+            el.classList.add('open');
+            if ($('bracketBtn')) $('bracketBtn').setAttribute('aria-expanded', 'true');
+            const first = el.querySelector('.bp-item.active') || el.querySelector('.bp-item');
+            if (first) try { first.focus({ preventScroll: true }); } catch (_) {}
+        }
+        function closeBracketPicker() {
+            const el = $('bracketPicker');
+            if (!el) return;
+            el.classList.remove('open');
+            if ($('bracketBtn')) $('bracketBtn').setAttribute('aria-expanded', 'false');
+        }
+        function toggleBracketPicker() {
+            if (isBracketPickerOpen()) closeBracketPicker();
+            else openBracketPicker();
+        }
+
+        function parseStatMap(entry) {
+            const m = {};
+            (entry?.stats || []).forEach((s) => { if (s && s.name) m[s.name] = s.value; });
+            return m;
+        }
+        function fmtSeedTeam(entry, cfg, overrideSeed) {
+            const tm = entry?.team || {};
+            const st = parseStatMap(entry);
+            const w = Number.isFinite(st.wins) ? Math.round(st.wins) : 0;
+            const l = Number.isFinite(st.losses) ? Math.round(st.losses) : 0;
+            const t = Number.isFinite(st.ties) ? Math.round(st.ties) : 0;
+            const ot = Number.isFinite(st.otLosses) ? Math.round(st.otLosses) : 0;
+            const pts = Number.isFinite(st.points) ? Math.round(st.points) : null;
+            let rec = `${w}-${l}`;
+            if (cfg.key === 'nhl') rec = `${w}-${l}-${ot}`;
+            else if (cfg.key === 'nfl' && t > 0) rec = `${w}-${l}-${t}`;
+            else if (cfg.key === 'mls' && pts !== null) rec = `${pts} PTS`;
+            const logoRaw = (tm.logos && tm.logos[0] && tm.logos[0].href) || tm.logo || '';
+            const rawSeed = parseInt(st.playoffSeed, 10);
+            const seed = overrideSeed || ((rawSeed > 0 && rawSeed < 90) ? rawSeed : null);
+            return {
+                id: String(tm.id || ''),
+                seed,
+                abbr: tm.abbreviation || tm.shortDisplayName || 'TBD',
+                name: tm.shortDisplayName || tm.displayName || tm.abbreviation || 'TBD',
+                rec,
+                logo: logoRaw ? imgUrl(logoRaw) : '',
+                winPct: Number.isFinite(st.winPercent) ? st.winPercent : ((w + l + t) ? (w + 0.5 * t) / (w + l + t) : 0),
+                wins: w,
+                pts: pts || 0
+            };
+        }
+        function tbdSlot(lbl) {
+            return { id: '', seed: null, abbr: lbl || 'TBD', name: lbl || 'TBD', rec: '', logo: '', tbd: true };
+        }
+        function extractConfSeeds(standingsJson, cfg) {
+            const children = standingsJson?.children || [];
+            const sortFn = (a, b) => {
+                if (cfg.key === 'mls') return (b.pts - a.pts) || (b.wins - a.wins);
+                const sa = a.seed || 99, sb = b.seed || 99;
+                if (sa !== sb) return sa - sb;
+                return (b.winPct - a.winPct) || (b.wins - a.wins);
+            };
+            const mapConf = (ch) => {
+                const entries = ch?.standings?.entries || [];
+                const list = entries.map((e) => fmtSeedTeam(e, cfg, null)).sort(sortFn);
+                list.forEach((t, i) => { if (!t.seed || t.seed >= 90 || cfg.key === 'mls') t.seed = i + 1; });
+                return list;
+            };
+            if (cfg.key === 'wnba') {
+                const pool = [];
+                children.forEach((ch) => (ch?.standings?.entries || []).forEach((e) => pool.push(fmtSeedTeam(e, cfg, null))));
+                pool.sort((a, b) => (b.winPct - a.winPct) || (b.wins - a.wins));
+                const seeded = pool.slice(0, 8).map((t, i) => ({ ...t, seed: i + 1 }));
+                return { left: seeded, right: seeded };
+            }
+            const findConf = (label) => {
+                const lUp = label.toUpperCase();
+                return children.find((c) => String(c.abbreviation || '').toUpperCase() === lUp || String(c.name || '').toUpperCase().includes(lUp)) || null;
+            };
+            const cL = findConf(cfg.confL) || children[0] || null;
+            const cR = findConf(cfg.confR) || children[1] || null;
+            return { left: mapConf(cL), right: mapConf(cR) };
+        }
+        function buildProRoundData(cfg, teams, side) {
+            const at = (n) => teams[n - 1] || tbdSlot(`#${n}`);
+            const isR = side === 'R';
+            if (cfg.format === 'bye7') {
+                return {
+                    r1: [
+                        { tag: 'BYE • TOP SEED', isBye: true, isR, t1: at(1), t2: null },
+                        { tag: 'WILD CARD', isR, t1: at(2), t2: at(7) },
+                        { tag: 'WILD CARD', isR, t1: at(3), t2: at(6) },
+                        { tag: 'WILD CARD', isR, t1: at(4), t2: at(5) }
+                    ],
+                    r2: [
+                        { tag: 'DIVISIONAL', isR, t1: at(1), t2: tbdSlot('LOWEST') },
+                        { tag: 'DIVISIONAL', isR, t1: tbdSlot('HIGH WC'), t2: tbdSlot('LOW WC') }
+                    ],
+                    cf: [
+                        { tag: `${side === 'L' ? cfg.confL : cfg.confR} CHAMP`, isR, t1: tbdSlot('DIV 1'), t2: tbdSlot('DIV 2') }
+                    ],
+                    playIn: []
+                };
+            }
+            if (cfg.format === 'bye6') {
+                return {
+                    r1: [
+                        { tag: 'BYE • #1 SEED', isBye: true, isR, t1: at(1), t2: null },
+                        { tag: 'WILD CARD', isR, t1: at(4), t2: at(5) },
+                        { tag: 'BYE • #2 SEED', isBye: true, isR, t1: at(2), t2: null },
+                        { tag: 'WILD CARD', isR, t1: at(3), t2: at(6) }
+                    ],
+                    r2: [
+                        { tag: `${side === 'L' ? cfg.confL : cfg.confR}DS`, isR, t1: at(1), t2: tbdSlot('WC 4/5') },
+                        { tag: `${side === 'L' ? cfg.confL : cfg.confR}DS`, isR, t1: at(2), t2: tbdSlot('WC 3/6') }
+                    ],
+                    cf: [
+                        { tag: `${side === 'L' ? cfg.confL : cfg.confR}CS`, isR, t1: tbdSlot('DS 1'), t2: tbdSlot('DS 2') }
+                    ],
+                    playIn: []
+                };
+            }
+            if (cfg.format === 'single8') {
+                if (side === 'L') {
+                    return {
+                        r1: [
+                            { tag: 'ROUND 1', isR: false, t1: at(1), t2: at(8) },
+                            { tag: 'ROUND 1', isR: false, t1: at(4), t2: at(5) }
+                        ],
+                        r2: [{ tag: 'SEMIFINAL 1', isR: false, t1: tbdSlot('1/8 W'), t2: tbdSlot('4/5 W') }],
+                        cf: [],
+                        playIn: []
+                    };
+                }
+                return {
+                    r1: [
+                        { tag: 'ROUND 1', isR: true, t1: at(3), t2: at(6) },
+                        { tag: 'ROUND 1', isR: true, t1: at(2), t2: at(7) }
+                    ],
+                    r2: [{ tag: 'SEMIFINAL 2', isR: true, t1: tbdSlot('3/6 W'), t2: tbdSlot('2/7 W') }],
+                    cf: [],
+                    playIn: []
+                };
+            }
+            // full8 (NBA, NHL, MLS)
+            const playIn = (cfg.key === 'nba' && teams.length >= 10)
+                ? [{ lbl: '7v8', t1: at(7), t2: at(8) }, { lbl: '9v10', t1: at(9), t2: at(10) }]
+                : (cfg.key === 'mls' && teams.length >= 9)
+                    ? [{ lbl: 'WC', t1: at(8), t2: at(9) }]
+                    : [];
+            return {
+                r1: [
+                    { tag: 'ROUND 1', isR, t1: at(1), t2: at(8) },
+                    { tag: 'ROUND 1', isR, t1: at(4), t2: at(5) },
+                    { tag: 'ROUND 1', isR, t1: at(3), t2: at(6) },
+                    { tag: 'ROUND 1', isR, t1: at(2), t2: at(7) }
+                ],
+                r2: [
+                    { tag: cfg.rounds[1], isR, t1: tbdSlot('1/8 W'), t2: tbdSlot('4/5 W') },
+                    { tag: cfg.rounds[1], isR, t1: tbdSlot('3/6 W'), t2: tbdSlot('2/7 W') }
+                ],
+                cf: [
+                    { tag: `${side === 'L' ? cfg.confL : cfg.confR} FINAL`, isR, t1: tbdSlot('SF 1'), t2: tbdSlot('SF 2') }
+                ],
+                playIn
+            };
+        }
+        function applyLivePostseasonToMatch(match, events) {
+            if (!match || !match.t1 || !match.t2 || match.t1.tbd || match.t2.tbd || !events?.length) return match;
+            const id1 = match.t1.id, id2 = match.t2.id;
+            const found = events.find((ev) => {
+                const cos = ev?.competitions?.[0]?.competitors || [];
+                const ids = cos.map((c) => String(c?.team?.id || ''));
+                return ids.includes(id1) && ids.includes(id2);
+            });
+            if (!found) return match;
+            const comp = found.competitions[0];
+            const st = comp.status?.type || {};
+            const c1 = comp.competitors.find((c) => String(c.team?.id) === id1);
+            const c2 = comp.competitors.find((c) => String(c.team?.id) === id2);
+            const sc1 = c1 && c1.score != null && c1.score !== '' ? Number(c1.score) : NaN;
+            const sc2 = c2 && c2.score != null && c2.score !== '' ? Number(c2.score) : NaN;
+            const series = comp.series?.summary || '';
+            const live = st.state === 'in';
+            const done = st.state === 'post';
+            return {
+                ...match,
+                live,
+                tag: live ? `LIVE • ${st.shortDetail || ''}` : (series || (done ? 'FINAL' : (st.shortDetail || match.tag))),
+                t1: { ...match.t1, score: Number.isFinite(sc1) ? sc1 : undefined, win: !!c1?.winner },
+                t2: { ...match.t2, score: Number.isFinite(sc2) ? sc2 : undefined, win: !!c2?.winner }
+            };
+        }
+        async function fetchProPlayoffBracket(key, force) {
+            const cfg = getProCfg(key);
+            if (!cfg || cfg.isNcaa) return null;
+            const cached = proBracketCache[key];
+            if (!force && cached && Date.now() - cached.t < 8 * 60000) return cached.data;
+            let standingsJson = null;
+            let postEvents = [];
+            try {
+                standingsJson = await fetchJSON(`${ESPN_V2}/${cfg.sport}/${cfg.league}/standings`);
+            } catch (_) {}
+            // Check current live postseason events if any
+            try {
+                const liveInSnap = (lastGamesSnapshot || []).filter((g) => g.leagueSlug === cfg.league && g.seasonType === 3);
+                if (liveInSnap.length) {
+                    const sb = await fetchJSON(`${ESPN}/${cfg.sport}/${cfg.league}/scoreboard?seasontype=3&limit=100`);
+                    postEvents = (sb?.events || []).filter((ev) => ev?.season?.type === 3);
+                }
+            } catch (_) {}
+            const hasLivePost = postEvents.some((ev) => ev?.competitions?.[0]?.status?.type?.state === 'in');
+            const confs = standingsJson ? extractConfSeeds(standingsJson, cfg) : { left: [], right: [] };
+            const L = buildProRoundData(cfg, confs.left, 'L');
+            const R = buildProRoundData(cfg, confs.right, 'R');
+            if (postEvents.length) {
+                ['r1', 'r2', 'cf'].forEach((k) => {
+                    L[k] = L[k].map((m) => applyLivePostseasonToMatch(m, postEvents));
+                    R[k] = R[k].map((m) => applyLivePostseasonToMatch(m, postEvents));
+                });
+            }
+            const champ = {
+                tag: cfg.champTitle,
+                t1: tbdSlot(cfg.key === 'wnba' ? 'SEMI 1 W' : `${cfg.confL} CHAMP`),
+                t2: tbdSlot(cfg.key === 'wnba' ? 'SEMI 2 W' : `${cfg.confR} CHAMP`)
+            };
+            const isSeasonDone = ['mlb', 'wnba', 'mls'].includes(cfg.key);
+            const data = {
+                mode: 'pro',
+                key: cfg.key,
+                cfg,
+                L,
+                R,
+                champ,
+                isLive: hasLivePost,
+                hasData: confs.left.length > 0 || confs.right.length > 0,
+                statusLabel: postEvents.length ? 'PLAYOFFS' : (isSeasonDone ? 'FINAL SEEDS' : 'PROJECTED'),
+                seasonNote: postEvents.length ? 'LIVE POSTSEASON FEED' : (isSeasonDone ? '2026 REGULAR SEASON SEEDS' : 'IF PLAYOFFS STARTED TODAY')
+            };
+            proBracketCache[key] = { t: Date.now(), data };
+            return data;
+        }
+        function renderProMatchHtml(m) {
+            if (!m) return '';
+            const cls = ['br-pmatch'];
+            if (m.isR) cls.push('is-r');
+            if (m.live) cls.push('is-live');
+            if (m.isBye) cls.push('is-bye');
+            const row = (t) => {
+                if (!t) return '';
+                const tCls = ['br-pteam'];
+                if (t.tbd) tCls.push('is-tbd');
+                else if (t.win) tCls.push('is-win');
+                else if (m.t1?.win || m.t2?.win) tCls.push('is-loss');
+                const val = Number.isFinite(t.score) ? String(t.score) : (t.rec || '');
+                const logo = t.logo ? `<img class="br-plogo" src="${escapeHtml(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : '';
+                return `<div class="${tCls.join(' ')}">${t.seed ? `<span class="br-pseed">${t.seed}</span>` : ''}${logo}<span class="br-pname">${escapeHtml(t.abbr || t.name)}</span>${val ? `<span class="br-pval">${escapeHtml(val)}</span>` : ''}</div>`;
+            };
+            const tag = m.tag ? `<div class="br-pm-tag">${escapeHtml(m.tag)}</div>` : '';
+            return `<div class="${cls.join(' ')}">${tag}${row(m.t1)}${m.t2 ? row(m.t2) : ''}</div>`;
+        }
+        function renderProBracket(slide) {
             const card = $('bracketCard');
             const body = $('brBody');
             if (!card || !body) return;
-            const bgImg = $('brBgImg');
-            if (bgImg && bgImg.dataset.loaded !== '1') { bgImg.src = 'assets/holidays/marchmadness.jpg'; bgImg.dataset.loaded = '1'; }
-            const tImg = $('brTrophyImg');
-            if (tImg && tImg.dataset.loaded !== '1') { tImg.src = 'assets/holidays/nbafinals.jpg'; tImg.dataset.loaded = '1'; }
+            const cfg = getProCfg(slide.proKey) || PRO_BRACKET_CATALOG[0];
+            const data = slide.proData || proBracketCache[cfg.key]?.data;
+            activeBracketSport = cfg.key;
+            const view = String(slide.proView || activeProView || 'FULL').toUpperCase();
+            activeProView = view;
 
+            card.setAttribute('data-br-sport', cfg.key);
+            card.classList.add('is-pro');
+            card.classList.toggle('is-ff', view === 'FINALS');
+            const bgImg = $('brBgImg');
+            if (bgImg && bgImg.dataset.srcKey !== cfg.key) { bgImg.src = cfg.bgImg; bgImg.dataset.srcKey = cfg.key; bgImg.dataset.loaded = '1'; }
+            const tImg = $('brTrophyImg');
+            if (tImg && tImg.dataset.srcKey !== cfg.key) { tImg.src = cfg.trophyImg; tImg.dataset.srcKey = cfg.key; tImg.dataset.loaded = '1'; }
+            if ($('brGenderGroup')) $('brGenderGroup').style.display = 'none';
+
+            const statusBadge = data ? `<span class="br-prev-tag">${escapeHtml(data.statusLabel)}</span>` : '<span class="br-prev-tag">LOADING</span>';
+            $('brEyebrow').innerHTML = `<span>${escapeHtml(cfg.badge)} • ${escapeHtml(data?.seasonNote || 'POSTSEASON BRACKET')}</span>${statusBadge}`;
+            $('brTitle').innerHTML = view === 'FINALS'
+                ? `${escapeHtml(cfg.champTitle)}`
+                : (view === 'FULL'
+                    ? `${escapeHtml(cfg.name.toUpperCase())} <em>BRACKET</em>`
+                    : `${escapeHtml(view)} <em>CONFERENCE</em>`);
+
+            const tabsEl = $('brTabs');
+            if (tabsEl) {
+                const views = cfg.format === 'single8'
+                    ? [['FULL', 'Full Bracket'], ['FINALS', cfg.champShort]]
+                    : [['FULL', 'Full Bracket'], [cfg.confL, cfg.confL], [cfg.confR, cfg.confR], ['FINALS', cfg.champShort]];
+                tabsEl.innerHTML = views.map(([k, lbl]) =>
+                    `<button type="button" class="br-tab${k === view ? ' active' : ''}" data-br-view="${k}">${escapeHtml(lbl)}</button>`
+                ).join('');
+                tabsEl.querySelectorAll('.br-tab').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        showProBracketView(cfg.key, btn.dataset.brView);
+                    });
+                });
+            }
+
+            if (!data || !data.hasData) {
+                body.innerHTML = `<div class="br-empty">${data ? 'NO SEEDING DATA AVAILABLE' : `LOADING ${escapeHtml(cfg.name.toUpperCase())}…`}</div>`;
+                return;
+            }
+
+            if (view === 'FINALS') {
+                const ch = data.champ;
+                const sideHtml = (t, label) => `
+                    <div class="br-champ-side">
+                        <span class="br-champ-seed">${escapeHtml(label)}</span>
+                        ${t.logo ? `<img class="br-champ-logo" src="${escapeHtml(t.logo)}" alt="" onerror="this.style.visibility='hidden'">` : ''}
+                        <div class="br-champ-name">${escapeHtml(t.abbr || t.name)}</div>
+                        <div class="br-champ-rec">${escapeHtml(t.rec || 'TBD')}</div>
+                    </div>`;
+                body.innerHTML = `<div class="br-ff-body"><div class="br-champ-box"><div class="br-champ-hdr">${escapeHtml(cfg.champTitle)}</div><div class="br-champ-match">${sideHtml(ch.t1, cfg.key === 'wnba' ? 'TOP BRACKET' : cfg.confL)}<div class="br-champ-vs"><strong>VS</strong><span>${escapeHtml(data.seasonNote)}</span></div>${sideHtml(ch.t2, cfg.key === 'wnba' ? 'BOTTOM BRACKET' : cfg.confR)}</div></div></div>`;
+                return;
+            }
+
+            const renderCenterTrophy = () => cfg.key === 'mls'
+                ? `<div class="br-center-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></div>`
+                : `<img class="br-center-trophy" src="${escapeHtml(cfg.trophyImg)}" alt="">`;
+
+            const drawProConnectors = (stage, strokeColor) => {
+                const svg = stage?.querySelector('.br-pro-svg');
+                if (!svg) return;
+                const sr = stage.getBoundingClientRect();
+                if (!sr.width || !sr.height) return;
+                svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+                const linkPair = (aEls, bEls, fromRight) => {
+                    const out = [];
+                    for (let j = 0; j < bEls.length; j++) {
+                        const rc = bEls[j].getBoundingClientRect();
+                        const rx = (fromRight ? rc.right : rc.left) - sr.left;
+                        const ry = rc.top - sr.top + rc.height / 2;
+                        [aEls[j * 2], aEls[j * 2 + 1]].forEach((el) => {
+                            if (!el) return;
+                            const lr = el.getBoundingClientRect();
+                            const lx = (fromRight ? lr.left : lr.right) - sr.left;
+                            const ly = lr.top - sr.top + lr.height / 2;
+                            const mx = (lx + rx) / 2;
+                            out.push(`<path d="M ${lx.toFixed(1)} ${ly.toFixed(1)} H ${mx.toFixed(1)} V ${ry.toFixed(1)} H ${rx.toFixed(1)}" fill="none" stroke="${strokeColor}" stroke-width="1.4" stroke-opacity="0.52"/>`);
+                        });
+                    }
+                    return out;
+                };
+                const linkCenter = (fromEl, toEl, fromRight) => {
+                    if (!fromEl || !toEl) return '';
+                    const fr = fromEl.getBoundingClientRect();
+                    const tr = toEl.getBoundingClientRect();
+                    const x1 = (fromRight ? fr.left : fr.right) - sr.left;
+                    const y1 = fr.top - sr.top + fr.height / 2;
+                    const x2 = (fromRight ? tr.right : tr.left) - sr.left;
+                    const y2 = tr.top - sr.top + tr.height / 2;
+                    return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} H ${x2.toFixed(1)}" fill="none" stroke="${strokeColor}" stroke-width="1.7" stroke-opacity="0.72"/>`;
+                };
+                const cols = Array.from(stage.querySelectorAll('.br-pcol'));
+                const centerBox = stage.querySelector('.br-center-box');
+                const paths = [];
+                if (!centerBox) {
+                    for (let c = 0; c < cols.length - 1; c++) {
+                        paths.push(...linkPair(
+                            Array.from(cols[c].querySelectorAll('.br-pmatch')),
+                            Array.from(cols[c + 1].querySelectorAll('.br-pmatch')),
+                            false
+                        ));
+                    }
+                } else {
+                    const half = Math.floor(cols.length / 2);
+                    for (let c = 0; c < half - 1; c++) {
+                        paths.push(...linkPair(
+                            Array.from(cols[c].querySelectorAll('.br-pmatch')),
+                            Array.from(cols[c + 1].querySelectorAll('.br-pmatch')),
+                            false
+                        ));
+                    }
+                    for (let c = cols.length - 1; c > half; c--) {
+                        paths.push(...linkPair(
+                            Array.from(cols[c].querySelectorAll('.br-pmatch')),
+                            Array.from(cols[c - 1].querySelectorAll('.br-pmatch')),
+                            true
+                        ));
+                    }
+                    if (half >= 1) paths.push(linkCenter(cols[half - 1].querySelector('.br-pmatch'), centerBox, false));
+                    if (half < cols.length) paths.push(linkCenter(cols[half].querySelector('.br-pmatch'), centerBox, true));
+                }
+                svg.innerHTML = paths.join('');
+            };
+
+            if (view === cfg.confL || view === cfg.confR) {
+                const side = view === cfg.confL ? data.L : data.R;
+                const hdrs = cfg.rounds;
+                body.innerHTML = `<div class="br-pro-wrap"><div class="br-single-hdr${hdrs.length === 2 ? ' cols-2' : ''}">${hdrs.map((h) => `<span>${escapeHtml(h)}</span>`).join('')}</div><div class="br-single-stage${hdrs.length === 2 ? ' cols-2' : ''}" id="brProStage"><svg class="br-pro-svg" aria-hidden="true"></svg>${side.r1 ? `<div class="br-pcol">${side.r1.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div>` : ''}${side.r2 ? `<div class="br-pcol">${side.r2.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div>` : ''}${side.cf && side.cf.length ? `<div class="br-pcol">${side.cf.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div>` : ''}</div></div>`;
+                requestAnimationFrame(() => drawProConnectors($('brProStage'), cfg.accent2 || '#fbbf24'));
+                return;
+            }
+
+            // FULL view: portrait stacked vs landscape mirror
+            const isPort = $('bodyEl').classList.contains('rotated-90');
+            const piAll = [
+                ...(data.L.playIn || []).map((p) => ({ conf: cfg.confL, ...p })),
+                ...(data.R.playIn || []).map((p) => ({ conf: cfg.confR, ...p }))
+            ];
+            const piHtml = piAll.length
+                ? `<div class="br-playin-bar"><span class="br-playin-lbl">${cfg.key === 'mls' ? 'WILD CARD' : 'PLAY-IN'}</span>${piAll.map((p) => `<span class="br-pi-pill"><strong>${escapeHtml(p.conf)} ${escapeHtml(p.lbl)}:</strong> ${p.t1.logo ? `<img src="${escapeHtml(p.t1.logo)}" alt="">` : ''}${escapeHtml(p.t1.abbr)} vs ${p.t2.logo ? `<img src="${escapeHtml(p.t2.logo)}" alt="">` : ''}${escapeHtml(p.t2.abbr)}</span>`).join('')}</div>`
+                : '';
+
+            if (isPort) {
+                const is2 = cfg.format === 'single8';
+                const portConf = (lbl, side) => `<div class="br-port-conf"><div class="br-port-conf-lbl">${escapeHtml(lbl)}</div><div class="br-port-grid${is2 ? ' cols-2' : ''}"><div class="br-pcol">${side.r1.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div><div class="br-pcol">${side.r2.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div>${!is2 ? `<div class="br-pcol">${side.cf.map((m) => renderProMatchHtml({ ...m, isR: false })).join('')}</div>` : ''}</div></div>`;
+                body.innerHTML = `<div class="br-pro-wrap"><div class="br-pro-mirror">${portConf(is2 ? 'TOP BRACKET' : `${cfg.confL} CONFERENCE`, data.L)}<div class="br-port-champ">${renderCenterTrophy()}<div class="br-port-champ-txt"><strong>${escapeHtml(cfg.champTitle)}</strong><span>${escapeHtml(data.seasonNote)}</span></div><div class="br-center-match">${renderProMatchHtml(data.champ)}</div></div>${portConf(is2 ? 'BOTTOM BRACKET' : `${cfg.confR} CONFERENCE`, data.R)}</div>${piHtml}</div>`;
+                return;
+            }
+
+            const isWnba = cfg.format === 'single8';
+            const centerHtml = `<div class="br-center-box"><div class="br-center-kicker">${escapeHtml(cfg.badge)} • ${escapeHtml(data.statusLabel)}</div>${renderCenterTrophy()}<div class="br-center-title">${escapeHtml(cfg.champTitle)}</div><div class="br-center-match">${renderProMatchHtml(data.champ)}</div><div class="br-center-foot">${escapeHtml(data.seasonNote)}</div></div>`;
+            const confHdr = `<div class="br-pro-conf-hdr"><span class="c-l">${escapeHtml(isWnba ? 'TOP HALF' : cfg.confL)} • ${escapeHtml(cfg.rounds.join(' → '))}</span><span class="c-m">${escapeHtml(cfg.champShort)}</span><span class="c-r">${escapeHtml([...cfg.rounds].reverse().join(' ← '))} • ${escapeHtml(isWnba ? 'BOTTOM HALF' : cfg.confR)}</span></div>`;
+            body.innerHTML = `<div class="br-pro-wrap">${confHdr}<div class="br-pro-mirror${isWnba ? ' is-wnba' : ''}" id="brProStage">
+                <svg class="br-pro-svg" aria-hidden="true"></svg>
+                <div class="br-pcol">${data.L.r1.map(renderProMatchHtml).join('')}</div>
+                <div class="br-pcol">${data.L.r2.map(renderProMatchHtml).join('')}</div>
+                ${!isWnba ? `<div class="br-pcol">${data.L.cf.map(renderProMatchHtml).join('')}</div>` : ''}
+                ${centerHtml}
+                ${!isWnba ? `<div class="br-pcol">${data.R.cf.map(renderProMatchHtml).join('')}</div>` : ''}
+                <div class="br-pcol">${data.R.r2.map(renderProMatchHtml).join('')}</div>
+                <div class="br-pcol">${data.R.r1.map(renderProMatchHtml).join('')}</div>
+            </div>${piHtml}</div>`;
+            requestAnimationFrame(() => drawProConnectors($('brProStage'), cfg.accent2 || '#fbbf24'));
+        }
+
+        async function showProBracketView(key, view) {
+            const cfg = getProCfg(key);
+            if (!cfg || cfg.isNcaa) return false;
+            const v = String(view || 'FULL').toUpperCase();
+            activeBracketSport = key;
+            activeProView = v;
+            const buildSlide = (pData) => ({
+                id: `br-pro-${key}`,
+                isBracket: true,
+                isProBracket: true,
+                isBracketPreview: true,
+                proKey: key,
+                proView: v,
+                proData: pData,
+                kind: 'bracket',
+                sportKind: cfg.sportKind,
+                accent1: cfg.accent1,
+                accent2: cfg.accent2,
+                league: cfg.name.toUpperCase(),
+                leagueSlug: cfg.league,
+                dwellMs: Math.max(12000, Number(settings.overviewDwellSec || 10) * 1000)
+            });
+            const existing = proBracketCache[key]?.data || null;
+            const slide = buildSlide(existing);
+            liveMatchups = liveMatchups.filter((x) => !x.isBracketPreview);
+            liveMatchups.push(slide);
+            rotatorElapsed = 0; lastRotateTs = performance.now();
+            currentMatchupIndex = liveMatchups.length - 1;
+            renderMatchup(currentMatchupIndex, true);
+            if (!existing) {
+                const loaded = await fetchProPlayoffBracket(key, false);
+                if (loaded && liveMatchups[currentMatchupIndex]?.proKey === key) {
+                    liveMatchups[currentMatchupIndex].proData = loaded;
+                    renderProBracket(liveMatchups[currentMatchupIndex]);
+                }
+            }
+            return true;
+        }
+
+        function renderBracket(slide) {
+            if (slide && slide.isProBracket) {
+                renderProBracket(slide);
+                return;
+            }
+            const card = $('bracketCard');
+            const body = $('brBody');
+            if (!card || !body) return;
             const data = slide?.bracketData || (bracketGender === 'W' ? bracketCache.liveW : bracketCache.liveM) || buildPreviewBracketData(bracketGender);
             const g = data.gender || bracketGender;
+            activeBracketSport = g === 'W' ? 'ncaaw' : 'ncaam';
+            card.setAttribute('data-br-sport', activeBracketSport);
+            card.classList.remove('is-pro');
+            if ($('brGenderGroup')) $('brGenderGroup').style.display = '';
+            const bgImg = $('brBgImg');
+            if (bgImg && bgImg.dataset.srcKey !== 'ncaa') { bgImg.src = 'assets/holidays/marchmadness.jpg'; bgImg.dataset.srcKey = 'ncaa'; bgImg.dataset.loaded = '1'; }
+            const tImg = $('brTrophyImg');
+            if (tImg && tImg.dataset.srcKey !== 'ncaa') { tImg.src = 'assets/holidays/nbafinals.jpg'; tImg.dataset.srcKey = 'ncaa'; tImg.dataset.loaded = '1'; }
+
             const reg = (slide?.region || bracketRegion || 'MIDWEST').toUpperCase();
             bracketGender = g;
             bracketRegion = reg;
@@ -20028,6 +20983,7 @@
 
         function showBracketView(gender, region, forcePreview) {
             const g = gender === 'W' ? 'W' : 'M';
+            activeBracketSport = g === 'W' ? 'ncaaw' : 'ncaam';
             const reg = BRACKET_REGIONS.includes(String(region || '').toUpperCase()) ? String(region).toUpperCase() : 'MIDWEST';
             const liveData = g === 'W' ? bracketCache.liveW : bracketCache.liveM;
             const usePreview = !!forcePreview || !liveData;
@@ -20035,7 +20991,6 @@
             const data = usePreview ? buildPreviewBracketData(g) : liveData;
             const slides = buildBracketSlidesFromData(data);
             const targetSlide = slides.find((s) => s.region === reg) || slides[0];
-            // Replace any prior ad-hoc bracket preview slides so rotation stays clean
             liveMatchups = liveMatchups.filter((x) => !x.isBracketPreview);
             slides.forEach((s) => { s.isBracketPreview = usePreview; liveMatchups.push(s); });
             const idx = liveMatchups.findIndex((x) => x.id === targetSlide.id);
@@ -20046,6 +21001,7 @@
         }
 
         function closeBracketView() {
+            closeBracketPicker();
             bracketPreviewActive = false;
             liveMatchups = liveMatchups.filter((x) => !x.isBracketPreview);
             const firstGame = firstRegularGameIndex();
@@ -20058,21 +21014,8 @@
         }
 
         async function showNextBracket() {
-            const cur = liveMatchups[currentMatchupIndex];
-            if (cur && cur.isBracket) {
-                const idx = BRACKET_REGIONS.indexOf(cur.region);
-                if (idx >= 0 && idx < BRACKET_REGIONS.length - 1) {
-                    return showBracketView(cur.gender, BRACKET_REGIONS[idx + 1], cur.isBracketPreview);
-                }
-                if (cur.gender === 'M') return showBracketView('W', 'SOUTH', cur.isBracketPreview);
-                closeBracketView();
-                return true;
-            }
-            if (!lastBracketSlides.length && shouldAutoFetchBrackets(lastGamesSnapshot)) {
-                try { await fetchBracketSlides(false); } catch (_) {}
-            }
-            const hasLive = !!(bracketCache.liveM || bracketCache.liveW);
-            return showBracketView('M', 'MIDWEST', !hasLive);
+            toggleBracketPicker();
+            return true;
         }
 
         /* ================= HIGHLIGHT REEL PLAYER & ON-DEMAND STRIP ================= */
@@ -21054,8 +21997,8 @@
                 const isCbsFinal = !!(data.isFinal && !data.isFight && !isSpecial && data.away && data.home && (finalStyle === 'cbs_stacked' || finalStyle === 'cbs_split'));
                 const isClutchRoom = !!(data.isLive && !isSpecial && (data.field?.isRedZone || data.clutchBadge));
                 const holTheme = (isBracket || isHighlights) ? null : applyHolidayOverlay(data, isSpecial);
-                const c1 = isBracket ? '#ea580c' : (isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1));
-                const c2 = isBracket ? '#fbbf24' : (isClutchRoom ? '#ffea00' : (holTheme ? holTheme.c2 : data.winningColor2));
+                const c1 = isBracket ? (data.accent1 || '#ea580c') : (isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1));
+                const c2 = isBracket ? (data.accent2 || '#fbbf24') : (isClutchRoom ? '#ffea00' : (holTheme ? holTheme.c2 : data.winningColor2));
                 if (isBracket || isHighlights) {
                     document.body.classList.remove('holiday-active');
                     if ($('holidayBadge')) $('holidayBadge').classList.remove('active');
@@ -21095,7 +22038,7 @@
                 }
                 root.style.setProperty('--stadium-glow', isClutchRoom ? 'rgba(255, 0, 68, 0.34)' : `${c1}35`);
                 setCanvasColors(c1, c2);
-                updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : (isBracket ? 'basketball' : 'generic')))) : (data.kind || 'generic'));
+                updateBgLayerSport(isSpecial ? (isGolf ? 'golf' : (isRacing ? 'racing' : (isTennis ? 'tennis' : (isBracket ? (data.sportKind || 'basketball') : 'generic')))) : (data.kind || 'generic'));
                 const isWeatherSlide = !isOverview && !isStandings && !isLeaders && !isSeason && !isBracket && !isHighlights;
                 const wxTargetEl = isGolf ? $('golfCard') : (isRacing ? $('racingCard') : (isTennis ? $('tennisCard') : $('matchupNeonWrap')));
                 setCanvasWeather(isWeatherSlide ? data.weather : null, wxTargetEl, data.id || '');
@@ -22122,6 +23065,7 @@
             pinnedGameId = null;
             pinnedFinalSeenAt = 0;
             syncPinUI();
+            if (!refreshInFlight) scheduleRefresh(REFRESH_MS);
         }
         function togglePinCurrentGame() {
             if (!liveMatchups.length) return false;
@@ -22139,6 +23083,7 @@
             rotatorElapsed = 0;
             lastRotateTs = performance.now();
             syncPinUI(cur);
+            if (!refreshInFlight && !cur.isFinal) scheduleRefresh(PINNED_REFRESH_MS);
             return true;
         }
 
@@ -22303,7 +23248,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && !brAutoCycle))) || heldByHighlights;
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen();
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     lastRotateTs = performance.now();
                     return;
@@ -22316,6 +23261,10 @@
                 const frac = Math.min(1, rotatorElapsed / dwell);
                 progressBar.style.transform = `scaleX(${frac.toFixed(4)})`;
                 if (rotatorElapsed >= dwell) {
+                    if (typeof triviaNightMode !== 'undefined' && triviaNightMode) {
+                        advanceTriviaNight();
+                        return;
+                    }
                     rotatorElapsed = 0;
                     currentMatchupIndex = (currentMatchupIndex + 1) % liveMatchups.length;
                     renderMatchup(currentMatchupIndex);
@@ -22354,7 +23303,7 @@
         // Subtle OLED / bar-TV burn-in protection: imperceptible 1-2px compositor-only shift every 4m
         const BURN_IN_OFFSETS = [[0, 0], [1, 1], [2, 0], [1, -1], [0, -2], [-1, -1], [-2, 0], [-1, 1]];
         function stepBurnInShift() {
-            if (document.hidden || !settings.burnInProtect) return;
+            if (document.hidden || !settings.burnInProtect || isSettingsOpen()) return;
             const [dx, dy] = BURN_IN_OFFSETS[burnInStep++ % BURN_IN_OFFSETS.length];
             $('tvFrame').style.transform = (dx === 0 && dy === 0) ? '' : `translate3d(${dx}px, ${dy}px, 0)`;
         }
@@ -22865,6 +23814,7 @@
             if ($('setShowTriviaPlay')) $('setShowTriviaPlay').checked = src.showTriviaPlay !== false;
             if ($('setTriviaRoom')) $('setTriviaRoom').value = String(src.triviaRoom || 'MB82').toUpperCase();
             if ($('setTriviaDurSec')) $('setTriviaDurSec').value = String([10, 15, 20].includes(Number(src.triviaDurSec)) ? Number(src.triviaDurSec) : 15);
+            renderTriviaCatsChips(Array.isArray(src.triviaCategories) && src.triviaCategories.length ? src.triviaCategories : ['sports']);
             if ($('setShowHighlights')) $('setShowHighlights').checked = !!src.showHighlights;
             if ($('setShowCardHighlights')) $('setShowCardHighlights').checked = src.showCardHighlights !== false;
             if ($('setHighlightMaxSec')) $('setHighlightMaxSec').value = String(Number.isFinite(Number(src.highlightMaxSec)) ? Number(src.highlightMaxSec) : 30);
@@ -22981,6 +23931,10 @@
                 showTriviaPlay: $('setShowTriviaPlay') ? $('setShowTriviaPlay').checked : true,
                 triviaRoom: ($('setTriviaRoom') && $('setTriviaRoom').value.trim()) ? $('setTriviaRoom').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) : 'MB82',
                 triviaDurSec: ($('setTriviaDurSec') && [10, 15, 20].includes(Number($('setTriviaDurSec').value))) ? Number($('setTriviaDurSec').value) : 15,
+                triviaCategories: (() => {
+                    const checked = Array.from(document.querySelectorAll('#setTriviaCatsChips input:checked')).map((i) => i.value);
+                    return checked.length ? checked : ['sports'];
+                })(),
                 showHighlights: $('setShowHighlights') ? $('setShowHighlights').checked : false,
                 showCardHighlights: $('setShowCardHighlights') ? $('setShowCardHighlights').checked : true,
                 highlightMaxSec: $('setHighlightMaxSec') ? Number($('setHighlightMaxSec').value) : 30,
@@ -23088,6 +24042,34 @@
             }
         }
         $('setFavMode').addEventListener('change', syncFavModeUI);
+        function renderTriviaCatsChips(selected) {
+            const box = $('setTriviaCatsChips');
+            if (!box) return;
+            const activeSet = new Set((Array.isArray(selected) && selected.length ? selected : ['sports']).map((x) => String(x || '').toLowerCase()));
+            box.innerHTML = TRIVIA_CAT_CATALOG.map((c) => {
+                const on = activeSet.has(c.key);
+                return `<label class="sm-chip${on ? ' checked' : ''}"><input type="checkbox" value="${escapeHtml(c.key)}"${on ? ' checked' : ''}><span class="sm-chip-mark" aria-hidden="true">✓</span><span>${escapeHtml(c.label)}</span></label>`;
+            }).join('');
+            box.querySelectorAll('input').forEach((inp) => {
+                inp.addEventListener('change', () => inp.closest('.sm-chip')?.classList.toggle('checked', inp.checked));
+            });
+        }
+        if ($('smTriviaCatsAllBtn')) {
+            $('smTriviaCatsAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('#setTriviaCatsChips input').forEach((inp) => {
+                    inp.checked = true;
+                    inp.closest('.sm-chip')?.classList.add('checked');
+                });
+            });
+        }
+        if ($('smTriviaCatsSportsBtn')) {
+            $('smTriviaCatsSportsBtn').addEventListener('click', () => {
+                document.querySelectorAll('#setTriviaCatsChips input').forEach((inp) => {
+                    inp.checked = (inp.value === 'sports');
+                    inp.closest('.sm-chip')?.classList.toggle('checked', inp.checked);
+                });
+            });
+        }
         if ($('smLeaguesAllBtn')) {
             $('smLeaguesAllBtn').addEventListener('click', () => {
                 document.querySelectorAll('#setLeaguesChips .sm-chip input').forEach((inp) => {
@@ -23244,6 +24226,40 @@
                 showBracketView('W', cur?.isBracket ? cur.region : 'MIDWEST', cur?.isBracketPreview ?? true);
             });
         }
+        if ($('brSportSwitchBtn')) {
+            $('brSportSwitchBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleBracketPicker();
+            });
+        }
+        if ($('bpCloseBtn')) {
+            $('bpCloseBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeBracketPicker();
+            });
+        }
+        if ($('bpExitViewBtn')) {
+            $('bpExitViewBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeBracketView();
+            });
+        }
+        if ($('smOpenBracketPickerBtn')) {
+            $('smOpenBracketPickerBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSettings();
+                openBracketPicker();
+            });
+        }
+        document.addEventListener('click', (e) => {
+            if (!isBracketPickerOpen()) return;
+            const pk = $('bracketPicker');
+            const btn = $('bracketBtn');
+            const sw = $('brSportSwitchBtn');
+            if (pk && !pk.contains(e.target) && (!btn || !btn.contains(e.target)) && (!sw || !sw.contains(e.target))) {
+                closeBracketPicker();
+            }
+        });
         if ($('brCloseBtn')) {
             $('brCloseBtn').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -23276,6 +24292,8 @@
         $('rotateBtn').addEventListener('click', (e) => {
             e.stopPropagation();
             applyRotation(!$('bodyEl').classList.contains('rotated-90'));
+            const cur = liveMatchups[currentMatchupIndex];
+            if (cur && cur.isProBracket) renderProBracket(cur);
         });
 
         $('soundBtn').addEventListener('click', (e) => {
@@ -23351,9 +24369,10 @@
         // (prevents stale shrunk inline font-sizes after switching rotation or returning from special screens).
         let statRefitRaf = 0;
         const scheduleRefit = () => {
-            if (statRefitRaf) return;
+            if (statRefitRaf || isSettingsOpen()) return;
             statRefitRaf = requestAnimationFrame(() => {
                 statRefitRaf = 0;
+                if (isSettingsOpen()) return;
                 fitStatColumns();
                 fitTapeRows();
                 fitRedZoneText();
@@ -23365,7 +24384,14 @@
             if ($('tapeMetricsGrid')) ro.observe($('tapeMetricsGrid'));
         }
         if (typeof MutationObserver !== 'undefined') {
-            new MutationObserver(scheduleRefit).observe($('bodyEl'), { attributes: true, attributeFilter: ['class'] });
+            const nonSettingsClass = () => $('bodyEl').className.replace(/\bsettings-open\b/g, '').replace(/\s+/g, ' ').trim();
+            let lastBodyClassKey = nonSettingsClass();
+            new MutationObserver(() => {
+                const nextKey = nonSettingsClass();
+                if (nextKey === lastBodyClassKey) return;
+                lastBodyClassKey = nextKey;
+                scheduleRefit();
+            }).observe($('bodyEl'), { attributes: true, attributeFilter: ['class'] });
         }
 
         // Smart TV remote & keyboard shortcuts (never hijack browser combos or typing inside Settings)
@@ -23488,6 +24514,24 @@
                 const cur = liveMatchups[currentMatchupIndex % Math.max(1, liveMatchups.length)];
                 if (cur && cur.highlights && cur.highlights.length) openHighlightsForGame(cur);
                 else openHighlightReel();
+            } else if (k === 'q' || k === 'Q') {
+                e.preventDefault();
+                toggleTriviaNightMode();
+            } else if (k === 'Escape' && isBracketPickerOpen()) {
+                e.preventDefault();
+                closeBracketPicker();
+            } else if (isBracketPickerOpen() && (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'ArrowDown' || k === 'ArrowUp')) {
+                const items = Array.from(document.querySelectorAll('#bpGrid .bp-item'));
+                if (items.length) {
+                    e.preventDefault();
+                    const curIdx = Math.max(0, items.indexOf(document.activeElement));
+                    const delta = k === 'ArrowRight' ? 1 : (k === 'ArrowLeft' ? -1 : (k === 'ArrowDown' ? 2 : -2));
+                    const nextIdx = (curIdx + delta + items.length) % items.length;
+                    items[nextIdx].focus();
+                }
+            } else if (k === 'Escape' && typeof triviaNightMode !== 'undefined' && triviaNightMode) {
+                e.preventDefault();
+                exitTriviaNightMode();
             } else if (k === 'Escape' && document.querySelector('main')?.classList.contains('showing-bracket')) {
                 e.preventDefault();
                 closeBracketView();
@@ -23498,6 +24542,8 @@
                 toggleSound();
             } else if (k === 'r' || k === 'R') {
                 applyRotation(!$('bodyEl').classList.contains('rotated-90'));
+                const cur = liveMatchups[currentMatchupIndex];
+                if (cur && cur.isProBracket) renderProBracket(cur);
             }
         });
 
@@ -23518,6 +24564,12 @@
                 e.stopPropagation();
                 if (document.querySelector('main')?.classList.contains('showing-highlights')) closeHighlightReel();
                 else openHighlightReel();
+            });
+        }
+        if ($('triviaBtn')) {
+            $('triviaBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleTriviaNightMode();
             });
         }
         if ($('hlGameStrip')) {
@@ -23569,6 +24621,25 @@
                 e.stopPropagation();
                 closeSettings();
                 openHighlightReel();
+            });
+        }
+        if ($('smLaunchTriviaNightBtn')) {
+            $('smLaunchTriviaNightBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const checked = Array.from(document.querySelectorAll('#setTriviaCatsChips input:checked')).map((i) => i.value);
+                settings.triviaCategories = checked.length ? checked : ['sports'];
+                if ($('setTriviaRoom') && $('setTriviaRoom').value.trim()) {
+                    settings.triviaRoom = $('setTriviaRoom').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'MB82';
+                }
+                if ($('setTriviaDurSec') && [10, 15, 20].includes(Number($('setTriviaDurSec').value))) {
+                    settings.triviaDurSec = Number($('setTriviaDurSec').value);
+                }
+                saveSettings();
+                cloudTriviaPool = [];
+                cloudTriviaLastFetch = 0;
+                closeSettings();
+                try { await fetchCloudTriviaQuestions(true); } catch (_) {}
+                if (!triviaNightMode) enterTriviaNightMode();
             });
         }
         const setCfgStatus = (msg, col) => {
@@ -23659,8 +24730,10 @@
             showLeaders: () => showLeadersSlide(),
             showSeason: () => showNextSeason(),
             showBracket: (g, reg, prev) => showBracketView(g || 'M', reg || 'MIDWEST', prev !== false),
+            showProBracket: (k, v) => showProBracketView(k || 'nfl', v || 'FULL'),
+            openBracketPicker: () => openBracketPicker(),
             closeBracket: () => closeBracketView(),
-            bracketState: () => ({ gender: bracketGender, region: bracketRegion, preview: bracketPreviewActive, auto: brAutoCycle, liveCount: lastBracketSlides.length, showing: !!document.querySelector('main')?.classList.contains('showing-bracket') }),
+            bracketState: () => ({ sport: activeBracketSport, proView: activeProView, pickerOpen: isBracketPickerOpen(), gender: bracketGender, region: bracketRegion, preview: bracketPreviewActive, auto: brAutoCycle, liveCount: lastBracketSlides.length, showing: !!document.querySelector('main')?.classList.contains('showing-bracket') }),
             openHighlights: (clips, title, autoAdv) => openHighlightReel(clips, title, autoAdv),
             closeHighlights: () => closeHighlightReel(),
             highlightsState: () => ({
