@@ -32,8 +32,45 @@
         .tv-frame.wx-fx-rain .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 26px rgba(56, 189, 248, 0.52), 0 0 54px rgba(34, 211, 238, 0.22); }
         .tv-frame.wx-fx-storm .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 32px rgba(192, 132, 252, 0.64), 0 0 60px rgba(250, 204, 21, 0.30); }
         .tv-frame.wx-fx-snow .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 28px rgba(186, 230, 253, 0.58), inset 0 0 18px rgba(224, 242, 254, 0.28); }
-        .tv-frame.wx-fx-wind .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 24px rgba(125, 211, 252, 0.45); }
-        .tv-frame.wx-fx-subtle .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 16px rgba(125, 211, 252, 0.28); }
+        /* Wind uses clean ribbon animation only — no icy frost halo on the top card */
+        .tv-frame.wx-fx-subtle:not(.wx-fx-wind) .neon-card-wrapper.matchup-wrap { box-shadow: 0 0 16px rgba(125, 211, 252, 0.28); }
+        /* High-wind gale (22+ mph): compositor-only rattle, blow-away off right edge, and clean return */
+        .tv-frame.wx-fx-gale #matchupCard { overflow: hidden; }
+        .tv-frame.wx-fx-gale #teamsContainer,
+        .tv-frame.wx-fx-gale .team-box { overflow: visible; }
+        .tv-frame.wx-fx-gale .logo-wrapper { position: relative; z-index: 30; }
+        .tv-frame.wx-fx-gale #awayLogo,
+        .tv-frame.wx-fx-gale #homeLogo {
+            will-change: transform, opacity;
+            transform-origin: 50% 62%;
+            z-index: 30;
+            animation: wxLogoBlowAway 11s ease-in-out infinite;
+        }
+        .tv-frame.wx-fx-gale #awayLogo { animation-delay: 0s; }
+        .tv-frame.wx-fx-gale #homeLogo { animation-delay: 0.34s; }
+        @keyframes wxLogoBlowAway {
+            0%, 48%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+            52%       { transform: translate3d(8px, -2px, 0) rotate(7deg) scale(1); opacity: 1; }
+            55%       { transform: translate3d(-5px, 2px, 0) rotate(-4deg) scale(1); opacity: 1; }
+            58%       { transform: translate3d(16px, -4px, 0) rotate(13deg) scale(1); opacity: 1; }
+            61%       { transform: translate3d(6px, 1px, 0) rotate(5deg) scale(1); opacity: 1; }
+            64%       { transform: translate3d(28px, -6px, 0) rotate(18deg) scale(0.98); opacity: 1; }
+            71%       { transform: translate3d(88cqw, -18px, 0) rotate(46deg) scale(0.90); opacity: 0.92; }
+            74%       { transform: translate3d(118cqw, -24px, 0) rotate(60deg) scale(0.86); opacity: 0; }
+            75%       { transform: translate3d(-115cqw, -6px, 0) rotate(-20deg) scale(0.90); opacity: 0; }
+            82%       { transform: translate3d(-110cqw, -4px, 0) rotate(-14deg) scale(0.94); opacity: 0; }
+            83%       { transform: translate3d(-105cqw, -4px, 0) rotate(-12deg) scale(0.94); opacity: 0.92; }
+            94%       { transform: translate3d(10px, 0, 0) rotate(3deg) scale(1); opacity: 1; }
+            100%      { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tv-frame.wx-fx-gale #awayLogo,
+            .tv-frame.wx-fx-gale #homeLogo {
+                animation: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
         .scanlines {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%); background-size: 100% 4px; z-index: 2; opacity: 0.24;
@@ -2737,6 +2774,110 @@
         main.showing-fight .neon-card-wrapper.fight-wrap,
         main.showing-highlights .neon-card-wrapper.highlights-wrap { display: flex; }
 
+
+        /* ===== Build #28: Championship Final Celebration (Ideas #1, #2, #3, #5, #6) ===== */
+        @keyframes cfChampSheen {
+            0%   { transform: translateX(-160%) rotate(22deg); opacity: 0; }
+            12%  { opacity: 1; }
+            55%  { transform: translateX(420%) rotate(22deg); opacity: 1; }
+            60%, 100% { transform: translateX(420%) rotate(22deg); opacity: 0; }
+        }
+        @keyframes cfChampDust {
+            0%   { transform: translateY(18px) scale(0.8); opacity: 0; }
+            22%  { opacity: 0.92; }
+            78%  { opacity: 0.72; }
+            100% { transform: translateY(-48px) scale(1.1); opacity: 0; }
+        }
+        /* #1 Brushed Gold Championship Header (Clinchers & Single-Game Titles) */
+        .cbs-final-card.is-champ-clincher {
+            border-color: #fde047;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.62), 0 0 34px rgba(217, 119, 6, 0.36), 0 10px 26px rgba(0, 0, 0, 0.72);
+        }
+        .cbs-final-card.is-champ-clincher .cbs-hdr {
+            background: linear-gradient(180deg, #fef08a 0%, #eab308 32%, #a16207 78%, #78350f 100%);
+            border-bottom: 2px solid #fef9c3;
+        }
+        .cbs-final-card.is-champ-clincher .cbs-final-stamp {
+            background: linear-gradient(135deg, #090d16 0%, #1c1917 100%);
+            border: 1.5px solid #fde047;
+        }
+        .cbs-final-card.is-champ-clincher .cbs-final-stamp span { color: #fde047; }
+        .cbs-final-card.is-champ-clincher .cbs-meta { color: #1c1917; font-weight: 800; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+        .cbs-final-card.is-champ-clincher .cbs-win-chip {
+            background: #090d16; color: #fde047; border: 1.5px solid #fef08a;
+        }
+        /* #3 Non-clinching series game keeps sleek brushed silver + series tag */
+        .cbs-final-card.is-champ-series .cbs-win-chip {
+            background: #090d16; color: #fde047; border: 1.5px solid rgba(253, 224, 71, 0.75);
+        }
+        .cbs-final-card.is-champ-clincher .cf-win-tag {
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 65%, #b45309 100%);
+            color: #090d16; border: 1px solid #fffbeb;
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+        }
+        /* #2 Unclipped Centered Trophy Watermark + Spotlight on Winning Slab */
+        .cf-slab-spot {
+            position: absolute; inset: 0; pointer-events: none; z-index: 1;
+            background: radial-gradient(ellipse 46% 110% at 64% 50%, rgba(253, 224, 71, 0.3) 0%, rgba(217, 119, 6, 0.12) 48%, transparent 80%);
+        }
+        .cf-slab-trophy {
+            position: absolute; right: clamp(138px, 14vw, 220px); top: 50%; transform: translateY(-50%);
+            height: 90%; max-height: 90%; width: auto; object-fit: contain;
+            pointer-events: none; z-index: 1;
+            mix-blend-mode: screen; opacity: 0.92;
+            filter: contrast(1.16) saturate(1.18) drop-shadow(0 0 18px rgba(253, 224, 71, 0.42));
+            -webkit-mask-image: radial-gradient(ellipse 76% 86% at 50% 50%, #000 58%, transparent 100%);
+            mask-image: radial-gradient(ellipse 76% 86% at 50% 50%, #000 58%, transparent 100%);
+        }
+        .cf-b-trophy {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            height: 82%; width: auto; object-fit: contain;
+            pointer-events: none; z-index: 0;
+            mix-blend-mode: screen; opacity: 0.52;
+            -webkit-mask-image: radial-gradient(ellipse 74% 84% at 50% 50%, #000 52%, transparent 100%);
+            mask-image: radial-gradient(ellipse 74% 84% at 50% 50%, #000 52%, transparent 100%);
+        }
+        .cf-b-side { position: relative; overflow: hidden; }
+        /* #5 Compositor-Only Diagonal Gold Sheen Sweep + Rising Dust */
+        .cf-champ-sheen {
+            position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; border-radius: inherit;
+        }
+        .cf-champ-sheen::before {
+            content: ""; position: absolute; top: -35%; bottom: -35%; left: 0; width: 24%;
+            background: linear-gradient(90deg, transparent 0%, rgba(254, 240, 138, 0.08) 28%, rgba(254, 249, 195, 0.30) 50%, rgba(254, 240, 138, 0.08) 72%, transparent 100%);
+            animation: cfChampSheen 6.5s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        .cf-champ-dust {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 4;
+            background: radial-gradient(circle, #fef9c3 0%, #f59e0b 65%, transparent 100%);
+            animation: cfChampDust 4.6s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        /* #6 Championship MVP / Game Hero Callout */
+        .cf-pcard.is-champ-mvp {
+            border: 2px solid #fde047;
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.38), inset 0 0 14px rgba(245, 158, 11, 0.2);
+        }
+        .cf-pcard.is-champ-mvp .cf-pkicker { color: #fef08a; }
+        .cf-mvp-trophy {
+            position: absolute; right: 10px; top: 52%; transform: translateY(-50%);
+            height: 76%; width: auto; object-fit: contain;
+            pointer-events: none; z-index: 0;
+            mix-blend-mode: screen; opacity: 0.42;
+            -webkit-mask-image: radial-gradient(ellipse 74% 84% at 50% 50%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(ellipse 74% 84% at 50% 50%, #000 50%, transparent 100%);
+        }
+        .cf-pcard.is-champ-mvp .cf-pbody { position: relative; z-index: 2; }
+        .cf-pcard.is-champ-mvp .cf-pcols { position: relative; z-index: 2; }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .cf-slab-trophy { right: clamp(100px, 16vw, 180px); height: 86%; }
+        }
+        body.rotated-90 .cf-slab-trophy { right: 112px; height: 86%; }
+        @media (prefers-reduced-motion: reduce) {
+            .cf-champ-sheen::before, .cf-champ-dust { animation: none; opacity: 0; }
+        }
+
         /* ===== Build #26: Broadcast Fight Night Card (Octagon / Ring + Name Above + Flag Watermark) ===== */
         .fight-card {
             position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0;
@@ -3542,8 +3683,10 @@
         .btb-fill { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #ffd700, #f97316); border-radius: 999px; }
         .tk-tag.odds { background: #ffd700; color: #161000; }
         .tk-pill.is-odds { border-color: rgba(255, 215, 0, 0.45); background: #1a1506; }
+        .ticker-anchor.mode-lines::before,
+        .ticker-anchor.mode-lines.is-standby::before { background: linear-gradient(135deg, #ffd700 0%, #ea580c 100%); }
         .ticker-anchor.mode-lines,
-        .ticker-anchor.mode-lines.is-standby { background: linear-gradient(135deg, #ffd700 0%, #ea580c 100%); color: #140c00; }
+        .ticker-anchor.mode-lines.is-standby { color: #140c00; }
 
         /* === Highlight Reel (Option A) & On-Demand Strip (Option B) === */
         .highlights-card {
@@ -4801,27 +4944,31 @@
         }
         .ticker-anchor {
             position: relative; z-index: 4; flex-shrink: 0; cursor: pointer;
-            border: 0; outline: none;
+            border: 0; outline: none; background: transparent;
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-            min-width: clamp(82px, 9.5vw, 128px);
-            padding: 0 clamp(12px, 1.4vw, 18px) 0 clamp(10px, 1.1vw, 16px);
-            background: linear-gradient(135deg, #c8002f 0%, #8c0020 100%);
+            min-width: clamp(86px, 9.8vw, 134px);
+            padding: 0 clamp(18px, 1.8vw, 26px) 0 clamp(10px, 1.1vw, 16px);
             color: #ffffff;
-            border-right: 3px solid #ffd700;
-            box-shadow: 8px 0 22px rgba(0, 0, 0, 0.85);
-            clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
             font-family: 'Oswald', sans-serif; text-transform: uppercase;
             transition: opacity 0.2s ease;
         }
+        .ticker-anchor::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: -16px; right: 5px;
+            background: linear-gradient(135deg, #c8002f 0%, #8c0020 100%);
+            border-right: 3px solid #ffd700;
+            box-shadow: 10px 0 22px rgba(0, 0, 0, 0.88);
+            transform: skewX(-14deg); transform-origin: center center;
+            z-index: 0; pointer-events: none;
+        }
         .ticker-anchor:hover { opacity: 0.92; }
-        .ticker-anchor.mode-scores { background: linear-gradient(135deg, #0e3a78 0%, #081e40 100%); }
-        .ticker-anchor.mode-plays { background: linear-gradient(135deg, #9a3412 0%, #4a1506 100%); }
-        .ticker-anchor.mode-news { background: linear-gradient(135deg, #b45309 0%, #5c2604 100%); }
-        .ticker-anchor.is-standby { background: linear-gradient(135deg, #1b2a44 0%, #0d1626 100%); }
+        .ticker-anchor.mode-scores::before { background: linear-gradient(135deg, #0e3a78 0%, #081e40 100%); }
+        .ticker-anchor.mode-plays::before { background: linear-gradient(135deg, #9a3412 0%, #4a1506 100%); }
+        .ticker-anchor.mode-news::before { background: linear-gradient(135deg, #b45309 0%, #5c2604 100%); }
+        .ticker-anchor.is-standby::before { background: linear-gradient(135deg, #1b2a44 0%, #0d1626 100%); }
         .ta-top {
+            position: relative; z-index: 2;
             display: flex; align-items: center; gap: 5px;
             font-size: clamp(0.68rem, 1.32vh, 0.96rem); font-weight: 700; line-height: 1; letter-spacing: 1.4px;
-            padding-right: 6px;
         }
         .ta-dot {
             width: 0.54em; height: 0.54em; border-radius: 50%; background: #ffffff;
@@ -4830,8 +4977,9 @@
         }
         .ticker-anchor.is-standby .ta-dot { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; animation: none; }
         .ta-sub {
+            position: relative; z-index: 2;
             font-size: clamp(0.42rem, 0.72vh, 0.56rem); font-weight: 700; line-height: 1;
-            letter-spacing: 1.1px; color: #ffe885; padding-right: 6px; white-space: nowrap;
+            letter-spacing: 1.1px; color: #ffe885; white-space: nowrap;
         }
         .ticker-track {
             position: relative; flex: 1 1 auto; min-width: 0;
@@ -4840,7 +4988,10 @@
         .ticker-fade-l, .ticker-fade-r {
             position: absolute; top: 0; bottom: 0; width: 26px; z-index: 3; pointer-events: none;
         }
-        .ticker-fade-l { left: 0; background: linear-gradient(90deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
+        .ticker-fade-l {
+            left: -6px; width: 64px;
+            background: linear-gradient(90deg, #02050d 0%, rgba(2, 5, 13, 0.92) 28%, rgba(2, 5, 13, 0.45) 62%, rgba(2, 5, 13, 0) 100%);
+        }
         .ticker-fade-r { right: 0; background: linear-gradient(270deg, #02050d 0%, rgba(2, 5, 13, 0) 100%); }
         .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; }
         .ticker-move {
@@ -5012,7 +5163,7 @@
             background: linear-gradient(180deg, #171c24 0%, #090b0f 100%);
             box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.95);
         }
-        body[data-theme="broadcast"] .ticker-anchor { background: linear-gradient(135deg, #c80000 0%, #7f0000 100%); }
+        body[data-theme="broadcast"] .ticker-anchor::before { background: linear-gradient(135deg, #c80000 0%, #7f0000 100%); }
 
         body[data-theme="gold"] {
             --bg-dark: #070503;
@@ -5038,7 +5189,7 @@
             background: linear-gradient(180deg, #1b1407 0%, #070503 100%);
             box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.96), 0 0 16px rgba(255, 215, 0, 0.28);
         }
-        body[data-theme="gold"] .ticker-anchor { background: linear-gradient(135deg, #b45309 0%, #5c2802 100%); }
+        body[data-theme="gold"] .ticker-anchor::before { background: linear-gradient(135deg, #b45309 0%, #5c2802 100%); }
 
         body[data-theme="oled"] {
             --bg-dark: #000000;
@@ -5062,7 +5213,7 @@
             border-top: 1px solid rgba(148, 163, 184, 0.35);
             background: #000000; box-shadow: none;
         }
-        body[data-theme="oled"] .ticker-fade-l { background: linear-gradient(90deg, #000000 0%, rgba(0,0,0,0) 100%); }
+        body[data-theme="oled"] .ticker-fade-l { background: linear-gradient(90deg, #000000 0%, rgba(0,0,0,0.92) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0) 100%); }
         body[data-theme="oled"] .ticker-fade-r { background: linear-gradient(270deg, #000000 0%, rgba(0,0,0,0) 100%); }
 
         /* ===== Selectable Background Styles (#bgLayer, zero color-mix / backdrop-filter) ===== */
@@ -7396,7 +7547,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #27</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #31</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9581,6 +9732,7 @@
         // Reactive outdoor weather effects state (declared before initial resizeCanvas call)
         let wxMode = '';       // '', 'rain', 'storm', 'snow'
         let wxWind = false;
+        let wxGale = false;
         let wxLastFx = '';
         let wxLastInfo = null;
         let wxFlashAlpha = 0;
@@ -9783,6 +9935,7 @@
             tv.classList.toggle('wx-fx-storm', on && wxMode === 'storm');
             tv.classList.toggle('wx-fx-snow', on && wxMode === 'snow');
             tv.classList.toggle('wx-fx-wind', on && !wxMode && wxWind);
+            tv.classList.toggle('wx-fx-gale', on && wxGale);
             tv.classList.toggle('wx-fx-subtle', on && settings.weatherFx === 'subtle' && !!(wxMode || wxWind));
         }
         function clearWxCanvas() {
@@ -9795,6 +9948,7 @@
             if (!wx || settings.weatherFx === 'off') {
                 wxMode = '';
                 wxWind = false;
+                wxGale = false;
                 wxFlashAlpha = 0;
                 wxBoltAlpha = 0;
                 wxBolts = [];
@@ -9809,9 +9963,11 @@
             else if (/snow|flurr|sleet|ice|blizzard|freez/.test(c)) next = 'snow';
             else if (/rain|shower|drizzle/.test(c) || (wx.precip !== null && wx.precip >= 40)) next = 'rain';
             const nextWind = /wind|breez/.test(c) || (wx.wind !== null && wx.wind >= 12);
+            const nextGale = nextWind && wx.wind !== null && wx.wind >= 22;
             const changed = next !== wxMode || nextWind !== wxWind || settings.weatherFx !== wxLastFx;
             wxMode = next;
             wxWind = nextWind;
+            wxGale = nextGale;
             wxLastFx = settings.weatherFx;
             if (changed || !wxDrops.length) {
                 seedWxPool(next, nextWind);
@@ -10122,7 +10278,7 @@
                 for (let i = 0; i < wxDrops.length; i++) {
                     const d = wxDrops[i];
                     d.phase += 0.03 * step60;
-                    d.x += (Math.sin(d.phase) * 0.65 + (wxWind ? -1.8 : 0)) * step60;
+                    d.x += (Math.sin(d.phase) * 0.65 + (wxWind ? 2.4 : 0)) * step60;
                     d.y += d.speed * step60;
                     if (d.y > h + 10) { d.y = -10; d.x = Math.random() * w; }
                     if (d.x < -10) d.x = w + 10; else if (d.x > w + 10) d.x = -10;
@@ -10137,7 +10293,7 @@
                     const cr = wxCrystals[i];
                     cr.phase += 0.025 * step60;
                     cr.rot += cr.vrot * step60;
-                    cr.x += (Math.sin(cr.phase) * 0.45 + (wxWind ? -1.1 : 0)) * step60;
+                    cr.x += (Math.sin(cr.phase) * 0.45 + (wxWind ? 1.5 : 0)) * step60;
                     cr.y += cr.speed * step60;
                     if (cr.y > (cr.zone === 2 ? (mc.top + 160) : h + 20)) {
                         cr.y = cr.zone === 2 ? (mc.top - 10) : -18;
@@ -12205,7 +12361,7 @@
         }
 
         /* ================= CBS SPORTS-INSPIRED FINAL CARD RENDERER ================= */
-        function buildCbsPlayerCardHtml(p, team, roleLabel, isPotg) {
+        function buildCbsPlayerCardHtml(p, team, roleLabel, isPotg, champMvpTrophy = '') {
             if (!p) return '';
             const tc = team?.color || '#2563eb';
             const dark = darkenHex(tc, 0.34);
@@ -12220,7 +12376,7 @@
                 ? cols.map((c, i) => `<div class="cf-pcol${i === 0 ? ' is-primary' : ''}"><div class="cf-pval">${escapeHtml(String(c.val))}</div><div class="cf-plbl">${escapeHtml(String(c.lbl))}</div></div>`).join('')
                 : `<div class="cf-pempty">${escapeHtml(p.subline || 'FINAL')}</div>`;
             const jersey = p.jersey ? `<span class="cf-pjersey">${escapeHtml(String(p.jersey).startsWith('#') ? p.jersey : '#' + p.jersey)}</span>` : '';
-            return `<div class="cf-pcard${isPotg ? ' is-potg' : ' is-opp'}" style="--cf-tc:${escapeHtml(tc)};--cf-dark:${escapeHtml(dark)};--cf-acc:${escapeHtml(acc)};--cf-ink:${escapeHtml(ink)};">
+            return `<div class="cf-pcard${isPotg ? ' is-potg' : ' is-opp'}${champMvpTrophy ? ' is-champ-mvp' : ''}" style="--cf-tc:${escapeHtml(tc)};--cf-dark:${escapeHtml(dark)};--cf-acc:${escapeHtml(acc)};--cf-ink:${escapeHtml(ink)};">
                 <div class="cf-photo-wrap">
                     <div class="cf-photo${isLogo ? ' is-logo' : ''}">
                         ${wm ? `<img class="cf-wm" src="${escapeHtml(imgUrl(wm))}" alt="" decoding="async" onerror="this.style.display='none'">` : ''}
@@ -12229,6 +12385,7 @@
                     </div>
                 </div>
                 <div class="cf-pbody">
+                    ${champMvpTrophy ? `<img class="cf-mvp-trophy" src="${escapeHtml(champMvpTrophy)}" alt="" decoding="sync" onerror="this.style.display='none'">` : ''}
                     <div class="cf-pkicker">${escapeHtml(roleLabel)}</div>
                     <div class="cf-pnrow">${jersey}<span class="cf-pname">${escapeHtml(p.name || team?.name || '')}</span><span class="cf-ppos">${escapeHtml(p.pos || '')}</span></div>
                     <div class="cf-pcols">${colsHtml}</div>
@@ -12266,11 +12423,55 @@
             }).join('');
             return `<div class="cf-panel"><div class="cf-p-hdr"><span>TEAM STATS</span><span>${escapeHtml(data.away.abbr)} vs ${escapeHtml(data.home.abbr)}</span></div>${rows}</div>`;
         }
+        function resolveChampFinalMeta(data) {
+            const ov = settings.holidayPreview || 'auto';
+            const lg = String(data?.leagueSlug || '').toLowerCase();
+            const meta = String(data?.eventMetaText || data?.league || data?.subtitle || '').toLowerCase();
+            const ser = String(data?.seriesSummary || '').trim();
+            const isManualChamp = ['sb', 'worldseries', 'nbafinals', 'stanleycup', 'finalfour'].includes(ov);
+
+            let key = '';
+            if (isManualChamp) key = ov;
+            else if (settings.holidayFx !== false) {
+                if (lg === 'nfl' && /super bowl/.test(meta)) key = 'sb';
+                else if (lg === 'mlb' && /world series/.test(meta)) key = 'worldseries';
+                else if ((lg === 'nba' || lg === 'wnba') && /\b(nba finals|the finals|wnba finals)\b/.test(meta)) key = 'nbafinals';
+                else if (lg === 'nhl' && /stanley cup/.test(meta)) key = 'stanleycup';
+                else if (lg === 'college-football' && /\b(national championship|cfp championship|cfp national)\b/.test(meta)) key = 'cfp';
+                else if ((lg === 'mens-college-basketball' || lg === 'womens-college-basketball') && /\b(national championship|championship game)\b/.test(meta)) key = 'finalfour';
+            }
+            if (!key) return null;
+
+            const MAP = {
+                sb:          { title: 'SUPER BOWL',                mvp: 'SUPER BOWL MVP',       trophy: 'assets/holidays/sb_trophy.jpg',          isSeries: false },
+                worldseries: { title: 'WORLD SERIES',              mvp: 'WORLD SERIES MVP',     trophy: 'assets/holidays/worldseries_trophy.jpg', isSeries: true, needWins: 4 },
+                nbafinals:   { title: lg === 'wnba' ? 'WNBA FINALS' : 'NBA FINALS', mvp: 'FINALS MVP', trophy: 'assets/holidays/nbafinals_trophy.jpg', isSeries: true, needWins: lg === 'wnba' ? 3 : 4 },
+                stanleycup:  { title: 'STANLEY CUP FINAL',         mvp: 'CONN SMYTHE MVP',      trophy: 'assets/holidays/stanleycup_trophy.jpg',  isSeries: true, needWins: 4 },
+                finalfour:   { title: 'NATIONAL CHAMPIONSHIP',     mvp: 'MOST OUTSTANDING',     trophy: 'assets/holidays/nbafinals_trophy.jpg',   isSeries: false },
+                cfp:         { title: 'CFP NATIONAL CHAMPIONSHIP', mvp: 'CHAMPIONSHIP MVP',     trophy: 'assets/holidays/sb_trophy.jpg',          isSeries: false }
+            };
+            const cfg = MAP[key];
+            if (!cfg) return null;
+            const gmM = meta.match(/\bgame\s*(\d+)\b/i);
+            const gameNum = gmM ? Number(gmM[1]) : 0;
+            let isClincher = !cfg.isSeries || isManualChamp;
+            if (cfg.isSeries && !isManualChamp) {
+                const need = cfg.needWins || 4;
+                const clinchRe = new RegExp(`\\b(wins?|clinches?|champion|champions)\\b|\\b${need}\\s*[-–]\\s*[0-${need - 1}]\\b|\\b[0-${need - 1}]\\s*[-–]\\s*${need}\\b`, 'i');
+                if (ser && clinchRe.test(ser)) isClincher = true;
+                else if (gameNum >= (need * 2 - 1)) isClincher = true;
+                else if (!ser && !gameNum) isClincher = false;
+            }
+            return { key, ...cfg, gameNum, seriesSummary: ser, isClincher };
+        }
         function renderCbsFinalCard(data, style) {
             const card = $('cbsFinalCard');
             if (!card) return;
             const isSplit = style === 'cbs_split';
-            card.className = `cbs-final-card ${isSplit ? 'style-split' : 'style-stacked'}`;
+            const champ = resolveChampFinalMeta(data);
+            const isClincher = !!(champ && champ.isClincher);
+            const isSeries = !!(champ && !champ.isClincher);
+            card.className = `cbs-final-card ${isSplit ? 'style-split' : 'style-stacked'}${isClincher ? ' is-champ-clincher' : (isSeries ? ' is-champ-series' : '')}`;
             const aSc = Number(data.away.score) || 0, hSc = Number(data.home.score) || 0;
             const tied = aSc === hSc;
             const winSide = tied ? '' : (aSc > hSc ? 'away' : 'home');
@@ -12278,11 +12479,20 @@
             const wt = winSide ? data[winSide] : null;
             const lt = loseSide ? data[loseSide] : null;
             const margin = Math.abs(aSc - hSc);
+            const wtMascot = wt ? String(wt.name || wt.abbr).split(/\s+/).slice(-1)[0].toUpperCase() : '';
 
-            if ($('cfMeta')) $('cfMeta').textContent = `${data.isFavorite ? '★ ' : ''}${data.league || 'FINAL'}`;
+            const stampEl = card.querySelector('.cbs-final-stamp span');
+            if (stampEl) stampEl.textContent = isClincher ? 'CHAMPIONS' : (isSeries && champ.gameNum ? `GAME ${champ.gameNum} FINAL` : 'FINAL');
+            if ($('cfMeta')) {
+                $('cfMeta').textContent = isClincher
+                    ? `★ ${champ.title} • CHAMPIONS ★`
+                    : (isSeries ? `${champ.title}${champ.gameNum ? ' • GAME ' + champ.gameNum : ''}` : `${data.isFavorite ? '★ ' : ''}${data.league || 'FINAL'}`);
+            }
             if ($('cfWinChip')) {
-                $('cfWinChip').style.display = wt ? '' : 'none';
-                $('cfWinChip').textContent = wt ? `${String(wt.name || wt.abbr).split(/\s+/).slice(-1)[0].toUpperCase()} WIN${margin ? ` • +${margin}` : ''}` : '';
+                $('cfWinChip').style.display = (wt || (isSeries && champ.seriesSummary)) ? '' : 'none';
+                $('cfWinChip').textContent = isClincher && wt
+                    ? `${wtMascot} WIN ${champ.title}`
+                    : (isSeries && champ.seriesSummary ? champ.seriesSummary.toUpperCase() : (wt ? `${wtMascot} WIN${margin ? ` • +${margin}` : ''}` : ''));
             }
             if ($('cfNetwork')) $('cfNetwork').innerHTML = data.network ? renderNetworkBadgeHtml(data.network) : '';
 
@@ -12290,7 +12500,10 @@
             const statsHtml = buildCbsStatsPanelHtml(data, 4);
             const potgSide = winSide || 'home';
             const oppSide = potgSide === 'away' ? 'home' : 'away';
-            const potgHtml = buildCbsPlayerCardHtml(data.players?.[potgSide], data[potgSide], `★ ${tied ? 'TOP PERFORMER' : 'PLAYER OF THE GAME'} • ${data[potgSide].abbr}`, true);
+            const potgLabel = isClincher
+                ? `★ ${champ.mvp} • CHAMPIONS`
+                : `★ ${tied ? 'TOP PERFORMER' : 'PLAYER OF THE GAME'} • ${data[potgSide].abbr}`;
+            const potgHtml = buildCbsPlayerCardHtml(data.players?.[potgSide], data[potgSide], potgLabel, true, isClincher ? champ.trophy : '');
             const oppHtml = buildCbsPlayerCardHtml(data.players?.[oppSide], data[oppSide], `${data[oppSide].abbr} LEADER`, false);
 
             if (!isSplit) {
@@ -12305,12 +12518,17 @@
                     const words = String(t.name || t.abbr || '').trim().split(/\s+/);
                     const mascot = words.length > 1 ? words.slice(-1)[0] : words[0];
                     const city = words.length > 1 ? words.slice(0, -1).join(' ') : (t.abbr || '');
+                    const winTagTxt = isW ? (isClincher ? `${champ.title} CHAMPIONS` : 'WINNER') : '';
+                    const champFx = (isW && isClincher)
+                        ? `<div class="cf-slab-spot" aria-hidden="true"></div><img class="cf-slab-trophy" src="${escapeHtml(champ.trophy)}" alt="" decoding="sync" onerror="this.style.display='none'"><div class="cf-champ-sheen" aria-hidden="true"></div><span class="cf-champ-dust" style="left:16%;bottom:14%;width:6px;height:6px;animation-delay:0s;"></span><span class="cf-champ-dust" style="left:28%;bottom:24%;width:5px;height:5px;animation-delay:1.1s;"></span><span class="cf-champ-dust" style="left:44%;bottom:10%;width:7px;height:7px;animation-delay:0.6s;"></span><span class="cf-champ-dust" style="left:58%;bottom:18%;width:5px;height:5px;animation-delay:2.1s;"></span><span class="cf-champ-dust" style="left:72%;bottom:12%;width:6px;height:6px;animation-delay:1.6s;"></span><span class="cf-champ-dust" style="left:82%;bottom:28%;width:5px;height:5px;animation-delay:2.9s;"></span>`
+                        : '';
                     return `<div class="cf-slab${isW ? ' is-winner' : (isL ? ' is-loser' : '')}" style="--tc:${escapeHtml(tc)};--tc-mid:${escapeHtml(tcMid)};--bar:${escapeHtml(bar)};">
                         <div class="cf-slab-bar"></div>
+                        ${champFx}
                         ${t.logo ? `<img class="cf-slab-wm" src="${escapeHtml(imgUrl(t.logo))}" alt="" decoding="async">` : ''}
                         ${t.logo ? `<img class="cf-slab-logo" src="${escapeHtml(imgUrl(t.logo))}" alt="" decoding="async">` : ''}
                         <div class="cf-slab-info">
-                            <div class="cf-slab-city">${escapeHtml(city)}${isW ? ' <span class="cf-win-tag">WINNER</span>' : ''}</div>
+                            <div class="cf-slab-city">${escapeHtml(city)}${isW ? ` <span class="cf-win-tag">${escapeHtml(winTagTxt)}</span>` : ''}</div>
                             <div class="cf-slab-name">${escapeHtml(mascot)}</div>
                             <div class="cf-slab-rec">${escapeHtml(t.record || '')}${isW && margin ? ` • +${margin} MARGIN` : ''}</div>
                         </div>
@@ -12330,12 +12548,13 @@
                         ${data.away.logo ? `<img class="cf-b-wm l" src="${escapeHtml(imgUrl(data.away.logo))}" alt="" decoding="async">` : ''}
                         ${data.home.logo ? `<img class="cf-b-wm r" src="${escapeHtml(imgUrl(data.home.logo))}" alt="" decoding="async">` : ''}
                         <div class="cf-b-side${winSide === 'home' ? ' loser' : ''}">
+                            ${(isClincher && winSide === 'away') ? `<img class="cf-b-trophy" src="${escapeHtml(champ.trophy)}" alt="" decoding="sync" onerror="this.style.display='none'"><div class="cf-champ-sheen" aria-hidden="true"></div>` : ''}
                             ${data.away.logo ? `<img class="cf-b-logo" src="${escapeHtml(imgUrl(data.away.logo))}" alt="" decoding="async">` : ''}
                             <div class="cf-b-name">${escapeHtml(shortName(data.away.name || data.away.abbr))}</div>
                             <div class="cf-b-rec">${escapeHtml(data.away.record || '')}${winSide === 'away' ? ' • WINNER' : ''}</div>
                         </div>
                         <div class="cf-b-center">
-                            <div class="cf-b-shield">FINAL SCORE</div>
+                            <div class="cf-b-shield">${isClincher ? escapeHtml(champ.title) : (isSeries && champ.gameNum ? `GAME ${champ.gameNum} FINAL` : 'FINAL SCORE')}</div>
                             <div class="cf-b-scores">
                                 <div class="cf-b-num${winSide === 'away' ? ' win' : ' lose'}">${escapeHtml(String(data.away.score))}</div>
                                 <div class="cf-b-num${winSide === 'home' ? ' win' : ' lose'}">${escapeHtml(String(data.home.score))}</div>
@@ -12343,6 +12562,7 @@
                             ${lsHtml ? `<div class="cf-b-ls">${lsHtml}</div>` : ''}
                         </div>
                         <div class="cf-b-side${winSide === 'away' ? ' loser' : ''}">
+                            ${(isClincher && winSide === 'home') ? `<img class="cf-b-trophy" src="${escapeHtml(champ.trophy)}" alt="" decoding="sync" onerror="this.style.display='none'"><div class="cf-champ-sheen" aria-hidden="true"></div>` : ''}
                             ${data.home.logo ? `<img class="cf-b-logo" src="${escapeHtml(imgUrl(data.home.logo))}" alt="" decoding="async">` : ''}
                             <div class="cf-b-name">${escapeHtml(shortName(data.home.name || data.home.abbr))}</div>
                             <div class="cf-b-rec">${escapeHtml(data.home.record || '')}${winSide === 'home' ? ' • WINNER' : ''}</div>
@@ -13002,7 +13222,7 @@
             const g = {
                 id: ev.id, kind: ep.kind, isFight: false, isLive, isFinal, isPregame, isFootball,
                 dateLabel, startTimeMs, baseTimeText, clutchBadge,
-                eventMetaText, seasonType: Number(ev.season?.type) || 0,
+                eventMetaText, seriesSummary: String(comp.series?.summary || summary?.header?.competitions?.[0]?.series?.summary || '').trim(), seasonType: Number(ev.season?.type) || 0,
                 league: `${ep.label} • ${dateLabel}`, leagueLabel: ep.label,
                 sport: ep.sport, leagueSlug: ep.league,
                 winningColor1: winC1, winningColor2: winC2,
