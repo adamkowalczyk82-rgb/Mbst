@@ -2927,6 +2927,19 @@
         .cf-foot .ok { color: #4ade80; }
         .cf-foot .ov { color: #fb923c; }
         .cf-foot .un { color: #38bdf8; }
+        .cf-foot-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0; }
+        .cf-hl-btn {
+            display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; cursor: pointer;
+            padding: 2px 11px; border-radius: 999px;
+            background: linear-gradient(90deg, #b8002f 0%, #e10600 100%);
+            border: 1.5px solid #ffd700; color: #ffffff;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.48rem, 1.05vh, 0.82rem); line-height: 1.2;
+            letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap;
+            box-shadow: 0 0 10px rgba(225, 6, 0, 0.45);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .cf-hl-btn:hover, .cf-hl-btn:focus { filter: brightness(1.18); transform: scale(1.04); outline: 2px solid #ffe44d; outline-offset: 2px; }
 
         /* --- Portrait & Rotated-90: Enlarged Matchup-Style Players Filling Vertical Space --- */
         @media (orientation: portrait) {
@@ -6912,7 +6925,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #22</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #23</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -11872,8 +11885,8 @@
                 }
             }
 
-            // Footer: final score summary + optional Betting Recap when Betting Mode is ON
-            let betHtml = `<span>${escapeHtml(data.status || 'FINAL')}</span>`;
+            const hasHl = settings.showCardHighlights !== false && Array.isArray(data.highlights) && data.highlights.length > 0;
+            let betHtml = '';
             if (settings.bettingMode && settings.bettingFinalRecap !== false && data.betting) {
                 const ev = evalCoverAndTotal(data);
                 const parts = [];
@@ -11884,11 +11897,23 @@
                 }
                 if (parts.length) betHtml = `<span>BETTING: ${parts.join(' • ')}</span>`;
             }
+            if (!betHtml && !hasHl) betHtml = `<span>${escapeHtml(data.status || 'FINAL')}</span>`;
+            const hlCount = hasHl ? data.highlights.length : 0;
+            const hlBtnHtml = hasHl
+                ? `<button type="button" class="cf-hl-btn" id="cfHlBtn" data-testid="cbs-final-hl-btn" aria-label="Watch video highlights for this game">▶ ${hlCount > 1 ? `HIGHLIGHTS (${hlCount})` : 'WATCH HIGHLIGHT'} (H)</button>`
+                : '';
             if ($('cfFoot')) {
                 const leftScore = wt
                     ? `<span class="gold">${escapeHtml(wt.abbr)} ${wt.score}</span>, ${escapeHtml(lt.abbr)} ${lt.score}`
                     : `${escapeHtml(data.away.abbr)} ${aSc}, ${escapeHtml(data.home.abbr)} ${hSc}`;
-                $('cfFoot').innerHTML = `<span>FINAL &nbsp;•&nbsp; ${leftScore}</span>${betHtml}`;
+                $('cfFoot').innerHTML = `<span>FINAL &nbsp;•&nbsp; ${leftScore}</span><span class="cf-foot-right">${betHtml}${hlBtnHtml}</span>`;
+                const cfHlBtn = $('cfHlBtn');
+                if (cfHlBtn) {
+                    cfHlBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openHighlightsForGame(data);
+                    });
+                }
             }
         }
 
