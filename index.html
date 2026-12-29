@@ -971,6 +971,50 @@
             body:not(.rotated-90) .hol-badge { top: 6px; padding: 2px 12px; font-size: clamp(0.54rem, 1vh, 0.78rem); }
         }
 
+        /* ===== Pregame Injuries Strip (#tapeCard) ===== */
+        .inj-strip {
+            display: none; align-items: center; gap: 8px; flex: 0 0 auto;
+            padding: 3px 8px; margin-bottom: 4px; border-radius: 5px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(248, 113, 113, 0.28);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.5rem, 0.96vh, 0.78rem);
+            min-width: 0; overflow: hidden;
+        }
+        .inj-strip.active { display: flex; }
+        .inj-side {
+            display: flex; align-items: center; gap: 5px; flex: 1 1 0; min-width: 0;
+            overflow: hidden; white-space: nowrap;
+        }
+        .inj-side.home { justify-content: flex-end; }
+        .inj-center-lbl {
+            flex-shrink: 0; color: #fca5a5; font-weight: 700; letter-spacing: 0.9px;
+            font-size: 0.86em; padding: 0 6px; border-left: 1px solid rgba(255,255,255,0.14); border-right: 1px solid rgba(255,255,255,0.14);
+        }
+        .inj-pill {
+            display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+            padding: 1px 5px; border-radius: 3px; font-weight: 600; color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .inj-st { font-weight: 700; font-size: 0.88em; padding: 0 3px; border-radius: 2px; line-height: 1.15; }
+        .inj-st.is-out { background: #dc2626; color: #fff; }
+        .inj-st.is-ir { background: #7f1d1d; color: #fecaca; }
+        .inj-st.is-q { background: #b45309; color: #fef3c7; }
+        .inj-none { color: rgba(148, 163, 184, 0.55); font-style: italic; font-size: 0.9em; }
+
+        /* ===== Standings Clinch Badge ===== */
+        .st-tname { display: flex !important; align-items: center; gap: 6px; min-width: 0; }
+        .st-tname-txt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .st-clinch {
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+            padding: 1px 5px; border-radius: 3px;
+            font-family: 'Oswald', sans-serif; font-size: 0.68em; font-weight: 700;
+            letter-spacing: 0.5px; line-height: 1.1;
+            background: #16a34a; color: #f0fdf4;
+        }
+        .st-clinch.is-y { background: #2563eb; color: #eff6ff; }
+        .st-clinch.is-z { background: #ca8a04; color: #fefce8; }
+        .st-clinch.is-e { background: rgba(153, 27, 27, 0.85); color: #fecaca; }
+
         /* ===== Broadcast Tale of the Tape ===== */
         .tape-card {
             position: relative; z-index: 1;
@@ -2589,7 +2633,9 @@
             background: rgba(12, 18, 34, 0.90); border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9px; padding: 6px; cursor: pointer; color: #f8fafc;
         }
-        .hl-q-item:hover, .hl-q-item:focus-visible { border-color: #ffd84d; outline: none; }
+        .hl-q-item.is-watched { opacity: 0.68; }
+        .hl-q-item.is-watched.active { opacity: 1; }
+        .hl-q-item:hover, .hl-q-item:focus-visible { border-color: #ffd84d; box-shadow: 0 0 0 2px rgba(255, 216, 77, 0.45); outline: none; }
         .hl-q-item.active { border: 1.5px solid #e31937; background: linear-gradient(135deg, rgba(227, 25, 55, 0.22), rgba(12, 18, 34, 0.95)); }
         .hl-q-thumb { position: relative; width: clamp(96px, 10vw, 132px); aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; flex: 0 0 auto; background: #000; }
         .hl-q-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -2600,6 +2646,48 @@
         .hl-now-pill {
             position: absolute; left: 4px; top: 4px; background: #e31937; color: #fff;
             font-family: 'Oswald', sans-serif; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.7px;
+        }
+        .hl-watched-pill {
+            position: absolute; right: 4px; top: 4px; background: rgba(15, 23, 42, 0.88); color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            font-family: 'Oswald', sans-serif; font-size: 8.5px; font-weight: 700; padding: 1px 4px; border-radius: 3px; letter-spacing: 0.6px;
+        }
+        .hl-q-filters {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; flex: 0 0 auto;
+        }
+        .hl-f-btn {
+            font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+            padding: 4px 6px; border-radius: 5px; cursor: pointer; text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.9); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .hl-f-btn:hover, .hl-f-btn:focus-visible { border-color: #ffd84d; color: #fff; outline: none; }
+        .hl-f-btn.active { background: #e10600; border-color: #ff4d4d; color: #fff; }
+        .hl-loading-pill {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4;
+            display: none; align-items: center; gap: 8px; pointer-events: none;
+            background: rgba(4, 7, 14, 0.88); border: 1.5px solid rgba(255, 216, 77, 0.55);
+            color: #ffd84d; font-family: 'Oswald', sans-serif; font-size: clamp(12px, 1.6vh, 16px);
+            font-weight: 700; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 999px;
+        }
+        .hl-loading-pill.active { display: inline-flex; }
+        .hl-load-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #ffd84d;
+            animation: hlLoadPulse 0.9s ease-in-out infinite alternate;
+        }
+        @keyframes hlLoadPulse { 0% { opacity: 0.3; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.15); } }
+        .hl-stall-hint {
+            position: absolute; left: 50%; top: 44px; transform: translateX(-50%); z-index: 5;
+            display: none; align-items: center; gap: 6px; cursor: pointer;
+            background: rgba(120, 53, 15, 0.94); border: 1.5px solid #fbbf24;
+            color: #fef3c7; font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 700;
+            letter-spacing: 0.8px; padding: 5px 12px; border-radius: 999px; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .hl-stall-hint.active { display: inline-flex; }
+        .hl-stall-hint:hover, .hl-stall-hint:focus-visible { background: #b45309; border-color: #fde68a; outline: none; }
+        .hl-q-empty {
+            margin: auto; text-align: center; padding: 18px 12px;
+            font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 0.8px; color: #94a3b8;
         }
         .hl-q-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
         .hl-q-lg { font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; color: #93c5fd; }
@@ -5375,6 +5463,7 @@
                         <span class="tape-hdr-team home" id="tapeHomeHdr"></span>
                         <span class="tape-hdr-sub" id="tapeMatchupSub"></span>
                     </div>
+                    <div class="inj-strip" id="injStrip" data-testid="inj-strip"></div>
                     <div class="tape-metrics-grid" id="tapeMetricsGrid" data-testid="tape-metrics"></div>
                 </div>
             </div>
@@ -5488,8 +5577,11 @@
                         <div class="hl-hdr-right">
                             <span class="hl-count-pill" id="hlCountPill">CLIP 1 / 1</span>
                             <button type="button" class="hl-btn primary" id="hlAutoBtn" data-testid="hl-auto-btn" title="Toggle Hold / Auto-Next">HOLD</button>
+                            <button type="button" class="hl-btn" id="hlPlayPauseBtn" data-testid="hl-playpause-btn" title="Play / Pause / Replay (P)">PAUSE</button>
                             <button type="button" class="hl-btn primary" id="hlMuteBtn" data-testid="hl-mute-btn">UNMUTE</button>
-                            <button type="button" class="hl-btn" id="hlNextBtn" data-testid="hl-next-btn">NEXT ▸</button>
+                            <button type="button" class="hl-btn" id="hlPrevBtn" data-testid="hl-prev-btn" title="Previous Clip (Left Arrow)">◂ PREV</button>
+                            <button type="button" class="hl-btn" id="hlNextBtn" data-testid="hl-next-btn" title="Next Clip (Right Arrow)">NEXT ▸</button>
+                            <button type="button" class="hl-btn" id="hlQualBtn" data-testid="hl-qual-btn" title="Cycle Video Quality (720p / 480p / 360p)">720P</button>
                             <button type="button" class="hl-btn" id="hlFullBtn" data-testid="hl-full-btn" title="Toggle Theater Mode">FULL</button>
                             <button type="button" class="hl-btn" id="hlCloseBtn" data-testid="hl-close-btn">EXIT</button>
                         </div>
@@ -5498,6 +5590,8 @@
                         <div class="hl-stage" id="hlStage">
                             <img class="hl-poster-img" id="hlPosterImg" alt="" decoding="async">
                             <video class="hl-video" id="hlVideo" data-testid="hl-video" muted playsinline preload="none"></video>
+                            <div class="hl-loading-pill" id="hlLoadingPill" data-testid="hl-loading-pill"><span class="hl-load-dot" aria-hidden="true"></span><span>LOADING…</span></div>
+                            <button type="button" class="hl-stall-hint" id="hlStallHint" data-testid="hl-stall-hint">SLOW STREAM? SWITCH TO 480P</button>
                             <div class="hl-scrim-top">
                                 <div style="display:flex;gap:6px;align-items:center;">
                                     <span class="hl-chip fav" id="hlFavChip" style="display:none;">★ CHICAGO</span>
@@ -5521,11 +5615,19 @@
                                 <span id="hlQueueHdrText">HIGHLIGHT QUEUE</span>
                                 <span id="hlQueueHdrCount" style="color:#94a3b8;font-size:11px;">0 CLIPS</span>
                             </div>
+                            <div class="hl-q-filters" id="hlFilterBar" role="tablist" aria-label="Filter Highlights">
+                                <button type="button" class="hl-f-btn active" data-hl-filter="all" data-testid="hl-filter-all">ALL</button>
+                                <button type="button" class="hl-f-btn" data-hl-filter="fav" data-testid="hl-filter-fav">★ FAVS</button>
+                                <button type="button" class="hl-f-btn" data-hl-filter="live" data-testid="hl-filter-live">LIVE</button>
+                            </div>
                             <div class="hl-queue" id="hlQueue" data-testid="hl-queue"></div>
                             <div class="hl-hint-bar">
                                 <span><span class="hl-keycap">OK</span>SOUND</span>
-                                <span><span class="hl-keycap">▸</span>NEXT</span>
-                                <span><span class="hl-keycap">H / ESC</span>EXIT</span>
+                                <span><span class="hl-keycap">▲▼</span>QUEUE</span>
+                                <span><span class="hl-keycap">◂▸</span>SKIP</span>
+                                <span><span class="hl-keycap">P</span>PAUSE</span>
+                                <span><span class="hl-keycap">Q</span>QUAL</span>
+                                <span><span class="hl-keycap">ESC</span>EXIT</span>
                             </div>
                         </div>
                     </div>
@@ -5853,6 +5955,20 @@
                             <label class="sm-toggle"><span>Auto-Reload on New Deploy</span><input type="checkbox" id="setAutoReload"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
                     </div>
+
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Export / Import Settings (Sync TVs)</div>
+                        <div class="sm-field">
+                            <label for="smCfgBox">Settings Code or Shareable URL</label>
+                            <textarea class="sm-input" id="smCfgBox" data-testid="sm-cfg-box" rows="2" placeholder="Click Export to generate a transfer code/URL, or paste one here and click Import." style="resize:vertical;font-family:monospace;font-size:11px;"></textarea>
+                        </div>
+                        <div class="sm-grid-3" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smExportCfgBtn" data-testid="sm-export-cfg-btn">Copy Settings Code</button>
+                            <button type="button" class="sm-btn" id="smExportUrlBtn" data-testid="sm-export-url-btn">Copy Share URL</button>
+                            <button type="button" class="sm-btn primary" id="smImportCfgBtn" data-testid="sm-import-cfg-btn">Import &amp; Apply</button>
+                        </div>
+                        <span class="sm-hint" id="smCfgStatus">Transfer your leagues, favorites, theme, alerts, and highlight quality to another Smart TV browser in one paste.</span>
+                    </div>
                 </div>
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="leagues">
@@ -6117,7 +6233,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #15</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #17</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -6338,6 +6454,64 @@
             }
         }
         let settings = loadSettings();
+        function encodeSettingsCode(obj) {
+            const json = JSON.stringify(obj || settings);
+            const bytes = new TextEncoder().encode(json);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function decodeSettingsCode(rawInput) {
+            let s = String(rawInput || '').trim();
+            if (!s) return null;
+            if (s.includes('cfg=')) {
+                try {
+                    const u = new URL(s, window.location.href);
+                    const p = u.searchParams.get('cfg');
+                    if (p) s = p.trim();
+                } catch (_) {
+                    const m = /[?&]cfg=([^&#]+)/.exec(s);
+                    if (m) s = decodeURIComponent(m[1]).trim();
+                }
+            }
+            if (s.startsWith('{')) {
+                const parsed = JSON.parse(s);
+                return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : null;
+            }
+            const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = b64 + '==='.slice((b64.length + 3) % 4);
+            const bin = atob(pad);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const parsed = JSON.parse(new TextDecoder().decode(bytes));
+            return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : null;
+        }
+        function applyImportedSettings(patch) {
+            if (!patch || typeof patch !== 'object') return false;
+            const clean = { ...DEFAULT_SETTINGS, ...settings };
+            Object.keys(DEFAULT_SETTINGS).forEach((k) => {
+                if (patch[k] !== undefined) clean[k] = patch[k];
+            });
+            if (!Array.isArray(clean.leagues) || !clean.leagues.length) clean.leagues = DEFAULT_SETTINGS.leagues.slice();
+            if (!Array.isArray(clean.alertTeams)) clean.alertTeams = DEFAULT_ALERT_TEAMS.map((t) => ({ ...t }));
+            settings = clean;
+            saveSettings();
+            if (typeof syncSettingsDerived === 'function') syncSettingsDerived();
+            return true;
+        }
+        // Optional one-time ?cfg=... URL transfer
+        try {
+            const urlCfg = new URLSearchParams(window.location.search).get('cfg');
+            if (urlCfg) {
+                const decoded = decodeSettingsCode(urlCfg);
+                if (decoded) {
+                    const clean = { ...DEFAULT_SETTINGS, ...settings };
+                    Object.keys(DEFAULT_SETTINGS).forEach((k) => { if (decoded[k] !== undefined) clean[k] = decoded[k]; });
+                    settings = clean;
+                    saveSettings();
+                }
+            }
+        } catch (_) { /* ignore malformed URL cfg */ }
         let favCustomTerms = [];
         let wakeLockSentinel = null;
         let quietModeActive = false;
@@ -7050,6 +7224,7 @@
                         const rawColor = hexColor(t.color) || '#3b82f6';
                         const isFav = isFavoriteTeam(cfg, t);
                         const clincher = st.clincher || '';
+                        const rawL10 = String(st['Last Ten Games'] || st.lastTen || '').replace(/,\s*\d+\s*PTS\b/i, '').trim();
                         return {
                             seed,
                             id: String(t.id || ''),
@@ -7062,6 +7237,7 @@
                             diff: diffStr,
                             diffNum: Number.isFinite(diffNum) ? diffNum : 0,
                             streak: String(st.streak || '—'),
+                            l10: rawL10,
                             clincher,
                             tierLabel: standingsTierLabel(cfg.league, seed, clincher),
                             isFav
@@ -7561,6 +7737,16 @@
         let hlPausedRefresh = false;
         let hlOpenedAt = 0;
         let hlPlayToken = 0;
+        let hlSourceClips = [];
+        let hlFilterMode = 'all';
+        let hlVideoEnded = false;
+        let hlStallCount = 0;
+        let hlWaitTimer = null;
+        let hlWatchedIds = new Set();
+        try {
+            const rawW = JSON.parse(localStorage.getItem('monkeybar-hl-watched') || '[]');
+            if (Array.isArray(rawW)) rawW.slice(-80).forEach((id) => { if (id) hlWatchedIds.add(String(id)); });
+        } catch (e) { /* storage blocked */ }
 
         function formatClipDur(sec) {
             const s = Math.max(0, Math.round(Number(sec) || 0));
@@ -9785,7 +9971,8 @@
         function detectScoreChanges(g) {
             if (!g || g.isGolf || g.isRacing || g.isTennis || !g.away || !g.home) return;
             const prev = previousScoresCache[g.id];
-            const rzNow = !!(g.isLive && g.field?.isRedZone);
+            const isBreakStatus = /\b(HALFTIME|HALF\s*TIME|END\s+OF|END\s+\d|DELAY)\b/i.test(String(g.status || ''));
+            const rzNow = !!(g.isLive && !isBreakStatus && g.field?.isRedZone);
             const lastPlayId = g.lastPlay?.id || '';
             const eoqFired = Array.isArray(prev?.eoqFired) ? prev.eoqFired.slice() : [];
             const dramaFired = Array.isArray(prev?.dramaFired) ? prev.dramaFired.slice() : [];
@@ -10673,7 +10860,7 @@
         }
 
         /* ================= FOOTBALL SITUATION ================= */
-        function buildFootballSituation(sit, period, away, home) {
+        function buildFootballSituation(sit, period, away, home, isBreak = false) {
             if (!sit) return null;
             const possId = sit.possession ? String(sit.possession) : '';
             const lastId = String(sit.lastPlay?.team?.id || '');
@@ -10706,7 +10893,7 @@
                 }
             }
             const yardsToGoal = Number.isFinite(fromOwn) ? 100 - fromOwn : NaN;
-            const isRedZone = sit.isRedZone === true || (yardsToGoal > 0 && yardsToGoal <= 20 && !!possTeam);
+            const isRedZone = !isBreak && (sit.isRedZone === true || (yardsToGoal > 0 && yardsToGoal <= 20 && !!possTeam));
             const redZoneTeam = possTeam ? possTeam.abbr : `${away.abbr}-${home.abbr}`;
             const redZoneLabel = `${redZoneTeam} RED ZONE`;
             const shortDD = String(sit.shortDownDistanceText || sit.downDistanceText || '').trim().toUpperCase();
@@ -10944,7 +11131,13 @@
             const sitObj = comp.situation || summary?.situation || null;
             let field = null;
             if (isFootball && isLive) {
-                field = buildFootballSituation(sitObj, period, away, home);
+                const stNameUp = String(st?.name || '').toUpperCase();
+                const stTxtUp = `${st?.shortDetail || ''} ${st?.detail || ''} ${st?.description || ''}`.toUpperCase();
+                const isFootballBreak = stNameUp === 'STATUS_HALFTIME'
+                    || stNameUp === 'STATUS_END_PERIOD'
+                    || stNameUp === 'STATUS_DELAYED'
+                    || /\b(HALFTIME|HALF\s*TIME|END\s+OF|END\s+\d|DELAY)\b/.test(stTxtUp);
+                field = buildFootballSituation(sitObj, period, away, home, isFootballBreak);
                 if (field?.isRedZone) {
                     const possObj = (field.possAbbr && String(field.possAbbr).toUpperCase() === String(away.abbr).toUpperCase()) ? away
                         : ((field.possAbbr && String(field.possAbbr).toUpperCase() === String(home.abbr).toUpperCase()) ? home : null);
@@ -11059,6 +11252,36 @@
                 vsText: 'VS', subtitle: `${away.abbr} vs ${home.abbr}`
             };
             g.tapeMetrics = buildTapeMetrics(g, ep, summary, awayC, homeC, awayRec, homeRec, awayTS, homeTS, awayLast, homeLast);
+            if (isPregame && Array.isArray(summary?.injuries) && summary.injuries.length) {
+                const sevRank = (code) => ({ O: 0, D: 1, IR: 2, Q: 3, DD: 4, DTD: 4 }[code] ?? 5);
+                const codeFor = (it) => {
+                    const t = String(it?.type?.abbreviation || '').toUpperCase();
+                    if (t && ['O', 'D', 'IR', 'Q', 'DD', 'DTD'].includes(t)) return t === 'DTD' ? 'DD' : t;
+                    const s = String(it?.status || '').toUpperCase();
+                    if (/OUT/.test(s)) return 'O';
+                    if (/DOUBT/.test(s)) return 'D';
+                    if (/IR|INJURED RESERVE/.test(s)) return 'IR';
+                    if (/QUEST/.test(s)) return 'Q';
+                    if (/DAY/.test(s)) return 'DD';
+                    return '';
+                };
+                const injOut = { away: [], home: [] };
+                summary.injuries.forEach((grp) => {
+                    const tid = String(grp?.team?.id || '');
+                    const side = tid && tid === String(away.id) ? 'away' : (tid && tid === String(home.id) ? 'home' : '');
+                    if (!side) return;
+                    injOut[side] = (grp.injuries || []).map((it) => {
+                        const code = codeFor(it);
+                        const a = it?.athlete;
+                        if (!code || !a) return null;
+                        const nm = shortName(a) || a.displayName || '';
+                        if (!nm) return null;
+                        const pos = String(a?.position?.abbreviation || '').toUpperCase();
+                        return { name: nm, pos, code, rank: sevRank(code) };
+                    }).filter(Boolean).sort((x, y) => x.rank - y.rank).slice(0, 3);
+                });
+                if (injOut.away.length || injOut.home.length) g.injuries = injOut;
+            }
             if (ep.kind === 'baseball' && (isLive || isFinal)) {
                 const sit = sitObj || {};
                 const person = (x) => {
@@ -12787,7 +13010,12 @@
                 if (isWc) rowCls.push('tier-wc');
                 if (isHunt) rowCls.push('is-hunt');
                 if (r.isFav) rowCls.push('is-fav');
-                const sub = r.isFav ? `★ FAVORITE • ${r.tierLabel}` : r.tierLabel;
+                const l10Bit = r.l10 ? `L10 ${r.l10} • ` : '';
+                const sub = `${r.isFav ? '★ ' : ''}${l10Bit}${r.tierLabel}`;
+                const clRaw = String(r.clincher || '').trim().toUpperCase();
+                const clCls = clRaw === 'Z' ? 'is-z' : (clRaw === 'Y' ? 'is-y' : (clRaw === 'E' ? 'is-e' : ''));
+                const clTitle = clRaw === 'Z' ? 'Clinched Conference / Top Seed' : (clRaw === 'Y' ? 'Clinched Division' : (clRaw === 'X' ? 'Clinched Playoff Berth' : (clRaw === 'E' ? 'Eliminated' : 'Clinched')));
+                const clinchHtml = clRaw ? `<span class="st-clinch ${clCls}" title="${escapeHtml(clTitle)}">${escapeHtml(clRaw)}</span>` : '';
                 const diffCls = r.diffNum > 0 ? 'pos' : (r.diffNum < 0 ? 'neg' : '');
                 const strkCls = /^W/i.test(r.streak) ? 'w' : (/^L/i.test(r.streak) ? 'l' : '');
                 html.push(
@@ -12795,7 +13023,7 @@
                     `<div class="st-seed">${escapeHtml(r.seed)}</div>` +
                     `<div class="st-team">` +
                         `<div class="st-logo-wrap"><img class="st-logo" src="${escapeHtml(imgUrl(r.logo))}" alt="" decoding="async"></div>` +
-                        `<div class="st-ttext"><div class="st-tname">${escapeHtml(r.name)}</div><div class="st-tsub">${escapeHtml(sub)}</div></div>` +
+                        `<div class="st-ttext"><div class="st-tname"><span class="st-tname-txt">${escapeHtml(r.name)}</span>${clinchHtml}</div><div class="st-tsub">${escapeHtml(sub)}</div></div>` +
                     `</div>` +
                     `<div class="st-cell r">${escapeHtml(r.rec)}</div>` +
                     `<div class="st-cell r pct">${escapeHtml(r.pct)}</div>` +
@@ -14004,6 +14232,31 @@
             document.body.classList.toggle('hl-fullscreen');
             syncHlFullUI();
         }
+        function syncHlQualUI() {
+            const btn = $('hlQualBtn');
+            if (!btn) return;
+            const q = getHighlightQuality();
+            btn.textContent = q === 'mp4' ? 'MP4' : q.toUpperCase();
+            btn.classList.toggle('primary', q !== '720p');
+            btn.setAttribute('title', `Video Quality: ${q === 'mp4' ? 'Full MP4' : q.toUpperCase() + ' HLS'} (click or press Q to cycle)`);
+        }
+        function cycleHighlightQuality() {
+            const order = ['720p', '480p', '360p'];
+            const cur = getHighlightQuality();
+            const idx = order.indexOf(cur);
+            const next = order[(idx + 1) % order.length];
+            settings.highlightQuality = next;
+            saveSettings();
+            if ($('setHighlightQuality')) $('setHighlightQuality').value = next;
+            syncHlQualUI();
+            if (isHighlightsOpen() && hlActiveClips.length) {
+                const wasMuted = $('hlVideo') ? $('hlVideo').muted : true;
+                playHighlightClip(hlActiveIdx);
+                if (!wasMuted) {
+                    setTimeout(() => toggleHighlightMute(false), 120);
+                }
+            }
+        }
         function enterHighlightsBodyMode() {
             if (!document.body.classList.contains('highlights-open')) {
                 hlOpenedAt = performance.now();
@@ -14121,20 +14374,121 @@
             if ($('hlGameStripTitle')) $('hlGameStripTitle').textContent = top.headline;
             strip.classList.add('active');
         }
+        function setHlLoading(on) {
+            const el = $('hlLoadingPill');
+            if (el) el.classList.toggle('active', !!on && !hlVideoError);
+        }
+        function markClipWatched(clip) {
+            const id = String(clip?.id || clip?.url || clip?.hls || clip?.headline || '').trim();
+            if (!id) return;
+            hlWatchedIds.add(id);
+            try {
+                const arr = Array.from(hlWatchedIds).slice(-80);
+                hlWatchedIds = new Set(arr);
+                localStorage.setItem('monkeybar-hl-watched', JSON.stringify(arr));
+            } catch (e) { /* storage blocked */ }
+        }
+        function isClipWatched(clip) {
+            const id = String(clip?.id || clip?.url || clip?.hls || clip?.headline || '').trim();
+            return !!(id && hlWatchedIds.has(id));
+        }
+        function updateHlStallHintUI() {
+            const btn = $('hlStallHint');
+            if (!btn) return;
+            const q = getHighlightQuality();
+            const suggest = q === '720p' ? '480p' : (q === '480p' ? '360p' : '');
+            if (hlStallCount >= 2 && suggest && isHighlightsOpen()) {
+                btn.dataset.targetQ = suggest;
+                btn.textContent = `SLOW STREAM? SWITCH TO ${suggest.toUpperCase()}`;
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+        function recordHighlightStall() {
+            hlStallCount++;
+            updateHlStallHintUI();
+        }
+        function syncHlPlayPauseUI() {
+            const btn = $('hlPlayPauseBtn');
+            const vid = $('hlVideo');
+            if (!btn) return;
+            if (hlVideoEnded) {
+                btn.textContent = '↻ REPLAY';
+                btn.classList.add('primary');
+            } else if (!vid || vid.paused) {
+                btn.textContent = '▶ PLAY';
+                btn.classList.add('primary');
+            } else {
+                btn.textContent = 'PAUSE';
+                btn.classList.remove('primary');
+            }
+        }
+        function toggleHighlightPlayPause() {
+            const vid = $('hlVideo');
+            if (!vid || hlVideoError) return;
+            if (hlVideoEnded) {
+                hlVideoEnded = false;
+                try { vid.currentTime = 0; } catch (e) { /* ignored */ }
+                setHlProgress(0);
+                const p = vid.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+                syncHlPlayPauseUI();
+                return;
+            }
+            if (vid.paused) {
+                const p = vid.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else {
+                try { vid.pause(); } catch (e) { /* ignored */ }
+            }
+            syncHlPlayPauseUI();
+        }
+        function clipIsLive(c) {
+            return !!(c && (c.isLive || /\b(LIVE|Q[1-4]|OT|HALF|TOP|BOT|[1-9](?:ST|ND|RD|TH))\b/i.test(String(c.status || '')) && !/\bFINAL\b/i.test(String(c.status || ''))));
+        }
+        function applyHighlightFilter(mode, autoPlayFirst = true) {
+            const next = (mode === 'fav' || mode === 'live') ? mode : 'all';
+            hlFilterMode = next;
+            document.querySelectorAll('#hlFilterBar .hl-f-btn').forEach((b) => {
+                b.classList.toggle('active', b.dataset.hlFilter === next);
+            });
+            const src = hlSourceClips.length ? hlSourceClips : hlActiveClips;
+            let filtered = src;
+            if (next === 'fav') filtered = src.filter((c) => !!c.isFavorite);
+            else if (next === 'live') filtered = src.filter(clipIsLive);
+            hlActiveClips = filtered;
+            if (!hlActiveClips.length) {
+                hlActiveIdx = 0;
+                renderHighlightQueue();
+                if ($('hlCountPill')) $('hlCountPill').textContent = '0 / 0';
+                return;
+            }
+            if (autoPlayFirst) playHighlightClip(0);
+            else renderHighlightQueue();
+        }
         function renderHighlightQueue() {
             const q = $('hlQueue');
             if (!q) return;
+            if (!hlActiveClips.length) {
+                const lbl = hlFilterMode === 'fav' ? 'NO FAVORITE-TEAM CLIPS IN THIS REEL' : (hlFilterMode === 'live' ? 'NO LIVE-GAME CLIPS IN THIS REEL' : 'NO CLIPS AVAILABLE');
+                q.innerHTML = `<div class="hl-q-empty">${lbl}</div>`;
+                if ($('hlQueueHdrCount')) $('hlQueueHdrCount').textContent = '0 CLIPS';
+                return;
+            }
             q.innerHTML = hlActiveClips.map((c, i) => {
                 const isAct = i === hlActiveIdx;
+                const watched = !isAct && isClipWatched(c);
                 const lgTxt = `${escapeHtml(c.leagueShort || c.leagueLabel || 'ESPN')}${c.isFavorite ? ' • ★ FAV' : ''}`;
                 const scTxt = (c.away && c.home && (c.away.score !== '' || c.home.score !== ''))
                     ? `${escapeHtml(c.away.abbr)} ${escapeHtml(String(c.away.score))} – ${escapeHtml(c.home.abbr)} ${escapeHtml(String(c.home.score))}`
                     : escapeHtml(c.status || '');
                 const dur = c.duration ? `<span class="hl-dur-pill">${formatClipDur(c.duration)}</span>` : '';
                 const now = isAct ? `<span class="hl-now-pill">PLAYING</span>` : '';
+                const wPill = watched ? `<span class="hl-watched-pill">✓ WATCHED</span>` : '';
                 const img = c.thumbnail ? `<img src="${escapeHtml(c.thumbnail)}" alt="" loading="lazy" decoding="async">` : '';
-                return `<button type="button" class="hl-q-item${isAct ? ' active' : ''}" data-hl-idx="${i}">
-                    <span class="hl-q-thumb">${img}${now}${dur}</span>
+                return `<button type="button" class="hl-q-item${isAct ? ' active' : ''}${watched ? ' is-watched' : ''}" data-hl-idx="${i}">
+                    <span class="hl-q-thumb">${img}${now}${wPill}${dur}</span>
                     <span class="hl-q-meta">
                         <span class="hl-q-lg">${lgTxt}</span>
                         <span class="hl-q-title">${escapeHtml(c.headline)}</span>
@@ -14170,6 +14524,11 @@
             const token = hlPlayToken;
             hlActiveIdx = Math.max(0, Math.min(hlActiveClips.length - 1, idx));
             const clip = hlActiveClips[hlActiveIdx];
+            hlVideoEnded = false;
+            markClipWatched(clip);
+            setHlLoading(!!(clip.hls || clip.mp4 || clip.url));
+            syncHlPlayPauseUI();
+            updateHlStallHintUI();
             const vid = $('hlVideo');
             const poster = $('hlPosterImg');
             const total = hlActiveClips.length;
@@ -14224,10 +14583,12 @@
             const enterFallback = () => {
                 if (token !== hlPlayToken || hlVideoError) return;
                 hlVideoError = true;
+                setHlLoading(false);
                 destroyHlsInstance();
                 if (vid) vid.classList.remove('ready');
                 if (poster && clip.thumbnail) poster.classList.remove('hidden');
                 syncHlMuteUI();
+                syncHlPlayPauseUI();
                 clearTimeout(hlFallbackTimer);
                 if (hlAutoAdvance) {
                     hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
@@ -14252,6 +14613,7 @@
 
             const tryFallbackOrError = () => {
                 if (token !== hlPlayToken) return;
+                recordHighlightStall();
                 if (!triedMp4Fallback && mp4Fallback) {
                     startDirectMp4(mp4Fallback);
                     return;
@@ -14355,7 +14717,12 @@
                 ? clipsOverride
                 : (lastHighlightSlide && Array.isArray(lastHighlightSlide.clips) ? lastHighlightSlide.clips : []);
             if (!clips.length) return false;
-            hlActiveClips = clips.slice(0, 10);
+            hlSourceClips = clips.slice(0, 10);
+            hlFilterMode = 'all';
+            document.querySelectorAll('#hlFilterBar .hl-f-btn').forEach((b) => {
+                b.classList.toggle('active', b.dataset.hlFilter === 'all');
+            });
+            hlActiveClips = hlSourceClips.slice();
             hlReturnIdx = currentMatchupIndex;
             hlOverlayOpen = true;
             hlAutoAdvance = autoAdvanceOverride === true; // manual opens default to HOLD
@@ -14367,6 +14734,7 @@
             alertPlaying = false;
             syncAlertActiveBodyClass();
             syncHlAutoUI();
+            syncHlQualUI();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.add('showing-highlights');
             if ($('highlightsBtn')) $('highlightsBtn').classList.add('active');
@@ -14385,7 +14753,10 @@
             const wasOpen = hlOverlayOpen || document.querySelector('main')?.classList.contains('showing-highlights') || document.body.classList.contains('highlights-open');
             hlOverlayOpen = false;
             hlAutoAdvance = false;
+            setHlLoading(false);
+            if (hlWaitTimer) { clearTimeout(hlWaitTimer); hlWaitTimer = null; }
             stopHighlightVideo();
+            updateHlStallHintUI();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.remove('showing-highlights');
             if ($('highlightsBtn')) $('highlightsBtn').classList.remove('active');
@@ -14409,11 +14780,35 @@
         if ($('hlVideo')) {
             $('hlVideo').addEventListener('playing', () => {
                 hlStartedPlaying = true;
+                hlVideoEnded = false;
                 hlVideoError = false;
+                setHlLoading(false);
+                if (hlWaitTimer) { clearTimeout(hlWaitTimer); hlWaitTimer = null; }
                 if (hlStallTimer) { clearTimeout(hlStallTimer); hlStallTimer = null; }
                 $('hlVideo').classList.add('ready');
                 if ($('hlPosterImg')) $('hlPosterImg').classList.add('hidden');
                 syncHlMuteUI();
+                syncHlPlayPauseUI();
+            });
+            $('hlVideo').addEventListener('canplay', () => {
+                if (hlWaitTimer) { clearTimeout(hlWaitTimer); hlWaitTimer = null; }
+                if (!$('hlVideo').paused) setHlLoading(false);
+            });
+            $('hlVideo').addEventListener('waiting', () => {
+                if (!isHighlightsOpen() || hlVideoError) return;
+                setHlLoading(true);
+                if (!hlWaitTimer) {
+                    hlWaitTimer = setTimeout(() => {
+                        hlWaitTimer = null;
+                        if (isHighlightsOpen() && hlStartedPlaying && $('hlVideo') && !$('hlVideo').paused) {
+                            recordHighlightStall();
+                        }
+                    }, 4000);
+                }
+            });
+            $('hlVideo').addEventListener('pause', () => {
+                if (!hlVideoEnded) setHlLoading(false);
+                syncHlPlayPauseUI();
             });
             $('hlVideo').addEventListener('timeupdate', () => {
                 const vid = $('hlVideo');
@@ -14427,21 +14822,31 @@
                 }
             });
             $('hlVideo').addEventListener('ended', () => {
+                setHlLoading(false);
                 if (hlAutoAdvance) advanceHighlightClip(1);
-                else setHlProgress(1);
+                else {
+                    hlVideoEnded = true;
+                    setHlProgress(1);
+                    syncHlPlayPauseUI();
+                }
             });
             $('hlVideo').addEventListener('error', () => {
                 if (!hlOverlayOpen && !document.querySelector('main')?.classList.contains('showing-highlights')) return;
+                setHlLoading(false);
+                if (hlWaitTimer) { clearTimeout(hlWaitTimer); hlWaitTimer = null; }
                 const vid = $('hlVideo');
                 if (vid && typeof vid.__hlTryFallback === 'function') {
+                    recordHighlightStall();
                     vid.__hlTryFallback();
                     return;
                 }
                 hlVideoError = true;
+                recordHighlightStall();
                 destroyHlsInstance();
                 if (vid) vid.classList.remove('ready');
                 if ($('hlPosterImg')) $('hlPosterImg').classList.remove('hidden');
                 syncHlMuteUI();
+                syncHlPlayPauseUI();
                 clearTimeout(hlFallbackTimer);
                 if (hlAutoAdvance) {
                     hlFallbackTimer = setTimeout(() => advanceHighlightClip(1), 8000);
@@ -14641,6 +15046,26 @@
                 tapeCard.style.setProperty('--tape-away-chip', hexToRgba(data.away.color, 0.24));
                 tapeCard.style.setProperty('--tape-home-chip', hexToRgba(data.home.color, 0.24));
                 $('tapeHeaderTitle').textContent = '⚡ TALE OF THE TAPE';
+                const injEl = $('injStrip');
+                if (injEl) {
+                    const inj = (data.isPregame && data.injuries) ? data.injuries : null;
+                    if (inj && ((inj.away && inj.away.length) || (inj.home && inj.home.length))) {
+                        const fmtInj = (arr) => (arr && arr.length)
+                            ? arr.map((it) => {
+                                const cls = it.code === 'O' ? 'is-out' : (it.code === 'IR' ? 'is-ir' : 'is-q');
+                                return `<span class="inj-pill"><span class="inj-st ${cls}">${escapeHtml(it.code)}</span>${escapeHtml(it.name)}${it.pos ? ` (${escapeHtml(it.pos)})` : ''}</span>`;
+                            }).join('')
+                            : '<span class="inj-none">NONE LISTED</span>';
+                        injEl.innerHTML =
+                            `<div class="inj-side away">${fmtInj(inj.away)}</div>` +
+                            `<span class="inj-center-lbl">INJ</span>` +
+                            `<div class="inj-side home">${fmtInj(inj.home)}</div>`;
+                        injEl.classList.add('active');
+                    } else {
+                        injEl.innerHTML = '';
+                        injEl.classList.remove('active');
+                    }
+                }
                 $('tapeAwayHdr').innerHTML = `<span class="tape-hdr-dot" style="background:${data.away.color};"></span>${escapeHtml(data.away.abbr || data.away.name)}`;
                 $('tapeHomeHdr').innerHTML = `<span class="tape-hdr-dot" style="background:${data.home.color};"></span>${escapeHtml(data.home.abbr || data.home.name)}`;
                 const LOWER_BETTER_RE = /turnover|loss|foul|penalt|giveaway|error|allowed|\bint\b|\bera\b|\bwhip\b/i;
@@ -16568,18 +16993,40 @@
                     e.preventDefault();
                     advanceHighlightClip(-1);
                     return;
+                } else if (k === 'ArrowUp' || k === 'ArrowDown') {
+                    const items = Array.from(document.querySelectorAll('#hlQueue .hl-q-item'));
+                    if (items.length) {
+                        e.preventDefault();
+                        const curFocus = document.activeElement;
+                        let curIdx = items.indexOf(curFocus);
+                        if (curIdx === -1) curIdx = hlActiveIdx;
+                        const nextIdx = k === 'ArrowDown'
+                            ? Math.min(items.length - 1, curIdx + 1)
+                            : Math.max(0, curIdx - 1);
+                        items[nextIdx].focus();
+                        if (typeof items[nextIdx].scrollIntoView === 'function') items[nextIdx].scrollIntoView({ block: 'nearest' });
+                        return;
+                    }
+                } else if (k === 'p' || k === 'P' || k === 'MediaPlayPause') {
+                    e.preventDefault();
+                    toggleHighlightPlayPause();
+                    return;
                 } else if (k === 'm' || k === 'M') {
                     e.preventDefault();
                     toggleHighlightMute();
                     return;
                 } else if (isOkKey) {
                     const activeEl = document.activeElement;
-                    const onOtherBtn = activeEl && activeEl.id !== 'hlMuteBtn' && activeEl.id !== 'hlStatusChip' && activeEl.closest && !!activeEl.closest('#hlCloseBtn, #hlNextBtn, #hlAutoBtn, #hlFullBtn, .hl-q-item, #hlHeader, #settingsBtn, #highlightsBtn');
+                    const onOtherBtn = activeEl && activeEl.id !== 'hlMuteBtn' && activeEl.id !== 'hlStatusChip' && activeEl.closest && !!activeEl.closest('#hlCloseBtn, #hlPrevBtn, #hlNextBtn, #hlAutoBtn, #hlPlayPauseBtn, #hlQualBtn, #hlFullBtn, #hlStallHint, .hl-f-btn, .hl-q-item, #hlHeader, #settingsBtn, #highlightsBtn');
                     if (!onOtherBtn) {
                         e.preventDefault();
                         toggleHighlightMute();
                         return;
                     }
+                } else if (k === 'q' || k === 'Q') {
+                    e.preventDefault();
+                    cycleHighlightQuality();
+                    return;
                 } else if (k === 'f' || k === 'F') {
                     e.preventDefault();
                     toggleHighlightFullscreen();
@@ -16684,7 +17131,31 @@
             e.stopPropagation();
             if (!hlVideoError) toggleHighlightMute();
         });
+        if ($('hlPlayPauseBtn')) $('hlPlayPauseBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHighlightPlayPause(); });
+        if ($('hlPrevBtn')) $('hlPrevBtn').addEventListener('click', (e) => { e.stopPropagation(); advanceHighlightClip(-1); });
         if ($('hlNextBtn')) $('hlNextBtn').addEventListener('click', (e) => { e.stopPropagation(); advanceHighlightClip(1); });
+        if ($('hlStallHint')) $('hlStallHint').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targetQ = $('hlStallHint').dataset.targetQ;
+            if (!targetQ) return;
+            settings.highlightQuality = targetQ;
+            saveSettings();
+            if ($('setHighlightQuality')) $('setHighlightQuality').value = targetQ;
+            hlStallCount = 0;
+            syncHlQualUI();
+            updateHlStallHintUI();
+            if (isHighlightsOpen() && hlActiveClips.length) playHighlightClip(hlActiveIdx);
+        });
+        document.querySelectorAll('#hlFilterBar .hl-f-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                applyHighlightFilter(btn.dataset.hlFilter || 'all', true);
+            });
+        });
+        if ($('hlQualBtn')) {
+            $('hlQualBtn').addEventListener('click', (e) => { e.stopPropagation(); cycleHighlightQuality(); });
+            syncHlQualUI();
+        }
         if ($('hlFullBtn')) $('hlFullBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHighlightFullscreen(); });
         if ($('hlCloseBtn')) $('hlCloseBtn').addEventListener('click', (e) => { e.stopPropagation(); closeHighlightReel(); });
         if ($('smOpenHighlightsBtn')) {
@@ -16692,6 +17163,69 @@
                 e.stopPropagation();
                 closeSettings();
                 openHighlightReel();
+            });
+        }
+        const setCfgStatus = (msg, col) => {
+            const el = $('smCfgStatus');
+            if (!el) return;
+            el.textContent = msg;
+            el.style.color = col || '';
+        };
+        const copyTextSafe = async (txt) => {
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(txt);
+                    return true;
+                }
+            } catch (_) { /* fallback below */ }
+            try {
+                const box = $('smCfgBox');
+                if (box) { box.focus(); box.select(); return document.execCommand('copy'); }
+            } catch (_) {}
+            return false;
+        };
+        if ($('smExportCfgBtn')) {
+            $('smExportCfgBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const code = encodeSettingsCode(settings);
+                if ($('smCfgBox')) $('smCfgBox').value = code;
+                const ok = await copyTextSafe(code);
+                setCfgStatus(ok ? 'Settings code copied to clipboard!' : 'Settings code generated above — copy it manually.', '#4ade80');
+            });
+        }
+        if ($('smExportUrlBtn')) {
+            $('smExportUrlBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const code = encodeSettingsCode(settings);
+                const u = new URL(window.location.href);
+                u.searchParams.set('cfg', code);
+                const urlStr = u.toString();
+                if ($('smCfgBox')) $('smCfgBox').value = urlStr;
+                const ok = await copyTextSafe(urlStr);
+                setCfgStatus(ok ? 'Shareable TV URL copied! Open it on another TV to sync.' : 'Shareable URL generated above — copy it manually.', '#4ade80');
+            });
+        }
+        if ($('smImportCfgBtn')) {
+            $('smImportCfgBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const raw = $('smCfgBox') ? $('smCfgBox').value.trim() : '';
+                if (!raw) { setCfgStatus('Paste a settings code or URL first.', '#fbbf24'); return; }
+                try {
+                    const parsed = decodeSettingsCode(raw);
+                    if (!parsed || !applyImportedSettings(parsed)) {
+                        setCfgStatus('Invalid settings code — nothing changed.', '#f87171');
+                        return;
+                    }
+                    if (typeof populateSettings === 'function') populateSettings(settings);
+                    if (typeof syncHlQualUI === 'function') syncHlQualUI();
+                    lastTickerHtml = '';
+                    rebuildTicker();
+                    if (liveMatchups.length) renderMatchup(currentMatchupIndex, true);
+                    setCfgStatus('Settings imported & applied! Reloading feeds…', '#4ade80');
+                    refreshAll();
+                } catch (_) {
+                    setCfgStatus('Could not decode that settings code — check for missing characters.', '#f87171');
+                }
             });
         }
 
