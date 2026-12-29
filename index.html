@@ -2636,6 +2636,18 @@
         main.showing-highlights .racing-wrap,
         main.showing-highlights .tennis-wrap,
         main.showing-highlights .bracket-wrap,
+        main.showing-betting .matchup-wrap,
+        main.showing-betting .tape-wrap,
+        main.showing-betting .spotlight-wrap,
+        main.showing-betting .overview-wrap,
+        main.showing-betting .standings-wrap,
+        main.showing-betting .leaders-wrap,
+        main.showing-betting .season-wrap,
+        main.showing-betting .golf-wrap,
+        main.showing-betting .racing-wrap,
+        main.showing-betting .tennis-wrap,
+        main.showing-betting .bracket-wrap,
+        main.showing-betting .highlights-wrap,
         main.showing-overview .highlights-wrap,
         main.showing-standings .highlights-wrap,
         main.showing-leaders .highlights-wrap,
@@ -2643,7 +2655,39 @@
         main.showing-golf .highlights-wrap,
         main.showing-racing .highlights-wrap,
         main.showing-tennis .highlights-wrap,
-        main.showing-bracket .highlights-wrap { display: none; }
+        main.showing-bracket .highlights-wrap,
+        main.showing-overview .betting-wrap,
+        main.showing-standings .betting-wrap,
+        main.showing-leaders .betting-wrap,
+        main.showing-season .betting-wrap,
+        main.showing-golf .betting-wrap,
+        main.showing-racing .betting-wrap,
+        main.showing-tennis .betting-wrap,
+        main.showing-bracket .betting-wrap,
+        main.showing-highlights .betting-wrap,
+        main.showing-cbs-final .matchup-wrap,
+        main.showing-cbs-final .tape-wrap,
+        main.showing-cbs-final .spotlight-wrap,
+        main.showing-cbs-final .overview-wrap,
+        main.showing-cbs-final .standings-wrap,
+        main.showing-cbs-final .leaders-wrap,
+        main.showing-cbs-final .season-wrap,
+        main.showing-cbs-final .golf-wrap,
+        main.showing-cbs-final .racing-wrap,
+        main.showing-cbs-final .tennis-wrap,
+        main.showing-cbs-final .bracket-wrap,
+        main.showing-cbs-final .betting-wrap,
+        main.showing-cbs-final .highlights-wrap,
+        main.showing-overview .cbs-final-wrap,
+        main.showing-standings .cbs-final-wrap,
+        main.showing-leaders .cbs-final-wrap,
+        main.showing-season .cbs-final-wrap,
+        main.showing-golf .cbs-final-wrap,
+        main.showing-racing .cbs-final-wrap,
+        main.showing-tennis .cbs-final-wrap,
+        main.showing-bracket .cbs-final-wrap,
+        main.showing-betting .cbs-final-wrap,
+        main.showing-highlights .cbs-final-wrap { display: none; }
 
         .neon-card-wrapper.standings-wrap,
         .neon-card-wrapper.leaders-wrap,
@@ -2652,6 +2696,8 @@
         .neon-card-wrapper.racing-wrap,
         .neon-card-wrapper.tennis-wrap,
         .neon-card-wrapper.bracket-wrap,
+        .neon-card-wrapper.betting-wrap,
+        .neon-card-wrapper.cbs-final-wrap,
         .neon-card-wrapper.highlights-wrap { display: none; flex: 1 1 auto; min-height: 0; }
         main.showing-standings .neon-card-wrapper.standings-wrap,
         main.showing-leaders .neon-card-wrapper.leaders-wrap,
@@ -2660,7 +2706,395 @@
         main.showing-racing .neon-card-wrapper.racing-wrap,
         main.showing-tennis .neon-card-wrapper.tennis-wrap,
         main.showing-bracket .neon-card-wrapper.bracket-wrap,
+        main.showing-betting .neon-card-wrapper.betting-wrap,
+        main.showing-cbs-final .neon-card-wrapper.cbs-final-wrap,
         main.showing-highlights .neon-card-wrapper.highlights-wrap { display: flex; }
+
+        /* ===== Build #22: CBS Sports-Inspired FINAL Cards (Stacked & Split) ===== */
+        .cbs-final-card {
+            position: relative; z-index: 1; width: 100%; height: 100%;
+            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+            background: linear-gradient(180deg, #1b2230 0%, #0d121c 48%, #070a11 100%);
+            border: 1.5px solid #64748b;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 26px rgba(0, 0, 0, 0.72);
+            font-family: 'Oswald', sans-serif; color: #ffffff;
+        }
+        .cbs-hdr {
+            flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: clamp(5px, 0.75vh, 11px) clamp(12px, 1.4vw, 22px);
+            background: linear-gradient(180deg, #eef2f6 0%, #cbd5e1 44%, #94a3b8 100%);
+            color: #0b1220; border-bottom: 3px solid #0053a0;
+        }
+        .cbs-hdr-left { display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+        .cbs-final-stamp {
+            background: linear-gradient(180deg, #111827 0%, #000000 100%); color: #ffffff;
+            font-size: clamp(0.95rem, 2.35vh, 1.85rem); font-weight: 700; font-style: italic;
+            letter-spacing: 2.5px; line-height: 1.1;
+            padding: 2px clamp(12px, 1.4vw, 20px); border-radius: 4px;
+            transform: skewX(-10deg); border-left: 5px solid #e10600; flex-shrink: 0;
+        }
+        .cbs-final-stamp span { display: inline-block; transform: skewX(10deg); }
+        .cbs-meta {
+            font-size: clamp(0.62rem, 1.45vh, 1.15rem); font-weight: 700;
+            letter-spacing: 1.2px; color: #0f172a; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .cbs-hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .cbs-win-chip {
+            background: #0f172a; color: #fde047; font-size: clamp(0.5rem, 1.15vh, 0.88rem);
+            font-weight: 700; letter-spacing: 1px; padding: 2px 10px; border-radius: 4px;
+            border: 1px solid #ffd700; text-transform: uppercase; white-space: nowrap;
+        }
+        .cbs-hdr-right .net-pill { font-size: clamp(0.56rem, 1.25vh, 0.96rem); padding: 2px 10px; }
+
+        /* --- Shared Matchup-Style Slanted Trapezoid Player Card --- */
+        .cf-pcard {
+            position: relative; display: flex; flex-direction: row; align-items: stretch;
+            min-width: 0; min-height: 0; overflow: hidden; border-radius: 7px;
+            background: linear-gradient(115deg, rgba(16, 26, 48, 0.72) 0%, rgba(7, 13, 25, 0.96) 55%, rgba(4, 8, 16, 0.99) 100%);
+            border: 1.5px solid var(--cf-border, rgba(255, 215, 0, 0.65));
+            container-type: size;
+        }
+        .cf-pcard.is-potg { border-color: #ffd700; box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.35); }
+        .cf-pcard::before {
+            content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px; z-index: 6;
+            background: linear-gradient(90deg, var(--cf-acc, #ffd700) 0%, var(--cf-tc, #2563eb) 65%, rgba(255, 255, 255, 0.08) 100%);
+        }
+        .cf-photo-wrap { position: relative; width: 38%; flex: 0 0 38%; min-height: 0; overflow: hidden; }
+        .cf-photo {
+            position: relative; width: 100%; height: 100%; overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+            background:
+                radial-gradient(ellipse at 44% 55%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 58%),
+                linear-gradient(148deg, var(--cf-tc, #2563eb) 0%, var(--cf-dark, #071020) 92%);
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+        .cf-photo::after {
+            content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, transparent 25%, transparent 66%, rgba(0, 0, 0, 0.56) 100%);
+        }
+        .cf-wm {
+            position: absolute; left: -12%; top: -18%; width: 92%; height: 92%;
+            object-fit: contain; opacity: 0.92; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+            pointer-events: none; z-index: 1;
+        }
+        .cf-tpill {
+            position: absolute; top: 7px; left: 7px; z-index: 6;
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 7px; border-radius: 3px;
+            background: rgba(5, 8, 15, 0.85); border: 1px solid rgba(255, 255, 255, 0.26);
+            font-size: clamp(0.46rem, 4.4cqh, 0.82rem); font-weight: 700;
+            letter-spacing: 0.9px; color: #fff; text-transform: uppercase;
+        }
+        .cf-tpill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--cf-acc, #ffd700); }
+        .cf-hs {
+            position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center top;
+            transform: translate3d(-4%, 0, 0);
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+        }
+        .cf-photo.is-logo { align-items: center; }
+        .cf-photo.is-logo .cf-hs { position: relative; width: 66%; height: 66%; object-fit: contain; object-position: center; transform: translate3d(-5%, 0, 0); }
+        .cf-photo.is-logo .cf-wm { display: none; }
+        .cf-pbody {
+            flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column;
+            justify-content: space-between; margin-left: -3%; position: relative; z-index: 2;
+            padding: clamp(5px, 3.6cqh, 14px) clamp(8px, 1.8cqw, 18px) clamp(5px, 3cqh, 12px) clamp(12px, 2.2cqw, 22px);
+        }
+        .cf-pkicker { font-size: clamp(0.42rem, 5.2cqh, 0.82rem); font-weight: 700; letter-spacing: 1.3px; color: #ffd700; text-transform: uppercase; white-space: nowrap; }
+        .cf-pcard:not(.is-potg) .cf-pkicker { color: #cbd5e1; }
+        .cf-pnrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+        .cf-pjersey {
+            padding: 1px 6px; border-radius: 3px; font-weight: 700; flex-shrink: 0;
+            font-size: clamp(0.46rem, 6.2cqh, 0.92rem);
+            background: var(--cf-tc, #2563eb); color: var(--cf-ink, #fff);
+        }
+        .cf-pname {
+            font-size: clamp(0.68rem, min(11.5cqh, 4.9cqw), 1.85rem); font-weight: 700; line-height: 0.98;
+            text-transform: uppercase; letter-spacing: 0.4px; color: #ffffff;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .cf-ppos { margin-left: auto; font-size: clamp(0.42rem, 5.2cqh, 0.78rem); color: #94a3b8; font-weight: 600; flex-shrink: 0; }
+        .cf-pcols { display: flex; align-items: stretch; justify-content: space-between; gap: clamp(5px, 1.6cqw, 16px); flex: 1 1 auto; min-height: 0; margin-top: 2px; }
+        .cf-pcol { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 5px; padding: 2px 3px; min-width: 0; overflow: hidden; }
+        .cf-pcol.is-primary { border-color: rgba(255, 215, 0, 0.45); background: rgba(255, 215, 0, 0.07); }
+        .cf-pval { font-size: clamp(0.78rem, min(22cqh, 7.6cqw), 2.85rem); font-weight: 700; line-height: 0.98; font-variant-numeric: tabular-nums; color: #ffffff; white-space: nowrap; }
+        .cf-pcol.is-primary .cf-pval { color: #ffd700; }
+        .cf-plbl { font-size: clamp(0.4rem, 5.8cqh, 0.88rem); font-weight: 600; color: #94a3b8; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; }
+        .cf-pempty { font-size: clamp(0.55rem, 8cqh, 1rem); color: #94a3b8; margin: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* --- Option A: CBS Stacked Broadcast Board --- */
+        .cbs-final-card.style-stacked .cf-split-wrap { display: none; }
+        .cbs-final-card.style-stacked .cf-stacked-wrap {
+            flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1.48fr 1fr;
+            gap: clamp(8px, 1vw, 16px); padding: clamp(8px, 1.1vh, 16px) clamp(10px, 1.2vw, 18px);
+        }
+        .cf-stack-teams { display: flex; flex-direction: column; gap: clamp(6px, 0.9vh, 12px); min-height: 0; }
+        .cf-slab {
+            flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; overflow: hidden;
+            border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(90deg, var(--tc) 0%, var(--tc-mid) 44%, #101724 88%);
+        }
+        .cf-slab.is-winner { border-color: #facc15; box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45); }
+        .cf-slab.is-loser { opacity: 0.78; }
+        .cf-slab-bar { width: 9px; align-self: stretch; background: var(--bar); flex-shrink: 0; }
+        .cf-slab-wm { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 200px; height: 200px; object-fit: contain; opacity: 0.14; pointer-events: none; }
+        .cf-slab-logo { width: clamp(64px, 14vh, 126px); height: clamp(64px, 14vh, 126px); object-fit: contain; margin: 0 clamp(10px, 1.3vw, 18px); position: relative; z-index: 2; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)); flex-shrink: 0; }
+        .cf-slab-info { display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; min-width: 0; padding-right: 10px; }
+        .cf-slab-city { font-size: clamp(0.6rem, 1.45vh, 1.05rem); font-weight: 600; letter-spacing: 1.8px; color: rgba(255, 255, 255, 0.84); text-transform: uppercase; white-space: nowrap; }
+        .cf-slab-name { font-family: 'Teko', sans-serif; font-size: clamp(2rem, 6.2vh, 4.4rem); font-weight: 700; line-height: 0.84; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cf-slab-rec { font-size: clamp(0.58rem, 1.35vh, 1rem); color: #e2e8f0; letter-spacing: 0.9px; margin-top: 2px; }
+        .cf-win-tag { display: inline-block; margin-left: 8px; background: #ffd700; color: #0b1220; font-size: 0.82em; font-weight: 700; padding: 1px 7px; border-radius: 3px; letter-spacing: 1px; vertical-align: middle; }
+        .cf-slab-score-box {
+            margin-left: auto; align-self: stretch; width: clamp(86px, 11.5vw, 165px); flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(4, 7, 14, 0.88); border-left: 2px solid rgba(255, 255, 255, 0.22); position: relative; z-index: 2;
+        }
+        .cf-slab.is-winner .cf-slab-score-box { border-left: 3px solid #ffd700; }
+        .cf-slab-score { font-size: clamp(2.6rem, 8.2vh, 6.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+        .cf-slab.is-winner .cf-slab-score { color: #ffd700; text-shadow: 0 0 18px rgba(255, 215, 0, 0.36); }
+        .cf-slab.is-loser .cf-slab-score { color: #cbd5e1; }
+
+        .cf-side { display: flex; flex-direction: column; gap: clamp(6px, 0.9vh, 11px); min-height: 0; }
+        .cf-panel { background: linear-gradient(180deg, #141c2b 0%, #0b1019 100%); border: 1px solid rgba(148, 163, 184, 0.34); border-radius: 7px; overflow: hidden; flex-shrink: 0; }
+        .cf-p-hdr { background: linear-gradient(90deg, #273449 0%, #151e2e 100%); padding: 4px 12px; font-size: clamp(0.5rem, 1.08vh, 0.82rem); font-weight: 700; letter-spacing: 1.4px; color: #e2e8f0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; text-transform: uppercase; }
+        .cf-ls-tbl { width: 100%; border-collapse: collapse; font-size: clamp(0.62rem, 1.55vh, 1.15rem); text-align: center; font-variant-numeric: tabular-nums; }
+        .cf-ls-tbl th { font-size: clamp(0.46rem, 0.96vh, 0.74rem); color: #94a3b8; padding: 3px 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+        .cf-ls-tbl td { padding: 4px 5px; font-weight: 600; color: #cbd5e1; }
+        .cf-ls-tbl td.tm { text-align: left; padding-left: 10px; color: #fff; font-weight: 700; }
+        .cf-ls-tbl td.tot { font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .cf-ls-tbl tr.win td.tot { color: #ffd700; }
+        .cf-stat-row { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; padding: clamp(3px, 0.52vh, 8px) 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: clamp(0.6rem, 1.4vh, 1.05rem); }
+        .cf-stat-row:last-child { border-bottom: 0; }
+        .cf-stat-row .lbl { text-align: center; font-size: clamp(0.44rem, 0.96vh, 0.74rem); letter-spacing: 1px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+        .cf-stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; color: #e2e8f0; }
+        .cf-stat-row .v.hi { color: #ffd700; }
+        .cf-stat-row .v.r { text-align: right; }
+        .cf-players-stacked { flex: 1 1 auto; min-height: clamp(104px, 19vh, 190px); display: flex; flex-direction: column; gap: 8px; }
+        .cf-players-stacked .cf-pcard { flex: 1 1 0; }
+        /* Hide opponent leader card in compact landscape Option A so POTG stays roomy */
+        .cbs-final-card.style-stacked .cf-players-stacked .cf-pcard.is-opp { display: none; }
+
+        /* --- Option B: CBS Split Postgame Graphic --- */
+        .cbs-final-card.style-split .cf-stacked-wrap { display: none; }
+        .cbs-final-card.style-split .cf-split-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+        .cf-b-hero {
+            flex: 1 1 auto; min-height: 0; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+            background: linear-gradient(108deg, var(--cf-a1, #C83803) 0%, var(--cf-a2, #63220d) 38%, #0a101d 49%, #0a101d 51%, var(--cf-h2, #18342d) 66%, var(--cf-h1, #203731) 100%);
+            overflow: hidden;
+        }
+        .cf-b-wm { position: absolute; top: 50%; transform: translateY(-50%); width: clamp(160px, 26vw, 340px); height: clamp(160px, 26vw, 340px); opacity: 0.14; object-fit: contain; pointer-events: none; }
+        .cf-b-wm.l { left: -26px; }
+        .cf-b-wm.r { right: -26px; }
+        .cf-b-side { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px; min-width: 0; }
+        .cf-b-side.loser { opacity: 0.8; }
+        .cf-b-logo { width: clamp(82px, 19vh, 175px); height: clamp(82px, 19vh, 175px); object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65)); }
+        .cf-b-name { font-family: 'Teko', sans-serif; font-size: clamp(2rem, 6.2vh, 4.4rem); font-weight: 700; line-height: 0.86; letter-spacing: 1.4px; text-transform: uppercase; text-align: center; }
+        .cf-b-rec { font-size: clamp(0.6rem, 1.4vh, 1.05rem); color: rgba(255, 255, 255, 0.84); letter-spacing: 1px; }
+        .cf-b-center { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1vh, 14px); padding: 0 clamp(8px, 1.2vw, 18px); }
+        .cf-b-shield {
+            background: linear-gradient(180deg, #eef2f6 0%, #94a3b8 100%); color: #0b1220;
+            padding: 3px clamp(14px, 2vw, 28px); border-radius: 999px;
+            font-size: clamp(0.62rem, 1.65vh, 1.25rem); font-weight: 700; font-style: italic;
+            letter-spacing: 2.5px; border: 2px solid #0053a0; white-space: nowrap;
+        }
+        .cf-b-scores { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 22px); }
+        .cf-b-num {
+            min-width: clamp(68px, 9.5vw, 134px); height: clamp(62px, 11.5vh, 118px); padding: 0 8px;
+            display: flex; align-items: center; justify-content: center; border-radius: 10px;
+            font-size: clamp(2.4rem, 7.6vh, 5.4rem); font-weight: 700; font-variant-numeric: tabular-nums;
+            background: linear-gradient(180deg, #1f2937 0%, #090d16 100%); border: 2.5px solid #94a3b8;
+        }
+        .cf-b-num.win { border-color: #ffd700; color: #ffd700; box-shadow: 0 0 22px rgba(255, 215, 0, 0.36); }
+        .cf-b-num.lose { color: #cbd5e1; }
+        .cf-b-ls { background: rgba(5, 9, 18, 0.88); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 6px; padding: 3px 10px; }
+        .cf-b-bottom {
+            flex-shrink: 0; height: clamp(118px, 24vh, 210px);
+            display: grid; grid-template-columns: 1.2fr 0.85fr 1.2fr;
+            gap: 10px; padding: 8px 12px; background: #090d16; border-top: 2px solid #64748b;
+        }
+
+        /* --- CBS Card Footer --- */
+        .cf-foot {
+            flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: clamp(4px, 0.65vh, 9px) clamp(12px, 1.4vw, 20px);
+            background: linear-gradient(90deg, #0b1220 0%, #152238 50%, #0b1220 100%);
+            border-top: 1px solid rgba(148, 163, 184, 0.36);
+            font-size: clamp(0.5rem, 1.1vh, 0.86rem); font-weight: 700; letter-spacing: 1px; color: #cbd5e1; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden;
+        }
+        .cf-foot .gold { color: #ffd700; }
+        .cf-foot .ok { color: #4ade80; }
+        .cf-foot .ov { color: #fb923c; }
+        .cf-foot .un { color: #38bdf8; }
+
+        /* --- Portrait & Rotated-90: Enlarged Matchup-Style Players Filling Vertical Space --- */
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .cbs-final-card.style-stacked .cf-stacked-wrap {
+                display: flex; flex-direction: column; gap: 14px; padding: 14px 16px;
+            }
+            body:not(.rotated-90) .cf-stack-teams { flex: 0 0 auto; gap: 10px; }
+            body:not(.rotated-90) .cf-slab { flex: 0 0 clamp(120px, 11.5vh, 210px); }
+            body:not(.rotated-90) .cf-side { flex: 1 1 auto; gap: 14px; }
+            body:not(.rotated-90) .cf-players-stacked { flex: 1 1 auto; min-height: 0; gap: 14px; }
+            body:not(.rotated-90) .cbs-final-card.style-stacked .cf-players-stacked .cf-pcard.is-opp { display: flex; }
+            body:not(.rotated-90) .cf-b-hero { flex: 0 0 34%; }
+            body:not(.rotated-90) .cf-b-bottom {
+                flex: 1 1 auto; height: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 16px;
+            }
+            body:not(.rotated-90) .cf-b-bottom .cf-panel { order: -1; }
+            body:not(.rotated-90) .cf-b-bottom .cf-pcard { flex: 1 1 0; }
+            body:not(.rotated-90) .cf-pcols .cf-pval { font-size: clamp(2rem, 4.2vh, 3.8rem); }
+        }
+        body.rotated-90 .cbs-final-card.style-stacked .cf-stacked-wrap {
+            display: flex; flex-direction: column; gap: 12px; padding: 12px 14px;
+        }
+        body.rotated-90 .cf-stack-teams { flex: 0 0 auto; gap: 8px; }
+        body.rotated-90 .cf-slab { flex: 0 0 clamp(110px, 11vh, 190px); }
+        body.rotated-90 .cf-side { flex: 1 1 auto; gap: 12px; }
+        body.rotated-90 .cf-players-stacked { flex: 1 1 auto; min-height: 0; gap: 12px; }
+        body.rotated-90 .cbs-final-card.style-stacked .cf-players-stacked .cf-pcard.is-opp { display: flex; }
+        body.rotated-90 .cf-b-hero { flex: 0 0 34%; }
+        body.rotated-90 .cf-b-bottom {
+            flex: 1 1 auto; height: auto; display: flex; flex-direction: column; gap: 12px; padding: 12px 14px;
+        }
+        body.rotated-90 .cf-b-bottom .cf-panel { order: -1; }
+        body.rotated-90 .cf-b-bottom .cf-pcard { flex: 1 1 0; }
+
+        /* ===== Build #21: Sports Betting Mode & Key Matchup Lines Board ===== */
+        #bettingBtn { display: none; }
+        body.betting-mode-on #bettingBtn { display: inline-flex; }
+        .betting-btn.active { background: rgba(255, 215, 0, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
+        .betting-card {
+            position: relative; z-index: 1; width: 100%; height: 100%;
+            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(225, 6, 0, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 8%, rgba(255, 215, 0, 0.14) 0%, transparent 42%),
+                linear-gradient(180deg, rgba(10, 12, 18, 0.99) 0%, rgba(4, 6, 12, 0.99) 100%);
+            padding: clamp(6px, 0.9vh, 14px) clamp(10px, 1.3vw, 22px);
+            gap: clamp(5px, 0.7vh, 10px);
+        }
+        .bet-board {
+            flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(4px, 0.65vh, 9px);
+            overflow: hidden;
+        }
+        .bet-col-hdr {
+            display: grid; grid-template-columns: minmax(180px, 1.85fr) 1fr 1fr 1fr 1.05fr;
+            gap: 8px; padding: 3px 12px; flex-shrink: 0;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.5rem, 1vh, 0.78rem); letter-spacing: 1.2px;
+            color: #94a3b8; text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+        }
+        .bet-col-hdr span:not(:first-child) { text-align: center; }
+        .bet-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(4px, 0.7vh, 9px); justify-content: flex-start; }
+        .bet-row {
+            flex: 1 1 0; min-height: 0; max-height: clamp(66px, 13.5vh, 145px);
+            display: grid; grid-template-columns: minmax(180px, 1.85fr) 1fr 1fr 1fr 1.05fr;
+            gap: 8px; align-items: center; cursor: pointer;
+            padding: clamp(4px, 0.6vh, 9px) 12px; border-radius: 7px;
+            background: linear-gradient(90deg, rgba(20, 24, 34, 0.96) 0%, rgba(11, 14, 22, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            transition: border-color 0.2s ease;
+        }
+        .bet-row:hover { border-color: rgba(255, 215, 0, 0.7); }
+        .bet-row.is-fav { border-color: rgba(255, 215, 0, 0.62); box-shadow: inset 3px 0 0 #ffd700; }
+        .bet-row.is-sharp { border-color: rgba(249, 115, 22, 0.68); box-shadow: inset 3px 0 0 #f97316; }
+        .bet-row.is-live { background: linear-gradient(90deg, rgba(42, 12, 18, 0.94) 0%, rgba(11, 14, 22, 0.96) 100%); }
+        .bet-matchup { display: flex; flex-direction: column; gap: 3px; min-width: 0; justify-content: center; }
+        .bet-team-line { display: flex; align-items: center; gap: 7px; min-width: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.68rem, 1.55vh, 1.24rem); line-height: 1.08; color: #f8fafc; letter-spacing: 0.4px; }
+        .bet-team-line img { width: clamp(16px, 2.4vh, 28px); height: clamp(16px, 2.4vh, 28px); object-fit: contain; flex-shrink: 0; }
+        .bet-tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bet-tscore { margin-left: auto; color: #ffd700; font-variant-numeric: tabular-nums; padding-left: 6px; }
+        .bet-meta-row { display: flex; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-size: clamp(0.46rem, 0.92vh, 0.74rem); letter-spacing: 0.8px; color: #94a3b8; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+        .bet-lg { color: #ffd700; font-weight: 700; }
+        .bet-cell {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 5px; padding: clamp(3px, 0.55vh, 8px) 6px; min-width: 0;
+            font-family: 'Oswald', sans-serif; font-variant-numeric: tabular-nums;
+        }
+        .bet-val { font-weight: 700; font-size: clamp(0.66rem, 1.5vh, 1.18rem); line-height: 1.08; color: #ffffff; white-space: nowrap; }
+        .bet-val.is-gold { color: #ffd700; }
+        .bet-val.is-green { color: #4ade80; }
+        .bet-val.is-red { color: #f87171; }
+        .bet-sub { font-size: clamp(0.44rem, 0.88vh, 0.72rem); line-height: 1.1; color: #94a3b8; letter-spacing: 0.4px; white-space: nowrap; }
+        .bet-mv {
+            display: inline-flex; align-items: center; padding: 0 5px; border-radius: 3px;
+            font-size: clamp(0.42rem, 0.82vh, 0.66rem); font-weight: 700; letter-spacing: 0.4px;
+            background: rgba(249, 115, 22, 0.24); border: 1px solid #f97316; color: #fdba74;
+        }
+        .bet-status-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; font-family: 'Oswald', sans-serif; }
+        .bet-st-pill {
+            padding: 2px 9px; border-radius: 999px; font-weight: 700;
+            font-size: clamp(0.48rem, 1vh, 0.78rem); letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;
+            background: rgba(255, 255, 255, 0.1); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .bet-st-pill.is-live { background: #e10600; border-color: #ffd700; color: #fff; }
+        .bet-st-pill.is-cover { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #6ee7b7; }
+        .bet-st-pill.is-over { background: rgba(249, 115, 22, 0.22); border-color: #fb923c; color: #fed7aa; }
+        .bet-st-pill.is-under { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #bae6fd; }
+        .bet-st-pill.is-sharp { background: rgba(234, 88, 12, 0.3); border-color: #fb923c; color: #ffedd5; }
+        .bet-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+            padding: 3px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.46rem, 0.9vh, 0.74rem);
+            letter-spacing: 0.9px; color: #94a3b8; text-transform: uppercase;
+        }
+        .bet-foot strong { color: #ffd700; }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .bet-col-hdr,
+            body:not(.rotated-90) .bet-row { grid-template-columns: 1.55fr 1fr 0.95fr 0.95fr; }
+            body:not(.rotated-90) .bet-row { max-height: clamp(110px, 13.5vh, 250px); }
+            body:not(.rotated-90) .bet-col-hdr .bet-c-status,
+            body:not(.rotated-90) .bet-row .bet-status-cell { display: none; }
+        }
+        body.rotated-90 .bet-col-hdr,
+        body.rotated-90 .bet-row { grid-template-columns: 1.55fr 1fr 0.95fr 0.95fr; }
+        body.rotated-90 .bet-col-hdr .bet-c-status,
+        body.rotated-90 .bet-row .bet-status-cell { display: none; }
+        /* Game-card betting upgrades */
+        .line-move-badge {
+            display: none; align-items: center; gap: 4px; flex-shrink: 0;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.5rem, 0.86vh, 0.74rem); line-height: 1.18;
+            font-weight: 700; padding: 1px 7px; border-radius: 3px; letter-spacing: 0.7px; text-transform: uppercase;
+            background: rgba(234, 88, 12, 0.28); border: 1px solid #fb923c; color: #ffedd5; white-space: nowrap;
+        }
+        .line-move-badge.active { display: inline-flex; }
+        .bet-open-chip {
+            display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 3px;
+            background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #cbd5e1; font-size: 0.82em; font-weight: 600;
+        }
+        .bet-edge-pill {
+            display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #bae6fd; font-size: 0.88em; font-weight: 700;
+        }
+        .bet-recap-ok { color: #4ade80 !important; font-weight: 700; }
+        .bet-recap-over { color: #fb923c !important; font-weight: 700; }
+        .bet-recap-under { color: #38bdf8 !important; font-weight: 700; }
+        .bet-tracker-bar {
+            display: none; align-items: center; justify-content: space-between; gap: 10px;
+            flex-shrink: 0; width: 100%; min-height: 22px; margin-top: 2px;
+            padding: 3px 10px; border-radius: 5px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(10, 14, 24, 0.94) 48%, rgba(249, 115, 22, 0.14) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.36);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.56rem, 1.15vh, 0.84rem);
+            line-height: 1.2; letter-spacing: 0.6px; text-transform: uppercase; color: #e2e8f0;
+        }
+        .bet-tracker-bar.active { display: flex; }
+        .btb-cover { font-weight: 700; color: #6ee7b7; white-space: nowrap; }
+        .btb-cover.is-push { color: #fde68a; }
+        .btb-ou { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+        .btb-ou-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fde68a; font-weight: 700; }
+        .btb-meter { display: inline-block; width: clamp(72px, 13vw, 170px); height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.18); }
+        .btb-fill { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #ffd700, #f97316); border-radius: 999px; }
+        .tk-tag.odds { background: #ffd700; color: #161000; }
+        .tk-pill.is-odds { border-color: rgba(255, 215, 0, 0.45); background: #1a1506; }
+        .ticker-anchor.mode-lines,
+        .ticker-anchor.mode-lines.is-standby { background: linear-gradient(135deg, #ffd700 0%, #ea580c 100%); color: #140c00; }
 
         /* === Highlight Reel (Option A) & On-Demand Strip (Option B) === */
         .highlights-card {
@@ -3694,7 +4128,7 @@
         }
         .sm-close:hover, .sm-close:focus { border-color: #ffe44d; background: rgba(255, 215, 0, 0.28); outline: 3px solid #ffe44d; outline-offset: 2px; box-shadow: 0 0 14px rgba(255, 215, 0, 0.65); }
         .sm-tabs {
-            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
             background: rgba(2, 6, 14, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             flex-shrink: 0;
         }
@@ -5342,6 +5776,11 @@
                             <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/>
                         </svg>
                     </button>
+                    <button class="rotate-btn-icon betting-btn" id="bettingBtn" data-testid="betting-toggle-button" title="Key Matchup Lines (O)" aria-label="Key Matchup Lines">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                        </svg>
+                    </button>
                     <button class="rotate-btn-icon bracket-btn" id="bracketBtn" data-testid="bracket-toggle-button" title="March Madness Bracket (B)" aria-label="March Madness Bracket">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 4h6v5H3V4zm0 11h6v5H3v-5zm6-8.5h4v11H9v-11zM13 11h8v2h-8v-2z"/>
@@ -5388,6 +5827,7 @@
                             <div class="game-status status-pregame" id="gameStatus" data-testid="game-status">CONNECTING</div>
                             <div class="momentum-badge" id="momentumBadge" data-testid="redzone-game-badge"></div>
                             <div class="mm-upset-pill" id="mmUpsetPill" data-testid="mm-upset-pill"></div>
+                            <div class="line-move-badge" id="lineMoveBadge" data-testid="line-move-badge"></div>
                             <div class="pin-badge" id="pinBadge" data-testid="pin-badge">LOCKED</div>
                             <div class="pause-badge" id="pauseBadge" data-testid="pause-badge">PAUSED</div>
                         </div>
@@ -5583,7 +6023,13 @@
                     <div class="odds-bar" id="oddsBar" style="display: none;" data-testid="odds-bar">
                         <div class="odds-item" id="oddsSpreadItem">SPREAD: <span id="oddsSpread"></span></div>
                         <div class="odds-item" id="oddsTotalItem"><span id="oddsTotal"></span></div>
+                        <div class="odds-item" id="oddsMlItem" style="display: none;">ML: <span id="oddsMlLine"></span></div>
                         <div class="odds-item" id="oddsWpItem">WIN PROB: <span id="oddsML"></span></div>
+                        <div class="odds-item" id="oddsEdgeItem" style="display: none;"><span class="bet-edge-pill" id="oddsEdge"></span></div>
+                    </div>
+                    <div class="bet-tracker-bar" id="betTrackerBar" data-testid="bet-tracker-bar">
+                        <span class="btb-cover" id="btbCover"></span>
+                        <span class="btb-ou" id="btbOu"><span class="btb-ou-txt" id="btbOuTxt"></span><span class="btb-meter"><span class="btb-fill" id="btbOuFill" style="width:0%;"></span></span></span>
                     </div>
 
                     <button type="button" class="hl-game-strip" id="hlGameStrip" data-testid="highlight-game-strip" aria-label="Watch video highlights for this game">
@@ -5842,6 +6288,53 @@
                     </div>
                 </div>
             </div>
+            <div class="neon-card-wrapper cbs-final-wrap" id="cbsFinalNeonWrap">
+                <div class="neon-ring" aria-hidden="true"></div>
+                <div class="cbs-final-card style-stacked" id="cbsFinalCard" data-testid="cbs-final-card">
+                    <div class="cbs-hdr">
+                        <div class="cbs-hdr-left">
+                            <div class="cbs-final-stamp"><span>FINAL</span></div>
+                            <span class="cbs-meta" id="cfMeta">NFL • FINAL</span>
+                        </div>
+                        <div class="cbs-hdr-right">
+                            <span class="cbs-win-chip" id="cfWinChip"></span>
+                            <span id="cfNetwork"></span>
+                        </div>
+                    </div>
+                    <div class="cf-stacked-wrap" id="cfStackedWrap"></div>
+                    <div class="cf-split-wrap" id="cfSplitWrap"></div>
+                    <div class="cf-foot" id="cfFoot"></div>
+                </div>
+            </div>
+            <div class="neon-card-wrapper betting-wrap" id="bettingNeonWrap">
+                <div class="neon-ring" aria-hidden="true"></div>
+                <div class="betting-card" id="bettingCard" data-testid="betting-card">
+                    <div class="bc-hdr">
+                        <div class="bc-hdr-left">
+                            <span class="bc-lg-tag" id="betHdrTag"><span>ODDS</span></span>
+                            <span class="bc-title" id="betTitle">KEY MATCHUP LINES</span>
+                            <span class="pause-badge" id="betPauseBadge">PAUSED</span>
+                        </div>
+                        <span class="bc-meta-pill" id="betMetaPill"><span>DRAFTKINGS</span></span>
+                    </div>
+                    <div class="bet-board">
+                        <div class="bet-col-hdr">
+                            <span>Matchup</span>
+                            <span>Spread</span>
+                            <span>Moneyline</span>
+                            <span>Total (O/U)</span>
+                            <span class="bet-c-status">Status / Edge</span>
+                        </div>
+                        <div class="bet-rows" id="betRows" data-testid="betting-rows">
+                            <div class="st-empty">ENABLE BETTING MODE OR WAIT FOR LIVE LINES...</div>
+                        </div>
+                    </div>
+                    <div class="bet-foot">
+                        <span>LINES BY <strong id="betProviderTxt">DRAFTKINGS</strong> • <span id="betFormatLabel">AMERICAN ODDS</span></span>
+                        <span>For entertainment purposes only</span>
+                    </div>
+                </div>
+            </div>
             <div class="neon-card-wrapper golf-wrap" id="golfNeonWrap">
                 <div class="neon-ring" aria-hidden="true"></div>
                 <div class="golf-card" id="golfCard" data-testid="golf-card">
@@ -5937,6 +6430,7 @@
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="leagues" id="smTabLeagues">Leagues</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="rotation" id="smTabRotation">Rotation</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="alerts" id="smTabAlerts">Alerts &amp; Ticker</button>
+                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="betting" id="smTabBetting">Betting</button>
             </div>
             <div class="sm-remote-bar" aria-hidden="true">
                 <span><b>▲▼◄►</b>Move</span>
@@ -6018,6 +6512,17 @@
                                     <option value="wp_split">Win-Prob Split Border (Live %)</option>
                                 </select>
                                 <span class="sm-hint">Uses the team's two most vibrant colors (no white flash): home pregame, leader live/final.</span>
+                            </div>
+                        </div>
+                        <div class="sm-grid" style="margin-top:10px;">
+                            <div class="sm-field">
+                                <label for="setFinalCardStyle">Final Game Card Style</label>
+                                <select class="sm-select" id="setFinalCardStyle" data-testid="set-final-card-style">
+                                    <option value="cbs_stacked">CBS Stacked Board (Default)</option>
+                                    <option value="cbs_split">CBS Split Postgame Graphic</option>
+                                    <option value="classic">Classic Matchup Card</option>
+                                </select>
+                                <span class="sm-hint">Restyles completed team games with CBS-inspired chrome graphics. Portrait enlarges Matchup-style player cards to fill vertical space.</span>
                             </div>
                         </div>
                         <div class="sm-grid" style="margin-top:10px;">
@@ -6298,6 +6803,7 @@
                                     <option value="scores">Scores Only</option>
                                     <option value="plays">Play-by-Play Live Strip</option>
                                     <option value="news">News &amp; Injuries Only</option>
+                                    <option value="lines">Betting Lines Only (Betting Mode)</option>
                                 </select>
                             </div>
                             <div class="sm-field">
@@ -6369,10 +6875,44 @@
                         <span class="sm-hint">Interleaves gold marquee pills evenly throughout the bottom ticker crawl.</span>
                     </div>
                 </div>
+                <div class="sm-panel" role="tabpanel" data-sm-panel="betting">
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Betting Mode (Default: Off)</div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span><strong>Enable Betting Mode</strong> (Master Toggle)</span><input type="checkbox" id="setBettingMode" data-testid="set-betting-mode"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <span class="sm-hint">Pulls live DraftKings lines already included in ESPN's feed. Turn this ON to enable the Key Matchup Lines screen (hotkey O) and any features selected below. For entertainment purposes only.</span>
+                    </div>
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Betting Features (Toggle Individually)</div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Key Matchup Lines Board in Rotation (O)</span><input type="checkbox" id="setBettingBoard"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Expanded Pregame Odds Strip (Spread • ML • O/U)</span><input type="checkbox" id="setBettingCardOdds"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Live Cover &amp; Over/Under Pace Tracker</span><input type="checkbox" id="setBettingLiveTracker"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Sharp Line-Movement Badges (▲ / ▼)</span><input type="checkbox" id="setBettingLineMoves"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Market Implied % vs ESPN Win Prob Edge</span><input type="checkbox" id="setBettingMarketEdge"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Final Betting Recap (SU • ATS • Total)</span><input type="checkbox" id="setBettingFinalRecap"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Include Betting Lines in Bottom Ticker</span><input type="checkbox" id="setBettingTicker"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <div class="sm-grid" style="margin-top:10px;">
+                            <div class="sm-field">
+                                <label for="setOddsFormat">Odds Display Format</label>
+                                <select class="sm-select" id="setOddsFormat">
+                                    <option value="american">American (-110 / +150)</option>
+                                    <option value="decimal">Decimal (1.91 / 2.50)</option>
+                                    <option value="implied">Implied Probability (52%)</option>
+                                </select>
+                            </div>
+                            <div class="sm-field" style="display:flex;align-items:flex-end;">
+                                <button type="button" class="sm-btn" id="smPreviewBettingBtn" data-testid="preview-betting-btn" style="width:100%;">Open Key Matchup Lines (O)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #19</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #22</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -6503,6 +7043,7 @@
         const VALID_THEMES = ['midnight', 'broadcast', 'gold', 'oled'];
         const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
         const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
+        const VALID_FINAL_STYLES = ['cbs_stacked', 'cbs_split', 'classic'];
         const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
@@ -6528,12 +7069,22 @@
             overviewDwellSec: 10,
             spoilerDelaySec: 0,
             showOdds: true,
+            bettingMode: false,
+            bettingBoard: true,
+            bettingCardOdds: true,
+            bettingLiveTracker: true,
+            bettingLineMoves: true,
+            bettingMarketEdge: true,
+            bettingFinalRecap: true,
+            bettingTicker: true,
+            oddsFormat: 'american',
             showWeather: true,
             showLandscapeWp: true,
             weatherFx: 'full',
             theme: 'midnight',
             bgStyle: 'spotlights',
             borderStyle: 'racing',
+            finalCardStyle: 'cbs_stacked',
             holidayFx: true,
             holidayPreview: 'auto',
             wakeLock: true,
@@ -6726,6 +7277,7 @@
             document.title = `${settings.barTitle || 'MONKEY BAR'} Sports Ticker`;
             document.body.classList.toggle('hide-ticker', !settings.showTicker);
             document.body.classList.toggle('hide-land-wp', settings.showLandscapeWp === false);
+            document.body.classList.toggle('betting-mode-on', !!settings.bettingMode);
             document.body.dataset.theme = VALID_THEMES.includes(settings.theme) ? settings.theme : 'midnight';
             document.body.dataset.bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
             document.body.dataset.border = VALID_BORDER_STYLES.includes(settings.borderStyle) ? settings.borderStyle : 'racing';
@@ -7588,7 +8140,7 @@
                 const teamAbbr = gTeam?.abbr || String(tm.abbreviation || '').toUpperCase();
                 const teamName = gTeam?.name || String(tm.displayName || tm.name || teamAbbr);
                 const teamLogo = gTeam?.logo || safeUrl(tm.logo || '');
-                const vis = makeLeaderCardVisuals(gTeam?.rawColor || normTeamHex(tm.color, teamAbbr));
+                const vis = makeLeaderCardVisuals(gTeam?.color || gTeam?.rawColor || normTeamHex(tm.color, teamAbbr));
                 const isFav = !!(gTeam?.fav || g.isFavorite);
 
                 (tb.statistics || []).forEach((sb) => {
@@ -7693,7 +8245,7 @@
             if (!Number.isFinite(valNum) || valNum <= 0) return null;
             const cleanLg = String(g.league || '').split('•')[0].trim().toUpperCase();
             const tm = side === 'away' ? g.away : g.home;
-            const vis = makeLeaderCardVisuals(tm.rawColor || tm.color);
+            const vis = makeLeaderCardVisuals(tm.color || tm.rawColor);
             const kpis = cols.slice(1, 4).map((c) => [c.lbl, c.val]);
             while (kpis.length < 3) kpis.push(['—', '—']);
             const scoreLine = `${g.away.abbr} ${g.away.score !== '' ? g.away.score : ''} – ${g.home.abbr} ${g.home.score !== '' ? g.home.score : ''}`.replace(/\s+/g, ' ').trim();
@@ -8149,7 +8701,7 @@
             lastHighlightSlide = slide;
             return slide;
         }
-        function buildFullRotation(orderedGames, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide) {
+        function buildFullRotation(orderedGames, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide, bettingSlides) {
             let out = (settings.showOverview && overviewSlides.length)
                 ? insertOverviewSlides(orderedGames, overviewSlides)
                 : orderedGames.slice();
@@ -8165,6 +8717,9 @@
             }
             if (settings.showBracket && bracketSlides && bracketSlides.length) {
                 extras.push({ kind: 'bracket', pool: bracketSlides, idx: 0, burst: Math.min(2, bracketSlides.length) });
+            }
+            if (settings.bettingMode && settings.bettingBoard !== false && bettingSlides && bettingSlides.length) {
+                extras.push({ kind: 'betting', pool: bettingSlides, idx: 0, burst: 1 });
             }
             if (settings.showHighlights && highlightSlide && highlightSlide.clips && highlightSlide.clips.length) {
                 extras.push({ kind: 'highlights', pool: [highlightSlide], idx: 0, burst: 1 });
@@ -8210,6 +8765,7 @@
                     (ex.kind === 'leaders' && x.isLeaders) ||
                     (ex.kind === 'season' && x.isSeason) ||
                     (ex.kind === 'bracket' && x.isBracket) ||
+                    (ex.kind === 'betting' && x.isBetting) ||
                     (ex.kind === 'highlights' && x.isHighlights)
                 );
                 if (!present) pushBurst(withExtras, ex);
@@ -11164,6 +11720,462 @@
                 left: { logo: leftTeam.logo, color: leftTeam.color }, right: { logo: rightTeam.logo, color: rightTeam.color } };
         }
 
+        /* ================= CBS SPORTS-INSPIRED FINAL CARD RENDERER ================= */
+        function buildCbsPlayerCardHtml(p, team, roleLabel, isPotg) {
+            if (!p) return '';
+            const tc = team?.color || '#2563eb';
+            const dark = darkenHex(tc, 0.34);
+            const acc = brightenForText(tc, 0.56);
+            const ink = luminance(tc) > 0.58 ? '#0a0f18' : '#ffffff';
+            const wm = p.watermark || team?.logo || '';
+            const img = p.img || p.fallbackImg || team?.logo || '';
+            const fb = p.fallbackImg || team?.logo || '';
+            const isLogo = !!(p.isTeam || !p.img || (fb && img === fb));
+            const cols = (p.cols || []).filter((c) => c && hasVal(c.val)).slice(0, 3);
+            const colsHtml = cols.length
+                ? cols.map((c, i) => `<div class="cf-pcol${i === 0 ? ' is-primary' : ''}"><div class="cf-pval">${escapeHtml(String(c.val))}</div><div class="cf-plbl">${escapeHtml(String(c.lbl))}</div></div>`).join('')
+                : `<div class="cf-pempty">${escapeHtml(p.subline || 'FINAL')}</div>`;
+            const jersey = p.jersey ? `<span class="cf-pjersey">${escapeHtml(String(p.jersey).startsWith('#') ? p.jersey : '#' + p.jersey)}</span>` : '';
+            return `<div class="cf-pcard${isPotg ? ' is-potg' : ' is-opp'}" style="--cf-tc:${escapeHtml(tc)};--cf-dark:${escapeHtml(dark)};--cf-acc:${escapeHtml(acc)};--cf-ink:${escapeHtml(ink)};">
+                <div class="cf-photo-wrap">
+                    <div class="cf-photo${isLogo ? ' is-logo' : ''}">
+                        ${wm ? `<img class="cf-wm" src="${escapeHtml(imgUrl(wm))}" alt="" decoding="async" onerror="this.style.display='none'">` : ''}
+                        <span class="cf-tpill">${escapeHtml(team?.abbr || '')}</span>
+                        ${img ? `<img class="cf-hs" src="${escapeHtml(imgUrl(img))}" alt="" decoding="async" onerror="this.onerror=null;this.closest('.cf-photo')?.classList.add('is-logo');this.src='${escapeHtml(imgUrl(fb))}'">` : ''}
+                    </div>
+                </div>
+                <div class="cf-pbody">
+                    <div class="cf-pkicker">${escapeHtml(roleLabel)}</div>
+                    <div class="cf-pnrow">${jersey}<span class="cf-pname">${escapeHtml(p.name || team?.name || '')}</span><span class="cf-ppos">${escapeHtml(p.pos || '')}</span></div>
+                    <div class="cf-pcols">${colsHtml}</div>
+                </div>
+            </div>`;
+        }
+        function buildCbsLineScoreHtml(data, aFirst) {
+            const ls = data.linescores;
+            if (!ls || !Array.isArray(ls.periods) || !ls.periods.length) return '';
+            const isBb = data.kind === 'baseball';
+            const hdr = `<tr><th style="text-align:left;padding-left:10px;">TEAM</th>`
+                + ls.periods.map((p) => `<th>${escapeHtml(String(p))}</th>`).join('')
+                + (isBb ? '<th>R</th><th>H</th><th>E</th>' : '<th>T</th>') + `</tr>`;
+            const mkRow = (side) => {
+                const opp = side === 'away' ? 'home' : 'away';
+                const win = Number(data[side].score) > Number(data[opp].score);
+                const vals = ls[side + 'Lines'] || [];
+                const extra = isBb
+                    ? `<td class="tot">${escapeHtml(String(data[side].score))}</td><td>${escapeHtml(String(ls[side + 'Hits'] ?? '—'))}</td><td>${escapeHtml(String(ls[side + 'Errors'] ?? '—'))}</td>`
+                    : `<td class="tot">${escapeHtml(String(data[side].score))}</td>`;
+                return `<tr${win ? ' class="win"' : ''}><td class="tm">${escapeHtml(data[side].abbr || '')}</td>`
+                    + vals.map((v) => `<td>${escapeHtml(String(v))}</td>`).join('') + extra + `</tr>`;
+            };
+            return `<table class="cf-ls-tbl">${hdr}${aFirst ? mkRow('away') + mkRow('home') : mkRow('home') + mkRow('away')}</table>`;
+        }
+        function buildCbsStatsPanelHtml(data, maxRows = 4) {
+            const metrics = (data.tapeMetrics || []).filter((m) => m && m.label).slice(0, maxRows);
+            if (!metrics.length) return '';
+            const rows = metrics.map((m) => {
+                const an = Number(m.awayNum), hn = Number(m.homeNum);
+                const lowBetter = /turnover|error|penalty|penalties|int\b/i.test(m.label);
+                const aHi = Number.isFinite(an) && Number.isFinite(hn) && an !== hn && (lowBetter ? an < hn : an > hn);
+                const hHi = Number.isFinite(an) && Number.isFinite(hn) && an !== hn && (lowBetter ? hn < an : hn > an);
+                return `<div class="cf-stat-row"><span class="v${aHi ? ' hi' : ''}">${escapeHtml(String(m.awayVal))}</span><span class="lbl">${escapeHtml(String(m.label))}</span><span class="v r${hHi ? ' hi' : ''}">${escapeHtml(String(m.homeVal))}</span></div>`;
+            }).join('');
+            return `<div class="cf-panel"><div class="cf-p-hdr"><span>TEAM STATS</span><span>${escapeHtml(data.away.abbr)} vs ${escapeHtml(data.home.abbr)}</span></div>${rows}</div>`;
+        }
+        function renderCbsFinalCard(data, style) {
+            const card = $('cbsFinalCard');
+            if (!card) return;
+            const isSplit = style === 'cbs_split';
+            card.className = `cbs-final-card ${isSplit ? 'style-split' : 'style-stacked'}`;
+            const aSc = Number(data.away.score) || 0, hSc = Number(data.home.score) || 0;
+            const tied = aSc === hSc;
+            const winSide = tied ? '' : (aSc > hSc ? 'away' : 'home');
+            const loseSide = tied ? '' : (winSide === 'away' ? 'home' : 'away');
+            const wt = winSide ? data[winSide] : null;
+            const lt = loseSide ? data[loseSide] : null;
+            const margin = Math.abs(aSc - hSc);
+
+            if ($('cfMeta')) $('cfMeta').textContent = `${data.isFavorite ? '★ ' : ''}${data.league || 'FINAL'}`;
+            if ($('cfWinChip')) {
+                $('cfWinChip').style.display = wt ? '' : 'none';
+                $('cfWinChip').textContent = wt ? `${String(wt.name || wt.abbr).split(/\s+/).slice(-1)[0].toUpperCase()} WIN${margin ? ` • +${margin}` : ''}` : '';
+            }
+            if ($('cfNetwork')) $('cfNetwork').innerHTML = data.network ? renderNetworkBadgeHtml(data.network) : '';
+
+            const lsHtml = buildCbsLineScoreHtml(data, winSide !== 'home');
+            const statsHtml = buildCbsStatsPanelHtml(data, 4);
+            const potgSide = winSide || 'home';
+            const oppSide = potgSide === 'away' ? 'home' : 'away';
+            const potgHtml = buildCbsPlayerCardHtml(data.players?.[potgSide], data[potgSide], `★ ${tied ? 'TOP PERFORMER' : 'PLAYER OF THE GAME'} • ${data[potgSide].abbr}`, true);
+            const oppHtml = buildCbsPlayerCardHtml(data.players?.[oppSide], data[oppSide], `${data[oppSide].abbr} LEADER`, false);
+
+            if (!isSplit) {
+                const ordered = winSide === 'home' ? ['home', 'away'] : ['away', 'home'];
+                const slabs = ordered.map((side) => {
+                    const t = data[side];
+                    const isW = winSide === side;
+                    const isL = !!winSide && !isW;
+                    const tc = t.color || '#2563eb';
+                    const tcMid = darkenHex(tc, 0.48);
+                    const bar = isW ? '#ffd700' : (t.altColor || tc);
+                    const words = String(t.name || t.abbr || '').trim().split(/\s+/);
+                    const mascot = words.length > 1 ? words.slice(-1)[0] : words[0];
+                    const city = words.length > 1 ? words.slice(0, -1).join(' ') : (t.abbr || '');
+                    return `<div class="cf-slab${isW ? ' is-winner' : (isL ? ' is-loser' : '')}" style="--tc:${escapeHtml(tc)};--tc-mid:${escapeHtml(tcMid)};--bar:${escapeHtml(bar)};">
+                        <div class="cf-slab-bar"></div>
+                        ${t.logo ? `<img class="cf-slab-wm" src="${escapeHtml(imgUrl(t.logo))}" alt="" decoding="async">` : ''}
+                        ${t.logo ? `<img class="cf-slab-logo" src="${escapeHtml(imgUrl(t.logo))}" alt="" decoding="async">` : ''}
+                        <div class="cf-slab-info">
+                            <div class="cf-slab-city">${escapeHtml(city)}${isW ? ' <span class="cf-win-tag">WINNER</span>' : ''}</div>
+                            <div class="cf-slab-name">${escapeHtml(mascot)}</div>
+                            <div class="cf-slab-rec">${escapeHtml(t.record || '')}${isW && margin ? ` • +${margin} MARGIN` : ''}</div>
+                        </div>
+                        <div class="cf-slab-score-box"><span class="cf-slab-score">${escapeHtml(String(t.score))}</span></div>
+                    </div>`;
+                }).join('');
+                const lsPanel = lsHtml ? `<div class="cf-panel"><div class="cf-p-hdr"><span>${data.kind === 'baseball' ? 'BOX SCORE' : 'LINE SCORE'}</span><span>FINAL</span></div>${lsHtml}</div>` : '';
+                if ($('cfStackedWrap')) {
+                    $('cfStackedWrap').innerHTML = `<div class="cf-stack-teams">${slabs}</div><div class="cf-side">${lsPanel}${statsHtml}<div class="cf-players-stacked">${potgHtml}${oppHtml}</div></div>`;
+                }
+            } else {
+                const aC = data.away.color || '#2563eb', hC = data.home.color || '#005730';
+                const aMid = darkenHex(aC, 0.45), hMid = darkenHex(hC, 0.45);
+                const shortName = (n) => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w.slice(-1)[0] : w[0]; };
+                if ($('cfSplitWrap')) {
+                    $('cfSplitWrap').innerHTML = `<div class="cf-b-hero" style="--cf-a1:${escapeHtml(aC)};--cf-a2:${escapeHtml(aMid)};--cf-h1:${escapeHtml(hC)};--cf-h2:${escapeHtml(hMid)};">
+                        ${data.away.logo ? `<img class="cf-b-wm l" src="${escapeHtml(imgUrl(data.away.logo))}" alt="" decoding="async">` : ''}
+                        ${data.home.logo ? `<img class="cf-b-wm r" src="${escapeHtml(imgUrl(data.home.logo))}" alt="" decoding="async">` : ''}
+                        <div class="cf-b-side${winSide === 'home' ? ' loser' : ''}">
+                            ${data.away.logo ? `<img class="cf-b-logo" src="${escapeHtml(imgUrl(data.away.logo))}" alt="" decoding="async">` : ''}
+                            <div class="cf-b-name">${escapeHtml(shortName(data.away.name || data.away.abbr))}</div>
+                            <div class="cf-b-rec">${escapeHtml(data.away.record || '')}${winSide === 'away' ? ' • WINNER' : ''}</div>
+                        </div>
+                        <div class="cf-b-center">
+                            <div class="cf-b-shield">FINAL SCORE</div>
+                            <div class="cf-b-scores">
+                                <div class="cf-b-num${winSide === 'away' ? ' win' : ' lose'}">${escapeHtml(String(data.away.score))}</div>
+                                <div class="cf-b-num${winSide === 'home' ? ' win' : ' lose'}">${escapeHtml(String(data.home.score))}</div>
+                            </div>
+                            ${lsHtml ? `<div class="cf-b-ls">${lsHtml}</div>` : ''}
+                        </div>
+                        <div class="cf-b-side${winSide === 'away' ? ' loser' : ''}">
+                            ${data.home.logo ? `<img class="cf-b-logo" src="${escapeHtml(imgUrl(data.home.logo))}" alt="" decoding="async">` : ''}
+                            <div class="cf-b-name">${escapeHtml(shortName(data.home.name || data.home.abbr))}</div>
+                            <div class="cf-b-rec">${escapeHtml(data.home.record || '')}${winSide === 'home' ? ' • WINNER' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="cf-b-bottom">
+                        ${potgHtml}
+                        ${buildCbsStatsPanelHtml(data, 3) || '<div class="cf-panel"></div>'}
+                        ${oppHtml}
+                    </div>`;
+                }
+            }
+
+            // Footer: final score summary + optional Betting Recap when Betting Mode is ON
+            let betHtml = `<span>${escapeHtml(data.status || 'FINAL')}</span>`;
+            if (settings.bettingMode && settings.bettingFinalRecap !== false && data.betting) {
+                const ev = evalCoverAndTotal(data);
+                const parts = [];
+                if (ev?.coverText) parts.push(`<span class="ok">ATS: ${escapeHtml(ev.coverText)} ✓</span>`);
+                if (ev?.totalStatus) {
+                    const cls = ev.totalStatus === 'OVER' ? 'ov' : (ev.totalStatus === 'UNDER' ? 'un' : '');
+                    parts.push(`<span class="${cls}">${escapeHtml(ev.totalStatus)} ${escapeHtml(String(data.betting.total.close))} (${ev.curTot})</span>`);
+                }
+                if (parts.length) betHtml = `<span>BETTING: ${parts.join(' • ')}</span>`;
+            }
+            if ($('cfFoot')) {
+                const leftScore = wt
+                    ? `<span class="gold">${escapeHtml(wt.abbr)} ${wt.score}</span>, ${escapeHtml(lt.abbr)} ${lt.score}`
+                    : `${escapeHtml(data.away.abbr)} ${aSc}, ${escapeHtml(data.home.abbr)} ${hSc}`;
+                $('cfFoot').innerHTML = `<span>FINAL &nbsp;•&nbsp; ${leftScore}</span>${betHtml}`;
+            }
+        }
+
+        /* ================= BETTING / PICKCENTER PARSER (FREE ESPN DRAFTKINGS DATA) ================= */
+        let lastBettingSlides = [];
+        function parseAmericanNum(v) {
+            if (v === null || v === undefined || v === '') return null;
+            const s = String(v).trim().toUpperCase();
+            if (s === 'EVEN' || s === 'EV' || s === 'PK' || s === 'PICK') return 100;
+            const n = parseFloat(s.replace(/[^0-9.+-]/g, ''));
+            return Number.isFinite(n) ? n : null;
+        }
+        function americanToImplied(am) {
+            if (!Number.isFinite(am) || am === 0) return null;
+            return am < 0 ? ((-am) / ((-am) + 100)) * 100 : (100 / (am + 100)) * 100;
+        }
+        function americanToDecimal(am) {
+            if (!Number.isFinite(am) || am === 0) return null;
+            return am < 0 ? 1 + (100 / (-am)) : 1 + (am / 100);
+        }
+        function formatOddsPrice(am) {
+            if (!Number.isFinite(am)) return '';
+            const fmt = settings.oddsFormat || 'american';
+            if (fmt === 'decimal') {
+                const dec = americanToDecimal(am);
+                return dec ? dec.toFixed(2) : '';
+            }
+            if (fmt === 'implied') {
+                const imp = americanToImplied(am);
+                return imp != null ? `${Math.round(imp)}%` : '';
+            }
+            return am > 0 ? `+${Math.round(am)}` : String(Math.round(am));
+        }
+        function formatSpreadLine(n) {
+            if (!Number.isFinite(n)) return '';
+            if (n === 0) return 'PK';
+            const txt = Math.abs(n) % 1 === 0 ? String(Math.abs(n)) : Math.abs(n).toFixed(1);
+            return n > 0 ? `+${txt}` : `-${txt}`;
+        }
+        function parsePickcenterOdds(summary, comp, away, home) {
+            const pc = Array.isArray(summary?.pickcenter) && summary.pickcenter.length ? summary.pickcenter[0] : null;
+            const co = comp?.odds?.[0] || null;
+            const srcObj = pc || co;
+            if (!srcObj) return null;
+            const provider = srcObj.provider?.name || (co ? 'DraftKings' : 'ESPN Odds');
+            const ps = srcObj.pointSpread || {};
+            const ml = srcObj.moneyline || {};
+            const tot = srcObj.total || {};
+
+            const awaySpreadClose = parseAmericanNum(ps.away?.close?.line ?? srcObj.awayTeamOdds?.current?.pointSpread?.alternateDisplayValue);
+            const awaySpreadOpen = parseAmericanNum(ps.away?.open?.line ?? srcObj.awayTeamOdds?.open?.pointSpread?.alternateDisplayValue);
+            const homeSpreadClose = parseAmericanNum(ps.home?.close?.line ?? srcObj.homeTeamOdds?.current?.pointSpread?.alternateDisplayValue ?? (awaySpreadClose != null ? -awaySpreadClose : srcObj.spread));
+            const homeSpreadOpen = parseAmericanNum(ps.home?.open?.line ?? srcObj.homeTeamOdds?.open?.pointSpread?.alternateDisplayValue ?? (awaySpreadOpen != null ? -awaySpreadOpen : null));
+            const awaySpreadOdds = parseAmericanNum(ps.away?.close?.odds ?? srcObj.awayTeamOdds?.spreadOdds);
+            const homeSpreadOdds = parseAmericanNum(ps.home?.close?.odds ?? srcObj.homeTeamOdds?.spreadOdds);
+
+            let favSide = '';
+            let favLine = null;
+            let favOpen = null;
+            if (homeSpreadClose != null && homeSpreadClose < 0) { favSide = 'home'; favLine = homeSpreadClose; favOpen = homeSpreadOpen; }
+            else if (awaySpreadClose != null && awaySpreadClose < 0) { favSide = 'away'; favLine = awaySpreadClose; favOpen = awaySpreadOpen; }
+            else if (homeSpreadClose === 0) { favSide = 'home'; favLine = 0; favOpen = homeSpreadOpen; }
+            const spreadMove = (favLine != null && favOpen != null) ? +(favOpen - favLine).toFixed(1) : 0; // positive = moved more toward current favorite
+
+            const awayMlClose = parseAmericanNum(ml.away?.close?.odds ?? srcObj.awayTeamOdds?.moneyLine);
+            const awayMlOpen = parseAmericanNum(ml.away?.open?.odds);
+            const homeMlClose = parseAmericanNum(ml.home?.close?.odds ?? srcObj.homeTeamOdds?.moneyLine);
+            const homeMlOpen = parseAmericanNum(ml.home?.open?.odds);
+            const rawImpA = americanToImplied(awayMlClose);
+            const rawImpH = americanToImplied(homeMlClose);
+            let awayImplied = rawImpA != null ? Math.round(rawImpA) : null;
+            let homeImplied = rawImpH != null ? Math.round(rawImpH) : null;
+            if (rawImpA != null && rawImpH != null && (rawImpA + rawImpH) > 0) {
+                // No-vig normalized implied % for apples-to-apples comparison with ESPN Win Prob
+                awayImplied = Math.round((rawImpA / (rawImpA + rawImpH)) * 100);
+                homeImplied = 100 - awayImplied;
+            }
+
+            const totalClose = parseAmericanNum(tot.over?.close?.line ?? srcObj.overUnder);
+            const totalOpen = parseAmericanNum(tot.over?.open?.line);
+            const overOdds = parseAmericanNum(tot.over?.close?.odds);
+            const underOdds = parseAmericanNum(tot.under?.close?.odds);
+            const totalMove = (totalClose != null && totalOpen != null) ? +(totalClose - totalOpen).toFixed(1) : 0;
+
+            const details = srcObj.details || (favSide ? `${(favSide === 'home' ? home : away).abbr} ${formatSpreadLine(favLine)}` : '');
+            const hasAny = !!(details || awayMlClose != null || homeMlClose != null || totalClose != null);
+            if (!hasAny) return null;
+            return {
+                provider,
+                details,
+                spread: {
+                    awayOpen: awaySpreadOpen, awayClose: awaySpreadClose,
+                    homeOpen: homeSpreadOpen, homeClose: homeSpreadClose,
+                    awayOdds: awaySpreadOdds, homeOdds: homeSpreadOdds,
+                    favSide, favLine, favOpen, move: spreadMove,
+                    isSharpMove: Math.abs(spreadMove) >= 1.5
+                },
+                moneyline: {
+                    awayOpen: awayMlOpen, awayClose: awayMlClose,
+                    homeOpen: homeMlOpen, homeClose: homeMlClose,
+                    awayImplied, homeImplied
+                },
+                total: {
+                    open: totalOpen, close: totalClose,
+                    overOdds, underOdds, move: totalMove,
+                    isSharpMove: Math.abs(totalMove) >= 2.5
+                },
+                isSharpAny: Math.abs(spreadMove) >= 1.5 || Math.abs(totalMove) >= 2.5
+            };
+        }
+        function evalCoverAndTotal(g) {
+            const b = g?.betting;
+            if (!b) return null;
+            const aSc = Number(g.away?.score), hSc = Number(g.home?.score);
+            const hasScore = (g.isLive || g.isFinal) && Number.isFinite(aSc) && Number.isFinite(hSc);
+            let coverText = '', coverSide = '', coverPush = false;
+            if (hasScore && b.spread?.homeClose != null) {
+                const margin = (hSc + b.spread.homeClose) - aSc;
+                if (margin > 0) { coverSide = 'home'; coverText = `${g.home.abbr} ${formatSpreadLine(b.spread.homeClose)}`; }
+                else if (margin < 0) { coverSide = 'away'; coverText = `${g.away.abbr} ${formatSpreadLine(b.spread.awayClose != null ? b.spread.awayClose : -b.spread.homeClose)}`; }
+                else { coverPush = true; coverText = 'PUSH'; }
+            }
+            let totalPct = 0, totalStatus = '', paceVal = null;
+            const curTot = hasScore ? (aSc + hSc) : 0;
+            if (hasScore && b.total?.close != null && b.total.close > 0) {
+                const line = b.total.close;
+                totalPct = Math.max(0, Math.min(100, Math.round((curTot / line) * 100)));
+                if (g.isFinal) {
+                    totalStatus = curTot > line ? 'OVER' : (curTot < line ? 'UNDER' : 'PUSH');
+                } else {
+                    const regP = regPeriodCount(g);
+                    const pNum = Number(g.period) || 1;
+                    const secLeft = clockToSeconds(g.clockDisplay);
+                    const perLen = g.kind === 'football' ? 900 : (g.kind === 'basketball' ? (regP === 2 ? 1200 : 720) : (g.kind === 'hockey' ? 1200 : 0));
+                    if (perLen > 0 && regP > 0 && Number.isFinite(secLeft) && pNum <= regP) {
+                        const elapsed = ((pNum - 1) * perLen) + Math.max(0, perLen - secLeft);
+                        if (elapsed >= perLen * 0.25) {
+                            paceVal = +((curTot / elapsed) * (regP * perLen)).toFixed(1);
+                            totalStatus = paceVal >= line ? 'OVER PACE' : 'UNDER PACE';
+                        }
+                    }
+                    if (!totalStatus) totalStatus = curTot > line ? 'OVER' : 'UNDER PACE';
+                }
+            }
+            return { coverText, coverSide, coverPush, curTot, totalPct, totalStatus, paceVal };
+        }
+        function buildBettingBoardSlides(games) {
+            const withOdds = (games || []).filter((g) => !g.isFight && g.betting);
+            if (!withOdds.length) { lastBettingSlides = []; return []; }
+            const scoreRank = (g) => (g.isFavorite ? 100 : 0) + (g.isLive ? 60 : (g.isPregame ? 40 : 15)) + (g.betting.isSharpAny ? 25 : 0);
+            const sorted = withOdds.slice().sort((a, b) => scoreRank(b) - scoreRank(a));
+            const perPage = 6;
+            const maxPages = Math.min(2, Math.ceil(sorted.length / perPage));
+            const slides = [];
+            for (let p = 0; p < maxPages; p++) {
+                const rows = sorted.slice(p * perPage, (p + 1) * perPage);
+                slides.push({
+                    id: `betting:p${p + 1}`,
+                    isBetting: true,
+                    kind: 'betting',
+                    page: p + 1,
+                    pages: maxPages,
+                    provider: rows[0]?.betting?.provider || 'DraftKings',
+                    rows,
+                    dwellMs: Math.max(10000, DWELL_OVERVIEW_MS),
+                    winningColor1: '#e10600',
+                    winningColor2: '#ffd700',
+                    league: 'BETTING BOARD',
+                    subtitle: 'KEY MATCHUP LINES'
+                });
+            }
+            lastBettingSlides = slides;
+            return slides;
+        }
+        function renderBettingBoard(slide) {
+            const rowsEl = $('betRows');
+            if (!rowsEl || !slide) return;
+            const fmtNames = { american: 'AMERICAN ODDS', decimal: 'DECIMAL ODDS', implied: 'IMPLIED PROB %' };
+            if ($('betProviderTxt')) $('betProviderTxt').textContent = String(slide.provider || 'DraftKings').toUpperCase();
+            if ($('betMetaPill')) $('betMetaPill').innerHTML = `<span>${escapeHtml(String(slide.provider || 'DRAFTKINGS').toUpperCase())}${slide.pages > 1 ? ` • ${slide.page}/${slide.pages}` : ''}</span>`;
+            if ($('betFormatLabel')) $('betFormatLabel').textContent = fmtNames[settings.oddsFormat] || 'AMERICAN ODDS';
+            const rows = slide.rows || [];
+            if (!rows.length) {
+                rowsEl.innerHTML = '<div class="st-empty">NO ACTIVE BETTING LINES AVAILABLE RIGHT NOW</div>';
+                return;
+            }
+            rowsEl.innerHTML = rows.map((g) => {
+                const b = g.betting;
+                const ev = evalCoverAndTotal(g);
+                const rCls = ['bet-row'];
+                if (g.isFavorite) rCls.push('is-fav');
+                else if (b.isSharpAny) rCls.push('is-sharp');
+                if (g.isLive) rCls.push('is-live');
+
+                const favTeam = b.spread.favSide === 'home' ? g.home : (b.spread.favSide === 'away' ? g.away : null);
+                const spMain = b.details || (favTeam && b.spread.favLine != null ? `${favTeam.abbr} ${formatSpreadLine(b.spread.favLine)}` : '—');
+                const spJuice = b.spread.favSide === 'home' ? formatOddsPrice(b.spread.homeOdds) : formatOddsPrice(b.spread.awayOdds);
+                const spOpen = (b.spread.favOpen != null && b.spread.favLine != null && b.spread.favOpen !== b.spread.favLine)
+                    ? `OPEN ${formatSpreadLine(b.spread.favOpen)}`
+                    : (spJuice ? `(${spJuice})` : '');
+                const spMv = b.spread.isSharpMove
+                    ? `<span class="bet-mv">${b.spread.move > 0 ? '▲' : '▼'} ${Math.abs(b.spread.move).toFixed(1)}</span>` : '';
+
+                const mlA = formatOddsPrice(b.moneyline.awayClose);
+                const mlH = formatOddsPrice(b.moneyline.homeClose);
+                const mlMain = (mlA || mlH) ? `${g.away.abbr} ${mlA || '—'}` : '—';
+                const mlSub = (mlA || mlH) ? `${g.home.abbr} ${mlH || '—'}` : '';
+
+                const ouMain = b.total.close != null ? `O/U ${b.total.close}` : '—';
+                const ouSub = (b.total.open != null && b.total.close != null && b.total.open !== b.total.close)
+                    ? `OPEN ${b.total.open}`
+                    : (b.total.overOdds != null ? `O ${formatOddsPrice(b.total.overOdds)}` : '');
+                const ouMv = b.total.isSharpMove
+                    ? `<span class="bet-mv">${b.total.move > 0 ? '▲' : '▼'} ${Math.abs(b.total.move).toFixed(1)}</span>` : '';
+
+                let pillCls = 'bet-st-pill', pillTxt = g.isPregame ? (g.baseTimeText || 'UPCOMING') : (g.isLive ? g.status : 'FINAL'), subTxt = '';
+                if (g.isFinal && ev?.coverText) {
+                    pillCls += ' is-cover'; pillTxt = `ATS: ${ev.coverText}`;
+                    if (ev.totalStatus) subTxt = `${ev.totalStatus} (${ev.curTot})`;
+                } else if (g.isLive && ev?.coverText) {
+                    pillCls += ' is-live'; pillTxt = g.status;
+                    subTxt = `COV: ${ev.coverText}`;
+                } else if (b.isSharpAny) {
+                    pillCls += ' is-sharp'; pillTxt = 'LINE MOVE';
+                    if (b.moneyline.homeImplied != null) subTxt = `${g.home.abbr} ${b.moneyline.homeImplied}% IMP`;
+                } else if (b.moneyline.homeImplied != null) {
+                    subTxt = `${g.home.abbr} ${b.moneyline.homeImplied}% IMP`;
+                }
+
+                const showSc = g.isLive || g.isFinal;
+                const lgLbl = String(g.leagueLabel || '').toUpperCase();
+                return `<div class="${rCls.join(' ')}" data-game-id="${escapeHtml(g.id)}">
+                    <div class="bet-matchup">
+                        <div class="bet-team-line">${g.away.logo ? `<img src="${escapeHtml(imgUrl(g.away.logo))}" alt="" decoding="async">` : ''}<span class="bet-tname">${escapeHtml(g.away.abbr)} ${escapeHtml(String(g.away.name || '').split(/\s+/).slice(-1)[0])}</span>${showSc ? `<span class="bet-tscore">${g.away.score}</span>` : ''}</div>
+                        <div class="bet-team-line">${g.home.logo ? `<img src="${escapeHtml(imgUrl(g.home.logo))}" alt="" decoding="async">` : ''}<span class="bet-tname">${escapeHtml(g.home.abbr)} ${escapeHtml(String(g.home.name || '').split(/\s+/).slice(-1)[0])}</span>${showSc ? `<span class="bet-tscore">${g.home.score}</span>` : ''}</div>
+                        <div class="bet-meta-row"><span class="bet-lg">${g.isFavorite ? '★ ' : ''}${escapeHtml(lgLbl)}</span><span>${escapeHtml(g.network || '')}</span></div>
+                    </div>
+                    <div class="bet-cell"><span class="bet-val is-gold">${escapeHtml(spMain)}</span><span class="bet-sub">${escapeHtml(spOpen)} ${spMv}</span></div>
+                    <div class="bet-cell"><span class="bet-val">${escapeHtml(mlMain)}</span><span class="bet-sub">${escapeHtml(mlSub)}</span></div>
+                    <div class="bet-cell"><span class="bet-val">${escapeHtml(ouMain)}</span><span class="bet-sub">${escapeHtml(ouSub)} ${ouMv}</span></div>
+                    <div class="bet-status-cell"><span class="${pillCls}">${escapeHtml(pillTxt)}</span>${subTxt ? `<span class="bet-sub">${escapeHtml(subTxt)}</span>` : ''}</div>
+                </div>`;
+            }).join('');
+            rowsEl.querySelectorAll('.bet-row[data-game-id]').forEach((row) => {
+                row.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const gid = row.dataset.gameId;
+                    const idx = liveMatchups.findIndex((x) => !x.isBetting && !x.isOverview && x.id === gid);
+                    if (idx !== -1) {
+                        rotatorElapsed = 0; lastRotateTs = performance.now();
+                        currentMatchupIndex = idx; renderMatchup(idx);
+                    }
+                });
+            });
+        }
+        function showNextBettingBoard() {
+            const slides = lastBettingSlides.length ? lastBettingSlides : buildBettingBoardSlides(lastGamesSnapshot);
+            const cur = liveMatchups[currentMatchupIndex];
+            if (cur && cur.isBetting) {
+                const back = firstRegularGameIndex();
+                if (back !== -1) {
+                    rotatorElapsed = 0; lastRotateTs = performance.now();
+                    currentMatchupIndex = back; renderMatchup(back);
+                    return true;
+                }
+            }
+            if (!slides.length) {
+                const emptySlide = { id: 'betting:empty', isBetting: true, kind: 'betting', page: 1, pages: 1, provider: 'DraftKings', rows: [], dwellMs: 10000, winningColor1: '#e10600', winningColor2: '#ffd700' };
+                liveMatchups.push(emptySlide);
+                const idx = liveMatchups.length - 1;
+                rotatorElapsed = 0; lastRotateTs = performance.now();
+                currentMatchupIndex = idx; renderMatchup(idx);
+                return false;
+            }
+            const existing = liveMatchups.findIndex((x) => x.isBetting);
+            if (existing !== -1) {
+                rotatorElapsed = 0; lastRotateTs = performance.now();
+                currentMatchupIndex = existing; renderMatchup(existing);
+                return true;
+            }
+            liveMatchups.push(slides[0]);
+            const idx = liveMatchups.length - 1;
+            rotatorElapsed = 0; lastRotateTs = performance.now();
+            currentMatchupIndex = idx; renderMatchup(idx);
+            return true;
+        }
+
         /* ================= GAME BUILDERS ================= */
         function teamInfo(c, fallbackColor, fallbackAlt) {
             const t = c.team || {};
@@ -11472,9 +12484,10 @@
             }
 
             const o = comp.odds?.[0];
+            const betting = parsePickcenterOdds(summary, comp, away, home);
             const odds = {
-                spread: o?.details || '',
-                total: (o && o.overUnder !== undefined && o.overUnder !== null) ? `O/U ${o.overUnder}` : '',
+                spread: o?.details || betting?.details || '',
+                total: (o && o.overUnder !== undefined && o.overUnder !== null) ? `O/U ${o.overUnder}` : (betting?.total?.close != null ? `O/U ${betting.total.close}` : ''),
                 winProbText: winProb ? `${away.abbr} ${winProb.away}% • ${home.abbr} ${winProb.home}%` : ''
             };
 
@@ -11503,7 +12516,7 @@
                 clockDisplay,
                 statusClass: isLive ? 'status-live' : (isFinal ? 'status-final' : 'status-pregame'),
                 network: comp.broadcasts?.[0]?.names?.[0] || '',
-                odds, weather, field, timeouts, possSide, lastPlayText,
+                odds, betting, weather, field, timeouts, possSide, lastPlayText,
                 form: isPregame ? { away: awayForm, home: homeForm } : null,
                 court, rink, linescores, winProb, winProbSeries, away, home, timeCenter,
                 vsText: 'VS', subtitle: `${away.abbr} vs ${home.abbr}`
@@ -12503,12 +13516,13 @@
             if (g.isRacing) return JSON.stringify([g.id, g.status, g.laps, g.rows.slice(0, 5).map((r) => [r.pos, r.name, r.stat])]);
             if (g.isTennis) return JSON.stringify([g.id, g.status, g.players.map((p) => [p.name, p.sets])]);
             if (g.isBracket) return JSON.stringify([g.id, g.gender, g.region, g.bracketData?.isPreview]);
+            if (g.isBetting) return JSON.stringify([g.id, g.page, (g.rows || []).map((r) => [r.id, r.away?.score, r.home?.score, r.betting?.details, r.betting?.total?.close])]);
             if (g.isHighlights) return JSON.stringify([g.id, (g.highlights || g.clips || []).map((c) => c.id)]);
             return JSON.stringify([
                 g.id, g.status, g.timeCenter, g.network, g.clutchBadge,
                 g.away.score, g.home.score, g.away.record, g.home.record,
                 g.field, g.timeouts, g.possSide, g.lastPlayText, g.form, g.ufcTale,
-                g.court, g.rink, g.baseball, g.soccerEvents, g.linescores, g.odds, g.weather, g.winProbSeries, g.tapeMetrics, g.players
+                g.court, g.rink, g.baseball, g.soccerEvents, g.linescores, g.odds, g.betting, g.weather, g.winProbSeries, g.tapeMetrics, g.players
             ]);
         }
 
@@ -12616,10 +13630,11 @@
                     } else if (!shouldAutoFetchBrackets(games) && !bracketPreviewActive) {
                         bracketSlides = [];
                     }
+                    const bettingSlides = buildBettingBoardSlides(games);
                     const highlightSlide = buildHighlightReelSlide(games);
                     if (typeof updateHighlightsBtnState === 'function') updateHighlightsBtnState();
                     const rot = buildRotation(games);
-                    liveMatchups = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide);
+                    liveMatchups = buildFullRotation(rot, overviewSlides, standingsSlides, leadersSlide, seasonSlides, bracketSlides, highlightSlide, bettingSlides);
                 }
                 rebuildTicker();
 
@@ -12736,12 +13751,13 @@
         let lastTickerTs = 0;
         let lastGamesSnapshot = [];
         let lastHeadlinesSnapshot = [];
-        const TICKER_MODES = ['all', 'scores', 'plays', 'news'];
+        const TICKER_MODES = ['all', 'scores', 'plays', 'news', 'lines'];
         const TICKER_MODE_META = {
             all:    { sub: 'SCORES + NEWS', cls: '' },
             scores: { sub: 'SCORES ONLY',   cls: 'mode-scores' },
             plays:  { sub: 'PLAY-BY-PLAY',  cls: 'mode-plays' },
-            news:   { sub: 'NEWS & INJURY', cls: 'mode-news' }
+            news:   { sub: 'NEWS & INJURY', cls: 'mode-news' },
+            lines:  { sub: 'BETTING LINES', cls: 'mode-lines' }
         };
 
         function updateTickerAnchor(hasLive) {
@@ -12752,7 +13768,7 @@
             const mode = TICKER_MODE_META[settings.tickerMode] ? settings.tickerMode : 'all';
             const meta = TICKER_MODE_META[mode];
             btn.className = `ticker-anchor${meta.cls ? ' ' + meta.cls : ''}${hasLive ? '' : ' is-standby'}`;
-            main.textContent = mode === 'news' ? 'WIRE' : (mode === 'plays' ? (hasLive ? 'LIVE' : 'PLAYS') : (hasLive ? 'LIVE' : 'SCORES'));
+            main.textContent = mode === 'lines' ? 'ODDS' : (mode === 'news' ? 'WIRE' : (mode === 'plays' ? (hasLive ? 'LIVE' : 'PLAYS') : (hasLive ? 'LIVE' : 'SCORES')));
             sub.textContent = meta.sub;
         }
 
@@ -12786,8 +13802,23 @@
             const newsRegular = newsFiltered.filter((n) => !(n.isInjury || n.isBreaking || n.isFav)).map(buildNewsPillHtml);
             const newsPills = newsFiltered.map(buildNewsPillHtml);
 
+            const buildOddsPillHtml = (g) => {
+                const b = g.betting;
+                if (!b) return '';
+                const lg = g.leagueLabel || '';
+                const mlSide = b.spread?.favSide === 'home' ? b.moneyline?.homeClose : b.moneyline?.awayClose;
+                const mlTxt = mlSide != null ? ` • ML ${formatOddsPrice(mlSide)}` : '';
+                const ouTxt = b.total?.close != null ? ` • O/U ${b.total.close}` : '';
+                const spTxt = b.details || '';
+                return `<span class="tk-pill is-odds${g.isFavorite ? ' is-fav' : ''}"><span class="tk-tag odds">LINES</span><span class="tk-lg ${lgClass(lg)}">${escapeHtml(lg)}</span><span class="tk-tm">${escapeHtml(g.away.abbr)}@${escapeHtml(g.home.abbr)}</span><span class="tk-hl">${escapeHtml(`${spTxt}${mlTxt}${ouTxt}`.trim())}</span></span>`;
+            };
+            const oddsPills = (settings.bettingMode && settings.bettingTicker !== false)
+                ? games.filter((g) => g.betting && !g.isFinal).sort(sortGamesForTicker).map(buildOddsPillHtml).filter(Boolean).slice(0, 12)
+                : [];
             let items = [];
-            if (mode === 'scores') {
+            if (mode === 'lines') {
+                items = oddsPills.length ? oddsPills : [...scorePillsFav, ...scorePillsOther].slice(0, MAX_TICKER_PILLS);
+            } else if (mode === 'scores') {
                 items = [...scorePillsFav, ...scorePillsOther].slice(0, MAX_TICKER_PILLS);
             } else if (mode === 'plays') {
                 const livePlays = games.filter((g) => g.isLive && g.pbpText).sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0));
@@ -12811,6 +13842,9 @@
                     // Preserve familiar fav → news → other order while ensuring live/fav/injury survive capping
                     items = [...keptFav, ...keptNewsPri, ...keptNewsReg, ...keptOtherLive, ...keptOtherRest];
                 }
+            }
+            if (mode === 'all' && oddsPills.length) {
+                items = [...items.slice(0, Math.max(0, MAX_TICKER_PILLS - Math.min(6, oddsPills.length))), ...oddsPills.slice(0, 6)];
             }
             if (settings.customMsgOn) {
                 const rawMsgs = String(settings.customMessages || '')
@@ -13137,7 +14171,7 @@
                     const shortClub = !g.isFight && t.name ? String(t.name).trim().split(/\s+/).slice(-1)[0] : '';
                     const dispName = g.isFight ? t.name : (shortClub && shortClub.length >= 3 && shortClub.length <= 13 ? shortClub : (t.abbr || t.name));
                     const subName = t.record || '';
-                    const stripeColor = readable(t.rawColor || t.color, t.altColor, side === 'away' ? '#3b82f6' : '#ef4444');
+                    const stripeColor = readable(t.color || t.rawColor, t.altColor, side === 'away' ? '#3b82f6' : '#ef4444');
                     return `<div class="${rowCls.join(' ')}" style="--row-c:${escapeHtml(stripeColor)};">
                         <div class="atl-team-id">
                             ${logo}
@@ -15140,7 +16174,7 @@
             currentGameId = data.id;
             currentGameFingerprint = gameFingerprint(data);
             const mainEl = document.querySelector('main');
-            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('golfCard'), $('racingCard'), $('tennisCard'), $('bracketCard')];
+            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('cbsFinalCard'), $('bettingCard'), $('golfCard'), $('racingCard'), $('tennisCard'), $('bracketCard')];
 
             const apply = () => {
                 if (seq !== renderSeq) return;
@@ -15154,9 +16188,12 @@
                 const isRacing = !!data.isRacing;
                 const isTennis = !!data.isTennis;
                 const isBracket = !!data.isBracket;
+                const isBetting = !!data.isBetting;
                 const isHighlights = !!data.isHighlights;
                 const isSoccer = !!data.isSoccer;
-                const isSpecial = isOverview || isStandings || isLeaders || isSeason || isGolf || isRacing || isTennis || isBracket || isHighlights;
+                const isSpecial = isOverview || isStandings || isLeaders || isSeason || isBetting || isGolf || isRacing || isTennis || isBracket || isHighlights;
+                const finalStyle = VALID_FINAL_STYLES.includes(settings.finalCardStyle) ? settings.finalCardStyle : 'cbs_stacked';
+                const isCbsFinal = !!(data.isFinal && !data.isFight && !isSpecial && data.away && data.home && (finalStyle === 'cbs_stacked' || finalStyle === 'cbs_split'));
                 const isClutchRoom = !!(data.isLive && !isSpecial && (data.field?.isRedZone || data.clutchBadge));
                 const holTheme = (isBracket || isHighlights) ? null : applyHolidayOverlay(data, isSpecial);
                 const c1 = isBracket ? '#ea580c' : (isClutchRoom ? '#ff0044' : (holTheme ? holTheme.c1 : data.winningColor1));
@@ -15170,7 +16207,7 @@
                 root.style.setProperty('--team-primary', c1);
                 root.style.setProperty('--winning-color-1', c1);
                 root.style.setProperty('--winning-color-2', c2);
-                const isRedBlackSpecial = isOverview || isStandings || isLeaders || isSeason;
+                const isRedBlackSpecial = isOverview || isStandings || isLeaders || isSeason || isBetting;
                 root.style.setProperty('--winning-color-1-hi', holTheme && !isClutchRoom ? holTheme.hi : (isRedBlackSpecial ? '#ff2e26' : liftVibrantColor(c1, 0.68, 0.78, 0.85)));
                 root.style.setProperty('--winning-color-2-hi', holTheme && !isClutchRoom ? holTheme.txt : (isRedBlackSpecial ? '#1f1f26' : liftVibrantColor(c2, 0.68, 0.78, 0.85)));
                 const wpBadge = $('wpSplitBadge');
@@ -15212,6 +16249,8 @@
                 mainEl.classList.toggle('showing-racing', isRacing);
                 mainEl.classList.toggle('showing-tennis', isTennis);
                 mainEl.classList.toggle('showing-bracket', isBracket);
+                mainEl.classList.toggle('showing-betting', isBetting);
+                mainEl.classList.toggle('showing-cbs-final', isCbsFinal);
                 mainEl.classList.toggle('showing-highlights', isHighlights);
                 mainEl.classList.toggle('showing-soccer', isSoccer && !!(data.soccerEvents && data.soccerEvents.length));
                 $('overviewBtn').classList.toggle('active', isOverview);
@@ -15219,6 +16258,7 @@
                 if ($('leadersBtn')) $('leadersBtn').classList.toggle('active', isLeaders);
                 if ($('seasonBtn')) $('seasonBtn').classList.toggle('active', isSeason);
                 if ($('bracketBtn')) $('bracketBtn').classList.toggle('active', isBracket);
+                if ($('bettingBtn')) $('bettingBtn').classList.toggle('active', isBetting);
                 if ($('highlightsBtn')) $('highlightsBtn').classList.toggle('active', isHighlights);
                 if (!isHighlights && hlOverlayOpen) {
                     hlOverlayOpen = false;
@@ -15247,6 +16287,16 @@
                 }
                 renderHighlightGameStrip(isSpecial ? null : data);
 
+                if (isCbsFinal) {
+                    renderCbsFinalCard(data, finalStyle);
+                    cards.forEach((c) => c && c.classList.remove('fade-out'));
+                    return;
+                }
+                if (isBetting) {
+                    renderBettingBoard(data);
+                    cards.forEach((c) => c && c.classList.remove('fade-out'));
+                    return;
+                }
                 if (isBracket) {
                     renderBracket(data);
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
@@ -16055,23 +17105,102 @@
                 }
 
                 // Odds
-                const o = data.odds;
+                const o = data.odds || {};
+                const b = data.betting || null;
+                const bOn = !!settings.bettingMode;
+                // Sharp line-movement badge
+                const lmEl = $('lineMoveBadge');
+                if (lmEl) {
+                    if (bOn && settings.bettingLineMoves !== false && b?.isSharpAny) {
+                        const mvTxt = b.spread.isSharpMove
+                            ? `LINE MOVE ${b.spread.move > 0 ? '▲' : '▼'} ${Math.abs(b.spread.move).toFixed(1)}`
+                            : `O/U MOVE ${b.total.move > 0 ? '▲' : '▼'} ${Math.abs(b.total.move).toFixed(1)}`;
+                        lmEl.textContent = mvTxt;
+                        lmEl.classList.add('active');
+                    } else {
+                        lmEl.classList.remove('active');
+                    }
+                }
+                const evBet = (bOn && b) ? evalCoverAndTotal(data) : null;
                 const showWpText = !!(o.winProbText && !showWpChart);
-                $('oddsBar').style.display = (settings.showOdds && (o.spread || o.total || showWpText)) ? 'flex' : 'none';
-                $('oddsSpreadItem').style.display = o.spread ? '' : 'none';
-                $('oddsTotalItem').style.display = o.total ? '' : 'none';
-                $('oddsWpItem').style.display = showWpText ? '' : 'none';
-                $('oddsSpread').textContent = o.spread;
-                $('oddsTotal').textContent = o.total;
-                $('oddsML').textContent = o.winProbText;
+                const oddsMlItem = $('oddsMlItem'), oddsMlLine = $('oddsMlLine');
+                const oddsEdgeItem = $('oddsEdgeItem'), oddsEdge = $('oddsEdge');
+                if (bOn && settings.bettingFinalRecap !== false && data.isFinal && b) {
+                    const winner = data.away.score > data.home.score ? data.away.abbr : (data.home.score > data.away.score ? data.home.abbr : 'TIE');
+                    $('oddsBar').style.display = 'flex';
+                    $('oddsSpreadItem').style.display = '';
+                    $('oddsSpreadItem').innerHTML = `SU: <span>${escapeHtml(winner)}</span>`;
+                    $('oddsTotalItem').style.display = evBet?.coverText ? '' : 'none';
+                    $('oddsTotalItem').innerHTML = evBet?.coverText ? `ATS: <span class="bet-recap-ok">${escapeHtml(evBet.coverText)} ✓</span>` : '';
+                    if (oddsMlItem) {
+                        if (evBet?.totalStatus) {
+                            oddsMlItem.style.display = '';
+                            const tCls = evBet.totalStatus === 'OVER' ? 'bet-recap-over' : (evBet.totalStatus === 'UNDER' ? 'bet-recap-under' : '');
+                            oddsMlItem.innerHTML = `TOTAL: <span class="${tCls}">${escapeHtml(evBet.totalStatus)} ${b.total.close} (${evBet.curTot})</span>`;
+                        } else oddsMlItem.style.display = 'none';
+                    }
+                    $('oddsWpItem').style.display = 'none';
+                    if (oddsEdgeItem) oddsEdgeItem.style.display = 'none';
+                } else {
+                    const showExp = !!(bOn && settings.bettingCardOdds !== false && b);
+                    const hasSpread = !!(o.spread || b?.details);
+                    const hasTotal = !!(o.total || b?.total?.close != null);
+                    const mlStr = showExp && (b.moneyline.awayClose != null || b.moneyline.homeClose != null)
+                        ? `${data.away.abbr} ${formatOddsPrice(b.moneyline.awayClose) || '—'} / ${data.home.abbr} ${formatOddsPrice(b.moneyline.homeClose) || '—'}` : '';
+                    const edgeStr = (bOn && settings.bettingMarketEdge !== false && b?.moneyline?.homeImplied != null && data.winProb)
+                        ? `${data.home.abbr} MKT ${b.moneyline.homeImplied}% vs ESPN ${data.winProb.home}%` : '';
+                    $('oddsBar').style.display = ((settings.showOdds || showExp) && (hasSpread || hasTotal || showWpText || mlStr || edgeStr)) ? 'flex' : 'none';
+                    $('oddsSpreadItem').style.display = hasSpread ? '' : 'none';
+                    const spOpenHtml = (showExp && b.spread.favOpen != null && b.spread.favLine != null && b.spread.favOpen !== b.spread.favLine)
+                        ? `<span class="bet-open-chip">OPEN ${escapeHtml(formatSpreadLine(b.spread.favOpen))}</span>` : '';
+                    const spJuiceTxt = showExp && b.spread.favSide
+                        ? ` (${escapeHtml(formatOddsPrice(b.spread.favSide === 'home' ? b.spread.homeOdds : b.spread.awayOdds))})` : '';
+                    $('oddsSpreadItem').innerHTML = `SPREAD: <span id="oddsSpread">${escapeHtml(o.spread || b?.details || '')}${spJuiceTxt}</span>${spOpenHtml}`;
+                    $('oddsTotalItem').style.display = hasTotal ? '' : 'none';
+                    const ouOpenHtml = (showExp && b.total.open != null && b.total.close != null && b.total.open !== b.total.close)
+                        ? `<span class="bet-open-chip">OPEN ${escapeHtml(String(b.total.open))}</span>` : '';
+                    $('oddsTotalItem').innerHTML = `<span id="oddsTotal">${escapeHtml(o.total || (b?.total?.close != null ? 'O/U ' + b.total.close : ''))}</span>${ouOpenHtml}`;
+                    if (oddsMlItem && oddsMlLine) {
+                        oddsMlItem.style.display = mlStr ? '' : 'none';
+                        oddsMlItem.innerHTML = `ML: <span id="oddsMlLine">${escapeHtml(mlStr)}</span>`;
+                    }
+                    $('oddsWpItem').style.display = showWpText ? '' : 'none';
+                    const wpSp = $('oddsML'); if (wpSp) wpSp.textContent = o.winProbText || '';
+                    if (oddsEdgeItem && oddsEdge) {
+                        oddsEdgeItem.style.display = edgeStr ? '' : 'none';
+                        oddsEdge.textContent = edgeStr;
+                    }
+                }
+                // Live Cover & O/U Pace Tracker bar
+                const btb = $('betTrackerBar');
+                if (btb) {
+                    if (bOn && settings.bettingLiveTracker !== false && data.isLive && evBet && (evBet.coverText || b?.total?.close != null)) {
+                        const cEl = $('btbCover');
+                        if (cEl) {
+                            cEl.textContent = evBet.coverText ? (evBet.coverPush ? 'SPREAD: PUSH' : `COVERING: ${evBet.coverText}`) : '';
+                            cEl.classList.toggle('is-push', !!evBet.coverPush);
+                        }
+                        const ouWrap = $('btbOu');
+                        if (b?.total?.close != null) {
+                            ouWrap.style.display = 'flex';
+                            $('btbOuTxt').textContent = `O/U ${evBet.curTot}/${b.total.close}${evBet.paceVal ? ` • PACE ${evBet.paceVal}` : ''} ${evBet.totalStatus ? `(${evBet.totalStatus})` : ''}`;
+                            $('btbOuFill').style.width = `${evBet.totalPct}%`;
+                        } else {
+                            ouWrap.style.display = 'none';
+                        }
+                        btb.classList.add('active');
+                    } else {
+                        btb.classList.remove('active');
+                    }
+                }
 
                 // Spotlight
                 $('spotlightHeaderText').textContent = data.spotlightTitle;
                 $('spotlightSubText').textContent = data.spotlightSub;
                 const awayPill = data.isFight ? 'RED CORNER' : data.away.abbr;
                 const homePill = data.isFight ? 'BLUE CORNER' : data.home.abbr;
-                renderPlayerCard('away', data.players.away, data.away.rawColor, awayPill, null, !instant);
-                renderPlayerCard('home', data.players.home, data.home.rawColor, homePill, null, !instant);
+                renderPlayerCard('away', data.players.away, data.away.color || data.away.rawColor, awayPill, null, !instant);
+                renderPlayerCard('home', data.players.home, data.home.color || data.home.rawColor, homePill, null, !instant);
                 fitStatColumns();
 
                 cards.forEach((c) => c.classList.remove('fade-out'));
@@ -16872,12 +18001,22 @@
             if ($('setDramaAlerts')) $('setDramaAlerts').checked = src.dramaAlerts !== false;
             if ($('setMilestoneAlerts')) $('setMilestoneAlerts').checked = src.milestoneAlerts !== false;
             $('setShowOdds').checked = src.showOdds !== false;
+            if ($('setBettingMode')) $('setBettingMode').checked = !!src.bettingMode;
+            if ($('setBettingBoard')) $('setBettingBoard').checked = src.bettingBoard !== false;
+            if ($('setBettingCardOdds')) $('setBettingCardOdds').checked = src.bettingCardOdds !== false;
+            if ($('setBettingLiveTracker')) $('setBettingLiveTracker').checked = src.bettingLiveTracker !== false;
+            if ($('setBettingLineMoves')) $('setBettingLineMoves').checked = src.bettingLineMoves !== false;
+            if ($('setBettingMarketEdge')) $('setBettingMarketEdge').checked = src.bettingMarketEdge !== false;
+            if ($('setBettingFinalRecap')) $('setBettingFinalRecap').checked = src.bettingFinalRecap !== false;
+            if ($('setBettingTicker')) $('setBettingTicker').checked = src.bettingTicker !== false;
+            if ($('setOddsFormat')) $('setOddsFormat').value = ['american', 'decimal', 'implied'].includes(src.oddsFormat) ? src.oddsFormat : 'american';
             $('setShowWeather').checked = src.showWeather !== false;
             if ($('setShowLandscapeWp')) $('setShowLandscapeWp').checked = src.showLandscapeWp !== false;
             if ($('setWeatherFx')) $('setWeatherFx').value = ['off', 'subtle', 'full'].includes(src.weatherFx) ? src.weatherFx : 'full';
             if ($('setTheme')) $('setTheme').value = VALID_THEMES.includes(src.theme) ? src.theme : 'midnight';
             if ($('setBgStyle')) $('setBgStyle').value = VALID_BG_STYLES.includes(src.bgStyle) ? src.bgStyle : 'spotlights';
             if ($('setBorderStyle')) $('setBorderStyle').value = VALID_BORDER_STYLES.includes(src.borderStyle) ? src.borderStyle : 'racing';
+            if ($('setFinalCardStyle')) $('setFinalCardStyle').value = VALID_FINAL_STYLES.includes(src.finalCardStyle) ? src.finalCardStyle : 'cbs_stacked';
             if ($('setHolidayFx')) $('setHolidayFx').checked = src.holidayFx !== false;
             if ($('setHolidayPreview')) $('setHolidayPreview').value = VALID_HOLIDAY_KEYS.includes(src.holidayPreview) ? src.holidayPreview : 'auto';
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
@@ -16969,12 +18108,22 @@
                 hideOutOfSeason: $('setHideOutOfSeason') ? $('setHideOutOfSeason').checked : true,
                 spoilerDelaySec: Number($('setSpoilerDelay').value) || 0,
                 showOdds: $('setShowOdds').checked,
+                bettingMode: $('setBettingMode') ? $('setBettingMode').checked : false,
+                bettingBoard: $('setBettingBoard') ? $('setBettingBoard').checked : true,
+                bettingCardOdds: $('setBettingCardOdds') ? $('setBettingCardOdds').checked : true,
+                bettingLiveTracker: $('setBettingLiveTracker') ? $('setBettingLiveTracker').checked : true,
+                bettingLineMoves: $('setBettingLineMoves') ? $('setBettingLineMoves').checked : true,
+                bettingMarketEdge: $('setBettingMarketEdge') ? $('setBettingMarketEdge').checked : true,
+                bettingFinalRecap: $('setBettingFinalRecap') ? $('setBettingFinalRecap').checked : true,
+                bettingTicker: $('setBettingTicker') ? $('setBettingTicker').checked : true,
+                oddsFormat: ($('setOddsFormat') && ['american', 'decimal', 'implied'].includes($('setOddsFormat').value)) ? $('setOddsFormat').value : 'american',
                 showWeather: $('setShowWeather').checked,
                 showLandscapeWp: $('setShowLandscapeWp') ? $('setShowLandscapeWp').checked : true,
                 weatherFx: $('setWeatherFx') ? $('setWeatherFx').value : 'full',
                 theme: ($('setTheme') && VALID_THEMES.includes($('setTheme').value)) ? $('setTheme').value : 'midnight',
                 bgStyle: ($('setBgStyle') && VALID_BG_STYLES.includes($('setBgStyle').value)) ? $('setBgStyle').value : 'spotlights',
                 borderStyle: ($('setBorderStyle') && VALID_BORDER_STYLES.includes($('setBorderStyle').value)) ? $('setBorderStyle').value : 'racing',
+                finalCardStyle: ($('setFinalCardStyle') && VALID_FINAL_STYLES.includes($('setFinalCardStyle').value)) ? $('setFinalCardStyle').value : 'cbs_stacked',
                 holidayFx: $('setHolidayFx') ? $('setHolidayFx').checked : true,
                 holidayPreview: ($('setHolidayPreview') && VALID_HOLIDAY_KEYS.includes($('setHolidayPreview').value)) ? $('setHolidayPreview').value : 'auto',
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
@@ -17032,7 +18181,7 @@
 
             // Always update visible card immediately (so odds/ticker/title/theme toggles feel instant)
             if (liveMatchups.length) {
-                const rawGames = liveMatchups.filter((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason && !g.isBracket && !g.isHighlights);
+                const rawGames = liveMatchups.filter((g) => !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason && !g.isBetting && !g.isBracket && !g.isHighlights);
                 const seenIds = new Set();
                 const uniqueGames = rawGames.filter((g) => !seenIds.has(g.id) && seenIds.add(g.id));
                 uniqueGames.forEach((g) => { g.dwellMs = gameDwellMs(g); });
@@ -17040,7 +18189,8 @@
                 const ov = buildOverviewSlides(uniqueGames);
                 const ld = buildLeadersSlide(uniqueGames);
                 const hl = buildHighlightReelSlide(uniqueGames);
-                liveMatchups = buildFullRotation(rot, ov, lastStandingsSlides, ld, lastSeasonSlides, lastBracketSlides, hl);
+                const bt = buildBettingBoardSlides(uniqueGames);
+                liveMatchups = buildFullRotation(rot, ov, lastStandingsSlides, ld, lastSeasonSlides, lastBracketSlides, hl, bt);
                 const found = findClosestMatchupIndex(liveMatchups, currentGameId, currentMatchupIndex);
                 currentMatchupIndex = found !== -1 ? found : 0;
                 renderMatchup(currentMatchupIndex, true);
@@ -17157,6 +18307,21 @@
                 e.stopPropagation();
                 if (pinnedGameId) clearPin();
                 showNextSeason();
+            });
+        }
+        if ($('bettingBtn')) {
+            $('bettingBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (pinnedGameId) clearPin();
+                showNextBettingBoard();
+            });
+        }
+        if ($('smPreviewBettingBtn')) {
+            $('smPreviewBettingBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSettings();
+                if (pinnedGameId) clearPin();
+                showNextBettingBoard();
             });
         }
 
@@ -17401,6 +18566,12 @@
                 e.preventDefault();
                 if (pinnedGameId) clearPin();
                 showNextSeason();
+            } else if (k === 'o' || k === 'O') {
+                if (settings.bettingMode) {
+                    e.preventDefault();
+                    if (pinnedGameId) clearPin();
+                    showNextBettingBoard();
+                }
             } else if (k === 'b' || k === 'B') {
                 e.preventDefault();
                 if (pinnedGameId) clearPin();
