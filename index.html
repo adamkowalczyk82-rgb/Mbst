@@ -9087,10 +9087,10 @@
                     </div>
 
                     <div class="sm-section">
-                        <div class="sm-sec-title">Custom Score Sound (e.g. Bears Fight Song)</div>
+                        <div class="sm-sec-title">Custom Score Songs (Bears &amp; Blackhawks)</div>
                         <div class="sm-grid">
                             <div class="sm-field">
-                                <label for="setCustomSoundTrigger">Play On</label>
+                                <label for="setCustomSoundTrigger">Bears / Local MP3 Trigger</label>
                                 <select class="sm-select" id="setCustomSoundTrigger">
                                     <option value="bears_td">Chicago Bears Touchdown / Win (Default)</option>
                                     <option value="bears_score">Chicago Bears Any Score (TD / FG / Win)</option>
@@ -9098,18 +9098,27 @@
                                 </select>
                             </div>
                             <div class="sm-field">
-                                <label for="setCustomSoundUrl">Direct Audio URL (Optional)</label>
+                                <label for="setCustomSoundUrl">Bears Fight Song URL</label>
                                 <input class="sm-input" id="setCustomSoundUrl" type="url" placeholder="https://example.com/bears-score.mp3">
                             </div>
                         </div>
                         <div class="sm-grid-3" style="margin-top:8px;">
                             <button type="button" class="sm-btn" id="smCustomSoundFileBtn" data-testid="custom-sound-pick-btn">Choose Local MP3</button>
-                            <button type="button" class="sm-btn" id="smCustomSoundTestBtn" data-testid="custom-sound-test-btn">Test Sound</button>
-                            <button type="button" class="sm-btn danger" id="smCustomSoundClearBtn" data-testid="custom-sound-clear-btn">Clear</button>
+                            <button type="button" class="sm-btn" id="smCustomSoundTestBtn" data-testid="custom-sound-test-btn">Test Bears</button>
+                            <button type="button" class="sm-btn danger" id="smCustomSoundClearBtn" data-testid="custom-sound-clear-btn">Clear Bears</button>
                         </div>
                         <input type="file" id="smCustomSoundFile" accept="audio/*" style="display:none;">
                         <span class="sm-audio-status" id="smCustomSoundStatus">No custom audio saved yet — falls back to stadium crowd roar.</span>
-                        <span class="sm-hint">Saves your MP3 privately inside this TV/browser (IndexedDB, up to 12 MB). Never uploaded to GitHub or Vercel.</span>
+                        <div class="sm-field" style="margin-top:10px;">
+                            <label for="setBlackhawksSoundUrl">Blackhawks Goal &amp; Win Song URL</label>
+                            <input class="sm-input" id="setBlackhawksSoundUrl" type="url" placeholder="https://example.com/blackhawks-goal.mp3">
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smHawksSoundTestBtn" data-testid="hawks-sound-test-btn">Test Blackhawks</button>
+                            <button type="button" class="sm-btn danger" id="smHawksSoundClearBtn" data-testid="hawks-sound-clear-btn">Clear Blackhawks</button>
+                        </div>
+                        <span class="sm-audio-status" id="smHawksSoundStatus">Using Blackhawks Goal &amp; Win Song default URL (all setups).</span>
+                        <span class="sm-hint">Blackhawks song plays automatically on every Blackhawks goal &amp; win. Local MP3 saves privately in this TV/browser (IndexedDB, up to 12 MB).</span>
                     </div>
 
                     <div class="sm-section">
@@ -9305,6 +9314,7 @@
         const VALID_FINAL_STYLES = ['cbs_stacked', 'cbs_split', 'classic'];
         const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour', 'titlefight_mma', 'titlefight_boxing'];
         const DEFAULT_CUSTOM_SOUND_URL = 'https://www.dropbox.com/scl/fi/ejwag8luqn87gych7yths/bears_fight_song.mp3?rlkey=n5wdvccuzittvbagb0j7doi36&st=h638elcf&raw=1';
+        const DEFAULT_BLACKHAWKS_SOUND_URL = 'https://www.dropbox.com/scl/fi/jycqdcvaw2vcp41ztlvio/Chicago_Blackhawks_Goal_Song.mp3?rlkey=qtq0u2f6txtnygsno2sou0uja&st=u4pgqjja&raw=1';
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -9370,6 +9380,8 @@
             customSoundTrigger: 'bears_td',
             customSoundUrl: DEFAULT_CUSTOM_SOUND_URL,
             customSoundV1: true,
+            blackhawksSoundUrl: DEFAULT_BLACKHAWKS_SOUND_URL,
+            blackhawksSoundV1: true,
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -9398,6 +9410,10 @@
                     s.customSoundUrl = DEFAULT_CUSTOM_SOUND_URL;
                 }
                 s.customSoundV1 = true;
+                if (!parsed?.blackhawksSoundV1 && !String(s.blackhawksSoundUrl || '').trim()) {
+                    s.blackhawksSoundUrl = DEFAULT_BLACKHAWKS_SOUND_URL;
+                }
+                s.blackhawksSoundV1 = true;
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
@@ -11301,11 +11317,26 @@
                 customAudioObjUrl = '';
             }
         }
+        function updateBlackhawksSoundStatusUI(msg, cls) {
+            const el = $('smHawksSoundStatus');
+            if (!el) return;
+            el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
+            if (msg) { el.textContent = msg; return; }
+            const bhUrl = safeUrl(settings.blackhawksSoundUrl || '');
+            if (bhUrl) {
+                el.textContent = bhUrl === DEFAULT_BLACKHAWKS_SOUND_URL
+                    ? 'Using Blackhawks Goal & Win Song default URL (all setups).'
+                    : 'Using custom Blackhawks Goal & Win Song URL.';
+                el.classList.add('is-ready');
+            } else {
+                el.textContent = 'No Blackhawks song set — falls back to goal horn.';
+            }
+        }
         function updateCustomSoundStatusUI(msg, cls) {
             const el = $('smCustomSoundStatus');
             if (!el) return;
             el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
-            if (msg) { el.textContent = msg; return; }
+            if (msg) { el.textContent = msg; updateBlackhawksSoundStatusUI(); return; }
             if (customAudioMeta) {
                 const kb = Math.max(1, Math.round((customAudioMeta.size || 0) / 1024));
                 const sz = kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
@@ -11319,6 +11350,19 @@
             } else {
                 el.textContent = 'No custom audio saved yet — falls back to stadium crowd roar.';
             }
+            updateBlackhawksSoundStatusUI();
+        }
+        function shouldPlayBlackhawksSong(alertObj) {
+            if (!alertObj) return false;
+            const nm = String(alertObj.name || '');
+            const ti = String(alertObj.title || '');
+            const ki = String(alertObj.kicker || '');
+            const isHawks = /\bchicago blackhawks\b|\bblackhawks\b/i.test(nm);
+            if (!isHawks) return false;
+            const isWin = !!alertObj.celebrate || (/^final\s*\/\s*winner$/i.test(ti));
+            const isNonScore = !!alertObj.isRedZone || /red zone|final|result|turnover|interception|fumble|quarter|halftime|overtime|shootout/i.test(ki);
+            const isGoal = /goal/i.test(ti) || alertObj.sound === 'horn';
+            return isWin || (!isNonScore && isGoal);
         }
         function shouldPlayCustomScoreSound(alertObj) {
             if (!alertObj) return false;
@@ -11334,16 +11378,21 @@
             if (trig === 'bears_score') return isBears && (isWin || (!isNonScore && (alertObj.sound === 'roar' || alertObj.sound === 'cheer')));
             return isBears && (isWin || (!isNonScore && isTd));
         }
-        async function playCustomScoreAudio(fallbackKind, isTest) {
-            const rec = await loadCustomAudioRecord();
-            const urlVal = safeUrl(settings.customSoundUrl || $('setCustomSoundUrl')?.value || '');
+        async function playCustomScoreAudio(fallbackKind, isTest, overrideUrl) {
             let src = '';
             stopCustomScoreAudio();
-            if (rec && rec.blob) {
-                customAudioObjUrl = URL.createObjectURL(rec.blob);
-                src = customAudioObjUrl;
-            } else if (urlVal) {
-                src = urlVal;
+            const forced = safeUrl(overrideUrl || '');
+            if (forced) {
+                src = forced;
+            } else {
+                const rec = await loadCustomAudioRecord();
+                const urlVal = safeUrl(settings.customSoundUrl || $('setCustomSoundUrl')?.value || '');
+                if (rec && rec.blob) {
+                    customAudioObjUrl = URL.createObjectURL(rec.blob);
+                    src = customAudioObjUrl;
+                } else if (urlVal) {
+                    src = urlVal;
+                }
             }
             if (!src) {
                 if (!isTest && fallbackKind) playStandardAlertSound(fallbackKind);
@@ -11354,7 +11403,7 @@
                 customAudioEl.src = src;
                 customAudioEl.volume = 1.0;
                 const p = customAudioEl.play();
-                soundHistory.push('custom-audio');
+                soundHistory.push(forced ? 'custom-audio-team' : 'custom-audio');
                 if (soundHistory.length > 50) soundHistory.shift();
                 customAudioStopTimer = setTimeout(stopCustomScoreAudio, CUSTOM_AUDIO_MAX_MS);
                 customAudioEl.onended = () => stopCustomScoreAudio();
@@ -11381,6 +11430,11 @@
         }
         function playAlertSound(kind, alertObj) {
             if (!kind || !soundOn || isQuietMutedNow()) return;
+            const bhUrl = safeUrl(settings.blackhawksSoundUrl || '');
+            if (bhUrl && shouldPlayBlackhawksSong(alertObj)) {
+                playCustomScoreAudio(kind, false, bhUrl);
+                return;
+            }
             const hasCustom = !!(customAudioMeta || safeUrl(settings.customSoundUrl || ''));
             if (hasCustom && shouldPlayCustomScoreSound(alertObj)) {
                 playCustomScoreAudio(kind, false);
@@ -23873,6 +23927,7 @@
             if ($('setCustomMessages')) $('setCustomMessages').value = src.customMessages || '';
             if ($('setCustomSoundTrigger')) $('setCustomSoundTrigger').value = ['bears_td', 'bears_score', 'all_scores'].includes(src.customSoundTrigger) ? src.customSoundTrigger : 'bears_td';
             if ($('setCustomSoundUrl')) $('setCustomSoundUrl').value = src.customSoundUrl || '';
+            if ($('setBlackhawksSoundUrl')) $('setBlackhawksSoundUrl').value = src.blackhawksSoundUrl || '';
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             syncFavModeUI();
@@ -23985,6 +24040,8 @@
                 customSoundTrigger: ($('setCustomSoundTrigger') && ['bears_td', 'bears_score', 'all_scores'].includes($('setCustomSoundTrigger').value)) ? $('setCustomSoundTrigger').value : 'bears_td',
                 customSoundUrl: safeUrl(($('setCustomSoundUrl')?.value || '').trim()),
                 customSoundV1: true,
+                blackhawksSoundUrl: safeUrl(($('setBlackhawksSoundUrl')?.value || '').trim()),
+                blackhawksSoundV1: true,
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -24363,7 +24420,33 @@
                 settings.customSoundUrl = '';
                 settings.customSoundV1 = true;
                 saveSettings();
-                updateCustomSoundStatusUI('Cleared custom score sound — using default crowd roar.', '');
+                updateCustomSoundStatusUI('Cleared Bears custom sound — using default crowd roar.', '');
+            });
+        }
+        if ($('smHawksSoundTestBtn')) {
+            $('smHawksSoundTestBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                const bhUrl = safeUrl(($('setBlackhawksSoundUrl')?.value || settings.blackhawksSoundUrl || '').trim());
+                const ok = bhUrl ? await playCustomScoreAudio('horn', true, bhUrl) : false;
+                if (ok) {
+                    updateBlackhawksSoundStatusUI('Playing Blackhawks goal & win song preview...', 'is-ready');
+                } else {
+                    playStandardAlertSound('horn');
+                    updateBlackhawksSoundStatusUI('No Blackhawks URL loaded — played default goal horn.', '');
+                }
+            });
+        }
+        if ($('smHawksSoundClearBtn')) {
+            $('smHawksSoundClearBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if ($('setBlackhawksSoundUrl')) $('setBlackhawksSoundUrl').value = '';
+                settings.blackhawksSoundUrl = '';
+                settings.blackhawksSoundV1 = true;
+                saveSettings();
+                updateBlackhawksSoundStatusUI('Cleared Blackhawks song — using default goal horn.', '');
             });
         }
 
@@ -24818,8 +24901,9 @@
                 currentGameId,
                 gamesCount: liveMatchups.length
             }),
-            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '' }),
+            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '', blackhawksSoundUrl: settings.blackhawksSoundUrl || '' }),
             shouldPlayCustomScoreSound,
+            shouldPlayBlackhawksSong,
             buildRotation,
             findClosestMatchupIndex,
             rotationState: () => {
