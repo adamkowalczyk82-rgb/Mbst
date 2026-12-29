@@ -282,6 +282,98 @@ async function readBody(req) {
     });
 }
 
+const BAD_TRIVIA_TAG_RE = /video[-_]?games?|board[-_]?games?|card[-_]?games?|esports?|chess|tabletop|nintendo|pokemon|minecraft|film|movies|music|literature|comics|dnd|roleplaying/i;
+const BAD_TRIVIA_TEXT_RE = /\b(video game|goomba|mario|zelda|pokemon|minecraft|fortnite|board game|monopoly|scrabble|chess|poker|blackjack|casino|card game|console|playstation|xbox|nintendo)\b/i;
+
+function mapTriviaCat(tags, text) {
+    const hay = `${(tags || []).join(' ')} ${text || ''}`.toLowerCase();
+    if (/american[-_ ]football|\bnfl\b|super bowl|quarterback|touchdown/.test(hay)) return 'NFL';
+    if (/\bbasketball\b|\bnba\b|\bwnba\b|slam dunk|three[- ]point/.test(hay)) return 'NBA';
+    if (/\bbaseball\b|\bmlb\b|world series|home run|inning/.test(hay)) return 'MLB';
+    if (/ice[-_ ]hockey|\bnhl\b|stanley cup/.test(hay)) return 'NHL';
+    if (/\bgolf\b|\bpga\b|masters|birdie|albatross/.test(hay)) return 'GOLF';
+    if (/\btennis\b|wimbledon|roland garros|grand slam/.test(hay)) return 'TENNIS';
+    if (/motorsport|nascar|formula[-_ ]?1|\bf1\b|daytona|indy/.test(hay)) return 'NASCAR';
+    if (/\bsoccer\b|premier league|fifa|world cup|uefa|champions league/.test(hay)) return 'SOCCER';
+    if (/\bmma\b|\bufc\b|\bboxing\b|heavyweight/.test(hay)) return 'UFC';
+    return 'SPORTS';
+}
+
+function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+if (!globalThis.__mbCloudTriviaCache) globalThis.__mbCloudTriviaCache = { t: 0, questions: [] };
+
+async function fetchCloudSportsQuestions(limit = 30) {
+    const cache = globalThis.__mbCloudTriviaCache;
+    if (cache.questions.length >= 18 && (Date.now() - cache.t) < 15 * 60000) {
+        return shuffleArr(cache.questions).slice(0, limit);
+    }
+    const want = Math.max(15, Math.min(40, Number(limit || 25)));
+    const seen = new Set();
+    const clean = [];
+    const lgMap = {
+        NFL: 'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png',
+        NBA: 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png',
+        MLB: 'https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png',
+        NHL: 'https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png',
+        UFC: 'https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png'
+    };
+    for (let attempt = 0; attempt < 3 && clean.length < want; attempt++) {
+        const r = await fetch(`https://the-trivia-api.com/v2/questions?categories=sport_and_leisure&limit=40`, {
+            headers: { 'User-Agent': 'MonkeyBarTicker/1.0' }
+        });
+        if (!r.ok) break;
+        const arr = await r.json();
+        if (!Array.isArray(arr)) break;
+        for (const item of arr) {
+            if (clean.length >= 45) break;
+            const qText = String(item?.question?.text || '').trim();
+            const correct = String(item?.correctAnswer || '').trim();
+            const wrong = Array.isArray(item?.incorrectAnswers) ? item.incorrectAnswers.map((x) => String(x || '').trim()).filter(Boolean) : [];
+            const tags = Array.isArray(item?.tags) ? item.tags : [];
+            if (!qText || !correct || wrong.length < 3 || qText.length > 145) continue;
+            if (tags.some((t) => BAD_TRIVIA_TAG_RE.test(String(t)))) continue;
+            if (BAD_TRIVIA_TEXT_RE.test(qText) || BAD_TRIVIA_TEXT_RE.test(correct)) continue;
+            const k = qText.toLowerCase();
+            if (seen.has(k)) continue;
+            seen.add(k);
+            const opts = shuffleArr([correct, wrong[0], wrong[1], wrong[2]]);
+            const ans = opts.indexOf(correct);
+            const diffRaw = String(item?.difficulty || 'medium').toUpperCase();
+            const diff = (diffRaw === 'EASY' || diffRaw === 'HARD') ? diffRaw : 'MEDIUM';
+            const pts = diff === 'HARD' ? 500 : (diff === 'MEDIUM' ? 250 : 100);
+            const cat = mapTriviaCat(tags, `${qText} ${correct}`);
+            clean.push({
+                id: `api:${String(item.id || clean.length)}`,
+                cat,
+                diff,
+                pts,
+                q: qText,
+                opts,
+                ans,
+                hint: `Category: ${cat} • Difficulty: ${diff.charAt(0) + diff.slice(1).toLowerCase()}`,
+                logo: lgMap[cat] || '',
+                revealLogo: lgMap[cat] || '',
+                logoLbl: cat,
+                fact: `Correct answer: ${correct}. (Live Sports Trivia Feed)`,
+                source: 'the-trivia-api'
+            });
+        }
+    }
+    if (clean.length) {
+        cache.t = Date.now();
+        cache.questions = clean;
+    }
+    return shuffleArr(clean).slice(0, limit);
+}
+
 module.exports = async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -291,6 +383,17 @@ module.exports = async (req, res) => {
 
     try {
         if (req.method === 'GET') {
+            const action = String((req.query && req.query.action) || 'state').toLowerCase();
+            if (action === 'questions') {
+                const lim = Math.max(5, Math.min(50, Number((req.query && req.query.limit) || 30)));
+                try {
+                    const questions = await fetchCloudSportsQuestions(lim);
+                    res.status(200).json({ ok: true, count: questions.length, questions });
+                } catch (err) {
+                    res.status(200).json({ ok: false, count: 0, questions: [], error: String(err && err.message ? err.message : err) });
+                }
+                return;
+            }
             const roomCode = sanitizeRoom(req.query && req.query.room);
             const playerId = sanitizePlayerId(req.query && req.query.playerId);
             const { state, storage } = await loadRoom(roomCode);

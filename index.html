@@ -8924,7 +8924,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #42</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #43</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -15919,6 +15919,9 @@
                             fetchFavTeamSlides(false).catch(() => [])
                         ]);
                     } catch (_) {}
+                    if (settings.showTrivia !== false && typeof fetchCloudTriviaQuestions === 'function') {
+                        fetchCloudTriviaQuestions(false).catch(() => {});
+                    }
                     lastTourSlides = [...favTeamSlides, ...pbrSlides, ...nascarTourSlides, ...pgaTourSlides, ...lpgaTourSlides, ...tennisTourSlides];
                     const bettingSlides = buildBettingBoardSlides(games);
                     const highlightSlide = buildHighlightReelSlide(games);
@@ -17820,32 +17823,246 @@
             const v = Number(settings.triviaDurSec || 15);
             return [10, 15, 20].includes(v) ? v : 15;
         }
-        function buildLiveTriviaQuestions() {
+        const TRV_BAD_TAG_RE = /video[-_]?games?|board[-_]?games?|card[-_]?games?|esports?|chess|tabletop|nintendo|pokemon|minecraft|film|movies|music|literature|comics|dnd|roleplaying/i;
+        const TRV_BAD_TXT_RE = /\b(video game|goomba|mario|zelda|pokemon|minecraft|fortnite|board game|monopoly|scrabble|chess|poker|blackjack|casino|card game|console|playstation|xbox|nintendo)\b/i;
+        let cloudTriviaPool = [];
+        let cloudTriviaFetching = false;
+        let cloudTriviaLastFetch = 0;
+        let usedTriviaKeys = (() => {
+            try { return new Set(JSON.parse(sessionStorage.getItem('mb-trv-used') || '[]')); }
+            catch (_) { return new Set(); }
+        })();
+        function markTriviaUsed(qText) {
+            const k = String(qText || '').toLowerCase().trim().slice(0, 120);
+            if (!k) return;
+            usedTriviaKeys.add(k);
+            if (usedTriviaKeys.size > 260) {
+                const keep = Array.from(usedTriviaKeys).slice(-200);
+                usedTriviaKeys = new Set(keep);
+            }
+            try { sessionStorage.setItem('mb-trv-used', JSON.stringify(Array.from(usedTriviaKeys))); } catch (_) {}
+        }
+        function isTriviaUnused(qText) {
+            return !usedTriviaKeys.has(String(qText || '').toLowerCase().trim().slice(0, 120));
+        }
+        function mapCloudTriviaCat(tags, text) {
+            const hay = `${(tags || []).join(' ')} ${text || ''}`.toLowerCase();
+            if (/american[-_ ]football|\bnfl\b|super bowl|quarterback|touchdown/.test(hay)) return 'NFL';
+            if (/\bbasketball\b|\bnba\b|\bwnba\b|slam dunk|three[- ]point/.test(hay)) return 'NBA';
+            if (/\bbaseball\b|\bmlb\b|world series|home run|inning/.test(hay)) return 'MLB';
+            if (/ice[-_ ]hockey|\bnhl\b|stanley cup/.test(hay)) return 'NHL';
+            if (/\bgolf\b|\bpga\b|masters|birdie|albatross/.test(hay)) return 'GOLF';
+            if (/\btennis\b|wimbledon|roland garros|grand slam/.test(hay)) return 'TENNIS';
+            if (/motorsport|nascar|formula[-_ ]?1|\bf1\b|daytona|indy/.test(hay)) return 'NASCAR';
+            if (/\bsoccer\b|premier league|fifa|world cup|uefa|champions league/.test(hay)) return 'SOCCER';
+            if (/\bmma\b|\bufc\b|\bboxing\b|heavyweight/.test(hay)) return 'UFC';
+            return 'SPORTS';
+        }
+        function normalizeDirectTriviaApi(arr) {
             const out = [];
-            const games = (typeof lastAllGames !== 'undefined' && Array.isArray(lastAllGames)) ? lastAllGames : [];
-            const finals = games.filter((g) => g && g.isFinal && g.away && g.home && Number.isFinite(Number(g.awayScore)) && Number.isFinite(Number(g.homeScore)) && (Number(g.awayScore) + Number(g.homeScore) > 0));
-            for (const g of finals.slice(0, 3)) {
-                const tot = Number(g.awayScore) + Number(g.homeScore);
-                const spread = Math.max(4, Math.round(tot * 0.09));
-                const rawOpts = [tot - spread, tot, tot + spread, tot + spread * 2].filter((n) => n > 0);
-                const uniq = Array.from(new Set(rawOpts)).slice(0, 4);
-                while (uniq.length < 4) uniq.push(tot + uniq.length * 3);
-                uniq.sort((a, b) => a - b);
-                const ans = uniq.indexOf(tot);
-                const winLogo = Number(g.awayScore) >= Number(g.homeScore) ? (g.awayLogo || '') : (g.homeLogo || '');
+            for (const item of (Array.isArray(arr) ? arr : [])) {
+                const qText = String(item?.question?.text || '').trim();
+                const correct = String(item?.correctAnswer || '').trim();
+                const wrong = Array.isArray(item?.incorrectAnswers) ? item.incorrectAnswers.map((x) => String(x || '').trim()).filter(Boolean) : [];
+                const tags = Array.isArray(item?.tags) ? item.tags : [];
+                if (!qText || !correct || wrong.length < 3 || qText.length > 145) continue;
+                if (tags.some((t) => TRV_BAD_TAG_RE.test(String(t)))) continue;
+                if (TRV_BAD_TXT_RE.test(qText) || TRV_BAD_TXT_RE.test(correct)) continue;
+                if (!isTriviaUnused(qText)) continue;
+                const opts = [correct, wrong[0], wrong[1], wrong[2]];
+                for (let i = opts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [opts[i], opts[j]] = [opts[j], opts[i]];
+                }
+                const diffRaw = String(item?.difficulty || 'medium').toUpperCase();
+                const diff = (diffRaw === 'EASY' || diffRaw === 'HARD') ? diffRaw : 'MEDIUM';
+                const cat = mapCloudTriviaCat(tags, `${qText} ${correct}`);
                 out.push({
-                    cat: `${g.leagueLabel || 'LIVE'} FINAL`,
-                    diff: 'MEDIUM', pts: 250,
-                    q: `What was the combined final score of ${g.awayName || g.away} vs ${g.homeName || g.home}?`,
-                    opts: uniq.map((n) => `${n} total pts`),
-                    ans: ans >= 0 ? ans : 0,
-                    hint: `Final score was closer to ${Math.round(tot / 10) * 10} total points.`,
-                    logo: winLogo, revealLogo: winLogo,
-                    logoLbl: g.leagueLabel || 'LIVE',
-                    fact: `Final: ${g.away} ${g.awayScore} — ${g.home} ${g.homeScore}.`
+                    cat, diff,
+                    pts: diff === 'HARD' ? 500 : (diff === 'MEDIUM' ? 250 : 100),
+                    q: qText, opts, ans: opts.indexOf(correct),
+                    hint: `Category: ${cat} • Difficulty: ${diff.charAt(0) + diff.slice(1).toLowerCase()}`,
+                    logo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
+                    revealLogo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
+                    logoLbl: cat,
+                    fact: `Correct answer: ${correct}. (Live Sports Trivia Feed)`,
+                    source: 'cloud'
                 });
+                if (!/^(NFL|NBA|MLB|NHL|UFC)$/.test(cat)) { out[out.length - 1].logo = ''; out[out.length - 1].revealLogo = ''; }
             }
             return out;
+        }
+        async function fetchCloudTriviaQuestions(force = false) {
+            if (cloudTriviaFetching) return cloudTriviaPool.length;
+            if (!force && cloudTriviaPool.length >= 10 && Date.now() - cloudTriviaLastFetch < 10 * 60000) return cloudTriviaPool.length;
+            cloudTriviaFetching = true;
+            try {
+                let fresh = [];
+                if (location.protocol !== 'file:') {
+                    try {
+                        const r = await fetch('/api/trivia?action=questions&limit=30', { cache: 'no-store' });
+                        if (r.ok) {
+                            const j = await r.json();
+                            if (j && j.ok && Array.isArray(j.questions) && j.questions.length) {
+                                fresh = j.questions.filter((q) => q && q.q && isTriviaUnused(q.q));
+                            }
+                        }
+                    } catch (_) {}
+                }
+                if (!fresh.length) {
+                    const r2 = await fetch('https://the-trivia-api.com/v2/questions?categories=sport_and_leisure&limit=40');
+                    if (r2.ok) {
+                        fresh = normalizeDirectTriviaApi(await r2.json());
+                    }
+                }
+                if (fresh.length) {
+                    const existing = new Set(cloudTriviaPool.map((x) => String(x.q || '').toLowerCase()));
+                    fresh.forEach((q) => {
+                        const k = String(q.q || '').toLowerCase();
+                        if (!existing.has(k)) { existing.add(k); cloudTriviaPool.push(q); }
+                    });
+                    if (cloudTriviaPool.length > 80) cloudTriviaPool = cloudTriviaPool.slice(-80);
+                    cloudTriviaLastFetch = Date.now();
+                }
+            } catch (_) {} finally {
+                cloudTriviaFetching = false;
+            }
+            return cloudTriviaPool.length;
+        }
+        function parseWinPct(rec) {
+            const m = /^(\d+)-(\d+)(?:-(\d+))?$/.exec(String(rec || '').trim());
+            if (!m) return null;
+            const w = Number(m[1]), l = Number(m[2]), t = Number(m[3] || 0);
+            const tot = w + l + t;
+            return tot >= 3 ? (w + t * 0.5) / tot : null;
+        }
+        function buildLiveTriviaQuestions() {
+            const out = [];
+            const games = (typeof lastGamesSnapshot !== 'undefined' && Array.isArray(lastGamesSnapshot)) ? lastGamesSnapshot : [];
+            const lgTagFor = (g) => String(g.lgTag || g.league || 'LIVE').toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim() || 'LIVE';
+            const shuffle = (a) => {
+                const c = a.slice();
+                for (let i = c.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [c[i], c[j]] = [c[j], c[i]];
+                }
+                return c;
+            };
+            // 1. Final combined score + winning margin from lastGamesSnapshot (real object shape g.away.name / g.away.score!)
+            const finals = games.filter((g) => g && g.isFinal && g.away && g.home && (Number(g.away.score) + Number(g.home.score) > 0));
+            for (const g of finals.slice(0, 4)) {
+                const aSc = Number(g.away.score || 0), hSc = Number(g.home.score || 0);
+                const tot = aSc + hSc;
+                const lg = lgTagFor(g);
+                const aNm = g.away.name || g.away.abbr || 'Away';
+                const hNm = g.home.name || g.home.abbr || 'Home';
+                const winObj = aSc >= hSc ? g.away : g.home;
+                const loseObj = aSc >= hSc ? g.home : g.away;
+                const winLogo = safeUrl(winObj.logo || '');
+                const unit = g.kind === 'hockey' ? 'goals' : (g.kind === 'baseball' ? 'runs' : (g.kind === 'soccer' ? 'goals' : 'pts'));
+                // Combined total
+                const spread = Math.max(g.kind === 'hockey' || g.kind === 'baseball' || g.kind === 'soccer' ? 1 : 4, Math.round(tot * 0.1));
+                const rawTot = Array.from(new Set([tot - spread, tot, tot + spread, tot + spread * 2].filter((n) => n > 0)));
+                while (rawTot.length < 4) rawTot.push(tot + rawTot.length * 2 + 1);
+                rawTot.sort((a, b) => a - b);
+                out.push({
+                    cat: `${lg} FINAL`, diff: 'MEDIUM', pts: 250, source: 'live',
+                    q: `What was the combined final score of ${aNm} vs ${hNm}?`,
+                    opts: rawTot.slice(0, 4).map((n) => `${n} total ${unit}`),
+                    ans: rawTot.slice(0, 4).indexOf(tot),
+                    hint: `Combined score was closer to ${Math.round(tot / 5) * 5} ${unit}.`,
+                    logo: winLogo, revealLogo: winLogo, logoLbl: lg,
+                    fact: `Final: ${g.away.abbr || aNm} ${aSc} — ${g.home.abbr || hNm} ${hSc}.`
+                });
+                // Winning margin
+                const margin = Math.abs(aSc - hSc);
+                if (margin >= 2) {
+                    const mStep = Math.max(1, Math.round(margin * 0.35));
+                    const rawM = Array.from(new Set([Math.max(1, margin - mStep), margin, margin + mStep, margin + mStep * 2]));
+                    while (rawM.length < 4) rawM.push(margin + rawM.length * 2);
+                    rawM.sort((a, b) => a - b);
+                    out.push({
+                        cat: `${lg} RECAP`, diff: 'HARD', pts: 500, source: 'live',
+                        q: `By how many ${unit} did ${winObj.name || winObj.abbr} beat ${loseObj.name || loseObj.abbr}?`,
+                        opts: rawM.slice(0, 4).map((n) => `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`),
+                        ans: rawM.slice(0, 4).indexOf(margin),
+                        hint: `The winning side put up ${Math.max(aSc, hSc)} ${unit} in this matchup.`,
+                        logo: winLogo, revealLogo: winLogo, logoLbl: lg,
+                        fact: `${winObj.name || winObj.abbr} defeated ${loseObj.name || loseObj.abbr} by ${margin}.`
+                    });
+                }
+            }
+            // 2. Season record battle from teams in today's slate (same league!)
+            const byLg = {};
+            games.forEach((g) => {
+                if (!g || !g.away || !g.home) return;
+                const lg = lgTagFor(g);
+                if (!byLg[lg]) byLg[lg] = new Map();
+                [g.away, g.home].forEach((t) => {
+                    const pct = parseWinPct(t.record);
+                    if (pct !== null && t.name && !byLg[lg].has(t.name)) {
+                        byLg[lg].set(t.name, { name: t.name, abbr: t.abbr || t.name, rec: t.record, pct, logo: safeUrl(t.logo || '') });
+                    }
+                });
+            });
+            Object.entries(byLg).forEach(([lg, map]) => {
+                const arr = Array.from(map.values());
+                if (arr.length < 4) return;
+                arr.sort((a, b) => b.pct - a.pct);
+                const top = arr[0];
+                const others = arr.slice(-3);
+                if (top.pct - others[0].pct < 0.08) return;
+                const optsObj = shuffle([top, ...others]);
+                const lgLogo = _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png' }[lg] || '');
+                out.push({
+                    cat: lg, diff: 'MEDIUM', pts: 250, source: 'live',
+                    q: `Which of these ${lg} teams currently owns the best season record?`,
+                    opts: optsObj.map((t) => t.name),
+                    ans: optsObj.findIndex((t) => t.name === top.name),
+                    hint: `This team currently sits at ${top.rec} on the season!`,
+                    logo: lgLogo.endsWith('/') ? '' : lgLogo,
+                    revealLogo: top.logo || (lgLogo.endsWith('/') ? '' : lgLogo),
+                    logoLbl: lg, revealLbl: top.abbr,
+                    fact: `${top.name} lead this group at ${top.rec} (${(top.pct * 100).toFixed(1)}% win rate).`
+                });
+            });
+            // 3. Live Season Leader questions from lastSeasonSlides
+            const sSlides = (typeof lastSeasonSlides !== 'undefined' && Array.isArray(lastSeasonSlides)) ? lastSeasonSlides : [];
+            const sCards = sSlides.flatMap((sl) => Array.isArray(sl?.cards) ? sl.cards : []).filter((c) => c && c.name && c.group && c.heroVal && c.heroLbl);
+            const seenCardKey = new Set();
+            const uniqCards = sCards.filter((c) => { if (seenCardKey.has(c.key)) return false; seenCardKey.add(c.key); return true; });
+            uniqCards.slice(0, 4).forEach((c) => {
+                const sameLg = uniqCards.filter((x) => x.group === c.group && x.name !== c.name).map((x) => x.name);
+                const decoys = Array.from(new Set([...sameLg, ...uniqCards.filter((x) => x.name !== c.name).map((x) => x.name)])).slice(0, 3);
+                if (decoys.length < 3) return;
+                const opts = shuffle([c.name, ...decoys]);
+                const lgLogo = _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png' }[c.group] || '');
+                out.push({
+                    cat: `${c.group} LEADERS`, diff: 'MEDIUM', pts: 250, source: 'live',
+                    q: `Who currently leads the ${c.group} in ${String(c.heroLbl).toLowerCase()}?`,
+                    opts, ans: opts.indexOf(c.name),
+                    hint: `This ${c.group} standout plays for the ${c.teamName || c.teamAbbr} (${c.heroVal} ${c.heroLbl}).`,
+                    logo: lgLogo.endsWith('/') ? '' : lgLogo,
+                    revealLogo: safeUrl(c.teamLogo || '') || (lgLogo.endsWith('/') ? '' : lgLogo),
+                    logoLbl: c.group, revealLbl: c.teamAbbr || c.group,
+                    fact: `${c.name} (${c.teamName || c.teamAbbr}) leads ${c.group} with ${c.heroVal} ${c.heroLbl}!`
+                });
+            });
+            // 4. Live ATP / WTA #1 World Ranking questions
+            ['atp', 'wta'].forEach((lg) => {
+                const pl = tennisTourCache?.[lg]?.stSlide?.players || [];
+                if (pl.length < 4) return;
+                const opts = shuffle(pl.slice(0, 4).map((p) => p.name));
+                out.push({
+                    cat: 'TENNIS', diff: 'MEDIUM', pts: 250, source: 'live',
+                    q: `Who is currently ranked #1 in the ${lg.toUpperCase()} world singles rankings?`,
+                    opts, ans: opts.indexOf(pl[0].name),
+                    hint: `They currently hold ${pl[0].pts} ranking points on tour.`,
+                    logo: '', revealLogo: '', logoLbl: lg.toUpperCase(),
+                    fact: `${pl[0].name} leads the ${lg.toUpperCase()} rankings with ${pl[0].pts} points.`
+                });
+            });
+            return out.filter((q) => isTriviaUnused(q.q));
         }
         let triviaDeck = [];
         let triviaTimer = null;
@@ -17859,17 +18076,36 @@
                 const it = TRIVIA_BANK[((forceIdx % TRIVIA_BANK.length) + TRIVIA_BANK.length) % TRIVIA_BANK.length];
                 return { id: `trivia:${forceIdx}`, isTour: true, brand: 'trivia', mode: 'trivia_card', leagueLabel: 'TRIVIA', status: 'SHOWDOWN', title: 'BAR SPORTS TRIVIA', subtitle: 'THINK FAST • CALL IT OUT', seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it };
             }
+            // Refill cloud sports trivia pool proactively in background
+            if (cloudTriviaPool.length < 8) fetchCloudTriviaQuestions(false);
+            // 1. Live ESPN dynamic question every 3rd round when available
             const liveQs = buildLiveTriviaQuestions();
-            if (liveQs.length && triviaRound % 4 === 0) {
-                const it = liveQs[(triviaRound / 4 | 0) % liveQs.length];
+            if (liveQs.length && triviaRound % 3 === 0) {
+                const it = liveQs[Math.floor(Math.random() * liveQs.length)];
+                markTriviaUsed(it.q);
                 return {
                     id: `trivia:live:${triviaRound}:${Date.now()}`,
                     isTour: true, brand: 'trivia', mode: 'trivia_card',
-                    leagueLabel: 'TRIVIA', status: 'LIVE SCORE',
-                    title: 'BAR SPORTS TRIVIA', subtitle: 'FRESH FROM TODAY’S GAMES',
+                    leagueLabel: 'TRIVIA', status: 'LIVE STATS',
+                    title: 'BAR SPORTS TRIVIA', subtitle: 'FRESH FROM TODAY’S SCORES',
                     seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
                 };
             }
+            // 2. Cloud endless sports trivia pool (2 of every 3 rounds when populated!)
+            if (cloudTriviaPool.length && triviaRound % 3 !== 1) {
+                const it = cloudTriviaPool.pop();
+                if (it && isTriviaUnused(it.q)) {
+                    markTriviaUsed(it.q);
+                    return {
+                        id: `trivia:cloud:${triviaRound}:${Date.now()}`,
+                        isTour: true, brand: 'trivia', mode: 'trivia_card',
+                        leagueLabel: 'TRIVIA', status: 'LIVE FEED',
+                        title: 'BAR SPORTS TRIVIA', subtitle: 'ENDLESS SPORTS DECK',
+                        seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
+                    };
+                }
+            }
+            // 3. Curated 40-question TRIVIA_BANK (instant startup + Chicago picks + offline fallback)
             if (!triviaDeck.length) {
                 triviaDeck = TRIVIA_BANK.map((_, i) => i);
                 for (let i = triviaDeck.length - 1; i > 0; i--) {
@@ -17879,6 +18115,7 @@
             }
             const pick = triviaDeck.pop();
             const it = TRIVIA_BANK[pick];
+            markTriviaUsed(it.q);
             return {
                 id: `trivia:${pick}:${Date.now()}`,
                 isTour: true,
@@ -18301,7 +18538,7 @@
                     <span class="tr-status-pill ${statusCls}">${escapeHtml(slide.status || '')}</span>
                 </div>
             </div>`;
-            const footHtml = `<div class="tr-foot"><span>${escapeHtml(slide.footLeft || (isTrivia ? 'MONKEY BAR TRIVIA • TAP CARD OR WAIT 10S TO REVEAL' : ''))}</span><span>${escapeHtml(slide.footRight || (isTrivia ? 'CATEGORY: ' + (slide.trivia?.cat || 'SPORTS') : ''))}</span></div>`;
+            const footHtml = `<div class="tr-foot"><span>${escapeHtml(slide.footLeft || (isTrivia ? `MONKEY BAR TRIVIA • TAP CARD OR WAIT ${getTriviaDurSec()}S TO REVEAL` : ''))}</span><span>${escapeHtml(slide.footRight || (isTrivia ? 'CATEGORY: ' + (slide.trivia?.cat || 'SPORTS') : ''))}</span></div>`;
             const wmHtml = (isNascar || isGolfTour || isTennisTour || isFavTeam || isTrivia || isTriviaLb) ? '' : `<img class="tr-wm" src="${PBR_LOGO_URL}" alt="" decoding="sync" onerror="this.style.display='none'">`;
 
             let bodyHtml = '';
