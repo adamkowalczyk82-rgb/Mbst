@@ -2678,6 +2678,21 @@
         main.showing-cbs-final .bracket-wrap,
         main.showing-cbs-final .betting-wrap,
         main.showing-cbs-final .highlights-wrap,
+        main.showing-cbs-final .fight-wrap,
+        main.showing-fight .matchup-wrap,
+        main.showing-fight .tape-wrap,
+        main.showing-fight .spotlight-wrap,
+        main.showing-fight .overview-wrap,
+        main.showing-fight .standings-wrap,
+        main.showing-fight .leaders-wrap,
+        main.showing-fight .season-wrap,
+        main.showing-fight .golf-wrap,
+        main.showing-fight .racing-wrap,
+        main.showing-fight .tennis-wrap,
+        main.showing-fight .bracket-wrap,
+        main.showing-fight .betting-wrap,
+        main.showing-fight .cbs-final-wrap,
+        main.showing-fight .highlights-wrap,
         main.showing-overview .cbs-final-wrap,
         main.showing-standings .cbs-final-wrap,
         main.showing-leaders .cbs-final-wrap,
@@ -2687,7 +2702,17 @@
         main.showing-tennis .cbs-final-wrap,
         main.showing-bracket .cbs-final-wrap,
         main.showing-betting .cbs-final-wrap,
-        main.showing-highlights .cbs-final-wrap { display: none; }
+        main.showing-highlights .cbs-final-wrap,
+        main.showing-overview .fight-wrap,
+        main.showing-standings .fight-wrap,
+        main.showing-leaders .fight-wrap,
+        main.showing-season .fight-wrap,
+        main.showing-golf .fight-wrap,
+        main.showing-racing .fight-wrap,
+        main.showing-tennis .fight-wrap,
+        main.showing-bracket .fight-wrap,
+        main.showing-betting .fight-wrap,
+        main.showing-highlights .fight-wrap { display: none; }
 
         .neon-card-wrapper.standings-wrap,
         .neon-card-wrapper.leaders-wrap,
@@ -2698,6 +2723,7 @@
         .neon-card-wrapper.bracket-wrap,
         .neon-card-wrapper.betting-wrap,
         .neon-card-wrapper.cbs-final-wrap,
+        .neon-card-wrapper.fight-wrap,
         .neon-card-wrapper.highlights-wrap { display: none; flex: 1 1 auto; min-height: 0; }
         main.showing-standings .neon-card-wrapper.standings-wrap,
         main.showing-leaders .neon-card-wrapper.leaders-wrap,
@@ -2708,7 +2734,348 @@
         main.showing-bracket .neon-card-wrapper.bracket-wrap,
         main.showing-betting .neon-card-wrapper.betting-wrap,
         main.showing-cbs-final .neon-card-wrapper.cbs-final-wrap,
+        main.showing-fight .neon-card-wrapper.fight-wrap,
         main.showing-highlights .neon-card-wrapper.highlights-wrap { display: flex; }
+
+        /* ===== Build #26: Broadcast Fight Night Card (Octagon / Ring + Name Above + Flag Watermark) ===== */
+        .fight-card {
+            position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0;
+            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+            border: 1.5px solid rgba(148, 163, 184, 0.38);
+            background:
+                radial-gradient(ellipse at 18% 36%, rgba(225, 6, 0, 0.34) 0%, transparent 48%),
+                radial-gradient(ellipse at 82% 36%, rgba(37, 99, 235, 0.36) 0%, transparent 48%),
+                radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.12) 0%, transparent 52%),
+                linear-gradient(180deg, #0d121d 0%, #070b12 68%, #03050a 100%);
+            font-family: 'Oswald', 'Arial Narrow', sans-serif; color: #fff;
+        }
+        .fc-arena-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.72; }
+        .fc-arena-bg svg { width: 100%; height: 100%; display: block; }
+        .fc-fence-mesh {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.11;
+            background-image:
+                repeating-linear-gradient(52deg, #cbd5e1 0 1px, transparent 1px 18px),
+                repeating-linear-gradient(-52deg, #cbd5e1 0 1px, transparent 1px 18px);
+        }
+        .fight-card.is-ring .fc-fence-mesh { display: none; }
+        .fc-vignette {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(180deg, rgba(4, 6, 12, 0.48) 0%, transparent 24%, transparent 72%, rgba(2, 4, 9, 0.72) 100%);
+        }
+        .fc-hdr {
+            position: relative; z-index: 6; flex-shrink: 0;
+            height: clamp(36px, 5.8vh, 56px);
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 0 clamp(12px, 1.8vw, 24px);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.24) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .fc-hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .fc-lg-pill {
+            background: #e10600; color: #fff; padding: 2px 11px; border-radius: 3px;
+            font-weight: 700; font-size: clamp(0.68rem, 1.45vh, 1.18rem); letter-spacing: 1.5px; flex-shrink: 0;
+        }
+        .fight-card.is-ring .fc-lg-pill { background: #ffd700; color: #090d16; }
+        .fc-hdr-sub {
+            color: #f1f5f9; font-size: clamp(0.68rem, 1.45vh, 1.18rem); font-weight: 600;
+            letter-spacing: 1.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase;
+        }
+        .fc-hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .fc-status-chip {
+            padding: 2px 10px; border-radius: 3px; font-weight: 700;
+            font-size: clamp(0.58rem, 1.15vh, 0.96rem); letter-spacing: 1.3px; text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255, 255, 255, 0.24); color: #e2e8f0;
+        }
+        .fc-status-chip.is-live { background: #dc2626; border-color: #fca5a5; color: #fff; }
+        .fc-status-chip.is-final { background: #334155; border-color: #cbd5e1; color: #ffd700; }
+
+        .fc-grid {
+            position: relative; z-index: 3; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: 1fr clamp(260px, 27vw, 410px) 1fr;
+            align-items: stretch; padding: 0 clamp(8px, 1vw, 18px);
+        }
+        .fc-fighters-stage { display: contents; }
+        .fc-corner.red { order: 1; }
+        .fc-slab { order: 2; }
+        .fc-corner.blue { order: 3; }
+        .fc-stage-fx { display: none; }
+        .fc-vs { display: none; }
+
+        .fc-corner {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            justify-content: space-between; min-height: 0; min-width: 0; overflow: hidden;
+            padding-top: clamp(10px, 1.8vh, 20px);
+        }
+        .fc-corner.is-loser .fc-photo { opacity: 0.72; filter: grayscale(0.28) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)); }
+        .fc-corner.is-loser .fc-nameplate { opacity: 0.78; }
+        .fc-glow {
+            position: absolute; bottom: 0; width: 92%; height: 74%; border-radius: 50%; z-index: 0; pointer-events: none;
+        }
+        .fc-corner.red .fc-glow { background: radial-gradient(circle at 50% 56%, rgba(239, 68, 68, 0.28) 0%, transparent 66%); }
+        .fc-corner.blue .fc-glow { background: radial-gradient(circle at 50% 56%, rgba(59, 130, 246, 0.3) 0%, transparent 66%); }
+
+        /* Slightly defined feathered country flag watermark behind fighter */
+        .fc-flag-wm {
+            position: absolute; z-index: 1; pointer-events: none;
+            width: clamp(220px, 26vw, 390px); height: clamp(150px, 31vh, 270px);
+            object-fit: cover; bottom: clamp(40px, 11vh, 112px);
+            opacity: 0.34;
+            filter: saturate(1.12) contrast(1.14);
+            -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 44%, transparent 88%);
+            mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 44%, transparent 88%);
+        }
+        .fc-corner.red .fc-flag-wm { left: 50%; transform: translateX(-60%) rotate(-5deg); }
+        .fc-corner.blue .fc-flag-wm { right: 50%; transform: translateX(60%) rotate(5deg); }
+
+        .fc-vert {
+            position: absolute; top: clamp(135px, 27vh, 245px); z-index: 2;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.75rem, 2.2vh, 1.45rem);
+            font-weight: 700; letter-spacing: 6px; writing-mode: vertical-rl; text-orientation: mixed;
+            color: rgba(255, 255, 255, 0.24); text-transform: uppercase; pointer-events: none;
+        }
+        .fc-corner.red .fc-vert { left: clamp(4px, 0.8vw, 14px); }
+        .fc-corner.blue .fc-vert { right: clamp(4px, 0.8vw, 14px); }
+
+        .fc-top {
+            position: relative; z-index: 5; width: 100%;
+            display: flex; flex-direction: column; align-items: center; padding: 0 8px;
+        }
+        .fc-tag {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 3px 12px; border-radius: 3px; margin-bottom: clamp(6px, 1.3vh, 12px);
+            font-size: clamp(0.55rem, 1.15vh, 0.92rem); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .fc-corner.red .fc-tag { background: rgba(225, 6, 0, 0.92); border: 1px solid #fca5a5; }
+        .fc-corner.blue .fc-tag { background: rgba(37, 99, 235, 0.92); border: 1px solid #93c5fd; }
+        .fc-corner.is-winner .fc-tag { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fef08a; color: #0b0f17; }
+        .fc-tag-flag {
+            width: clamp(16px, 2.3vh, 24px); height: clamp(11px, 1.6vh, 16px);
+            object-fit: cover; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75); flex-shrink: 0;
+        }
+
+        .fc-nameplate {
+            position: relative; z-index: 6;
+            min-width: min(86%, 260px); max-width: 90%; text-align: center;
+            padding: clamp(5px, 0.9vh, 10px) clamp(12px, 1.6vw, 22px) clamp(6px, 1vh, 12px);
+            background: linear-gradient(180deg, rgba(6, 9, 16, 0.84) 0%, rgba(2, 4, 9, 0.94) 100%);
+            border-radius: 4px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
+        }
+        .fc-corner.red .fc-nameplate { border: 1.5px solid rgba(239, 68, 68, 0.86); border-bottom: 4px solid #ef4444; }
+        .fc-corner.blue .fc-nameplate { border: 1.5px solid rgba(59, 130, 246, 0.86); border-bottom: 4px solid #3b82f6; }
+        .fc-corner.is-winner .fc-nameplate { border-color: #ffd700; box-shadow: 0 0 22px rgba(255, 215, 0, 0.28), 0 10px 24px rgba(0, 0, 0, 0.75); }
+        .fc-np-first {
+            font-size: clamp(0.62rem, 1.35vh, 1.08rem); letter-spacing: 2px;
+            color: #cbd5e1; font-weight: 600; line-height: 1.05; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .fc-np-last {
+            font-family: 'Teko', sans-serif; font-size: clamp(2rem, 6.2vh, 4.4rem);
+            font-weight: 700; line-height: 0.86; letter-spacing: 1.3px; color: #fff; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .fc-np-rec {
+            font-size: clamp(0.58rem, 1.25vh, 0.98rem); color: #ffd700;
+            letter-spacing: 1.3px; font-weight: 700; margin-top: 2px; text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .fc-photo-wrap {
+            flex: 1 1 auto; min-height: 0; width: 100%;
+            display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 3;
+        }
+        .fc-photo {
+            width: 112%; max-width: none; height: auto; max-height: 104%;
+            object-fit: contain; object-position: center bottom; margin-bottom: -4px;
+            filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9));
+        }
+        .fc-photo.is-flag-fallback {
+            width: 44%; max-height: 52%; margin-bottom: 18%; opacity: 0.85; border-radius: 6px;
+        }
+
+        /* Center Tale of the Tape / Fight Stats Slab */
+        .fc-slab {
+            align-self: center; margin: clamp(8px, 1.5vh, 18px) 0;
+            border-radius: 5px; overflow: hidden; position: relative; z-index: 5;
+            background: linear-gradient(180deg, rgba(11, 15, 24, 0.95) 0%, rgba(6, 9, 15, 0.97) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.42);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88);
+            display: flex; flex-direction: column; max-height: calc(100% - 16px);
+        }
+        .fc-slab-hdr {
+            background: linear-gradient(180deg, #000 0%, #0b0f17 100%);
+            padding: clamp(8px, 1.5vh, 15px) 12px clamp(6px, 1.1vh, 12px);
+            text-align: center; border-bottom: 3px solid #ffd700; flex-shrink: 0;
+        }
+        .fc-slab-title {
+            font-family: 'Teko', sans-serif; font-size: clamp(1.75rem, 4.8vh, 3.6rem);
+            font-weight: 700; line-height: 0.9; letter-spacing: 1.8px; color: #fff;
+            white-space: nowrap; text-transform: uppercase;
+        }
+        .fc-slab-sub {
+            font-size: clamp(0.56rem, 1.2vh, 0.96rem); letter-spacing: 2px;
+            color: #ffd700; font-weight: 700; margin-top: 2px; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .fc-slab-body {
+            flex: 1 1 auto; min-height: 0;
+            padding: clamp(8px, 1.5vh, 18px) clamp(12px, 1.6vw, 24px);
+            display: flex; flex-direction: column; justify-content: space-evenly; gap: clamp(6px, 1.2vh, 14px);
+        }
+        .fc-stat-row { text-align: center; }
+        .fc-stat-lbl {
+            font-size: clamp(0.56rem, 1.15vh, 0.92rem); letter-spacing: 2px;
+            color: #94a3b8; font-weight: 700; margin-bottom: 2px; text-transform: uppercase;
+        }
+        .fc-stat-vals { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.4vw, 22px); align-items: center; }
+        .fc-stat-v {
+            font-size: clamp(1.35rem, 4.6vh, 3.4rem); font-weight: 700; line-height: 1;
+            font-variant-numeric: tabular-nums; color: #e2e8f0; white-space: nowrap;
+        }
+        .fc-stat-v.is-small { font-size: clamp(1.05rem, 3.2vh, 2.4rem); }
+        .fc-stat-v.is-edge { color: #ffd700; text-shadow: 0 0 14px rgba(255, 215, 0, 0.42); }
+        .fc-bar-wrap {
+            display: flex; height: clamp(4px, 0.6vh, 7px); border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: clamp(3px, 0.5vh, 7px);
+        }
+        .fc-bar-l { display: block; background: linear-gradient(90deg, #991b1b, #ef4444); }
+        .fc-bar-r { display: block; background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+
+        /* Betting Mode DraftKings Moneyline Strip */
+        .fc-odds-strip {
+            display: none; align-items: center; justify-content: space-between; gap: 8px;
+            padding: clamp(5px, 0.8vh, 9px) clamp(10px, 1.2vw, 16px);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.92) 50%, rgba(16, 185, 129, 0.14) 100%);
+            border-top: 1px solid rgba(52, 211, 153, 0.42);
+            font-size: clamp(0.6rem, 1.2vh, 0.98rem); font-weight: 700; letter-spacing: 0.9px; flex-shrink: 0;
+        }
+        .fc-odds-strip.active { display: flex; }
+        .fc-odds-side { display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .fc-odds-px { color: #34d399; font-size: clamp(0.7rem, 1.45vh, 1.15rem); }
+        .fc-odds-px.is-fav { color: #ffd700; }
+        .fc-odds-imp { color: #94a3b8; font-size: 0.84em; font-weight: 600; }
+        .fc-odds-mid {
+            color: #6ee7b7; font-size: 0.82em; letter-spacing: 1.4px; text-transform: uppercase;
+            text-align: center; line-height: 1.15; white-space: nowrap;
+        }
+
+        .fc-slab-note {
+            text-align: center; font-size: clamp(0.55rem, 1.1vh, 0.92rem); color: #cbd5e1;
+            letter-spacing: 1px; padding: clamp(6px, 0.9vh, 11px) 10px;
+            background: rgba(255, 255, 255, 0.045); border-top: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.28; flex-shrink: 0; text-transform: uppercase;
+        }
+        .fc-slab-note b { color: #ffd700; }
+
+        /* Portrait Fight Card (Native Portrait & Rotated 90° TV) */
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .fight-card .fc-arena-bg,
+            body:not(.rotated-90) .fight-card .fc-fence-mesh { display: none; }
+            body:not(.rotated-90) .fc-grid {
+                display: flex; flex-direction: column; justify-content: flex-start; padding: 0; gap: 0;
+            }
+            body:not(.rotated-90) .fc-corner.red,
+            body:not(.rotated-90) .fc-corner.blue,
+            body:not(.rotated-90) .fc-slab { order: 0; }
+            body:not(.rotated-90) .fc-fighters-stage {
+                display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4vw, 14px);
+                position: relative; flex: 0 0 38%; min-height: 0; overflow: hidden;
+                padding: clamp(10px, 1.2vh, 18px) clamp(10px, 1.6vw, 20px) 0;
+                border-bottom: 3px solid #ffd700;
+                background:
+                    radial-gradient(ellipse at 24% 58%, rgba(225, 6, 0, 0.36) 0%, transparent 56%),
+                    radial-gradient(ellipse at 76% 58%, rgba(37, 99, 235, 0.38) 0%, transparent 56%),
+                    linear-gradient(180deg, #0b101b 0%, #060910 100%);
+            }
+            body:not(.rotated-90) .fc-stage-fx { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.78; }
+            body:not(.rotated-90) .fc-stage-fx svg { width: 100%; height: 100%; display: block; }
+            body:not(.rotated-90) .fc-corner {
+                border-radius: 10px 10px 0 0; border: 1.5px solid rgba(255, 255, 255, 0.16); border-bottom: 0;
+                background: linear-gradient(180deg, rgba(10, 14, 22, 0.18) 0%, rgba(4, 6, 12, 0.55) 100%);
+                padding-top: clamp(8px, 1vh, 16px);
+            }
+            body:not(.rotated-90) .fc-corner.red { border-color: rgba(239, 68, 68, 0.5); }
+            body:not(.rotated-90) .fc-corner.blue { border-color: rgba(59, 130, 246, 0.5); }
+            body:not(.rotated-90) .fc-flag-wm {
+                width: clamp(220px, 38vw, 410px); height: clamp(150px, 15vh, 285px);
+                bottom: clamp(24px, 5.5vh, 104px); opacity: 0.36;
+            }
+            body:not(.rotated-90) .fc-corner.red .fc-flag-wm { transform: translateX(-55%) rotate(-5deg); }
+            body:not(.rotated-90) .fc-corner.blue .fc-flag-wm { transform: translateX(55%) rotate(5deg); }
+            body:not(.rotated-90) .fc-photo { width: 126%; max-height: 102%; }
+            body:not(.rotated-90) .fc-nameplate { width: 90%; min-width: 0; }
+            body:not(.rotated-90) .fc-np-last { font-size: clamp(2.1rem, 4.1vh, 4.6rem); }
+            body:not(.rotated-90) .fc-vs {
+                display: flex; align-items: center; justify-content: center;
+                position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 7;
+                width: clamp(46px, 4.2vh, 76px); height: clamp(46px, 4.2vh, 76px); border-radius: 50%;
+                background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
+                border: 3px solid #ffd700;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 215, 0, 0.28);
+                font-family: 'Teko', sans-serif; font-size: clamp(1.7rem, 2.7vh, 2.9rem); font-weight: 700;
+                color: #ffd700; line-height: 1; padding-top: 2px;
+            }
+            body:not(.rotated-90) .fc-slab {
+                flex: 1 1 auto; width: auto; max-height: none; align-self: stretch;
+                margin: clamp(10px, 1.3vh, 20px) clamp(12px, 1.8vw, 22px) clamp(10px, 1.4vh, 22px);
+                border-radius: 8px;
+            }
+            body:not(.rotated-90) .fc-slab-title { font-size: clamp(2.3rem, 4.2vh, 4.6rem); }
+            body:not(.rotated-90) .fc-stat-row { padding-bottom: clamp(6px, 0.9vh, 12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            body:not(.rotated-90) .fc-stat-row:last-child { border-bottom: 0; padding-bottom: 0; }
+            body:not(.rotated-90) .fc-stat-v { font-size: clamp(2.1rem, 4.5vh, 5.1rem); }
+            body:not(.rotated-90) .fc-stat-v.is-small { font-size: clamp(1.6rem, 3.3vh, 3.8rem); }
+        }
+
+        body.rotated-90 .fight-card .fc-arena-bg,
+        body.rotated-90 .fight-card .fc-fence-mesh { display: none; }
+        body.rotated-90 .fc-grid {
+            display: flex; flex-direction: column; justify-content: flex-start; padding: 0; gap: 0;
+        }
+        body.rotated-90 .fc-corner.red,
+        body.rotated-90 .fc-corner.blue,
+        body.rotated-90 .fc-slab { order: 0; }
+        body.rotated-90 .fc-fighters-stage {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            position: relative; flex: 0 0 38%; min-height: 0; overflow: hidden;
+            padding: 12px 14px 0; border-bottom: 3px solid #ffd700;
+            background:
+                radial-gradient(ellipse at 24% 58%, rgba(225, 6, 0, 0.36) 0%, transparent 56%),
+                radial-gradient(ellipse at 76% 58%, rgba(37, 99, 235, 0.38) 0%, transparent 56%),
+                linear-gradient(180deg, #0b101b 0%, #060910 100%);
+        }
+        body.rotated-90 .fc-stage-fx { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.78; }
+        body.rotated-90 .fc-stage-fx svg { width: 100%; height: 100%; display: block; }
+        body.rotated-90 .fc-corner {
+            border-radius: 10px 10px 0 0; border: 1.5px solid rgba(255, 255, 255, 0.16); border-bottom: 0;
+            background: linear-gradient(180deg, rgba(10, 14, 22, 0.18) 0%, rgba(4, 6, 12, 0.55) 100%);
+            padding-top: 10px;
+        }
+        body.rotated-90 .fc-corner.red { border-color: rgba(239, 68, 68, 0.5); }
+        body.rotated-90 .fc-corner.blue { border-color: rgba(59, 130, 246, 0.5); }
+        body.rotated-90 .fc-flag-wm { width: 260px; height: 180px; bottom: 36px; opacity: 0.36; }
+        body.rotated-90 .fc-corner.red .fc-flag-wm { transform: translateX(-55%) rotate(-5deg); }
+        body.rotated-90 .fc-corner.blue .fc-flag-wm { transform: translateX(55%) rotate(5deg); }
+        body.rotated-90 .fc-photo { width: 124%; max-height: 102%; }
+        body.rotated-90 .fc-nameplate { width: 90%; min-width: 0; }
+        body.rotated-90 .fc-np-last { font-size: clamp(2rem, 5.2vw, 3.8rem); }
+        body.rotated-90 .fc-vs {
+            display: flex; align-items: center; justify-content: center;
+            position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 7;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
+            border: 3px solid #ffd700;
+            font-family: 'Teko', sans-serif; font-size: 2.2rem; font-weight: 700; color: #ffd700; line-height: 1; padding-top: 2px;
+        }
+        body.rotated-90 .fc-slab {
+            flex: 1 1 auto; width: auto; max-height: none; align-self: stretch;
+            margin: 14px 16px 16px; border-radius: 8px;
+        }
+        body.rotated-90 .fc-stat-row { padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        body.rotated-90 .fc-stat-row:last-child { border-bottom: 0; padding-bottom: 0; }
+        body.rotated-90 .fc-stat-v { font-size: clamp(2rem, 6.2vw, 4.2rem); }
+        body.rotated-90 .fc-stat-v.is-small { font-size: clamp(1.5rem, 4.4vw, 3rem); }
 
         /* ===== Build #22: CBS Sports-Inspired FINAL Cards (Stacked & Split) ===== */
         .cbs-final-card {
@@ -3799,6 +4166,19 @@
             body:not(.rotated-90) .st-rows { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 6px 12px; align-content: stretch; }
             body:not(.rotated-90) .st-tier { grid-column: 1 / -1; }
             body:not(.rotated-90) .st-col-hdr { display: none; }
+            body:not(.rotated-90) .st-row {
+                grid-template-columns: clamp(22px, 2vw, 30px) minmax(0, 1fr) clamp(44px, 3.8vw, 62px) clamp(38px, 3.2vw, 52px) clamp(38px, 3.3vw, 54px) clamp(40px, 3.5vw, 56px);
+                gap: clamp(4px, 0.55vw, 8px);
+                padding: clamp(3px, 0.4vh, 7px) clamp(6px, 0.7vw, 10px);
+            }
+            body:not(.rotated-90) .st-team { gap: clamp(5px, 0.55vw, 9px); }
+            body:not(.rotated-90) .st-logo-wrap { width: clamp(34px, 5.2vh, 56px); height: clamp(34px, 5.2vh, 56px); }
+            body:not(.rotated-90) .st-logo { width: 96%; height: 96%; }
+            body:not(.rotated-90) .st-tname { font-size: clamp(0.96rem, 2.05vh, 1.85rem); letter-spacing: 0.35px; }
+            body:not(.rotated-90) .st-tsub { font-size: clamp(0.42rem, 0.74vh, 0.66rem); letter-spacing: 0.35px; }
+            body:not(.rotated-90) .st-cell { font-size: clamp(0.7rem, 1.45vh, 1.25rem); }
+            body:not(.rotated-90) .st-cell.pct { font-size: clamp(0.64rem, 1.28vh, 1.12rem); }
+            body:not(.rotated-90) .st-strk { padding: 2px 5px; min-width: 2.55em; font-size: clamp(0.56rem, 1.08vh, 0.94rem); }
         }
 
         /* ===== Unified Broadcast Leader Cards (Daily Leaders & Season Leaders) ===== */
@@ -6319,6 +6699,25 @@
                     <div class="cf-foot" id="cfFoot"></div>
                 </div>
             </div>
+            <div class="neon-card-wrapper fight-wrap" id="fightNeonWrap">
+                <div class="neon-ring" aria-hidden="true"></div>
+                <div class="fight-card" id="fightCard" data-testid="fight-card">
+                    <div class="fc-fence-mesh" aria-hidden="true"></div>
+                    <div class="fc-arena-bg" id="fcArenaBg" aria-hidden="true"></div>
+                    <div class="fc-vignette" aria-hidden="true"></div>
+                    <div class="fc-hdr">
+                        <div class="fc-hdr-left">
+                            <span class="fc-lg-pill" id="fcLgPill">UFC</span>
+                            <span class="fc-hdr-sub" id="fcHdrSub">MAIN CARD</span>
+                        </div>
+                        <div class="fc-hdr-right">
+                            <span class="fc-status-chip" id="fcStatusChip">UPCOMING</span>
+                            <span id="fcNetwork"></span>
+                        </div>
+                    </div>
+                    <div class="fc-grid" id="fcGrid"></div>
+                </div>
+            </div>
             <div class="neon-card-wrapper betting-wrap" id="bettingNeonWrap">
                 <div class="neon-ring" aria-hidden="true"></div>
                 <div class="betting-card" id="bettingCard" data-testid="betting-card">
@@ -6925,7 +7324,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #23</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #26</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -12938,16 +13337,46 @@
                 if (Number.isFinite(fa.winPct) || Number.isFinite(fh.winPct)) pushUfc('WIN %', Number.isFinite(fa.winPct) ? `${Math.round(fa.winPct)}%` : '', fa.winPct, Number.isFinite(fh.winPct) ? `${Math.round(fh.winPct)}%` : '', fh.winPct);
             }
 
+            // Enrich with country label, venue, DraftKings core odds, and live/final fight statistics
+            const awayCountry = String(away.athlete?.flag?.alt || '').trim().toUpperCase();
+            const homeCountry = String(home.athlete?.flag?.alt || '').trim().toUpperCase();
+            away.country = awayCountry;
+            home.country = homeCountry;
+            const venueObj = comp.venue || ev.competitions?.[0]?.venue || {};
+            const venueStr = [venueObj.fullName, venueObj.address?.city].filter(Boolean).join(', ');
+            const isRing = /box|kick|bkfc|bare|muay|glory/i.test(`${ep.label || ''} ${ep.league || ''} ${ep.sport || ''}`);
+
+            // Fetch ESPN core odds (DraftKings athlete ML open/current) & live/final fight stats
+            let fightBetting = null;
+            let fightStats = null;
+            const coreBase = `https://sports.core.api.espn.com/v2/sports/${ep.sport}/leagues/${ep.league}/events/${ev.id}/competitions/${comp.id}`;
+            const oddsPromise = (comp.odds?.[0])
+                ? Promise.resolve({ items: comp.odds })
+                : fetchJSON(`${coreBase}/odds`, isLive).catch(() => null);
+            const statPromises = (isLive || isFinal)
+                ? [
+                    away.id ? fetchJSON(`${coreBase}/competitors/${away.id}/statistics`, isLive).catch(() => null) : Promise.resolve(null),
+                    home.id ? fetchJSON(`${coreBase}/competitors/${home.id}/statistics`, isLive).catch(() => null) : Promise.resolve(null)
+                ]
+                : [Promise.resolve(null), Promise.resolve(null)];
+            const [coreOddsRes, awayStatRes, homeStatRes] = await Promise.all([oddsPromise, ...statPromises]);
+            fightBetting = parseFightCoreOdds(coreOddsRes, away, home);
+            fightStats = buildFightStatRows(awayStatRes, homeStatRes);
+
             const statusText = isLive ? `LIVE • R${round || 1}` : (isFinal ? 'FINAL' : 'UPCOMING');
             const fight = {
-                id: comp.id || ev.id, kind: 'fight', isFight: true, isLive, isFinal, isPregame, isFootball: false,
+                id: comp.id || ev.id, kind: 'fight', isFight: true, isRing, isLive, isFinal, isPregame, isFootball: false,
                 isFavorite: false, dateLabel, startTimeMs, baseTimeText, clutchBadge: null,
                 league: `${ep.label} • ${dateLabel}`, leagueLabel: ep.label,
+                eventName: ev.shortName || ev.name || ep.label,
+                venueName: venueStr,
                 winningColor1: leader.color, winningColor2: winnerSide ? '#ffea00' : home.color,
                 status: statusText, statusClass: isLive ? 'status-live' : (isFinal ? 'status-final' : 'status-pregame'),
                 network: comp.broadcasts?.[0]?.names?.[0] || ev.competitions?.[0]?.broadcasts?.[0]?.names?.[0] || '',
-                odds: { spread: '', total: '', winProbText: '' }, field: null, linescores: null, winProb: null,
-                away, home, timeCenter, vsText: weight || 'VS', winnerSide, resultText,
+                odds: { spread: fightBetting?.details || '', total: '', winProbText: '' },
+                betting: fightBetting, fightStats,
+                field: null, linescores: null, winProb: null,
+                away, home, timeCenter, vsText: weight || 'VS', winnerSide, resultText, method, round,
                 ufcTale: { weight: weight || 'MMA BOUT', rounds: roundsTotal, away: fa, home: fh, rows: ufcRows },
                 subtitle: ev.shortName || ev.name || `${away.name} vs ${home.name}`,
                 tapeMetrics: tape,
@@ -16185,6 +16614,246 @@
             });
         }
 
+
+        /* ===== Build #26: Fight Night Card Helpers (Octagon/Ring + DraftKings Odds + Live Stats) ===== */
+        const FIGHT_OCTAGON_SVG = `<svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="fcMatG" cx="50%" cy="62%" r="48%"><stop offset="0%" stop-color="#334155" stop-opacity="0.72"/><stop offset="68%" stop-color="#0f172a" stop-opacity="0.45"/><stop offset="100%" stop-color="#050810" stop-opacity="0"/></radialGradient><linearGradient id="fcRailG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.85"/><stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.55"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.85"/></linearGradient><linearGradient id="fcBeamL" x1="0%" y1="0%" x2="30%" y2="100%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.16"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></linearGradient><linearGradient id="fcBeamR" x1="100%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><polygon points="160,0 440,0 520,620 0,620" fill="url(#fcBeamL)"/><polygon points="840,0 1120,0 1280,620 760,620" fill="url(#fcBeamR)"/><polygon points="340,260 940,260 1210,415 1210,610 940,660 340,660 70,610 70,415" fill="url(#fcMatG)" stroke="#94a3b8" stroke-width="3" stroke-opacity="0.58"/><polygon points="340,56 940,56 1210,196 1210,415 940,260 340,260 70,415 70,196" fill="none" stroke="url(#fcRailG)" stroke-width="3"/><line x1="340" y1="56" x2="340" y2="260" stroke="#e2e8f0" stroke-width="6" stroke-opacity="0.45"/><line x1="940" y1="56" x2="940" y2="260" stroke="#e2e8f0" stroke-width="6" stroke-opacity="0.45"/><rect x="61" y="196" width="18" height="220" rx="5" fill="#dc2626" fill-opacity="0.82"/><rect x="1201" y="196" width="18" height="220" rx="5" fill="#2563eb" fill-opacity="0.82"/><polygon points="480,380 800,380 915,470 800,560 480,560 365,470" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-opacity="0.34"/><polygon points="535,412 745,412 830,470 745,528 535,528 450,470" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-opacity="0.24"/></svg>`;
+        const FIGHT_RING_SVG = `<svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fcRingMat" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e293b" stop-opacity="0.82"/><stop offset="100%" stop-color="#090d16" stop-opacity="0.95"/></linearGradient><linearGradient id="fcSpotL" x1="0%" y1="0%" x2="22%" y2="100%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.2"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></linearGradient><linearGradient id="fcSpotR" x1="100%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><polygon points="180,0 440,0 500,620 20,620" fill="url(#fcSpotL)"/><polygon points="840,0 1100,0 1260,620 780,620" fill="url(#fcSpotR)"/><line x1="90" y1="158" x2="1190" y2="158" stroke="#f8fafc" stroke-width="5" stroke-opacity="0.52"/><line x1="90" y1="224" x2="1190" y2="224" stroke="#ef4444" stroke-width="5" stroke-opacity="0.56"/><line x1="90" y1="290" x2="1190" y2="290" stroke="#f8fafc" stroke-width="5" stroke-opacity="0.5"/><line x1="90" y1="356" x2="1190" y2="356" stroke="#3b82f6" stroke-width="5" stroke-opacity="0.56"/><rect x="82" y="148" width="28" height="20" rx="4" fill="#ef4444" fill-opacity="0.9"/><rect x="82" y="214" width="28" height="20" rx="4" fill="#f8fafc" fill-opacity="0.8"/><rect x="82" y="280" width="28" height="20" rx="4" fill="#ef4444" fill-opacity="0.9"/><rect x="82" y="346" width="28" height="20" rx="4" fill="#f8fafc" fill-opacity="0.8"/><rect x="1170" y="148" width="28" height="20" rx="4" fill="#3b82f6" fill-opacity="0.9"/><rect x="1170" y="214" width="28" height="20" rx="4" fill="#f8fafc" fill-opacity="0.8"/><rect x="1170" y="280" width="28" height="20" rx="4" fill="#3b82f6" fill-opacity="0.9"/><rect x="1170" y="346" width="28" height="20" rx="4" fill="#f8fafc" fill-opacity="0.8"/><rect x="64" y="108" width="20" height="330" rx="5" fill="#dc2626" fill-opacity="0.85"/><rect x="1196" y="108" width="20" height="330" rx="5" fill="#2563eb" fill-opacity="0.85"/><polygon points="84,424 1196,424 1280,620 0,620" fill="url(#fcRingMat)" stroke="#94a3b8" stroke-width="2.5" stroke-opacity="0.55"/></svg>`;
+        const FIGHT_PORT_OCTAGON_SVG = `<svg viewBox="0 0 1044 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fcpBeamL" x1="0%" y1="0%" x2="35%" y2="100%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.22"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></linearGradient><linearGradient id="fcpBeamR" x1="100%" y1="0%" x2="65%" y2="100%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.24"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><polygon points="80,0 380,0 480,640 0,640" fill="url(#fcpBeamL)"/><polygon points="664,0 964,0 1044,640 564,640" fill="url(#fcpBeamR)"/><polygon points="220,34 824,34 1020,175 1020,610 824,610 220,610 24,610 24,175" fill="none" stroke="rgba(226,232,240,0.34)" stroke-width="3"/><line x1="220" y1="34" x2="220" y2="290" stroke="#e2e8f0" stroke-width="5" stroke-opacity="0.3"/><line x1="824" y1="34" x2="824" y2="290" stroke="#e2e8f0" stroke-width="5" stroke-opacity="0.3"/><rect x="14" y="175" width="18" height="430" rx="4" fill="#dc2626" fill-opacity="0.85"/><rect x="1012" y="175" width="18" height="430" rx="4" fill="#2563eb" fill-opacity="0.85"/><polygon points="410,120 634,120 715,210 634,300 410,300 329,210" fill="none" stroke="#ffd700" stroke-width="2" stroke-opacity="0.24"/></svg>`;
+        const FIGHT_PORT_RING_SVG = `<svg viewBox="0 0 1044 640" preserveAspectRatio="xMidYMid slice"><line x1="24" y1="150" x2="1020" y2="150" stroke="#f8fafc" stroke-width="5" stroke-opacity="0.48"/><line x1="24" y1="240" x2="1020" y2="240" stroke="#ef4444" stroke-width="5" stroke-opacity="0.54"/><line x1="24" y1="330" x2="1020" y2="330" stroke="#f8fafc" stroke-width="5" stroke-opacity="0.48"/><line x1="24" y1="420" x2="1020" y2="420" stroke="#3b82f6" stroke-width="5" stroke-opacity="0.54"/><rect x="10" y="90" width="18" height="490" rx="4" fill="#dc2626" fill-opacity="0.85"/><rect x="1016" y="90" width="18" height="490" rx="4" fill="#2563eb" fill-opacity="0.85"/></svg>`;
+
+        function splitFighterName(full) {
+            const parts = String(full || 'TBD').trim().split(/\s+/).filter(Boolean);
+            if (parts.length <= 1) return { first: '', last: (parts[0] || 'TBD').toUpperCase() };
+            return { first: parts[0].toUpperCase(), last: parts.slice(1).join(' ').toUpperCase() };
+        }
+        function parseFightCoreOdds(res, away, home) {
+            const item = Array.isArray(res?.items) ? res.items[0] : (res?.provider ? res : null);
+            if (!item) return null;
+            const ao = item.awayAthleteOdds || item.awayTeamOdds || {};
+            const ho = item.homeAthleteOdds || item.homeTeamOdds || {};
+            const aClose = parseAmericanNum(ao.current?.moneyLine?.alternateDisplayValue ?? ao.moneyLine);
+            const aOpen = parseAmericanNum(ao.open?.moneyLine?.alternateDisplayValue);
+            const hClose = parseAmericanNum(ho.current?.moneyLine?.alternateDisplayValue ?? ho.moneyLine);
+            const hOpen = parseAmericanNum(ho.open?.moneyLine?.alternateDisplayValue);
+            if (aClose == null && hClose == null) return null;
+            const rawA = americanToImplied(aClose), rawH = americanToImplied(hClose);
+            let aImp = rawA != null ? Math.round(rawA) : null;
+            let hImp = rawH != null ? Math.round(rawH) : null;
+            if (rawA != null && rawH != null && (rawA + rawH) > 0) {
+                aImp = Math.round((rawA / (rawA + rawH)) * 100);
+                hImp = 100 - aImp;
+            }
+            return {
+                provider: item.provider?.name || 'DraftKings',
+                details: item.details || '',
+                moneyline: { awayOpen: aOpen, awayClose: aClose, homeOpen: hOpen, homeClose: hClose, awayImplied: aImp, homeImplied: hImp },
+                spread: { favSide: aClose != null && hClose != null ? (aClose < hClose ? 'away' : 'home') : '', move: 0, isSharpMove: false },
+                total: { close: null, open: null, move: 0, isSharpMove: false }
+            };
+        }
+        function extractFightStatMap(statsRes) {
+            const out = {};
+            const cats = statsRes?.splits?.categories;
+            if (!Array.isArray(cats)) return out;
+            cats.forEach((c) => {
+                (c.stats || []).forEach((s) => {
+                    if (s?.name) out[s.name] = { val: Number(s.value), disp: String(s.displayValue ?? '') };
+                });
+            });
+            return out;
+        }
+        function parseClockSec(str) {
+            const m = String(str || '').match(/^(\d+):(\d{2})$/);
+            return m ? (Number(m[1]) * 60 + Number(m[2])) : 0;
+        }
+        function buildFightStatRows(awayRes, homeRes) {
+            const a = extractFightStatMap(awayRes), h = extractFightStatMap(homeRes);
+            if (!Object.keys(a).length && !Object.keys(h).length) return null;
+            const rows = [];
+            const pair = (label, lKey, aKey) => {
+                const al = a[lKey]?.val || 0, hl = h[lKey]?.val || 0;
+                const aa = aKey ? (a[aKey]?.val || 0) : null;
+                const ha = aKey ? (h[aKey]?.val || 0) : null;
+                const aTxt = aKey ? `${Math.round(al)}/${Math.round(aa)}` : String(Math.round(al));
+                const hTxt = aKey ? `${Math.round(hl)}/${Math.round(ha)}` : String(Math.round(hl));
+                const tot = al + hl;
+                rows.push({
+                    label, awayVal: aTxt, homeVal: hTxt,
+                    awayNum: al, homeNum: hl,
+                    awayPct: tot > 0 ? Math.round((al / tot) * 100) : 50,
+                    homePct: tot > 0 ? 100 - Math.round((al / tot) * 100) : 50,
+                    small: !!(aKey)
+                });
+            };
+            pair('SIG. STRIKES', 'sigStrikesLanded', 'sigStrikesAttempted');
+            pair('TOTAL STRIKES', 'totalStrikesLanded', 'totalStrikesAttempted');
+            pair('TAKEDOWNS', 'takedownsLanded', 'takedownsAttempted');
+            pair('KNOCKDOWNS', 'knockDowns', null);
+            const aCtrl = a.timeInControl?.disp || '0:00', hCtrl = h.timeInControl?.disp || '0:00';
+            const aSec = parseClockSec(aCtrl), hSec = parseClockSec(hCtrl);
+            if (aSec > 0 || hSec > 0) {
+                const totS = aSec + hSec;
+                rows.push({
+                    label: 'CONTROL TIME', awayVal: aCtrl, homeVal: hCtrl,
+                    awayNum: aSec, homeNum: hSec,
+                    awayPct: Math.round((aSec / totS) * 100), homePct: 100 - Math.round((aSec / totS) * 100),
+                    small: true
+                });
+            }
+            const totalActivity = rows.reduce((s, r) => s + (r.awayNum || 0) + (r.homeNum || 0), 0);
+            return totalActivity > 0 ? rows : null;
+        }
+        function renderFightCard(data) {
+            const card = $('fightCard');
+            const grid = $('fcGrid');
+            if (!card || !grid) return;
+            const isRing = !!data.isRing;
+            card.classList.toggle('is-ring', isRing);
+            if ($('fcArenaBg')) $('fcArenaBg').innerHTML = isRing ? FIGHT_RING_SVG : FIGHT_OCTAGON_SVG;
+            if ($('fcLgPill')) $('fcLgPill').textContent = data.leagueLabel || 'UFC';
+            const u = data.ufcTale || {};
+            const showWt = u.weight && !(data.eventName || '').toUpperCase().includes(u.weight.toUpperCase());
+            const subParts = [data.eventName, showWt ? u.weight : '', u.rounds ? `${u.rounds} RDS` : ''].filter(Boolean);
+            if ($('fcHdrSub')) $('fcHdrSub').textContent = subParts.join(' • ');
+            const stEl = $('fcStatusChip');
+            if (stEl) {
+                stEl.textContent = data.isLive ? `LIVE • R${data.round || 1}` : (data.isFinal ? 'FINAL' : (data.timeCenter || 'UPCOMING'));
+                stEl.className = `fc-status-chip${data.isLive ? ' is-live' : (data.isFinal ? ' is-final' : '')}`;
+            }
+            const netEl = $('fcNetwork');
+            if (netEl) {
+                if (data.network) {
+                    const nCls = getNetworkBrandClass(data.network);
+                    netEl.className = `network-info net-pill${nCls ? ' ' + nCls : ''}`;
+                    netEl.textContent = data.network;
+                } else { netEl.className = 'network-info'; netEl.textContent = ''; }
+            }
+
+            const renderCorner = (f, meta, side) => {
+                const isRed = side === 'away';
+                const isWin = data.isFinal && data.winnerSide === side;
+                const isLose = data.isFinal && data.winnerSide && data.winnerSide !== side;
+                const nm = splitFighterName(f.name);
+                const flagSrc = f.flag ? escapeHtml(imgUrl(f.flag)) : '';
+                const tagTxt = isWin
+                    ? (isRed ? 'RED CORNER • WINNER' : 'BLUE CORNER • WINNER')
+                    : (isRed ? 'RED CORNER' : 'BLUE CORNER');
+                const recParts = [f.record || meta?.record || '', meta?.stance || ''].filter((x) => x && x !== '—');
+                const imgSrc = f.logo ? escapeHtml(imgUrl(f.logo)) : (flagSrc || '');
+                const isFlagOnly = !f.logo && !!flagSrc;
+                const onErr = flagSrc ? `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${flagSrc}';this.classList.add('is-flag-fallback');}else{this.style.display='none';}"` : `onerror="this.style.display='none'"`;
+                return `
+                <div class="fc-corner ${isRed ? 'red' : 'blue'}${isWin ? ' is-winner' : ''}${isLose ? ' is-loser' : ''}">
+                    <div class="fc-glow"></div>
+                    ${flagSrc ? `<img class="fc-flag-wm" src="${flagSrc}" alt="" decoding="async" onerror="this.style.display='none'">` : ''}
+                    ${f.country ? `<span class="fc-vert">${escapeHtml(f.country)}</span>` : ''}
+                    <div class="fc-top">
+                        <span class="fc-tag">${flagSrc ? `<img class="fc-tag-flag" src="${flagSrc}" alt="" onerror="this.style.display='none'">` : ''}${escapeHtml(tagTxt)}</span>
+                        <div class="fc-nameplate">
+                            ${nm.first ? `<div class="fc-np-first">${escapeHtml(nm.first)}</div>` : ''}
+                            <div class="fc-np-last">${escapeHtml(nm.last)}</div>
+                            <div class="fc-np-rec">${escapeHtml(recParts.join(' • ') || 'PRO FIGHTER')}</div>
+                        </div>
+                    </div>
+                    <div class="fc-photo-wrap">
+                        ${imgSrc ? `<img class="fc-photo${isFlagOnly ? ' is-flag-fallback' : ''}" src="${imgSrc}" alt="${escapeHtml(f.name)}" decoding="async" ${onErr}>` : ''}
+                    </div>
+                </div>`;
+            };
+
+            // Choose center slab content: Live/Final Fight Stats if available, else Tale of the Tape
+            const useLiveStats = !!((data.isLive || data.isFinal) && data.fightStats && data.fightStats.length);
+            const slabTitle = useLiveStats ? 'FIGHT STATS' : 'TALE OF THE TAPE';
+            const slabSub = data.isFinal
+                ? (data.resultText || 'FINAL RESULT')
+                : (data.isLive ? (data.timeCenter || `ROUND ${data.round || 1}`) : `${u.weight || 'MMA BOUT'}${u.rounds ? ' • ' + u.rounds + ' ROUNDS' : ''}`);
+
+            const rows = [];
+            if (useLiveStats) {
+                data.fightStats.forEach((r) => rows.push(r));
+            } else {
+                const rawTape = Array.isArray(u.rows) ? u.rows : [];
+                rawTape.slice(0, 4).forEach((r) => {
+                    const aNum = parseFloat(String(r.awayVal).replace(/[^0-9.]/g, ''));
+                    const hNum = parseFloat(String(r.homeVal).replace(/[^0-9.]/g, ''));
+                    rows.push({
+                        label: r.label, awayVal: r.awayVal, homeVal: r.homeVal,
+                        awayNum: Number.isFinite(aNum) ? aNum : r.awayPct,
+                        homeNum: Number.isFinite(hNum) ? hNum : r.homePct,
+                        awayPct: r.awayPct || 50, homePct: r.homePct || 50, small: false
+                    });
+                });
+                if ((data.away.record || data.home.record) && rows.length < 5) {
+                    const ar = parseRecord(data.away.record), hr = parseRecord(data.home.record);
+                    rows.push({
+                        label: 'CAREER RECORD', awayVal: data.away.record || '—', homeVal: data.home.record || '—',
+                        awayNum: ar.w || 0, homeNum: hr.w || 0, awayPct: 50, homePct: 50, small: true, noBar: true
+                    });
+                }
+            }
+
+            const rowsHtml = rows.map((r) => {
+                const aEdge = r.awayNum > r.homeNum || (r.awayNum === r.homeNum && r.awayNum > 0);
+                const hEdge = r.homeNum > r.awayNum || (r.awayNum === r.homeNum && r.homeNum > 0);
+                return `
+                <div class="fc-stat-row">
+                    <div class="fc-stat-lbl">${escapeHtml(r.label)}</div>
+                    <div class="fc-stat-vals">
+                        <span class="fc-stat-v${r.small ? ' is-small' : ''}${aEdge ? ' is-edge' : ''}">${escapeHtml(r.awayVal)}</span>
+                        <span class="fc-stat-v${r.small ? ' is-small' : ''}${hEdge ? ' is-edge' : ''}">${escapeHtml(r.homeVal)}</span>
+                    </div>
+                    ${r.noBar ? '' : `<div class="fc-bar-wrap"><span class="fc-bar-l" style="width:${r.awayPct}%;"></span><span class="fc-bar-r" style="width:${r.homePct}%;"></span></div>`}
+                </div>`;
+            }).join('');
+
+            // Betting Mode Moneyline Strip
+            let oddsHtml = '';
+            if (settings.bettingMode && data.betting?.moneyline) {
+                const ml = data.betting.moneyline;
+                const aPx = formatOddsPrice(ml.awayClose);
+                const hPx = formatOddsPrice(ml.homeClose);
+                if (aPx || hPx) {
+                    const aFav = ml.awayClose != null && ml.homeClose != null && ml.awayClose < ml.homeClose;
+                    const hFav = ml.awayClose != null && ml.homeClose != null && ml.homeClose < ml.awayClose;
+                    const openNote = (ml.awayOpen != null && ml.awayOpen !== ml.awayClose)
+                        ? `OPEN ${formatOddsPrice(ml.awayOpen)}`
+                        : (data.betting.provider || 'DRAFTKINGS');
+                    oddsHtml = `
+                    <div class="fc-odds-strip active">
+                        <span class="fc-odds-side"><span class="fc-odds-px${aFav ? ' is-fav' : ''}">${escapeHtml(aPx || '—')}</span>${ml.awayImplied != null ? `<span class="fc-odds-imp">${ml.awayImplied}%</span>` : ''}</span>
+                        <span class="fc-odds-mid">${escapeHtml((data.betting.provider || 'DRAFTKINGS').toUpperCase())}${ml.awayOpen != null && ml.awayOpen !== ml.awayClose ? ` • ${escapeHtml(openNote)}` : ''}</span>
+                        <span class="fc-odds-side">${ml.homeImplied != null ? `<span class="fc-odds-imp">${ml.homeImplied}%</span>` : ''}<span class="fc-odds-px${hFav ? ' is-fav' : ''}">${escapeHtml(hPx || '—')}</span></span>
+                    </div>`;
+                }
+            }
+
+            const noteTop = data.isFinal
+                ? (data.winnerSide ? `${(data.winnerSide === 'away' ? data.away : data.home).name} WINS${data.resultText ? ' • ' + data.resultText : ''}` : 'FINAL')
+                : (data.isLive ? (data.timeCenter || 'IN PROGRESS') : (data.baseTimeText ? `${data.dateLabel} • ${data.baseTimeText}` : data.dateLabel));
+            const noteBot = data.venueName ? `<br>${escapeHtml(data.venueName)}` : '';
+
+            const slabHtml = `
+            <div class="fc-slab">
+                <div class="fc-slab-hdr">
+                    <div class="fc-slab-title">${escapeHtml(slabTitle)}</div>
+                    <div class="fc-slab-sub">${escapeHtml(slabSub)}</div>
+                </div>
+                <div class="fc-slab-body">${rowsHtml || `<div class="fc-stat-row"><div class="fc-stat-lbl">MATCHUP PENDING</div><div class="fc-stat-v is-small">${escapeHtml(data.away.record || '—')} VS ${escapeHtml(data.home.record || '—')}</div></div>`}</div>
+                ${oddsHtml}
+                <div class="fc-slab-note"><b>${escapeHtml(noteTop)}</b>${noteBot}</div>
+            </div>`;
+
+            const portFx = isRing ? FIGHT_PORT_RING_SVG : FIGHT_PORT_OCTAGON_SVG;
+            grid.innerHTML = `
+                <div class="fc-fighters-stage">
+                    <div class="fc-stage-fx" aria-hidden="true">${portFx}</div>
+                    <div class="fc-vs" aria-hidden="true">VS</div>
+                    ${renderCorner(data.away, u.away, 'away')}
+                    ${renderCorner(data.home, u.home, 'home')}
+                </div>
+                ${slabHtml}`;
+        }
+
         function renderMatchup(index, instant = false) {
             if (!liveMatchups.length) return;
             // Cancel any pending fade-out swap so rapid calls / rotation ticks never race
@@ -16199,7 +16868,7 @@
             currentGameId = data.id;
             currentGameFingerprint = gameFingerprint(data);
             const mainEl = document.querySelector('main');
-            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('cbsFinalCard'), $('bettingCard'), $('golfCard'), $('racingCard'), $('tennisCard'), $('bracketCard')];
+            const cards = [$('matchupCard'), $('tapeCard'), $('spotlightCard'), $('overviewCard'), $('standingsCard'), $('leadersCard'), $('seasonCard'), $('cbsFinalCard'), $('fightCard'), $('bettingCard'), $('golfCard'), $('racingCard'), $('tennisCard'), $('bracketCard')];
 
             const apply = () => {
                 if (seq !== renderSeq) return;
@@ -16218,6 +16887,7 @@
                 const isSoccer = !!data.isSoccer;
                 const isSpecial = isOverview || isStandings || isLeaders || isSeason || isBetting || isGolf || isRacing || isTennis || isBracket || isHighlights;
                 const finalStyle = VALID_FINAL_STYLES.includes(settings.finalCardStyle) ? settings.finalCardStyle : 'cbs_stacked';
+                const isFightCard = !!(data.isFight && !isSpecial && data.away && data.home);
                 const isCbsFinal = !!(data.isFinal && !data.isFight && !isSpecial && data.away && data.home && (finalStyle === 'cbs_stacked' || finalStyle === 'cbs_split'));
                 const isClutchRoom = !!(data.isLive && !isSpecial && (data.field?.isRedZone || data.clutchBadge));
                 const holTheme = (isBracket || isHighlights) ? null : applyHolidayOverlay(data, isSpecial);
@@ -16276,6 +16946,7 @@
                 mainEl.classList.toggle('showing-bracket', isBracket);
                 mainEl.classList.toggle('showing-betting', isBetting);
                 mainEl.classList.toggle('showing-cbs-final', isCbsFinal);
+                mainEl.classList.toggle('showing-fight', isFightCard);
                 mainEl.classList.toggle('showing-highlights', isHighlights);
                 mainEl.classList.toggle('showing-soccer', isSoccer && !!(data.soccerEvents && data.soccerEvents.length));
                 $('overviewBtn').classList.toggle('active', isOverview);
@@ -16312,6 +16983,11 @@
                 }
                 renderHighlightGameStrip(isSpecial ? null : data);
 
+                if (isFightCard) {
+                    renderFightCard(data);
+                    cards.forEach((c) => c && c.classList.remove('fade-out'));
+                    return;
+                }
                 if (isCbsFinal) {
                     renderCbsFinalCard(data, finalStyle);
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
