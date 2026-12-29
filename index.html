@@ -9087,7 +9087,7 @@
                     </div>
 
                     <div class="sm-section">
-                        <div class="sm-sec-title">Custom Score Songs (Bears &amp; Blackhawks)</div>
+                        <div class="sm-sec-title">Custom Score Songs (Bears, Blackhawks &amp; White Sox)</div>
                         <div class="sm-grid">
                             <div class="sm-field">
                                 <label for="setCustomSoundTrigger">Bears / Local MP3 Trigger</label>
@@ -9118,7 +9118,25 @@
                             <button type="button" class="sm-btn danger" id="smHawksSoundClearBtn" data-testid="hawks-sound-clear-btn">Clear Blackhawks</button>
                         </div>
                         <span class="sm-audio-status" id="smHawksSoundStatus">Using Blackhawks Goal &amp; Win Song default URL (all setups).</span>
-                        <span class="sm-hint">Blackhawks song plays automatically on every Blackhawks goal &amp; win. Local MP3 saves privately in this TV/browser (IndexedDB, up to 12 MB).</span>
+                        <div class="sm-field" style="margin-top:10px;">
+                            <label for="setSoxHrSoundUrl">White Sox Home Run Song URL (Thunderstruck)</label>
+                            <input class="sm-input" id="setSoxHrSoundUrl" type="url" placeholder="https://example.com/thunderstruck.mp3">
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smSoxHrTestBtn" data-testid="sox-hr-test-btn">Test Sox HR</button>
+                            <button type="button" class="sm-btn danger" id="smSoxHrClearBtn" data-testid="sox-hr-clear-btn">Clear Sox HR</button>
+                        </div>
+                        <span class="sm-audio-status" id="smSoxHrStatus">Using White Sox Home Run default URL (all setups).</span>
+                        <div class="sm-field" style="margin-top:10px;">
+                            <label for="setSoxWinSoundUrl">White Sox Win Song URL (Go Go White Sox)</label>
+                            <input class="sm-input" id="setSoxWinSoundUrl" type="url" placeholder="https://example.com/go-go-white-sox.mp3">
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button type="button" class="sm-btn" id="smSoxWinTestBtn" data-testid="sox-win-test-btn">Test Sox Win</button>
+                            <button type="button" class="sm-btn danger" id="smSoxWinClearBtn" data-testid="sox-win-clear-btn">Clear Sox Win</button>
+                        </div>
+                        <span class="sm-audio-status" id="smSoxWinStatus">Using White Sox Win default URL (all setups).</span>
+                        <span class="sm-hint">Plays automatically on Bears TD/win, Blackhawks goals/wins, White Sox HRs/grand slams (Thunderstruck), &amp; White Sox wins (Go Go White Sox). Local MP3 saves privately in IndexedDB (up to 12 MB).</span>
                     </div>
 
                     <div class="sm-section">
@@ -9315,6 +9333,8 @@
         const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour', 'titlefight_mma', 'titlefight_boxing'];
         const DEFAULT_CUSTOM_SOUND_URL = 'https://www.dropbox.com/scl/fi/ejwag8luqn87gych7yths/bears_fight_song.mp3?rlkey=n5wdvccuzittvbagb0j7doi36&st=h638elcf&raw=1';
         const DEFAULT_BLACKHAWKS_SOUND_URL = 'https://www.dropbox.com/scl/fi/jycqdcvaw2vcp41ztlvio/Chicago_Blackhawks_Goal_Song.mp3?rlkey=qtq0u2f6txtnygsno2sou0uja&st=u4pgqjja&raw=1';
+        const DEFAULT_SOX_HR_SOUND_URL = 'https://www.dropbox.com/scl/fi/25rpzg8hu7sgo8uyqdub1/thunderstruck.mp3?rlkey=i16tn7r7tdh6duoe116653jqx&st=nzuphma7&raw=1';
+        const DEFAULT_SOX_WIN_SOUND_URL = 'https://www.dropbox.com/scl/fi/wmkmyrlx6wunewsfulk0o/go_go_white_sox.mp3?rlkey=ojxyv0xzhv8swnum0tfqe4w5z&st=1kfegzzd&raw=1';
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -9382,6 +9402,10 @@
             customSoundV1: true,
             blackhawksSoundUrl: DEFAULT_BLACKHAWKS_SOUND_URL,
             blackhawksSoundV1: true,
+            soxHrSoundUrl: DEFAULT_SOX_HR_SOUND_URL,
+            soxHrSoundV1: true,
+            soxWinSoundUrl: DEFAULT_SOX_WIN_SOUND_URL,
+            soxWinSoundV1: true,
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -9414,6 +9438,14 @@
                     s.blackhawksSoundUrl = DEFAULT_BLACKHAWKS_SOUND_URL;
                 }
                 s.blackhawksSoundV1 = true;
+                if (!parsed?.soxHrSoundV1 && !String(s.soxHrSoundUrl || '').trim()) {
+                    s.soxHrSoundUrl = DEFAULT_SOX_HR_SOUND_URL;
+                }
+                s.soxHrSoundV1 = true;
+                if (!parsed?.soxWinSoundV1 && !String(s.soxWinSoundUrl || '').trim()) {
+                    s.soxWinSoundUrl = DEFAULT_SOX_WIN_SOUND_URL;
+                }
+                s.soxWinSoundV1 = true;
                 if (!TZ_ABBR[s.tz]) s.tz = DEFAULT_SETTINGS.tz;
                 if (!['off', 'subtle', 'full'].includes(s.weatherFx)) s.weatherFx = DEFAULT_SETTINGS.weatherFx;
                 if (!VALID_THEMES.includes(s.theme)) s.theme = DEFAULT_SETTINGS.theme;
@@ -11317,26 +11349,51 @@
                 customAudioObjUrl = '';
             }
         }
-        function updateBlackhawksSoundStatusUI(msg, cls) {
-            const el = $('smHawksSoundStatus');
+        function updateTeamUrlStatusUI(elId, urlVal, defaultUrl, defaultLabel, customLabel, emptyLabel, msg, cls) {
+            const el = $(elId);
             if (!el) return;
             el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
             if (msg) { el.textContent = msg; return; }
-            const bhUrl = safeUrl(settings.blackhawksSoundUrl || '');
-            if (bhUrl) {
-                el.textContent = bhUrl === DEFAULT_BLACKHAWKS_SOUND_URL
-                    ? 'Using Blackhawks Goal & Win Song default URL (all setups).'
-                    : 'Using custom Blackhawks Goal & Win Song URL.';
+            const clean = safeUrl(urlVal || '');
+            if (clean) {
+                el.textContent = clean === defaultUrl ? defaultLabel : customLabel;
                 el.classList.add('is-ready');
             } else {
-                el.textContent = 'No Blackhawks song set — falls back to goal horn.';
+                el.textContent = emptyLabel;
             }
+        }
+        function updateBlackhawksSoundStatusUI(msg, cls) {
+            updateTeamUrlStatusUI(
+                'smHawksSoundStatus', settings.blackhawksSoundUrl, DEFAULT_BLACKHAWKS_SOUND_URL,
+                'Using Blackhawks Goal & Win Song default URL (all setups).',
+                'Using custom Blackhawks Goal & Win Song URL.',
+                'No Blackhawks song set — falls back to goal horn.',
+                msg, cls
+            );
+        }
+        function updateSoxHrSoundStatusUI(msg, cls) {
+            updateTeamUrlStatusUI(
+                'smSoxHrStatus', settings.soxHrSoundUrl, DEFAULT_SOX_HR_SOUND_URL,
+                'Using White Sox Home Run default URL (all setups).',
+                'Using custom White Sox Home Run URL.',
+                'No White Sox Home Run song set — falls back to stadium roar.',
+                msg, cls
+            );
+        }
+        function updateSoxWinSoundStatusUI(msg, cls) {
+            updateTeamUrlStatusUI(
+                'smSoxWinStatus', settings.soxWinSoundUrl, DEFAULT_SOX_WIN_SOUND_URL,
+                'Using White Sox Win default URL (all setups).',
+                'Using custom White Sox Win URL.',
+                'No White Sox Win song set — falls back to win celebration audio.',
+                msg, cls
+            );
         }
         function updateCustomSoundStatusUI(msg, cls) {
             const el = $('smCustomSoundStatus');
             if (!el) return;
             el.className = 'sm-audio-status' + (cls ? ` ${cls}` : '');
-            if (msg) { el.textContent = msg; updateBlackhawksSoundStatusUI(); return; }
+            if (msg) { el.textContent = msg; updateBlackhawksSoundStatusUI(); updateSoxHrSoundStatusUI(); updateSoxWinSoundStatusUI(); return; }
             if (customAudioMeta) {
                 const kb = Math.max(1, Math.round((customAudioMeta.size || 0) / 1024));
                 const sz = kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
@@ -11351,6 +11408,24 @@
                 el.textContent = 'No custom audio saved yet — falls back to stadium crowd roar.';
             }
             updateBlackhawksSoundStatusUI();
+            updateSoxHrSoundStatusUI();
+            updateSoxWinSoundStatusUI();
+        }
+        function shouldPlayWhiteSoxWinSong(alertObj) {
+            if (!alertObj) return false;
+            const nm = String(alertObj.name || '');
+            const ti = String(alertObj.title || '');
+            if (!/\bchicago white sox\b|\bwhite sox\b/i.test(nm)) return false;
+            return !!alertObj.celebrate || /^final\s*\/\s*winner$/i.test(ti);
+        }
+        function shouldPlayWhiteSoxHrSong(alertObj) {
+            if (!alertObj) return false;
+            const nm = String(alertObj.name || '');
+            const ti = String(alertObj.title || '');
+            const ki = String(alertObj.kicker || '');
+            if (!/\bchicago white sox\b|\bwhite sox\b/i.test(nm)) return false;
+            const isNonScore = !!alertObj.isRedZone || /red zone|final|result|turnover|interception|fumble|quarter|halftime|overtime|shootout/i.test(ki);
+            return !isNonScore && /home run|grand slam/i.test(ti);
         }
         function shouldPlayBlackhawksSong(alertObj) {
             if (!alertObj) return false;
@@ -11430,6 +11505,16 @@
         }
         function playAlertSound(kind, alertObj) {
             if (!kind || !soundOn || isQuietMutedNow()) return;
+            const soxWinUrl = safeUrl(settings.soxWinSoundUrl || '');
+            if (soxWinUrl && shouldPlayWhiteSoxWinSong(alertObj)) {
+                playCustomScoreAudio(kind, false, soxWinUrl);
+                return;
+            }
+            const soxHrUrl = safeUrl(settings.soxHrSoundUrl || '');
+            if (soxHrUrl && shouldPlayWhiteSoxHrSong(alertObj)) {
+                playCustomScoreAudio(kind, false, soxHrUrl);
+                return;
+            }
             const bhUrl = safeUrl(settings.blackhawksSoundUrl || '');
             if (bhUrl && shouldPlayBlackhawksSong(alertObj)) {
                 playCustomScoreAudio(kind, false, bhUrl);
@@ -23928,6 +24013,8 @@
             if ($('setCustomSoundTrigger')) $('setCustomSoundTrigger').value = ['bears_td', 'bears_score', 'all_scores'].includes(src.customSoundTrigger) ? src.customSoundTrigger : 'bears_td';
             if ($('setCustomSoundUrl')) $('setCustomSoundUrl').value = src.customSoundUrl || '';
             if ($('setBlackhawksSoundUrl')) $('setBlackhawksSoundUrl').value = src.blackhawksSoundUrl || '';
+            if ($('setSoxHrSoundUrl')) $('setSoxHrSoundUrl').value = src.soxHrSoundUrl || '';
+            if ($('setSoxWinSoundUrl')) $('setSoxWinSoundUrl').value = src.soxWinSoundUrl || '';
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             syncFavModeUI();
@@ -24042,6 +24129,10 @@
                 customSoundV1: true,
                 blackhawksSoundUrl: safeUrl(($('setBlackhawksSoundUrl')?.value || '').trim()),
                 blackhawksSoundV1: true,
+                soxHrSoundUrl: safeUrl(($('setSoxHrSoundUrl')?.value || '').trim()),
+                soxHrSoundV1: true,
+                soxWinSoundUrl: safeUrl(($('setSoxWinSoundUrl')?.value || '').trim()),
+                soxWinSoundV1: true,
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -24447,6 +24538,58 @@
                 settings.blackhawksSoundV1 = true;
                 saveSettings();
                 updateBlackhawksSoundStatusUI('Cleared Blackhawks song — using default goal horn.', '');
+            });
+        }
+        if ($('smSoxHrTestBtn')) {
+            $('smSoxHrTestBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                const u = safeUrl(($('setSoxHrSoundUrl')?.value || settings.soxHrSoundUrl || '').trim());
+                const ok = u ? await playCustomScoreAudio('roar', true, u) : false;
+                if (ok) {
+                    updateSoxHrSoundStatusUI('Playing White Sox Home Run song preview...', 'is-ready');
+                } else {
+                    playStandardAlertSound('roar');
+                    updateSoxHrSoundStatusUI('No White Sox Home Run URL loaded — played default stadium roar.', '');
+                }
+            });
+        }
+        if ($('smSoxHrClearBtn')) {
+            $('smSoxHrClearBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if ($('setSoxHrSoundUrl')) $('setSoxHrSoundUrl').value = '';
+                settings.soxHrSoundUrl = '';
+                settings.soxHrSoundV1 = true;
+                saveSettings();
+                updateSoxHrSoundStatusUI('Cleared White Sox Home Run song — using default stadium roar.', '');
+            });
+        }
+        if ($('smSoxWinTestBtn')) {
+            $('smSoxWinTestBtn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                soundOn = true;
+                store.set('monkeybar-sound', 'on');
+                ensureAudio();
+                const u = safeUrl(($('setSoxWinSoundUrl')?.value || settings.soxWinSoundUrl || '').trim());
+                const ok = u ? await playCustomScoreAudio('celebrate', true, u) : false;
+                if (ok) {
+                    updateSoxWinSoundStatusUI('Playing White Sox Win song preview...', 'is-ready');
+                } else {
+                    playStandardAlertSound('celebrate');
+                    updateSoxWinSoundStatusUI('No White Sox Win URL loaded — played default win celebration.', '');
+                }
+            });
+        }
+        if ($('smSoxWinClearBtn')) {
+            $('smSoxWinClearBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if ($('setSoxWinSoundUrl')) $('setSoxWinSoundUrl').value = '';
+                settings.soxWinSoundUrl = '';
+                settings.soxWinSoundV1 = true;
+                saveSettings();
+                updateSoxWinSoundStatusUI('Cleared White Sox Win song — using default win celebration.', '');
             });
         }
 
@@ -24901,9 +25044,11 @@
                 currentGameId,
                 gamesCount: liveMatchups.length
             }),
-            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '', blackhawksSoundUrl: settings.blackhawksSoundUrl || '' }),
+            soundState: () => ({ on: soundOn, audio: audioCtx ? audioCtx.state : 'none', crowdClipSeconds: crowdBuffer ? +crowdBuffer.duration.toFixed(2) : 0, unlockPillActive: !!$('soundUnlockPill')?.classList.contains('active'), customAudio: customAudioMeta ? { ...customAudioMeta } : null, customSoundTrigger: settings.customSoundTrigger || 'bears_td', customSoundUrl: settings.customSoundUrl || '', blackhawksSoundUrl: settings.blackhawksSoundUrl || '', soxHrSoundUrl: settings.soxHrSoundUrl || '', soxWinSoundUrl: settings.soxWinSoundUrl || '' }),
             shouldPlayCustomScoreSound,
             shouldPlayBlackhawksSong,
+            shouldPlayWhiteSoxHrSong,
+            shouldPlayWhiteSoxWinSong,
             buildRotation,
             findClosestMatchupIndex,
             rotationState: () => {
