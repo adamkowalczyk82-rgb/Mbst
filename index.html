@@ -13,13 +13,13 @@
             --accent-gold: #ffea00;
             --bg-dark: #010308;
             --card-bg: rgba(4, 10, 20, 0.80);
-            --team-primary: #00f0ff;
-            --team-secondary: #ff0055;
-            --stadium-glow: rgba(0, 240, 255, 0.2);
-            --winning-color-1: #00f0ff;
-            --winning-color-2: #ff0055;
-            --anim-color-1: #00f0ff;
-            --anim-color-2: #ff0055;
+            --team-primary: #e10600;
+            --team-secondary: #141418;
+            --stadium-glow: rgba(225, 6, 0, 0.22);
+            --winning-color-1: #e10600;
+            --winning-color-2: #141418;
+            --anim-color-1: #e10600;
+            --anim-color-2: #141418;
         }
         html, body {
             width: 100vw; height: 100vh; overflow: hidden;
@@ -62,7 +62,7 @@
         #scoreAlertOverlay {
             position: absolute; inset: 0; z-index: 999; pointer-events: none; overflow: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            opacity: 0; contain: layout style;
+            opacity: 0; contain: layout style paint; transform: translateZ(0); will-change: opacity;
             --alert-accent: #ffea00;
             --alert-text-accent: #ffea00;
             --alert-panel-1: rgba(0, 240, 255, 0.92);
@@ -82,16 +82,12 @@
             position: absolute; inset: 0;
             background:
                 radial-gradient(ellipse at 50% 48%, var(--alert-scrim-tint) 0%, rgba(1, 3, 8, 0.88) 62%, rgba(1, 3, 8, 0.94) 100%);
-            opacity: 0; will-change: opacity;
+            opacity: 1;
         }
-        #scoreAlertOverlay.active .alert-scrim {
-            animation: alertScrimPulse var(--alert-dur, 7s) ease-out forwards;
-        }
-        @keyframes alertScrimPulse {
-            0% { opacity: 0; }
-            6% { opacity: 1; }
-            92% { opacity: 1; }
-            100% { opacity: 0; }
+        body.alert-active .neon-ring::before,
+        body.alert-active .stadium-flare,
+        body.alert-active #bgLayer * {
+            animation-play-state: paused !important;
         }
         .alert-slash-band {
             position: relative; width: 122%; flex-shrink: 0;
@@ -824,14 +820,16 @@
         @media (orientation: portrait) {
             body:not(.rotated-90) main { padding: 0.6vh 2vw; gap: 0.6vh; }
             body:not(.rotated-90) .neon-card-wrapper.spotlight-wrap { flex: 1.48; }
+            body:not(.rotated-90) .logo-wrapper { min-height: 76px; }
+            body:not(.rotated-90) .wp-plot { height: clamp(48px, 4.8vh, 84px); }
         }
         /* ===== Landscape Broadcast Layout Fix (TV Bro & 720p/1080p Safe) ===== */
         .landscape-sit-strip { display: none; }
         @media (orientation: landscape) and (min-width: 760px) and (max-height: 1150px) {
-            body:not(.rotated-90) main { padding: 0.45vh 1.1vw; gap: 0.55vh; }
-            body:not(.rotated-90) .neon-card-wrapper.matchup-wrap { flex: 1.62; }
-            body:not(.rotated-90) .neon-card-wrapper.tape-wrap { flex: 1.12; }
-            body:not(.rotated-90) .neon-card-wrapper.spotlight-wrap { flex: 1.02; }
+            body:not(.rotated-90) main { padding: 0.4vh 1.1vw; gap: 0.5vh; }
+            body:not(.rotated-90) .neon-card-wrapper.matchup-wrap { flex: 1.76; }
+            body:not(.rotated-90) .neon-card-wrapper.tape-wrap { flex: 1.14; }
+            body:not(.rotated-90) .neon-card-wrapper.spotlight-wrap { flex: 0.92; }
             /* Hide tall field/court/rink/pitch/diamond graphics in landscape — replaced by compact 1-line strip */
             body:not(.rotated-90) #footballFieldContainer,
             body:not(.rotated-90) #basketballCourtContainer,
@@ -864,26 +862,29 @@
             }
             body:not(.rotated-90) .matchup-card {
                 container-type: normal;
-                padding: 0.45vh 1.1vw;
+                padding: 0.35vh 1.1vw;
                 justify-content: space-between;
-                gap: 0.25vh;
+                gap: 0.2vh;
+                overflow: hidden;
             }
             body:not(.rotated-90) .status-header {
                 margin-bottom: 0; padding-bottom: 2px; flex-wrap: nowrap;
             }
             body:not(.rotated-90) .teams-container {
-                flex: 1 1 auto; min-height: 0; margin: 0.15vh 0;
+                flex: 1 1 0; min-height: clamp(68px, 11vh, 110px); margin: 0.1vh 0;
                 grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-                align-items: center; gap: 1vw; overflow: hidden;
+                align-items: center; gap: 0.9vw; overflow: hidden;
             }
             body:not(.rotated-90) .team-box {
                 flex-direction: row; align-items: center; justify-content: center;
-                gap: clamp(8px, 1.1vw, 18px); height: 100%; min-height: 0; overflow: hidden;
+                gap: clamp(8px, 1.05vw, 18px); height: 100%; min-height: 0; overflow: hidden;
             }
             body:not(.rotated-90) .team-box.home-side { flex-direction: row-reverse; }
             body:not(.rotated-90) .logo-wrapper {
-                flex: 0 0 auto; width: clamp(112px, 23vh, 224px); height: clamp(112px, 23vh, 224px);
-                min-height: 0; max-height: 100%; margin: 0;
+                flex: 0 1 auto; height: 100%; width: auto; aspect-ratio: 1 / 1;
+                min-height: 48px; min-width: 48px;
+                max-width: clamp(112px, 23vh, 224px); max-height: clamp(112px, 23vh, 224px);
+                margin: 0;
             }
             body:not(.rotated-90) .team-logo {
                 max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain;
@@ -907,30 +908,58 @@
                 line-height: 0.92; margin: 0; padding: 0 4px;
                 font-variant-numeric: tabular-nums;
             }
-            body:not(.rotated-90) .vs-divider { max-width: 14vw; gap: 1px; }
-            body:not(.rotated-90) .vs-text { font-size: clamp(1.12rem, 3vh, 2.15rem); }
-            body:not(.rotated-90) .game-time { font-size: clamp(0.68rem, 1.5vh, 1.08rem); }
-            body:not(.rotated-90) .linescore-table-container { padding: 2px 8px; margin-top: 0; }
-            body:not(.rotated-90) .linescore-table { font-size: clamp(0.58rem, 1.15vh, 0.92rem); line-height: 1.12; }
-            body:not(.rotated-90) .linescore-table th { font-size: clamp(0.5rem, 0.92vh, 0.76rem); padding: 1px 4px; }
+            body:not(.rotated-90) .vs-divider { max-width: min(32vw, 320px); gap: 2px; justify-content: center; }
+            body:not(.rotated-90) .vs-text { font-size: clamp(1.08rem, 2.9vh, 2.1rem); }
+            body:not(.rotated-90) .game-time { font-size: clamp(0.64rem, 1.4vh, 1.02rem); }
+            body:not(.rotated-90) .linescore-table-container { padding: 2px 6px; margin-top: 2px; width: auto; max-width: 100%; }
+            body:not(.rotated-90) .linescore-table { font-size: clamp(0.54rem, 1.08vh, 0.84rem); line-height: 1.08; width: auto; margin: 0 auto; }
+            body:not(.rotated-90) .linescore-table th { font-size: clamp(0.46rem, 0.86vh, 0.7rem); padding: 1px 4px; }
             body:not(.rotated-90) .linescore-table td { padding: 1px 4px; }
-            body:not(.rotated-90) .linescore-table td.col-total { font-size: clamp(0.66rem, 1.26vh, 1rem); }
+            body:not(.rotated-90) .linescore-table td.col-total { font-size: clamp(0.6rem, 1.18vh, 0.92rem); padding-left: 6px; padding-right: 4px; }
+            body:not(.rotated-90) .linescore-table-container.is-many-periods .linescore-table { font-size: clamp(0.44rem, 0.88vh, 0.68rem); }
+            body:not(.rotated-90) .linescore-table-container.is-many-periods .linescore-table th,
+            body:not(.rotated-90) .linescore-table-container.is-many-periods .linescore-table td { padding: 1px 2px; }
             body:not(.rotated-90) .last-play-ribbon { margin-top: 0; padding: 1px 8px; font-size: clamp(0.52rem, 1vh, 0.82rem); }
-            body:not(.rotated-90) .wp-chart-box { margin-top: 0; padding: 2px 8px 3px; gap: 2px; }
-            body:not(.rotated-90) .wp-plot { height: clamp(32px, 4.8vh, 58px); }
+            body:not(.rotated-90) .wp-chart-box { margin-top: 0; padding: 2px 8px 2px; gap: 1px; flex-shrink: 1; min-height: 0; }
+            body:not(.rotated-90) .wp-plot { height: clamp(24px, 3.8vh, 46px); }
+            body:not(.rotated-90) .hl-game-strip { margin-top: 0; padding: 2px 8px; gap: 8px; border-radius: 6px; }
+            body:not(.rotated-90) .hgs-thumb { width: clamp(42px, 4.6vw, 62px); }
+            body:not(.rotated-90) .hgs-eyebrow { font-size: clamp(0.44rem, 0.74vh, 0.64rem); }
+            body:not(.rotated-90) .hgs-title { font-size: clamp(0.56rem, 0.96vh, 0.8rem); }
+            body:not(.rotated-90) .hgs-cta { padding: 2px 8px; font-size: clamp(0.5rem, 0.84vh, 0.72rem); }
             body.hide-land-wp:not(.rotated-90) #wpChartBox { display: none !important; }
-            body.hide-land-wp:not(.rotated-90) .logo-wrapper { width: clamp(124px, 25vh, 240px); height: clamp(124px, 25vh, 240px); }
+            body.hide-land-wp:not(.rotated-90) .logo-wrapper { max-width: clamp(124px, 25vh, 240px); max-height: clamp(124px, 25vh, 240px); width: auto; height: 100%; }
             body.hide-land-wp:not(.rotated-90) .team-name { font-size: clamp(1.25rem, 3.5vh, 2.55rem); }
             body.hide-land-wp:not(.rotated-90) .score-display { font-size: clamp(2.3rem, 7.2vh, 4.7rem); }
-            body:not(.rotated-90) .wx-bar { min-height: clamp(30px, 3.2vh, 46px); margin-top: 0; }
+            body:not(.rotated-90) .wx-bar { min-height: 0; height: clamp(26px, 3.6vh, 40px); margin-top: 0; border-radius: 6px; }
+            body:not(.rotated-90) .wx-hero-pod { padding: 2px 16px 2px 8px; gap: 5px; }
+            body:not(.rotated-90) .wx-bar-icon { width: clamp(18px, 2.2vh, 26px); height: clamp(18px, 2.2vh, 26px); }
+            body:not(.rotated-90) .wx-bar-temp { font-size: clamp(1.18rem, 2.2vh, 1.85rem); line-height: 0.85; }
+            body:not(.rotated-90) .wx-center { padding: 1px 8px; gap: 1px; }
+            body:not(.rotated-90) .wx-bar-cond { font-size: clamp(0.6rem, 1.05vh, 0.96rem); }
+            body:not(.rotated-90) .wx-badge { font-size: clamp(0.42rem, 0.65vh, 0.62rem); padding: 0 5px; }
+            body:not(.rotated-90) .wx-venue-row { font-size: clamp(0.44rem, 0.72vh, 0.68rem); }
+            body:not(.rotated-90) .wx-metric { padding: 2px 9px; gap: 2px; min-width: clamp(72px, 8.2vw, 114px); }
+            body:not(.rotated-90) .wx-metric-top { font-size: clamp(0.46rem, 0.74vh, 0.72rem); }
+            body:not(.rotated-90) .wx-metric strong { font-size: clamp(0.58rem, 0.98vh, 0.92rem); }
+            body:not(.rotated-90) .wx-meter { height: 3px; }
             body:not(.rotated-90) .odds-bar { margin-top: 0; padding: 2px 8px; font-size: clamp(0.52rem, 1vh, 0.8rem); }
             body:not(.rotated-90) .tape-metrics-grid.is-dense {
-                display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr);
-                gap: 4px 12px; align-items: stretch;
+                display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr);
+                gap: 2px 10px; align-items: stretch;
+            }
+            body:not(.rotated-90) .tape-metrics-grid.is-dense .bb-duel-row.is-pregame {
+                margin-bottom: 1px; align-self: center;
+            }
+            body:not(.rotated-90) .tape-metrics-grid.is-dense .bb-duel-card {
+                padding: 2px 10px;
+            }
+            body:not(.rotated-90) .tape-metrics-grid.is-dense .bb-duel-img {
+                width: 36px; height: 36px;
             }
             body:not(.rotated-90) .tape-card { padding: 0.45vh 1vw; }
             body:not(.rotated-90) .tape-header { padding-bottom: 3px; margin-bottom: 3px; }
-            body:not(.rotated-90) .tape-metric-row { min-height: 22px; padding: 2px 8px; }
+            body:not(.rotated-90) .tape-metric-row { min-height: 18px; padding: 1px 7px; }
             body:not(.rotated-90) .tape-metric-val-away,
             body:not(.rotated-90) .tape-metric-val-home {
                 font-size: clamp(0.76rem, 1.62vh, 1.32rem); line-height: 1.12; padding: 1px 7px;
@@ -1097,47 +1126,51 @@
         .team-record { font-size: clamp(0.48rem, min(2.6cqh, 1.45cqw), 0.92rem); line-height: 1.15; flex-shrink: 0; color: #9eb0c2; margin-top: 1px; font-family: 'Oswald', sans-serif; }
         .score-display { font-family: 'Oswald', sans-serif; font-size: clamp(1.25rem, min(9.8cqh, 5cqw), 3.6rem); font-weight: 700; color: #ffffff; line-height: 1.02; flex-shrink: 0; margin-top: 1px; text-shadow: 0 0 10px var(--winning-color-1); }
         .score-display:empty { display: none; }
-        .vs-divider { display: flex; flex-direction: column; align-items: center; gap: 1px; max-width: 22vw; min-width: 0; }
-        body.rotated-90 .vs-divider { max-width: 20vh; }
+        .vs-divider { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; max-width: min(38vw, 310px); min-width: 0; }
+        body.rotated-90 .vs-divider { max-width: min(34vh, 270px); }
         .vs-text { font-family: 'Teko', sans-serif; font-size: clamp(0.8rem, min(6cqh, 2.6cqw), 1.9rem); line-height: 1.02; color: var(--accent-gold); font-weight: 700; text-align: center; text-transform: uppercase; }
         .game-time { font-family: 'Oswald', sans-serif; font-size: clamp(0.5rem, min(3.2cqh, 1.6cqw), 1rem); line-height: 1.15; color: #ffffff; text-align: center; letter-spacing: 0.6px; text-transform: uppercase; overflow-wrap: break-word; max-width: 100%; }
 
-        /* ===== Broadcast Quarter / Period Line Score ===== */
+        /* ===== Broadcast Quarter / Period Line Score (centered under VS & clock) ===== */
         .linescore-table-container {
-            width: 100%; flex-shrink: 0;
-            background: linear-gradient(180deg, #0d1320 0%, #060911 100%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 6px; padding: 3px 10px; margin-top: 0.25vh; overflow: hidden;
+            width: auto; max-width: 100%; flex-shrink: 0; margin: 2px auto 0;
+            background: linear-gradient(180deg, rgba(13, 19, 32, 0.94) 0%, rgba(6, 9, 17, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 5px; padding: 2px 6px; overflow: hidden;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         .linescore-table {
-            width: 100%; border-collapse: collapse;
-            font-family: 'Oswald', sans-serif; font-size: clamp(0.68rem, 1.3vh, 1.05rem); line-height: 1.25;
+            width: auto; margin: 0 auto; border-collapse: collapse;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.52rem, 1.05vh, 0.84rem); line-height: 1.12;
             text-align: center; font-variant-numeric: tabular-nums;
         }
         .linescore-table th {
-            color: #9bb0c8; font-weight: 600; font-size: clamp(0.56rem, 1vh, 0.85rem);
-            letter-spacing: 0.8px; text-transform: uppercase;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16); padding: 2px 5px;
+            color: #9bb0c8; font-weight: 600; font-size: clamp(0.45rem, 0.82vh, 0.68rem);
+            letter-spacing: 0.5px; text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16); padding: 1px 3.5px; white-space: nowrap;
         }
-        .linescore-table th.is-current { color: var(--accent-gold); background: rgba(255, 234, 0, 0.09); border-radius: 3px 3px 0 0; }
-        .linescore-table th.col-total { color: #f1f5fb; border-left: 1px solid rgba(255, 255, 255, 0.16); padding-left: 10px; padding-right: 6px; }
+        .linescore-table th.is-current { color: var(--accent-gold); background: rgba(255, 234, 0, 0.09); border-radius: 2px 2px 0 0; }
+        .linescore-table th.col-total { color: #f1f5fb; border-left: 1px solid rgba(255, 255, 255, 0.16); padding-left: 6px; padding-right: 4px; }
         .linescore-table tbody tr + tr td { border-top: 1px solid rgba(255, 255, 255, 0.07); }
-        .linescore-table td { color: #d8e4f2; padding: 2px 5px; }
+        .linescore-table td { color: #d8e4f2; padding: 1px 3.5px; white-space: nowrap; }
         .linescore-table td.is-zero { color: rgba(180, 198, 216, 0.55); }
         .linescore-table td.is-current { color: #ffffff; font-weight: 600; background: rgba(255, 234, 0, 0.07); }
         .linescore-table td.col-total {
-            color: #f8fbff; font-weight: 700; font-size: clamp(0.76rem, 1.42vh, 1.15rem);
+            color: #f8fbff; font-weight: 700; font-size: clamp(0.58rem, 1.15vh, 0.92rem);
             border-left: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.035);
-            padding-left: 10px; padding-right: 6px;
+            padding-left: 6px; padding-right: 4px;
         }
         .linescore-table tr.is-leading td.col-total { color: var(--accent-gold); }
-        .linescore-table td:first-child, .linescore-table th:first-child { text-align: left; padding-left: 4px; font-weight: 700; width: 22%; }
-        .ls-team-cell { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-        .ls-bar { width: 3px; height: 1.05em; border-radius: 2px; flex-shrink: 0; }
-        .ls-logo { width: clamp(13px, 1.55vh, 19px); height: clamp(13px, 1.55vh, 19px); object-fit: contain; flex-shrink: 0; }
-        .ls-abbr { color: #f6f9ff; letter-spacing: 0.7px; }
+        .linescore-table td:first-child, .linescore-table th:first-child { text-align: left; padding-left: 2px; padding-right: 5px; font-weight: 700; width: auto; }
+        .linescore-table-container.is-many-periods { padding: 1px 4px; overflow-x: auto; }
+        .linescore-table-container.is-many-periods .linescore-table { font-size: clamp(0.42rem, 0.82vh, 0.66rem); }
+        .linescore-table-container.is-many-periods .linescore-table th,
+        .linescore-table-container.is-many-periods .linescore-table td { padding: 1px 2px; }
+        .ls-team-cell { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .ls-bar { width: 2.5px; height: 0.95em; border-radius: 2px; flex-shrink: 0; }
+        .ls-logo { display: none; }
+        .ls-abbr { color: #f6f9ff; letter-spacing: 0.4px; }
 
         /* ===== Broadcast Field Graphics (Football Turf + Baseball Diamond) ===== */
         .sport-graphic-container {
@@ -1251,39 +1284,299 @@
             border-left: none; border-right: 4.5px solid #ffffff;
         }
 
-        /* Broadcast Baseball Diamond */
-        .bb-row { display: flex; align-items: center; gap: clamp(10px, 1.8vw, 24px); width: 100%; max-width: 100%; justify-content: center; overflow: hidden; padding: 2px 4px; }
-        .bb-diamond { height: clamp(46px, 7.6vh, 92px); width: auto; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65)); }
-        .bb-turf { fill: #0e3b20; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; }
-        .bb-dirt { fill: #4a3520; stroke: rgba(255, 255, 255, 0.55); stroke-width: 0.9; }
+        /* Broadcast Baseball Diamond (enlarged for portrait/rot90 + centered mini box for landscape) */
+        .bb-row { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); width: 100%; max-width: 100%; justify-content: center; overflow: hidden; padding: 3px 6px; }
+        .bb-diamond { height: clamp(68px, 10.4vh, 134px); width: auto; flex-shrink: 0; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.72)); }
+        .bb-turf { fill: #0e3b20; stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; }
+        .bb-dirt { fill: #4a3520; stroke: rgba(255, 255, 255, 0.58); stroke-width: 0.9; }
         .bb-grass-in { fill: #124928; }
-        .bb-mound { fill: #694b2d; stroke: rgba(255,255,255,0.45); stroke-width: 0.5; }
-        .bb-base { fill: rgba(255, 255, 255, 0.2); stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.1; transition: fill 0.3s ease; }
-        .bb-base.on { fill: var(--accent-gold); stroke: #fff8c0; filter: drop-shadow(0 0 4px #ffea00); }
-        .bb-home { fill: rgba(255, 255, 255, 0.9); }
+        .bb-mound { fill: #694b2d; stroke: rgba(255,255,255,0.48); stroke-width: 0.5; }
+        .bb-base { fill: rgba(255, 255, 255, 0.22); stroke: rgba(255, 255, 255, 0.88); stroke-width: 1.15; transition: fill 0.3s ease; }
+        .bb-base.on { fill: var(--accent-gold); stroke: #fff8c0; filter: drop-shadow(0 0 5px #ffea00); }
+        .bb-home { fill: rgba(255, 255, 255, 0.92); }
         .bb-count {
-            display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 5px; padding: 4px 8px;
+            display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 6px; padding: 6px 10px;
         }
-        .bb-count-row { display: flex; align-items: center; gap: 4px; }
-        .bb-k { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.55rem, 1.2vh, 1rem); line-height: 1.15; color: #9ab0c8; width: 1.5em; letter-spacing: 0.6px; }
-        .bb-dot { width: clamp(7px, 1.25vh, 14px); height: clamp(7px, 1.25vh, 14px); border-radius: 50%; border: 1.2px solid rgba(255,255,255,0.55); background: rgba(0,0,0,0.35); display: inline-block; }
-        .bb-dot.on[data-b] { background: #39e27b; border-color: #39e27b; box-shadow: 0 0 5px #39e27b; }
-        .bb-dot.on[data-s] { background: #ffea00; border-color: #ffea00; box-shadow: 0 0 5px #ffea00; }
-        .bb-dot.on[data-o] { background: #ff0044; border-color: #ff0044; box-shadow: 0 0 5px #ff0044; }
-        .bb-matchup { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .bb-count-row { display: flex; align-items: center; gap: 5px; }
+        .bb-k { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.62rem, 1.35vh, 1.08rem); line-height: 1.15; color: #9ab0c8; width: 1.5em; letter-spacing: 0.6px; }
+        .bb-dot { width: clamp(9px, 1.48vh, 16px); height: clamp(9px, 1.48vh, 16px); border-radius: 50%; border: 1.3px solid rgba(255,255,255,0.55); background: rgba(0,0,0,0.38); display: inline-block; }
+        .bb-dot.on[data-b] { background: #39e27b; border-color: #39e27b; box-shadow: 0 0 6px #39e27b; }
+        .bb-dot.on[data-s] { background: #ffea00; border-color: #ffea00; box-shadow: 0 0 6px #ffea00; }
+        .bb-dot.on[data-o] { background: #ff0044; border-color: #ff0044; box-shadow: 0 0 6px #ff0044; }
+        .bb-matchup { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
         .bb-inning {
             display: inline-block; align-self: flex-start;
             font-family: 'Oswald', sans-serif; font-weight: 700; color: #1a1200;
             background: linear-gradient(90deg, #ffea00 0%, #ffc400 100%);
-            padding: 1px 7px; border-radius: 3px;
-            font-size: clamp(0.56rem, 1.2vh, 1.05rem); line-height: 1.15;
+            padding: 2px 9px; border-radius: 4px;
+            font-size: clamp(0.64rem, 1.35vh, 1.12rem); line-height: 1.15;
             letter-spacing: 0.9px; text-transform: uppercase;
             max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .bb-player { font-family: 'Oswald', sans-serif; font-size: clamp(0.6rem, 1.35vh, 1.15rem); line-height: 1.18; color: #f1f5fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+        .bb-player { font-family: 'Oswald', sans-serif; font-size: clamp(0.68rem, 1.5vh, 1.24rem); line-height: 1.2; color: #f1f5fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
         .bb-player .bb-k { display: inline-block; color: #9ab0c8; }
+
+        /* Landscape centered baseball diamond + B/S/O inside .vs-divider */
+        .bb-center-box {
+            display: none; align-items: center; justify-content: center; gap: clamp(6px, 0.8vw, 12px);
+            margin-top: 2px; padding: 3px 8px; border-radius: 6px;
+            background: linear-gradient(180deg, rgba(10, 18, 30, 0.92) 0%, rgba(5, 9, 16, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        @media (orientation: landscape) and (min-width: 760px) and (max-height: 1150px) {
+            body:not(.rotated-90) .bb-center-box.active { display: inline-flex; }
+        }
+        .bb-center-diamond { height: clamp(50px, 8.6vh, 88px); width: auto; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.72)); }
+        .bb-center-count { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
+        .bb-center-count .bb-count-row { gap: 4px; }
+        .bb-center-count .bb-k { font-size: clamp(0.5rem, 1.05vh, 0.78rem); width: 1.15em; }
+        .bb-center-count .bb-dot { width: clamp(7px, 1.18vh, 12px); height: clamp(7px, 1.18vh, 12px); }
+
+        /* Broadcast MLB R / H / E Box Score inside Tale of the Tape */
+        .tape-metrics-grid.is-mlb-box {
+            display: flex; flex-direction: column; justify-content: center; gap: clamp(4px, 0.75vh, 10px);
+            flex: 1; min-height: 0; width: 100%; overflow: hidden;
+        }
+        .mlb-bs-wrap {
+            width: 100%; flex: 0 0 auto; overflow-x: auto; overflow-y: hidden;
+            border-radius: 7px;
+            background: linear-gradient(180deg, rgba(14, 22, 38, 0.96) 0%, rgba(7, 11, 20, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+        .mlb-bs-table {
+            width: 100%; border-collapse: collapse; table-layout: fixed;
+            font-family: 'Oswald', sans-serif; font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+        .mlb-bs-table th {
+            font-size: clamp(0.6rem, 1.35vh, 1.12rem); font-weight: 700;
+            letter-spacing: 0.7px; color: #94a9c4; text-transform: uppercase;
+            padding: clamp(2px, 0.5vh, 8px) 2px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+        }
+        .mlb-bs-table th.is-current { color: var(--accent-gold); background: rgba(255, 234, 0, 0.12); }
+        .mlb-bs-table th.rhe-col { color: #f8fbff; background: rgba(255, 255, 255, 0.07); }
+        .mlb-bs-table th.rhe-start, .mlb-bs-table td.rhe-start { border-left: 2px solid rgba(255, 255, 255, 0.24); }
+        .mlb-bs-table td {
+            font-size: clamp(0.76rem, 1.88vh, 1.58rem); font-weight: 600;
+            color: #dce7f5; padding: clamp(3px, 0.7vh, 12px) 2px;
+            line-height: 1.08;
+        }
+        .mlb-bs-table tbody tr + tr td { border-top: 1px solid rgba(255, 255, 255, 0.10); }
+        .mlb-bs-table td.is-zero { color: rgba(168, 186, 208, 0.56); }
+        .mlb-bs-table td.is-empty { color: rgba(148, 169, 196, 0.24); }
+        .mlb-bs-table td.is-current { color: #ffffff; font-weight: 700; background: rgba(255, 234, 0, 0.10); }
+        .mlb-bs-table td.rhe-col {
+            font-size: clamp(0.86rem, 2.08vh, 1.78rem); font-weight: 700;
+            color: #f8fbff; background: rgba(255, 255, 255, 0.04);
+        }
+        .mlb-bs-table td.rhe-r { color: #ffffff; background: rgba(255, 255, 255, 0.065); }
+        .mlb-bs-table tr.is-leading td.rhe-r { color: var(--accent-gold); text-shadow: 0 0 10px rgba(255, 234, 0, 0.35); }
+        .mlb-bs-table td.rhe-e { color: #cbd5e1; }
+        .mlb-bs-table th.col-team, .mlb-bs-table td.col-team {
+            width: 118px; text-align: left; padding-left: 10px; padding-right: 4px;
+            white-space: nowrap; overflow: hidden;
+        }
+        .mlb-bs-table th.rhe-col, .mlb-bs-table td.rhe-col { width: 52px; }
+        .mlb-bs-table.is-extra th { font-size: clamp(0.54rem, 1.2vh, 0.96rem); }
+        .mlb-bs-table.is-extra td { font-size: clamp(0.68rem, 1.7vh, 1.38rem); }
+        .mlb-bs-table.is-extra td.rhe-col { font-size: clamp(0.78rem, 1.95vh, 1.56rem); }
+        .mlb-team-cell { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+        .mlb-tbar { width: 4px; height: 1.15em; border-radius: 2px; flex-shrink: 0; }
+        .mlb-tlogo { width: clamp(18px, 2.5vh, 28px); height: clamp(18px, 2.5vh, 28px); object-fit: contain; flex-shrink: 0; }
+        .mlb-tabbr { font-size: clamp(0.84rem, 2.05vh, 1.58rem); font-weight: 700; color: #f8fbff; letter-spacing: 0.9px; }
+        .mlb-bs-wp {
+            display: flex; align-items: center; gap: 10px;
+            padding: 2px 10px; border-radius: 5px; flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.56rem, 1.12vh, 0.92rem); font-weight: 700;
+        }
+        .mlb-bs-wp-lbl { color: #94a9c4; letter-spacing: 1px; font-size: 0.82em; text-transform: uppercase; white-space: nowrap; }
+        .mlb-bs-wp-bar { flex: 1; height: clamp(5px, 0.72vh, 9px); border-radius: 99px; overflow: hidden; background: rgba(255,255,255,0.12); display: flex; gap: 2px; }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .mlb-bs-table th.col-team,
+            body:not(.rotated-90) .mlb-bs-table td.col-team { width: 132px; }
+            body:not(.rotated-90) .mlb-bs-table th.rhe-col,
+            body:not(.rotated-90) .mlb-bs-table td.rhe-col { width: 52px; }
+            body:not(.rotated-90) .mlb-tabbr { font-size: 1.35rem; }
+        }
+        @media (max-width: 680px) {
+            .mlb-tlogo { display: none; }
+            .mlb-bs-table th.col-team, .mlb-bs-table td.col-team { width: 58px; padding-left: 5px; }
+            .mlb-bs-table th.rhe-col, .mlb-bs-table td.rhe-col { width: 24px; }
+            .mlb-bs-table td { font-size: 0.72rem; }
+            .mlb-bs-table th { font-size: 0.56rem; }
+            .mlb-tabbr { font-size: 0.74rem; }
+        }
+        body.rotated-90 .mlb-bs-table td { font-size: clamp(0.76rem, 1.9vw, 1.25rem); }
+        body.rotated-90 .mlb-bs-table th { font-size: clamp(0.58rem, 1.3vw, 0.9rem); }
+        body.rotated-90 .mlb-bs-table th.col-team, body.rotated-90 .mlb-bs-table td.col-team { width: 92px; padding-left: 6px; }
+        body.rotated-90 .mlb-bs-table th.rhe-col, body.rotated-90 .mlb-bs-table td.rhe-col { width: 34px; }
+        body.rotated-90 .mlb-tlogo { width: 18px; height: 18px; }
+        body.rotated-90 .mlb-tabbr { font-size: 0.96rem; }
+
+        /* Broadcast Pitcher vs Batter / Probable Starters Matchup Row (centered around VS with large photos) */
+        .bb-duel-row {
+            display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center; gap: clamp(8px, 1.1vw, 18px);
+            flex: 0 0 auto; width: 100%; max-width: min(100%, 620px); margin: 0 auto; min-width: 0;
+        }
+        .bb-duel-card {
+            display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-start;
+            text-align: right; gap: clamp(8px, 1vw, 14px);
+            min-width: 0; padding: clamp(2px, 0.35vh, 6px) clamp(10px, 1.1vw, 16px);
+            border-radius: 8px; overflow: hidden;
+            background: linear-gradient(270deg, rgba(255, 255, 255, 0.085) 0%, rgba(7, 12, 22, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 3.5px solid var(--duel-c, #e10600);
+        }
+        .bb-duel-card.right {
+            flex-direction: row; text-align: left; justify-content: flex-start;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.085) 0%, rgba(7, 12, 22, 0.94) 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.14);
+            border-left: 3.5px solid var(--duel-c, #38bdf8);
+        }
+        .bb-duel-img {
+            width: clamp(46px, 6.2vh, 70px); height: clamp(46px, 6.2vh, 70px);
+            border-radius: 50%; object-fit: cover; object-position: top center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 2px solid var(--duel-c, rgba(255, 255, 255, 0.42));
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        }
+        .bb-duel-img.is-logo { object-fit: contain; object-position: center; padding: 4px; }
+        .bb-duel-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+        .bb-duel-tag {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.48rem, 0.92vh, 0.72rem);
+            font-weight: 700; letter-spacing: 1px; color: var(--accent-gold);
+            text-transform: uppercase; line-height: 1.1; white-space: nowrap;
+        }
+        .bb-duel-name {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.74rem, 1.55vh, 1.2rem);
+            font-weight: 700; color: #f8fbff; text-transform: uppercase; line-height: 1.08;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bb-duel-stat {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.56rem, 1.12vh, 0.88rem);
+            font-weight: 600; color: #c5d4e6; line-height: 1.1;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bb-duel-vs {
+            font-family: 'Teko', sans-serif; font-size: clamp(1.1rem, 2.3vh, 1.65rem);
+            font-weight: 700; color: var(--accent-gold); letter-spacing: 1px; line-height: 1;
+            padding: 0 4px;
+        }
+        .bb-duel-row.is-pregame { margin-bottom: 4px; grid-column: 1 / -1; }
+        @media (max-width: 680px) {
+            .bb-duel-img { width: 40px; height: 40px; }
+            .bb-duel-card { padding: 4px 7px; gap: 7px; }
+            .bb-duel-vs { font-size: 1rem; }
+        }
+        body.rotated-90 .bb-duel-img { width: 50px; height: 50px; }
+        body.rotated-90 .bb-duel-name { font-size: 0.86rem; }
+        body.rotated-90 .bb-duel-stat { font-size: 0.66rem; }
+
+        /* Broadcast Live DUE UP / Final W-L-SV Decisions / Last Play strip inside BOX SCORE */
+        .bb-strip-wrap {
+            display: flex; align-items: center; gap: clamp(6px, 0.9vw, 14px);
+            flex: 0 0 auto; width: 100%; min-width: 0;
+            padding: clamp(3px, 0.45vh, 8px) clamp(8px, 1vw, 14px);
+            border-radius: 7px;
+            background: linear-gradient(180deg, rgba(14, 22, 38, 0.92) 0%, rgba(7, 11, 20, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .bb-strip-hdr {
+            display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.54rem, 1.05vh, 0.88rem);
+            font-weight: 700; letter-spacing: 1.1px; color: var(--accent-gold);
+            text-transform: uppercase; white-space: nowrap;
+            padding-right: clamp(6px, 0.8vw, 12px);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .bb-strip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+        .bb-strip-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(6px, 0.9vw, 12px); flex: 1 1 0; min-width: 0;
+        }
+        .bb-strip-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .bb-strip-item {
+            display: flex; align-items: center; gap: clamp(6px, 0.7vw, 10px);
+            min-width: 0; padding: clamp(2px, 0.35vh, 6px) clamp(6px, 0.75vw, 10px);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-left: 3px solid var(--bs-c, #94a9c4);
+        }
+        .bb-strip-img {
+            width: clamp(30px, 4.3vh, 52px); height: clamp(30px, 4.3vh, 52px);
+            border-radius: 50%; object-fit: cover; object-position: top center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1.5px solid var(--bs-c, rgba(255, 255, 255, 0.38));
+            flex-shrink: 0;
+        }
+        .bb-strip-img.is-logo { object-fit: contain; object-position: center; padding: 3px; }
+        .bb-strip-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; flex: 1; }
+        .bb-strip-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+        .bb-dec-badge {
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.46rem, 0.85vh, 0.72rem);
+            font-weight: 700; line-height: 1; letter-spacing: 0.5px;
+            padding: 2px 5px; border-radius: 3px; text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14); color: #f8fbff;
+        }
+        .bb-dec-badge.is-w { background: #16a34a; color: #f0fdf4; }
+        .bb-dec-badge.is-l { background: #dc2626; color: #fef2f2; }
+        .bb-dec-badge.is-sv { background: #ca8a04; color: #fefce8; }
+        .bb-strip-tag {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.44rem, 0.82vh, 0.68rem);
+            font-weight: 700; letter-spacing: 0.8px; color: #94a9c4;
+            text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bb-strip-name {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.68rem, 1.38vh, 1.12rem);
+            font-weight: 700; color: #f8fbff; text-transform: uppercase; line-height: 1.08;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bb-strip-sub {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.50rem, 0.96vh, 0.82rem);
+            font-weight: 600; color: #c5d4e6; line-height: 1.08;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bb-strip-lp {
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.64rem, 1.25vh, 1.02rem);
+            font-weight: 500; color: #e2e8f0; line-height: 1.22; flex: 1; min-width: 0;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .bb-strip-wrap { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+            body:not(.rotated-90) .bb-strip-hdr { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding: 0 0 6px; font-size: 1.05rem; }
+            body:not(.rotated-90) .bb-strip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            body:not(.rotated-90) .bb-strip-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            body:not(.rotated-90) .bb-strip-item { flex-direction: column; text-align: center; gap: 6px; padding: 10px 8px; border-left: 1px solid rgba(255, 255, 255, 0.12); border-top: 3.5px solid var(--bs-c, #94a9c4); }
+            body:not(.rotated-90) .bb-strip-top { justify-content: center; }
+            body:not(.rotated-90) .bb-strip-img { width: 66px; height: 66px; }
+            body:not(.rotated-90) .bb-strip-name { font-size: 1.18rem; }
+            body:not(.rotated-90) .bb-strip-sub { font-size: 0.9rem; }
+            body:not(.rotated-90) .bb-strip-lp { font-size: 1.08rem; -webkit-line-clamp: 3; }
+        }
+        @media (max-width: 680px) {
+            .bb-strip-wrap { flex-direction: column; align-items: stretch; gap: 4px; padding: 5px 6px; }
+            .bb-strip-hdr { border-right: none; padding-right: 0; }
+            .bb-strip-grid { grid-template-columns: 1fr; gap: 4px; }
+            .bb-strip-img { width: 28px; height: 28px; }
+        }
+        body.rotated-90 .bb-strip-wrap { flex-direction: column; align-items: stretch; gap: 5px; padding: 6px 8px; }
+        body.rotated-90 .bb-strip-hdr { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding: 0 0 4px; }
+        body.rotated-90 .bb-strip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+        body.rotated-90 .bb-strip-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        body.rotated-90 .bb-strip-item { flex-direction: column; text-align: center; gap: 3px; padding: 5px 4px; border-left: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--bs-c, #94a9c4); }
+        body.rotated-90 .bb-strip-top { justify-content: center; }
+        body.rotated-90 .bb-strip-img { width: 38px; height: 38px; }
         /* ===== Broadcast Outdoor Weather Strip ===== */
         .wx-bar {
             --wx-acc: #63b3ff;
@@ -1887,8 +2180,8 @@
         .overview-card {
             position: relative; z-index: 1;
             background:
-                radial-gradient(circle at 50% 0%, rgba(0, 140, 240, 0.18) 0%, transparent 48%),
-                linear-gradient(180deg, rgba(6, 12, 26, 0.97) 0%, rgba(3, 7, 16, 0.98) 65%, #010308 100%);
+                radial-gradient(circle at 50% 0%, rgba(225, 6, 0, 0.18) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(14, 6, 8, 0.97) 0%, rgba(7, 7, 10, 0.98) 65%, #020204 100%);
             border-radius: 8px; padding: clamp(8px, 1vh, 16px) clamp(10px, 1.3vw, 20px);
             display: flex; flex-direction: column; flex: 1; height: 100%; width: 100%;
             min-height: 0; overflow: hidden;
@@ -1905,7 +2198,7 @@
         }
         .atl-header::after {
             content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-            background: linear-gradient(90deg, #ffd700 0%, #ffea00 45%, rgba(0, 240, 255, 0.55) 78%, rgba(255, 255, 255, 0.12) 100%);
+            background: linear-gradient(90deg, #e10600 0%, #ff2e26 42%, rgba(20, 20, 24, 0.92) 78%, rgba(255, 255, 255, 0.08) 100%);
         }
         .atl-title-group { display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); min-width: 0; }
         .atl-onair {
@@ -2246,7 +2539,8 @@
             background: #000;
         }
         .hl-poster-img { z-index: 1; }
-        .hl-video { z-index: 2; opacity: 0; transition: opacity 0.28s ease; }
+        .hl-poster-img.hidden { display: none; }
+        .hl-video { z-index: 2; opacity: 0; transition: opacity 0.2s ease; transform: translateZ(0); will-change: opacity; }
         .hl-video.ready { opacity: 1; }
         .hl-scrim-top {
             position: absolute; inset: 0 0 auto 0; z-index: 3;
@@ -2281,7 +2575,7 @@
         .hl-sb-txt { font-family: 'Teko', sans-serif; font-size: clamp(20px, 2.7vh, 28px); font-weight: 700; line-height: 0.9; color: #f8fafc; }
         .hl-sb-txt.win { color: #ffd84d; }
         .hl-prog-track { height: 4px; background: rgba(255, 255, 255, 0.22); border-radius: 999px; overflow: hidden; }
-        .hl-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e31937, #ffd84d); border-radius: 999px; transform-origin: left center; transition: width 0.2s linear; }
+        .hl-prog-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #e31937, #ffd84d); border-radius: 999px; transform-origin: left center; transform: scaleX(0); will-change: transform; }
         .hl-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
         .hl-queue-hdr {
             display: flex; align-items: center; justify-content: space-between;
@@ -2327,6 +2621,39 @@
         @media (max-width: 680px) {
             .hl-hdr-title { display: none; }
         }
+        /* Free Smart TV CPU/GPU resources while playing video highlights */
+        body.highlights-open footer,
+        body.highlights-open .sound-unlock-pill.active,
+        body.highlights-open #bgLayer,
+        body.highlights-open #cyberCanvas,
+        body.highlights-open #wxFxCanvas,
+        body.highlights-open .stadium-flare,
+        body.highlights-open .neon-ring::before,
+        body.highlights-open .neon-card-wrapper:not(.highlights-wrap) {
+            display: none !important;
+        }
+        body.highlights-open .ticker-move,
+        body.highlights-open .ticker-track,
+        body.highlights-open .hol-frame-img {
+            animation-play-state: paused !important;
+        }
+        body.highlights-open .highlights-card,
+        body.highlights-open .hl-stage {
+            transition: none !important;
+            box-shadow: none !important;
+        }
+        body.highlights-open .hl-video {
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+        }
+        /* Theater / Fullscreen mode inside Highlight Reel */
+        body.hl-fullscreen .hl-grid { grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; gap: 0 !important; }
+        body.hl-fullscreen .hl-side { display: none !important; }
+        body.hl-fullscreen main { padding: 0 !important; gap: 0 !important; }
+        body.hl-fullscreen .highlights-card { padding: 6px 8px 8px !important; border-radius: 0 !important; gap: 6px !important; }
+        body.hl-fullscreen .hl-stage { border-radius: 6px !important; max-height: 100% !important; aspect-ratio: auto !important; }
+        body.hl-fullscreen .hl-video,
+        body.hl-fullscreen .hl-poster-img { object-fit: contain !important; }
         /* Option B: compact on-demand Watch Highlights strip on regular game cards */
         .hl-game-strip {
             display: none; align-items: center; justify-content: space-between; gap: 10px;
@@ -2372,6 +2699,12 @@
             opacity: 1; transform: scale(1); contain: layout style;
         }
         .standings-card.fade-out, .leaders-card.fade-out, .season-card.fade-out, .bracket-card.fade-out { opacity: 0; transform: scale(0.985); }
+        .standings-card, .leaders-card, .season-card {
+            background:
+                radial-gradient(circle at 18% 0%, rgba(225, 6, 0, 0.18) 0%, transparent 44%),
+                radial-gradient(circle at 86% 0%, rgba(20, 20, 24, 0.55) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(14, 6, 8, 0.98) 0%, rgba(7, 7, 10, 0.99) 70%, #020204 100%);
+        }
 
         /* ===== March Madness Studio Bracket Screen (Men's & Women's) ===== */
         .bracket-card {
@@ -2619,7 +2952,7 @@
         }
         .bc-hdr::after {
             content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-            background: linear-gradient(90deg, #ffd700 0%, #ffea00 45%, rgba(0, 240, 255, 0.55) 78%, rgba(255, 255, 255, 0.12) 100%);
+            background: linear-gradient(90deg, #e10600 0%, #ff2e26 42%, rgba(20, 20, 24, 0.92) 78%, rgba(255, 255, 255, 0.08) 100%);
         }
         .bc-hdr-left { display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); min-width: 0; }
         .bc-lg-tag {
@@ -4845,6 +5178,29 @@
                         <div class="vs-divider">
                             <div class="vs-text" id="vsText">VS</div>
                             <div class="game-time" id="gameTimeCenter" data-testid="game-time"></div>
+                            <div class="linescore-table-container" id="lineScoreContainer" style="display: none;">
+                                <table class="linescore-table">
+                                    <thead><tr id="lineScoreHeaderRow"></tr></thead>
+                                    <tbody id="lineScoreBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="bb-center-box" id="bbCenterBox" data-testid="baseball-center-diamond" aria-hidden="true">
+                                <svg class="bb-center-diamond" viewBox="0 0 80 62" aria-hidden="true">
+                                    <path class="bb-turf" d="M40 58 L6 24 A48 48 0 0 1 74 24 Z"/>
+                                    <polygon class="bb-dirt" points="40,12 62,34 40,56 18,34"/>
+                                    <polygon class="bb-grass-in" points="40,19 55,34 40,49 25,34"/>
+                                    <circle class="bb-mound" cx="40" cy="34" r="3.6"/>
+                                    <rect class="bb-base" id="bbcSecond" x="35.5" y="9" width="9" height="9" transform="rotate(45 40 13.5)"/>
+                                    <rect class="bb-base" id="bbcThird" x="15.5" y="29" width="9" height="9" transform="rotate(45 20 33.5)"/>
+                                    <rect class="bb-base" id="bbcFirst" x="55.5" y="29" width="9" height="9" transform="rotate(45 60 33.5)"/>
+                                    <path class="bb-home" d="M36 52 h8 v3 l-4 3.5 l-4 -3.5 z"/>
+                                </svg>
+                                <div class="bb-center-count">
+                                    <div class="bb-count-row"><span class="bb-k">B</span><i class="bb-dot" data-b="1"></i><i class="bb-dot" data-b="2"></i><i class="bb-dot" data-b="3"></i></div>
+                                    <div class="bb-count-row"><span class="bb-k">S</span><i class="bb-dot" data-s="1"></i><i class="bb-dot" data-s="2"></i></div>
+                                    <div class="bb-count-row"><span class="bb-k">O</span><i class="bb-dot" data-o="1"></i><i class="bb-dot" data-o="2"></i></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="team-box home-side">
                             <div class="logo-wrapper"><img src="data:," decoding="async" class="team-logo" id="homeLogo" alt=""><div class="logo-sheen" id="homeLogoSheen" aria-hidden="true"></div></div>
@@ -4859,13 +5215,6 @@
                     </div>
 
                     <div class="ufc-tale-box" id="ufcTaleBox" data-testid="ufc-tale-box"></div>
-
-                    <div class="linescore-table-container" id="lineScoreContainer" style="display: none;">
-                        <table class="linescore-table">
-                            <thead><tr id="lineScoreHeaderRow"></tr></thead>
-                            <tbody id="lineScoreBody"></tbody>
-                        </table>
-                    </div>
 
                     <div class="sport-graphic-container" id="footballFieldContainer" data-testid="football-field">
                         <div class="field-hud-row">
@@ -5141,6 +5490,7 @@
                             <button type="button" class="hl-btn primary" id="hlAutoBtn" data-testid="hl-auto-btn" title="Toggle Hold / Auto-Next">HOLD</button>
                             <button type="button" class="hl-btn primary" id="hlMuteBtn" data-testid="hl-mute-btn">UNMUTE</button>
                             <button type="button" class="hl-btn" id="hlNextBtn" data-testid="hl-next-btn">NEXT ▸</button>
+                            <button type="button" class="hl-btn" id="hlFullBtn" data-testid="hl-full-btn" title="Toggle Theater Mode">FULL</button>
                             <button type="button" class="hl-btn" id="hlCloseBtn" data-testid="hl-close-btn">EXIT</button>
                         </div>
                     </div>
@@ -5635,13 +5985,24 @@
                                     <option value="0">Full clip</option>
                                 </select>
                             </div>
-                            <button type="button" class="sm-btn" id="smOpenHighlightsBtn" data-testid="open-highlights-btn" style="align-self:end;">Open Highlight Reel (H)</button>
+                            <div class="sm-field">
+                                <label for="setHighlightQuality">Highlight Video Quality</label>
+                                <select class="sm-select" id="setHighlightQuality">
+                                    <option value="720p">720p HLS — Smart TV Smooth (Default)</option>
+                                    <option value="480p">480p HLS — Lighter / Older TVs</option>
+                                    <option value="360p">360p HLS — Ultra Light (~0.7 Mbps)</option>
+                                    <option value="mp4">Full MP4 — Highest Bitrate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <button type="button" class="sm-btn" id="smOpenHighlightsBtn" data-testid="open-highlights-btn" style="width:100%;">Open Highlight Reel (H)</button>
                         </div>
                         <div class="sm-grid" style="margin-top:10px;">
                             <button type="button" class="sm-btn" id="smPreviewMmBtn" data-testid="preview-mm-btn">Preview Men's Bracket</button>
                             <button type="button" class="sm-btn" id="smPreviewWmmBtn" data-testid="preview-wmm-btn">Preview Women's Bracket</button>
                         </div>
-                        <span class="sm-hint">Video highlights are off in auto-rotation by default (0 MB idle). On-demand Watch buttons always appear on game cards with ESPN clips.</span>
+                        <span class="sm-hint">720p 30fps HLS (~3.7 Mbps); drop to 480p/360p for older Smart TVs. Ticker &amp; score alerts pause automatically during highlights.</span>
                     </div>
                 </div>
 
@@ -5756,7 +6117,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #14</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-28 #15</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -5906,6 +6267,7 @@
             showHighlights: false,
             showCardHighlights: true,
             highlightMaxSec: 30,
+            highlightQuality: '720p',
             hideOutOfSeason: true,
             overviewEvery: 6,
             overviewDwellSec: 10,
@@ -6557,8 +6919,8 @@
                 page: p + 1,
                 pages,
                 counts,
-                winningColor1: '#00f0ff',
-                winningColor2: '#ffea00',
+                winningColor1: '#e10600',
+                winningColor2: '#141418',
                 tiles: ordered.slice(p * OVERVIEW_PAGE_SIZE, (p + 1) * OVERVIEW_PAGE_SIZE)
             }));
         }
@@ -6727,8 +7089,8 @@
                         isFinal: false,
                         isFavorite: hasFav,
                         dwellMs: DWELL_OVERVIEW_MS,
-                        winningColor1: '#ffd700',
-                        winningColor2: '#00f0ff',
+                        winningColor1: '#e10600',
+                        winningColor2: '#141418',
                         subtitle: `${cfg.label} ${confAbbr} STANDINGS`,
                         rows
                     });
@@ -7007,8 +7369,8 @@
                 isFinal: false,
                 isFavorite: groupedOrder.some((x) => x.isFav),
                 dwellMs: DWELL_OVERVIEW_MS,
-                winningColor1: '#ffd700',
-                winningColor2: '#00f0ff',
+                winningColor1: '#e10600',
+                winningColor2: '#141418',
                 subtitle: "TODAY'S TOP PERFORMANCES",
                 cards: groupedOrder
             };
@@ -7118,8 +7480,8 @@
                     isLive: false, isPregame: false, isFinal: false,
                     isFavorite: top4.some((c) => c.isFav),
                     dwellMs: DWELL_OVERVIEW_MS,
-                    winningColor1: '#ffd700',
-                    winningColor2: '#00f0ff',
+                    winningColor1: '#e10600',
+                    winningColor2: '#141418',
                     subtitle: 'SEASON LEADERS • TOP CATEGORIES',
                     cards: groupCardsBySport(top4).flatMap((g) => g.items)
                 });
@@ -7140,8 +7502,8 @@
                     isLive: false, isPregame: false, isFinal: false,
                     isFavorite: nfl4.some((c) => c.isFav),
                     dwellMs: DWELL_OVERVIEW_MS,
-                    winningColor1: '#ffd700',
-                    winningColor2: '#00f0ff',
+                    winningColor1: '#e10600',
+                    winningColor2: '#141418',
                     subtitle: 'NFL SEASON LEADERS',
                     cards: nfl4
                 });
@@ -7162,8 +7524,8 @@
                     isLive: false, isPregame: false, isFinal: false,
                     isFavorite: nbaNhl.some((c) => c.isFav),
                     dwellMs: DWELL_OVERVIEW_MS,
-                    winningColor1: '#ffd700',
-                    winningColor2: '#00f0ff',
+                    winningColor1: '#e10600',
+                    winningColor2: '#141418',
                     subtitle: 'NBA & NHL SEASON LEADERS',
                     cards: groupCardsBySport(nbaNhl).flatMap((g) => g.items)
                 });
@@ -7194,6 +7556,11 @@
         let hlVideoError = false;
         let hlStartedPlaying = false;
         let hlClipStartedAt = 0;
+        let hlHlsInst = null;
+        let hlHlsLoadPromise = null;
+        let hlPausedRefresh = false;
+        let hlOpenedAt = 0;
+        let hlPlayToken = 0;
 
         function formatClipDur(sec) {
             const s = Math.max(0, Math.round(Number(sec) || 0));
@@ -7203,20 +7570,21 @@
         }
         function pickVideoUrl(v) {
             const src = v?.links?.source || {};
-            const cands = [
+            const mp4Cands = [
                 src.full?.href,
                 src.HD?.href,
                 src.href,
                 src.mezzanine?.href,
-                src.flash?.href,
-                src.HLS?.HD?.href,
-                src.HLS?.href
+                src.flash?.href
             ].filter(Boolean).map(String);
-            const mp4 = cands.find((u) => /\.mp4(\?|$)/i.test(u) && /^https:\/\//i.test(u));
-            if (mp4) return { url: mp4, isHls: false };
-            const hls = cands.find((u) => /\.m3u8(\?|$)/i.test(u) && /^https:\/\//i.test(u));
-            if (hls) return { url: hls, isHls: true };
-            return { url: '', isHls: false };
+            const hlsCands = [
+                src.HLS?.HD?.href,
+                src.HLS?.href,
+                src.href
+            ].filter(Boolean).map(String);
+            const mp4 = mp4Cands.find((u) => /\.mp4(\?|$)/i.test(u) && /^https:\/\//i.test(u)) || '';
+            const hls = hlsCands.find((u) => /\.m3u8(\?|$)/i.test(u) && /^https:\/\//i.test(u)) || '';
+            return { url: mp4 || hls, mp4, hls, isHls: !mp4 && !!hls };
         }
         function extractHighlights(summary, ep) {
             const vids = Array.isArray(summary?.videos) ? summary.videos : [];
@@ -7224,16 +7592,18 @@
             const parsed = [];
             for (const v of vids) {
                 if (!v || !v.headline) continue;
-                const { url, isHls } = pickVideoUrl(v);
-                if (!url) continue;
+                const { url, mp4, hls, isHls } = pickVideoUrl(v);
+                if (!url && !hls) continue;
                 const pubMs = Date.parse(v.originalPublishDate || v.lastModified || '') || 0;
                 parsed.push({
-                    id: String(v.id || url),
+                    id: String(v.id || url || hls),
                     headline: String(v.headline).trim(),
                     description: String(v.description || '').trim(),
                     duration: Math.max(0, Number(v.duration) || 0),
                     thumbnail: safeUrl(v.thumbnail || ''),
-                    url,
+                    url: url || hls,
+                    mp4: mp4 || '',
+                    hls: hls || '',
                     isHls,
                     publishedAt: pubMs,
                     leagueLabel: ep?.label || ''
@@ -7761,8 +8131,8 @@
         }
         resizeCanvas();
 
-        let canvasRgb1 = [0, 240, 255];
-        let canvasRgb2 = [255, 0, 85];
+        let canvasRgb1 = [225, 6, 0];
+        let canvasRgb2 = [20, 20, 24];
         function hexToRgbTuple(hex, fallback) {
             const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
             if (!m) return fallback;
@@ -7770,7 +8140,7 @@
             return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
         }
         function setCanvasColors(c1, c2) {
-            canvasRgb1 = hexToRgbTuple(c1, [0, 240, 255]);
+            canvasRgb1 = hexToRgbTuple(c1, [225, 6, 0]);
             canvasRgb2 = hexToRgbTuple(c2, canvasRgb1);
         }
 
@@ -8655,11 +9025,14 @@
         let alertPlaying = false;
 
         const pendingAlertTimers = [];
+        function isHighlightsOpen() {
+            return !!(hlOverlayOpen || document.body.classList.contains('highlights-open') || document.querySelector('main')?.classList.contains('showing-highlights'));
+        }
         function queueAlert(a) {
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
-                if (!alertPlaying) playNextAlert();
+                if (!alertPlaying && !isHighlightsOpen()) playNextAlert();
             };
             if (delayMs > 0) {
                 const tid = setTimeout(() => {
@@ -8726,14 +9099,18 @@
             if (stChip) stChip.classList.toggle('hidden', !s);
             if (row) row.classList.toggle('is-empty', !r && !s);
         }
+        function syncAlertActiveBodyClass() {
+            const on = !!($('scoreAlertOverlay')?.classList.contains('active') || $('celebrationOverlay')?.classList.contains('active'));
+            document.body.classList.toggle('alert-active', on);
+        }
         function showCelebration(a) {
+            if (isHighlightsOpen()) return;
             const seq = ++celebRunSeq;
             const ov = $('celebrationOverlay'), layer = $('confettiLayer');
             const c1 = a.c1 || '#c83803';
             const c2 = a.c2 || '#ffd700';
             const panelCol = (luminance(c1) >= 0.14) ? c1 : (c2 && luminance(c2) >= 0.14 ? c2 : c1);
             const accentTxt = brightenForText(readable(panelCol, c2, '#ffbe86'), 0.62);
-            document.documentElement.style.setProperty('--anim-color-1', c1);
             ov.style.setProperty('--celeb-team', panelCol);
             ov.style.setProperty('--celeb-team-dark', darkenHex(panelCol, 0.42));
             ov.style.setProperty('--celeb-glow-1', 'rgba(255, 200, 0, 0.34)');
@@ -8770,12 +9147,14 @@
                     `animation-duration:${dur.toFixed(2)}s;animation-delay:${Math.max(0, delay).toFixed(2)}s;--drift:${Math.round((Math.random() - 0.5) * 240)}px;--spin:${Math.round(360 + Math.random() * 900)}deg"></i>`;
             }).join('');
             ov.classList.add('active');
-            setTimeout(() => { ov.classList.remove('active'); setTimeout(() => { layer.innerHTML = ''; playNextAlert(); }, 600); }, CELEBRATION_MS);
+            syncAlertActiveBodyClass();
+            setTimeout(() => { ov.classList.remove('active'); syncAlertActiveBodyClass(); setTimeout(() => { layer.innerHTML = ''; playNextAlert(); }, 600); }, CELEBRATION_MS);
         }
         function playNextAlert() {
+            if (isHighlightsOpen()) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
             const a = alertQueue.shift();
             const overlay = $('scoreAlertOverlay');
-            if (!a) { alertPlaying = false; return; }
+            if (!a) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
             alertPlaying = true;
             if (a.celebrate) {
                 alertHistory.push({ at: new Date().toISOString(), title: a.title, name: a.name, line: a.line, play: '', drive: '', celebrate: true });
@@ -8797,8 +9176,6 @@
             const isDramaAlert = /overtime|shootout|extra innings|upset/i.test(kickerRaw);
             const isMilestoneAlert = /milestone|triple-double|hat trick|point night|point explosion|strikeout|multi-hr/i.test(kickerRaw);
             const kickerBg = a.kickerBg || (isFinalKicker ? '#273a5a' : (isRedZoneAlert ? '#ff0044' : (isDramaAlert ? '#b91c1c' : (isMilestoneAlert ? '#7c3aed' : (/turnover|interception|fumble/i.test(kickerRaw) ? '#c2410c' : '#e10600')))));
-            document.documentElement.style.setProperty('--anim-color-1', c1);
-            document.documentElement.style.setProperty('--anim-color-2', c2);
             overlay.style.setProperty('--alert-accent', isRedZoneAlert ? '#ff0044' : accent);
             overlay.style.setProperty('--alert-text-accent', isRedZoneAlert ? '#ffbe86' : textAccent);
             overlay.style.setProperty('--alert-panel-1', hexToRgba(panelBase, 0.94));
@@ -8863,8 +9240,10 @@
                 overlay.classList.remove('active');
                 void overlay.offsetWidth;
                 overlay.classList.add('active');
+                syncAlertActiveBodyClass();
                 setTimeout(() => {
                     overlay.classList.remove('active');
+                    syncAlertActiveBodyClass();
                     setTimeout(playNextAlert, 300);
                 }, ALERT_SHOW_MS);
                 return;
@@ -8952,8 +9331,10 @@
             overlay.classList.remove('active');
             void overlay.offsetWidth;
             overlay.classList.add('active');
+            syncAlertActiveBodyClass();
             setTimeout(() => {
                 overlay.classList.remove('active');
+                syncAlertActiveBodyClass();
                 setTimeout(playNextAlert, 300);
             }, ALERT_SHOW_MS);
         }
@@ -9654,7 +10035,7 @@
 
         /* ================= DATA: TEAM SEASON STATS (football/hockey pregame tape, bounded cache) ================= */
         async function fetchTeamSeasonStats(ep, teamId) {
-            if (!teamId || (ep.kind !== 'football' && ep.kind !== 'hockey' && ep.kind !== 'basketball')) return {};
+            if (!teamId || (ep.kind !== 'football' && ep.kind !== 'hockey' && ep.kind !== 'basketball' && ep.kind !== 'baseball')) return {};
             if (ep.league === 'nba-development') return {};   // ESPN returns 404 for G League team/statistics
             const key = `${ep.league}:${teamId}`;
             const cached = teamStatsCache.get(key);
@@ -10170,8 +10551,28 @@
                     }
                 } else {
                     const unit = (kind === 'hockey' || kind === 'lacrosse') ? 'Goals' : (kind === 'baseball' ? 'Runs' : (kind === 'volleyball' ? 'Sets' : 'Points'));
-                    pushMetric(m, `${unit} / Game`, awayRec.avgPointsFor, homeRec.avgPointsFor, fixed1);
-                    pushMetric(m, `Allowed / Game`, awayRec.avgPointsAgainst, homeRec.avgPointsAgainst, fixed1);
+                    if (kind === 'baseball') {
+                        const gpA = num(awayTS['batting.teamGamesPlayed'] ?? awayTS['pitching.teamGamesPlayed']);
+                        const gpH = num(homeTS['batting.teamGamesPlayed'] ?? homeTS['pitching.teamGamesPlayed']);
+                        const rPgA = Number.isFinite(awayRec.avgPointsFor) ? awayRec.avgPointsFor : (gpA > 0 ? num(awayTS['batting.runs']) / gpA : NaN);
+                        const rPgH = Number.isFinite(homeRec.avgPointsFor) ? homeRec.avgPointsFor : (gpH > 0 ? num(homeTS['batting.runs']) / gpH : NaN);
+                        const raPgA = Number.isFinite(awayRec.avgPointsAgainst) ? awayRec.avgPointsAgainst : (gpA > 0 ? num(awayTS['pitching.runs']) / gpA : NaN);
+                        const raPgH = Number.isFinite(homeRec.avgPointsAgainst) ? homeRec.avgPointsAgainst : (gpH > 0 ? num(homeTS['pitching.runs']) / gpH : NaN);
+                        const fmtAvg = (v) => v.toFixed(3).replace(/^0/, '');
+                        const fmt2 = (v) => v.toFixed(2);
+                        pushMetric(m, 'Runs / Game', rPgA, rPgH, fixed1);
+                        pushMetric(m, 'Allowed / Game', raPgA, raPgH, fixed1);
+                        pushMetric(m, 'Batting AVG', awayTS['batting.avg'] ?? as.avg, homeTS['batting.avg'] ?? hs.avg, fmtAvg);
+                        pushMetric(m, 'OPS', awayTS['batting.OPS'] ?? as.OPS ?? as.ops, homeTS['batting.OPS'] ?? hs.OPS ?? hs.ops, fmtAvg);
+                        pushMetric(m, 'Home Runs', awayTS['batting.homeRuns'] ?? as.homeRuns, homeTS['batting.homeRuns'] ?? hs.homeRuns, (v) => String(Math.round(v)));
+                        pushMetric(m, 'Team ERA', awayTS['pitching.ERA'] ?? as.ERA ?? as.era, homeTS['pitching.ERA'] ?? hs.ERA ?? hs.era, fmt2);
+                        pushMetric(m, 'WHIP', awayTS['pitching.WHIP'] ?? as.WHIP ?? as.whip, homeTS['pitching.WHIP'] ?? hs.WHIP ?? hs.whip, fmt2);
+                        pushMetric(m, 'K / 9', awayTS['pitching.strikeoutsPerNineInnings'] ?? as.strikeoutsPerNineInnings, homeTS['pitching.strikeoutsPerNineInnings'] ?? hs.strikeoutsPerNineInnings, fixed1);
+                        pushMetric(m, 'Fielding %', awayTS['fielding.fieldingPct'] ?? as.fieldingPct, homeTS['fielding.fieldingPct'] ?? hs.fieldingPct, fmtAvg);
+                    } else {
+                        pushMetric(m, `${unit} / Game`, awayRec.avgPointsFor, homeRec.avgPointsFor, fixed1);
+                        pushMetric(m, `Allowed / Game`, awayRec.avgPointsAgainst, homeRec.avgPointsAgainst, fixed1);
+                    }
                     if (kind === 'hockey' && awayRec.powerPlayOpportunities > 0 && homeRec.powerPlayOpportunities > 0) {
                         pushMetric(m, 'Power Play %', (awayRec.powerPlayGoals / awayRec.powerPlayOpportunities) * 100,
                             (homeRec.powerPlayGoals / homeRec.powerPlayOpportunities) * 100, (v) => `${v.toFixed(1)}%`);
@@ -10611,6 +11012,13 @@
                     awayLines: Array.from({ length: n }, (_, i) => val(awayC.linescores[i])),
                     homeLines: Array.from({ length: n }, (_, i) => val(homeC.linescores[i]))
                 };
+                if (ep.kind === 'baseball') {
+                    const numOrNull = (v) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : null;
+                    linescores.awayHits = numOrNull(awayC.hits);
+                    linescores.homeHits = numOrNull(homeC.hits);
+                    linescores.awayErrors = numOrNull(awayC.errors);
+                    linescores.homeErrors = numOrNull(homeC.errors);
+                }
             }
 
             const o = comp.odds?.[0];
@@ -10653,24 +11061,106 @@
             g.tapeMetrics = buildTapeMetrics(g, ep, summary, awayC, homeC, awayRec, homeRec, awayTS, homeTS, awayLast, homeLast);
             if (ep.kind === 'baseball' && (isLive || isFinal)) {
                 const sit = sitObj || {};
-                if (isLive) {
-                    const person = (x) => {
-                        const a = x?.athlete || x;
-                        const n = a ? (shortName(a) || a.displayName || '') : '';
-                        return n ? `${n}${x?.summary ? ' (' + x.summary + ')' : ''}` : '';
+                const person = (x) => {
+                    const a = x?.athlete || x;
+                    const n = a ? (shortName(a) || a.displayName || '') : '';
+                    return n ? `${n}${x?.summary ? ' (' + x.summary + ')' : ''}` : '';
+                };
+                const personObj = (x) => {
+                    const a = x?.athlete || x;
+                    const name = a ? (a.displayName || shortName(a) || '') : '';
+                    if (!name) return null;
+                    const rawHs = a.headshot?.href || (typeof a.headshot === 'string' ? a.headshot : '');
+                    const pos = (typeof a.position === 'string' ? a.position : (a.position?.abbreviation || '')).toUpperCase();
+                    return {
+                        name,
+                        shortName: a ? (shortName(a) || name) : name,
+                        summary: String(x?.summary || '').trim(),
+                        jersey: a.jersey ? String(a.jersey) : '',
+                        pos,
+                        headshot: rawHs ? safeUrl(rawHs) : ''
                     };
+                };
+                if (isLive) {
                     const clampN = (v, max) => Math.max(0, Math.min(max, num(v) || 0));
+                    const rawDue = Array.isArray(sit.dueUp) && sit.dueUp.length
+                        ? sit.dueUp
+                        : [sit.onDeck, sit.inHole].filter(Boolean);
+                    const dueUp = rawDue.map(personObj).filter(Boolean).slice(0, 3);
                     g.baseball = {
                         first: !!sit.onFirst, second: !!sit.onSecond, third: !!sit.onThird,
                         balls: clampN(sit.balls, 3), strikes: clampN(sit.strikes, 2), outs: clampN(sit.outs, 2),
                         batter: person(sit.batter), pitcher: person(sit.pitcher),
+                        batterObj: personObj(sit.batter), pitcherObj: personObj(sit.pitcher),
+                        dueUp,
                         inning: (st.shortDetail || st.detail || '').toUpperCase()
                     };
+                }
+                if (isFinal) {
+                    const fa = Array.isArray(comp?.status?.featuredAthletes) && comp.status.featuredAthletes.length
+                        ? comp.status.featuredAthletes
+                        : (summary?.header?.competitions?.[0]?.status?.featuredAthletes || []);
+                    const roleMap = { winningPitcher: 'W', losingPitcher: 'L', savingPitcher: 'SV', WP: 'W', LP: 'L', S: 'SV', SV: 'SV' };
+                    const roleOrd = { W: 0, L: 1, SV: 2 };
+                    const awayId = String(awayC?.team?.id || '');
+                    const homeId = String(homeC?.team?.id || '');
+                    const decisions = (fa || []).map((item) => {
+                        const role = roleMap[item?.name] || roleMap[item?.abbreviation] || '';
+                        const a = item?.athlete;
+                        if (!role || !a) return null;
+                        const name = a.displayName || a.shortName || '';
+                        if (!name) return null;
+                        const rawHs = a.headshot?.href || (typeof a.headshot === 'string' ? a.headshot : '');
+                        const tId = String(item?.team?.id || a?.team?.id || '');
+                        const side = tId && tId === awayId ? 'away' : (tId && tId === homeId ? 'home' : '');
+                        const stMap = {};
+                        (item.statistics || []).forEach((s) => { if (s?.name) stMap[s.name] = String(s.displayValue ?? '').trim(); });
+                        const parts = [];
+                        if (role === 'SV' && stMap.saves !== undefined && stMap.saves !== '') parts.push(`${stMap.saves} SV`);
+                        else if (stMap.wins !== undefined && stMap.losses !== undefined && (stMap.wins !== '' || stMap.losses !== '')) parts.push(`${stMap.wins}-${stMap.losses}`);
+                        if (stMap.ERA) parts.push(`${stMap.ERA} ERA`);
+                        return {
+                            role,
+                            name,
+                            shortName: shortName(a) || name,
+                            jersey: a.jersey ? String(a.jersey) : '',
+                            headshot: rawHs ? safeUrl(rawHs) : '',
+                            side,
+                            summary: parts.join(' • ')
+                        };
+                    }).filter(Boolean).sort((x, y) => (roleOrd[x.role] ?? 9) - (roleOrd[y.role] ?? 9));
+                    if (decisions.length) {
+                        g.baseball = Object.assign(g.baseball || {}, { decisions });
+                    }
                 }
                 // Preserve lastPlay on live->final transitions so walk-off home runs/grand slams trigger the right alert
                 const summaryPlays = summary?.plays;
                 const lp = sit.lastPlay || (Array.isArray(summaryPlays) && summaryPlays.length ? summaryPlays[summaryPlays.length - 1] : null);
                 g.lastPlay = normalizeLastPlay(lp);
+            }
+            if (ep.kind === 'baseball' && isPregame) {
+                const parseProb = (compSide) => {
+                    const p0 = Array.isArray(compSide?.probables) ? compSide.probables[0] : null;
+                    const a = p0?.athlete;
+                    if (!a) return null;
+                    const name = a.displayName || a.shortName || '';
+                    if (!name) return null;
+                    const stats = {};
+                    (p0.statistics || []).forEach((s) => { if (s?.name) stats[s.name] = s.displayValue ?? ''; });
+                    const wl = (stats.wins !== undefined && stats.losses !== undefined && (stats.wins !== '' || stats.losses !== ''))
+                        ? `${stats.wins}-${stats.losses}` : '';
+                    const era = stats.ERA ? `${stats.ERA} ERA` : '';
+                    const recStr = p0.record || wl;
+                    const rawHs = a.headshot?.href || (typeof a.headshot === 'string' ? a.headshot : '');
+                    return {
+                        name,
+                        jersey: a.jersey ? String(a.jersey) : '',
+                        summary: [recStr, era].filter(Boolean).join(' • '),
+                        headshot: rawHs ? safeUrl(rawHs) : ''
+                    };
+                };
+                const ap = parseProb(awayC), hp = parseProb(homeC);
+                if (ap || hp) g.probablePitchers = { away: ap, home: hp };
             }
             if (isFootball && (summary || comp.situation)) {
                 const sm = summary || {};
@@ -11549,6 +12039,11 @@
 
         async function refreshAll() {
             if (refreshInFlight) return;
+            if (hasRenderedOnce && (hlOverlayOpen || document.body.classList.contains('highlights-open'))) {
+                hlPausedRefresh = true;
+                scheduleRefresh(5000);
+                return;
+            }
             refreshInFlight = true;
             clearTimeout(refreshTimer);
             refreshTimer = null;
@@ -11875,6 +12370,10 @@
         function measureTicker(resetToStart = false) {
             const container = $('tickerContent');
             if (!container) return;
+            if (isHighlightsOpen()) {
+                container.classList.remove('is-running');
+                return;
+            }
             // Never animate the single un-duplicated placeholder pill (prevents slide-and-snap before data loads)
             if (!lastTickerHtml || !container.children || container.children.length < 2) {
                 container.classList.remove('is-running');
@@ -11919,7 +12418,7 @@
         }
         function startTickerLoop() {
             const container = $('tickerContent');
-            if (!container || document.hidden || !lastTickerHtml || !container.children || container.children.length < 2) return;
+            if (!container || document.hidden || isHighlightsOpen() || !lastTickerHtml || !container.children || container.children.length < 2) return;
             if (tickerThird <= 0) requestAnimationFrame(() => measureTicker(false));
             else container.classList.add('is-running');
         }
@@ -13441,8 +13940,98 @@
             if (hlStallTimer) { clearTimeout(hlStallTimer); hlStallTimer = null; }
             if (hlFallbackTimer) { clearTimeout(hlFallbackTimer); hlFallbackTimer = null; }
         }
+        function setHlProgress(frac) {
+            const fill = $('hlProgFill');
+            if (!fill) return;
+            const c = Math.max(0, Math.min(1, Number(frac) || 0));
+            fill.style.transform = `scaleX(${c.toFixed(4)})`;
+        }
+        function destroyHlsInstance() {
+            if (hlHlsInst) {
+                try { hlHlsInst.destroy(); } catch (e) { /* ignored */ }
+                hlHlsInst = null;
+            }
+        }
+        function loadHlsJs() {
+            if (window.Hls) return Promise.resolve(window.Hls);
+            if (hlHlsLoadPromise) return hlHlsLoadPromise;
+            hlHlsLoadPromise = new Promise((resolve) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+                s.async = true;
+                s.onload = () => resolve(window.Hls || null);
+                s.onerror = () => { hlHlsLoadPromise = null; resolve(null); };
+                document.head.appendChild(s);
+            });
+            return hlHlsLoadPromise;
+        }
+        function getHighlightQuality() {
+            const q = String(settings.highlightQuality || '720p');
+            return (q === '480p' || q === '360p' || q === 'mp4') ? q : '720p';
+        }
+        function pickHlsLevelIndex(levels, quality) {
+            if (!Array.isArray(levels) || !levels.length) return -1;
+            const maxH = quality === '360p' ? 360 : (quality === '480p' ? 480 : 720);
+            let best = -1;
+            let bestScore = -1;
+            levels.forEach((lv, i) => {
+                const h = Number(lv.height) || 0;
+                const fps = Number(lv.frameRate) || 30;
+                const br = Number(lv.bitrate) || 0;
+                if (h > 0 && h <= maxH) {
+                    // Prefer 30fps streams on Smart TVs (lighter decode) then highest height within cap
+                    const score = h * 10000 + (fps <= 31 ? 5000 : 0) - Math.min(4000, Math.round(br / 10000));
+                    if (score > bestScore) { bestScore = score; best = i; }
+                }
+            });
+            if (best !== -1) return best;
+            // Fallback: smallest level available
+            let minIdx = 0;
+            levels.forEach((lv, i) => {
+                if ((lv.height || lv.bitrate || 0) < (levels[minIdx].height || levels[minIdx].bitrate || 0)) minIdx = i;
+            });
+            return minIdx;
+        }
+        function syncHlFullUI() {
+            const btn = $('hlFullBtn');
+            const isFull = document.body.classList.contains('hl-fullscreen');
+            if (!btn) return;
+            btn.textContent = isFull ? 'EXIT FULL' : 'FULL';
+            btn.classList.toggle('primary', isFull);
+            btn.setAttribute('aria-pressed', String(isFull));
+        }
+        function toggleHighlightFullscreen() {
+            document.body.classList.toggle('hl-fullscreen');
+            syncHlFullUI();
+        }
+        function enterHighlightsBodyMode() {
+            if (!document.body.classList.contains('highlights-open')) {
+                hlOpenedAt = performance.now();
+                document.body.classList.add('highlights-open');
+            }
+            const tc = $('tickerContent');
+            if (tc) tc.classList.remove('is-running');
+        }
+        function exitHighlightsBodyMode() {
+            if (document.body.classList.contains('highlights-open')) {
+                document.body.classList.remove('highlights-open');
+                if (hlOpenedAt > 0 && tickerLoopStartTs > 0) {
+                    tickerLoopStartTs += Math.max(0, performance.now() - hlOpenedAt);
+                }
+                hlOpenedAt = 0;
+            }
+            document.body.classList.remove('hl-fullscreen');
+            syncHlFullUI();
+            startTickerLoop();
+            if (hlPausedRefresh) {
+                hlPausedRefresh = false;
+                scheduleRefresh(250);
+            }
+        }
         function stopHighlightVideo() {
+            hlPlayToken++;
             clearHlTimers();
+            destroyHlsInstance();
             const vid = $('hlVideo');
             if (vid) {
                 try { vid.pause(); } catch (e) { /* ignored */ }
@@ -13450,10 +14039,14 @@
                 vid.removeAttribute('src');
                 try { vid.load(); } catch (e) { /* release decoder buffer */ }
             }
+            const poster = $('hlPosterImg');
+            if (poster) poster.classList.remove('hidden');
             hlVideoError = false;
             hlStartedPlaying = false;
-            if ($('hlProgFill')) $('hlProgFill').style.width = '0%';
+            setHlProgress(0);
         }
+        let hlSoundBlocked = false;
+        let lastHlMuteToggleTs = 0;
         function syncHlMuteUI() {
             const vid = $('hlVideo');
             const isMuted = !vid || vid.muted;
@@ -13464,20 +14057,36 @@
                 if (hlVideoError) {
                     chip.textContent = 'STREAM UNAVAILABLE • PREVIEW';
                     chip.className = 'hl-chip err';
+                } else if (hlSoundBlocked && isMuted) {
+                    chip.textContent = 'TAP UNMUTE FOR SOUND';
+                    chip.className = 'hl-chip mute';
                 } else {
                     chip.textContent = isMuted ? 'MUTED • PRESS OK FOR SOUND' : 'SOUND ON • PLAYING';
                     chip.className = isMuted ? 'hl-chip mute' : 'hl-chip';
                 }
             }
         }
-        function toggleHighlightMute() {
+        function toggleHighlightMute(forceState) {
+            const now = performance.now();
+            if (typeof forceState !== 'boolean' && (now - lastHlMuteToggleTs) < 350) return;
+            lastHlMuteToggleTs = now;
             const vid = $('hlVideo');
             if (!vid) return;
-            vid.muted = !vid.muted;
-            if (!vid.muted) {
+            const nextMuted = typeof forceState === 'boolean' ? forceState : !vid.muted;
+            vid.muted = nextMuted;
+            hlSoundBlocked = false;
+            if (!nextMuted) {
                 vid.volume = 1;
                 const p = vid.play();
-                if (p && typeof p.catch === 'function') p.catch(() => { vid.muted = true; syncHlMuteUI(); });
+                if (p && typeof p.catch === 'function') {
+                    p.catch((err) => {
+                        if (err && err.name === 'NotAllowedError') {
+                            vid.muted = true;
+                            hlSoundBlocked = true;
+                            syncHlMuteUI();
+                        }
+                    });
+                }
             }
             syncHlMuteUI();
         }
@@ -13523,7 +14132,7 @@
                     : escapeHtml(c.status || '');
                 const dur = c.duration ? `<span class="hl-dur-pill">${formatClipDur(c.duration)}</span>` : '';
                 const now = isAct ? `<span class="hl-now-pill">PLAYING</span>` : '';
-                const img = c.thumbnail ? `<img src="${escapeHtml(c.thumbnail)}" alt="" decoding="async">` : '';
+                const img = c.thumbnail ? `<img src="${escapeHtml(c.thumbnail)}" alt="" loading="lazy" decoding="async">` : '';
                 return `<button type="button" class="hl-q-item${isAct ? ' active' : ''}" data-hl-idx="${i}">
                     <span class="hl-q-thumb">${img}${now}${dur}</span>
                     <span class="hl-q-meta">
@@ -13558,6 +14167,7 @@
         function playHighlightClip(idx) {
             if (!hlActiveClips.length) { closeHighlightReel(); return; }
             stopHighlightVideo();
+            const token = hlPlayToken;
             hlActiveIdx = Math.max(0, Math.min(hlActiveClips.length - 1, idx));
             const clip = hlActiveClips[hlActiveIdx];
             const vid = $('hlVideo');
@@ -13570,8 +14180,10 @@
             if ($('hlFavChip')) $('hlFavChip').style.display = clip.isFavorite ? 'inline-block' : 'none';
             if ($('hlNowTitle')) $('hlNowTitle').textContent = clip.headline || 'Highlight';
             const capSec = getHighlightClipCapSec();
+            const quality = getHighlightQuality();
             const durLabel = clip.duration ? formatClipDur(clip.duration) : (capSec ? formatClipDur(capSec) : '');
-            if ($('hlNowMeta')) $('hlNowMeta').textContent = `NOW PLAYING${capSec > 0 ? ` • ${capSec}s MAX` : ''}${durLabel ? ` • ${durLabel}` : ''}`;
+            const qTag = (quality !== 'mp4' && clip.hls) ? ` • ${quality.toUpperCase()} HLS` : (clip.mp4 ? ' • MP4' : '');
+            if ($('hlNowMeta')) $('hlNowMeta').textContent = `NOW PLAYING${capSec > 0 ? ` • ${capSec}s MAX` : ''}${durLabel ? ` • ${durLabel}` : ''}${qTag}`;
 
             const bug = $('hlScoreBug');
             if (bug && clip.away && clip.home) {
@@ -13592,6 +14204,7 @@
             }
 
             if (poster) {
+                poster.classList.remove('hidden');
                 if (clip.thumbnail) {
                     poster.src = clip.thumbnail;
                     poster.style.display = 'block';
@@ -13605,11 +14218,15 @@
 
             renderHighlightQueue();
             hlClipStartedAt = Date.now();
+            const mp4Fallback = clip.mp4 || (clip.url && !/\.m3u8(\?|$)/i.test(clip.url) ? clip.url : '');
+            let triedMp4Fallback = false;
 
             const enterFallback = () => {
-                if (hlVideoError) return;
+                if (token !== hlPlayToken || hlVideoError) return;
                 hlVideoError = true;
+                destroyHlsInstance();
                 if (vid) vid.classList.remove('ready');
+                if (poster && clip.thumbnail) poster.classList.remove('hidden');
                 syncHlMuteUI();
                 clearTimeout(hlFallbackTimer);
                 if (hlAutoAdvance) {
@@ -13617,29 +14234,101 @@
                 }
             };
 
-            if (vid && clip.url) {
-                vid.muted = true; // always start muted for Smart TV autoplay reliability
+            const startDirectMp4 = (srcUrl) => {
+                if (token !== hlPlayToken || !vid) return;
+                destroyHlsInstance();
+                if (!srcUrl) { enterFallback(); return; }
+                triedMp4Fallback = true;
+                vid.dataset.hlFallback = '';
+                vid.muted = true;
                 vid.playsInline = true;
-                vid.src = clip.url;
+                vid.src = srcUrl;
                 syncHlMuteUI();
                 const playP = vid.play();
                 if (playP && typeof playP.catch === 'function') {
                     playP.catch(() => { /* wait for stall timer or user gesture */ });
                 }
+            };
+
+            const tryFallbackOrError = () => {
+                if (token !== hlPlayToken) return;
+                if (!triedMp4Fallback && mp4Fallback) {
+                    startDirectMp4(mp4Fallback);
+                    return;
+                }
+                enterFallback();
+            };
+            vid && (vid.__hlTryFallback = tryFallbackOrError);
+
+            const hasSource = !!(clip.hls || mp4Fallback || clip.url);
+            if (vid && hasSource) {
+                vid.muted = true; // always start muted for Smart TV autoplay reliability
+                vid.playsInline = true;
+                const wantHls = (quality !== 'mp4') && !!clip.hls;
+                if (wantHls) {
+                    const nativeHls = typeof vid.canPlayType === 'function' && !!vid.canPlayType('application/vnd.apple.mpegurl');
+                    if (nativeHls) {
+                        vid.src = clip.hls;
+                        syncHlMuteUI();
+                        const p = vid.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } else {
+                        syncHlMuteUI();
+                        loadHlsJs().then((HlsLib) => {
+                            if (token !== hlPlayToken) return;
+                            if (HlsLib && typeof HlsLib.isSupported === 'function' && HlsLib.isSupported()) {
+                                const hls = new HlsLib({
+                                    enableWorker: true,
+                                    lowLatencyMode: false,
+                                    maxBufferLength: 6,
+                                    maxMaxBufferLength: 12,
+                                    backBufferLength: 0,
+                                    capLevelToPlayerSize: true,
+                                    startLevel: -1
+                                });
+                                hlHlsInst = hls;
+                                hls.on(HlsLib.Events.MANIFEST_PARSED, (_e, data) => {
+                                    if (token !== hlPlayToken || hlHlsInst !== hls) return;
+                                    const targetIdx = pickHlsLevelIndex(data?.levels || hls.levels, quality);
+                                    if (targetIdx >= 0) {
+                                        hls.currentLevel = targetIdx;
+                                        hls.autoLevelCapping = targetIdx;
+                                    }
+                                    const p = vid.play();
+                                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                                });
+                                hls.on(HlsLib.Events.ERROR, (_e, data) => {
+                                    if (token !== hlPlayToken || hlHlsInst !== hls) return;
+                                    if (data && data.fatal) {
+                                        tryFallbackOrError();
+                                    }
+                                });
+                                hls.loadSource(clip.hls);
+                                hls.attachMedia(vid);
+                            } else {
+                                tryFallbackOrError();
+                            }
+                        });
+                    }
+                } else {
+                    startDirectMp4(mp4Fallback || clip.url);
+                }
+
                 hlStallTimer = setTimeout(() => {
-                    if (!hlStartedPlaying) enterFallback();
-                }, 8000);
+                    if (token === hlPlayToken && !hlStartedPlaying) tryFallbackOrError();
+                }, 9000);
+                // Scrubber updates primarily on video 'timeupdate'; this light 1s timer handles clip cap & pre-play progress
                 hlClipTimer = setInterval(() => {
+                    if (token !== hlPlayToken) return;
                     const maxMs = capSec > 0 ? capSec * 1000 : (clip.duration > 0 ? clip.duration * 1000 : 45000);
                     const curMs = (hlStartedPlaying && vid && Number.isFinite(vid.currentTime) && vid.currentTime > 0)
                         ? vid.currentTime * 1000
                         : (Date.now() - hlClipStartedAt);
-                    const pct = Math.max(0, Math.min(100, (curMs / Math.max(1000, maxMs)) * 100));
-                    if ($('hlProgFill')) $('hlProgFill').style.width = `${pct.toFixed(1)}%`;
+                    if (!hlStartedPlaying) setHlProgress(curMs / Math.max(1000, maxMs));
                     if (hlAutoAdvance && capSec > 0 && curMs >= maxMs) {
                         advanceHighlightClip(1);
                     }
-                }, 200);
+                }, 1000);
             } else {
                 enterFallback();
             }
@@ -13670,39 +14359,37 @@
             hlReturnIdx = currentMatchupIndex;
             hlOverlayOpen = true;
             hlAutoAdvance = autoAdvanceOverride === true; // manual opens default to HOLD
+            // Dismiss any active score alert or confetti celebration so video gets full GPU & zero interruptions
+            if ($('scoreAlertOverlay')) $('scoreAlertOverlay').classList.remove('active');
+            if ($('celebrationOverlay')) $('celebrationOverlay').classList.remove('active');
+            celebRunSeq++;
+            if ($('confettiLayer')) $('confettiLayer').innerHTML = '';
+            alertPlaying = false;
+            syncAlertActiveBodyClass();
             syncHlAutoUI();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.add('showing-highlights');
             if ($('highlightsBtn')) $('highlightsBtn').classList.add('active');
             if ($('hlHdrTitle') && titleOverride) $('hlHdrTitle').textContent = titleOverride;
+            enterHighlightsBodyMode();
             syncCanvasLoopState();
             playHighlightClip(0);
             return true;
         }
         function openHighlightsForGame(g) {
             if (!g || !Array.isArray(g.highlights) || !g.highlights.length) return false;
-            const mapped = g.highlights.map((c) => ({
-                ...c,
-                gameId: g.id,
-                league: g.league || '',
-                leagueShort: baseLeagueKey(g),
-                status: g.status || '',
-                isFavorite: !!g.isFavorite,
-                away: g.away ? { abbr: g.away.abbr, score: g.away.score, logo: g.away.logo } : null,
-                home: g.home ? { abbr: g.home.abbr, score: g.home.score, logo: g.home.logo } : null,
-                c1: g.winningColor1 || '#e31937',
-                c2: g.winningColor2 || '#ffd84d'
-            }));
+            const mapped = g.highlights.map((c) => mapClipWithGame(c, g));
             return openHighlightReel(mapped, g.away && g.home ? `${g.away.abbr} vs ${g.home.abbr}` : (g.league || 'GAME HIGHLIGHTS'), false);
         }
         function closeHighlightReel() {
-            const wasOpen = hlOverlayOpen || document.querySelector('main')?.classList.contains('showing-highlights');
+            const wasOpen = hlOverlayOpen || document.querySelector('main')?.classList.contains('showing-highlights') || document.body.classList.contains('highlights-open');
             hlOverlayOpen = false;
             hlAutoAdvance = false;
             stopHighlightVideo();
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.classList.remove('showing-highlights');
             if ($('highlightsBtn')) $('highlightsBtn').classList.remove('active');
+            exitHighlightsBodyMode();
             syncCanvasLoopState();
             if (wasOpen && liveMatchups.length) {
                 const cur = liveMatchups[currentMatchupIndex % liveMatchups.length];
@@ -13715,6 +14402,9 @@
                 lastRotateTs = performance.now();
                 renderMatchup(currentMatchupIndex, true);
             }
+            if (wasOpen && alertQueue.length && !alertPlaying) {
+                setTimeout(() => { if (!isHighlightsOpen() && !alertPlaying) playNextAlert(); }, 600);
+            }
         }
         if ($('hlVideo')) {
             $('hlVideo').addEventListener('playing', () => {
@@ -13722,16 +14412,35 @@
                 hlVideoError = false;
                 if (hlStallTimer) { clearTimeout(hlStallTimer); hlStallTimer = null; }
                 $('hlVideo').classList.add('ready');
+                if ($('hlPosterImg')) $('hlPosterImg').classList.add('hidden');
                 syncHlMuteUI();
+            });
+            $('hlVideo').addEventListener('timeupdate', () => {
+                const vid = $('hlVideo');
+                if (!vid || !hlStartedPlaying) return;
+                const clip = hlActiveClips[hlActiveIdx];
+                const capSec = getHighlightClipCapSec();
+                const maxSec = capSec > 0 ? capSec : (clip?.duration > 0 ? clip.duration : (Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 45));
+                setHlProgress((vid.currentTime || 0) / Math.max(1, maxSec));
+                if (hlAutoAdvance && capSec > 0 && (vid.currentTime || 0) >= capSec) {
+                    advanceHighlightClip(1);
+                }
             });
             $('hlVideo').addEventListener('ended', () => {
                 if (hlAutoAdvance) advanceHighlightClip(1);
-                else if ($('hlProgFill')) $('hlProgFill').style.width = '100%';
+                else setHlProgress(1);
             });
             $('hlVideo').addEventListener('error', () => {
                 if (!hlOverlayOpen && !document.querySelector('main')?.classList.contains('showing-highlights')) return;
+                const vid = $('hlVideo');
+                if (vid && typeof vid.__hlTryFallback === 'function') {
+                    vid.__hlTryFallback();
+                    return;
+                }
                 hlVideoError = true;
-                $('hlVideo').classList.remove('ready');
+                destroyHlsInstance();
+                if (vid) vid.classList.remove('ready');
+                if ($('hlPosterImg')) $('hlPosterImg').classList.remove('hidden');
                 syncHlMuteUI();
                 clearTimeout(hlFallbackTimer);
                 if (hlAutoAdvance) {
@@ -13784,8 +14493,9 @@
                 root.style.setProperty('--team-primary', c1);
                 root.style.setProperty('--winning-color-1', c1);
                 root.style.setProperty('--winning-color-2', c2);
-                root.style.setProperty('--winning-color-1-hi', holTheme && !isClutchRoom ? holTheme.hi : liftVibrantColor(c1, 0.68, 0.78, 0.85));
-                root.style.setProperty('--winning-color-2-hi', holTheme && !isClutchRoom ? holTheme.txt : liftVibrantColor(c2, 0.68, 0.78, 0.85));
+                const isRedBlackSpecial = isOverview || isStandings || isLeaders || isSeason;
+                root.style.setProperty('--winning-color-1-hi', holTheme && !isClutchRoom ? holTheme.hi : (isRedBlackSpecial ? '#ff2e26' : liftVibrantColor(c1, 0.68, 0.78, 0.85)));
+                root.style.setProperty('--winning-color-2-hi', holTheme && !isClutchRoom ? holTheme.txt : (isRedBlackSpecial ? '#1f1f26' : liftVibrantColor(c2, 0.68, 0.78, 0.85)));
                 const wpBadge = $('wpSplitBadge');
                 if (!isSpecial && data.away && data.home) {
                     const aSc = Number(data.away.score) || 0, hSc = Number(data.home.score) || 0;
@@ -13836,8 +14546,10 @@
                 if (!isHighlights && hlOverlayOpen) {
                     hlOverlayOpen = false;
                     stopHighlightVideo();
+                    exitHighlightsBodyMode();
                 } else if (!isHighlights) {
                     stopHighlightVideo();
+                    exitHighlightsBodyMode();
                 }
                 syncCanvasLoopState();
                 syncPinUI(data);
@@ -13850,6 +14562,7 @@
                         hlOverlayOpen = true;
                         hlAutoAdvance = true; // auto-rotation reel auto-advances unless user toggles HOLD
                         syncHlAutoUI();
+                        enterHighlightsBodyMode();
                         playHighlightClip(0);
                     }
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
@@ -13918,8 +14631,8 @@
                 }
 
                 // Tale of the tape (brightened team colors for text contrast; true team colors on bars)
-                const awayTxt = data.away.textColor || data.away.color;
-                const homeTxt = data.home.textColor || data.home.color;
+                const awayTxt = data.away.textColor || liftVibrantColor(data.away.color, 0.62, 0.72, 0.86);
+                const homeTxt = data.home.textColor || liftVibrantColor(data.home.color, 0.62, 0.72, 0.86);
                 const tapeCard = $('tapeCard');
                 tapeCard.style.setProperty('--tape-away-color', data.away.color);
                 tapeCard.style.setProperty('--tape-home-color', data.home.color);
@@ -13930,48 +14643,186 @@
                 $('tapeHeaderTitle').textContent = '⚡ TALE OF THE TAPE';
                 $('tapeAwayHdr').innerHTML = `<span class="tape-hdr-dot" style="background:${data.away.color};"></span>${escapeHtml(data.away.abbr || data.away.name)}`;
                 $('tapeHomeHdr').innerHTML = `<span class="tape-hdr-dot" style="background:${data.home.color};"></span>${escapeHtml(data.home.abbr || data.home.name)}`;
-                const LOWER_BETTER_RE = /turnover|loss|foul|penalt|giveaway|error|int\b/i;
+                const LOWER_BETTER_RE = /turnover|loss|foul|penalt|giveaway|error|allowed|\bint\b|\bera\b|\bwhip\b/i;
                 const grid = $('tapeMetricsGrid');
-                grid.classList.toggle('is-dense', data.tapeMetrics.length >= 5);
-                grid.innerHTML = data.tapeMetrics.length ? data.tapeMetrics.map((m) => {
-                    if (m.noBar) {
-                        if (hasVal(m.awayVal) && hasVal(m.homeVal)) {
-                            const aNum = m.awayNum ?? num(m.awayVal), hNum = m.homeNum ?? num(m.homeVal);
-                            const canCmp = Number.isFinite(aNum) && Number.isFinite(hNum) && aNum !== hNum;
-                            const aWin = canCmp && (m.compareHigher ? aNum > hNum : aNum < hNum);
-                            const hWin = canCmp && (m.compareHigher ? hNum > aNum : hNum < aNum);
-                            const aCls = aWin ? ' is-lead' : (hWin ? ' is-trail' : '');
-                            const hCls = hWin ? ' is-lead' : (aWin ? ' is-trail' : '');
-                            return `<div class="tape-metric-row">
-                                <span class="tape-metric-val-away${aCls}">${escapeHtml(m.awayVal)}</span>
-                                <div class="tape-metric-center"><span class="tape-metric-label">${escapeHtml(m.label)}</span></div>
-                                <span class="tape-metric-val-home${hCls}">${escapeHtml(m.homeVal)}</span>
+                const buildDuelCard = (p, tag, tm, isRight) => {
+                    if (!p) return `<div class="bb-duel-card${isRight ? ' right' : ''}" style="--duel-c:${tm.color};"><div class="bb-duel-meta"><span class="bb-duel-tag">${escapeHtml(tag)}</span><span class="bb-duel-name">TBD</span></div></div>`;
+                    const src = p.headshot ? imgUrl(p.headshot) : (tm.logo ? imgUrl(tm.logo) : '');
+                    const isLogo = !p.headshot;
+                    const fb = tm.logo ? escapeHtml(imgUrl(tm.logo)) : '';
+                    const imgHtml = src
+                        ? `<img class="bb-duel-img${isLogo ? ' is-logo' : ''}" src="${escapeHtml(src)}" alt="" decoding="async" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.classList.add('is-logo');this.onerror=null;}else{this.style.display='none';}"${!isLogo && fb ? ` data-fb="${fb}"` : ''}>`
+                        : '';
+                    const tagParts = [tag, tm.abbr || '', p.jersey ? `#${p.jersey}` : ''].filter(Boolean).join(' • ');
+                    return `<div class="bb-duel-card${isRight ? ' right' : ''}" style="--duel-c:${tm.color};">` +
+                        imgHtml +
+                        `<div class="bb-duel-meta">` +
+                            `<span class="bb-duel-tag">${escapeHtml(tagParts)}</span>` +
+                            `<span class="bb-duel-name">${escapeHtml(p.name)}</span>` +
+                            `${p.summary ? `<span class="bb-duel-stat">${escapeHtml(p.summary)}</span>` : ''}` +
+                        `</div></div>`;
+                };
+                const isMlbBox = data.kind === 'baseball' && !data.isPregame && !!(data.linescores && data.linescores.periods.length);
+                grid.classList.toggle('is-mlb-box', isMlbBox);
+                if (isMlbBox) {
+                    $('tapeHeaderTitle').textContent = '⚾ BOX SCORE';
+                    const ls = data.linescores;
+                    const played = ls.periods.length;
+                    const cols = Math.max(9, played);
+                    const activeIdx = data.isLive ? played - 1 : -1;
+                    const extraCls = cols > 9 ? ' is-extra' : '';
+                    const thInns = Array.from({ length: cols }, (_, i) => {
+                        const lbl = i < played ? escapeHtml(String(ls.periods[i])) : String(i + 1);
+                        return `<th${i === activeIdx ? ' class="is-current"' : ''}>${lbl}</th>`;
+                    }).join('');
+                    const makeRow = (side) => {
+                        const opp = side === 'away' ? 'home' : 'away';
+                        const t = data[side];
+                        const leading = (data.isLive || data.isFinal) && Number(t.score) > Number(data[opp].score);
+                        const vals = ls[side + 'Lines'] || [];
+                        const cells = Array.from({ length: cols }, (_, i) => {
+                            if (i >= played) return `<td class="is-empty">·</td>`;
+                            const raw = String(vals[i] ?? '').trim();
+                            const cls = [];
+                            if (i === activeIdx) cls.push('is-current');
+                            else if (raw === '0') cls.push('is-zero');
+                            else if (raw === '') cls.push('is-empty');
+                            return `<td${cls.length ? ` class="${cls.join(' ')}"` : ''}>${raw === '' ? '·' : escapeHtml(raw)}</td>`;
+                        }).join('');
+                        const hVal = side === 'away' ? ls.awayHits : ls.homeHits;
+                        const eVal = side === 'away' ? ls.awayErrors : ls.homeErrors;
+                        const hTxt = (hVal !== null && hVal !== undefined) ? String(hVal) : '—';
+                        const eTxt = (eVal !== null && eVal !== undefined) ? String(eVal) : '—';
+                        const logoHtml = t.logo ? `<img src="${escapeHtml(imgUrl(t.logo))}" decoding="async" class="mlb-tlogo" alt="" onerror="this.style.display='none'">` : '';
+                        return `<tr${leading ? ' class="is-leading"' : ''}>` +
+                            `<td class="col-team"><span class="mlb-team-cell"><span class="mlb-tbar" style="background:${t.color};"></span>${logoHtml}<span class="mlb-tabbr">${escapeHtml(t.abbr || t.name)}</span></span></td>` +
+                            cells +
+                            `<td class="rhe-col rhe-start rhe-r">${escapeHtml(String(t.score ?? '0'))}</td>` +
+                            `<td class="rhe-col">${escapeHtml(hTxt)}</td>` +
+                            `<td class="rhe-col rhe-e">${escapeHtml(eTxt)}</td>` +
+                            `</tr>`;
+                    };
+                    const makeStripImg = (hs, tmLogo) => {
+                        const src = hs ? imgUrl(hs) : (tmLogo ? imgUrl(tmLogo) : '');
+                        if (!src) return '';
+                        const isLogo = !hs;
+                        const fb = (!isLogo && tmLogo) ? ` data-fb="${escapeHtml(imgUrl(tmLogo))}"` : '';
+                        return `<img class="bb-strip-img${isLogo ? ' is-logo' : ''}" src="${escapeHtml(src)}" alt="" decoding="async" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.classList.add('is-logo');this.onerror=null;}else{this.style.display='none';}"${fb}>`;
+                    };
+                    let bbSubHtml = '';
+                    const dueList = (data.isLive && data.baseball && Array.isArray(data.baseball.dueUp)) ? data.baseball.dueUp.filter(Boolean).slice(0, 3) : [];
+                    const decList = (data.isFinal && data.baseball && Array.isArray(data.baseball.decisions)) ? data.baseball.decisions.filter(Boolean).slice(0, 3) : [];
+                    if (dueList.length) {
+                        const isBot = /BOT/i.test(data.baseball.inning || data.status || '');
+                        const batTm = isBot ? data.home : data.away;
+                        const dueLabels = ['ON DECK', 'IN HOLE', '3RD UP'];
+                        const items = dueList.map((p, i) => {
+                            const sub = [p.pos, p.jersey ? `#${p.jersey}` : ''].filter(Boolean).join(' ');
+                            const line = p.summary || sub || '';
+                            const tag = `${dueLabels[i] || `#${i + 1}`}${p.pos && p.summary ? ` • ${p.pos}` : ''}`;
+                            return `<div class="bb-strip-item" style="--bs-c:${batTm.color};">` +
+                                makeStripImg(p.headshot, batTm.logo) +
+                                `<div class="bb-strip-meta">` +
+                                    `<div class="bb-strip-top"><span class="bb-strip-tag">${escapeHtml(tag)}</span></div>` +
+                                    `<span class="bb-strip-name">${escapeHtml(p.shortName || p.name)}</span>` +
+                                    `${line ? `<span class="bb-strip-sub">${escapeHtml(line)}</span>` : ''}` +
+                                `</div></div>`;
+                        }).join('');
+                        bbSubHtml = `<div class="bb-strip-wrap" data-testid="bb-due-up">` +
+                            `<div class="bb-strip-hdr"><span class="bb-strip-dot" style="background:${batTm.color};"></span>DUE UP • ${escapeHtml(batTm.abbr || batTm.name)}</div>` +
+                            `<div class="bb-strip-grid${dueList.length === 2 ? ' is-two' : ''}">${items}</div>` +
+                            `</div>`;
+                    } else if (decList.length) {
+                        const items = decList.map((p) => {
+                            const tm = p.side === 'away' ? data.away : (p.side === 'home' ? data.home : null);
+                            const col = tm ? tm.color : '#64748b';
+                            const logo = tm ? tm.logo : '';
+                            const roleCls = p.role === 'W' ? 'is-w' : (p.role === 'L' ? 'is-l' : 'is-sv');
+                            const tag = [tm ? tm.abbr : '', p.jersey ? `#${p.jersey}` : ''].filter(Boolean).join(' • ');
+                            return `<div class="bb-strip-item" style="--bs-c:${col};">` +
+                                makeStripImg(p.headshot, logo) +
+                                `<div class="bb-strip-meta">` +
+                                    `<div class="bb-strip-top"><span class="bb-dec-badge ${roleCls}">${escapeHtml(p.role)}</span>${tag ? `<span class="bb-strip-tag">${escapeHtml(tag)}</span>` : ''}</div>` +
+                                    `<span class="bb-strip-name">${escapeHtml(p.shortName || p.name)}</span>` +
+                                    `${p.summary ? `<span class="bb-strip-sub">${escapeHtml(p.summary)}</span>` : ''}` +
+                                `</div></div>`;
+                        }).join('');
+                        bbSubHtml = `<div class="bb-strip-wrap" data-testid="bb-decisions">` +
+                            `<div class="bb-strip-hdr">DECISIONS</div>` +
+                            `<div class="bb-strip-grid${decList.length === 2 ? ' is-two' : ''}">${items}</div>` +
+                            `</div>`;
+                    } else {
+                        const lpText = String(data.lastPlayText || (typeof data.lastPlay === 'string' ? data.lastPlay : (data.lastPlay?.text || ''))).trim();
+                        if (lpText) {
+                            bbSubHtml = `<div class="bb-strip-wrap" data-testid="bb-last-play">` +
+                                `<div class="bb-strip-hdr">LAST PLAY</div>` +
+                                `<div class="bb-strip-lp">${escapeHtml(lpText)}</div>` +
+                                `</div>`;
+                        }
+                    }
+                    const wpHtml = (data.winProb && !data.isFinal)
+                        ? `<div class="mlb-bs-wp">` +
+                            `<span style="color:${awayTxt};white-space:nowrap;">${escapeHtml(data.away.abbr)} ${data.winProb.away}%</span>` +
+                            `<div class="mlb-bs-wp-bar"><div style="width:${data.winProb.away}%;background:${data.away.color};"></div><div style="width:${data.winProb.home}%;background:${data.home.color};"></div></div>` +
+                            `<span style="color:${homeTxt};white-space:nowrap;">${data.winProb.home}% ${escapeHtml(data.home.abbr)}</span>` +
+                            `<span class="mlb-bs-wp-lbl">WIN PROB</span>` +
+                          `</div>`
+                        : '';
+                    grid.classList.remove('is-dense');
+                    grid.innerHTML = `<div class="mlb-bs-wrap" data-testid="mlb-rhe-box">` +
+                        `<table class="mlb-bs-table${extraCls}">` +
+                        `<thead><tr><th class="col-team">TEAM</th>${thInns}<th class="rhe-col rhe-start">R</th><th class="rhe-col">H</th><th class="rhe-col">E</th></tr></thead>` +
+                        `<tbody>${makeRow('away')}${makeRow('home')}</tbody>` +
+                        `</table></div>${bbSubHtml}${wpHtml}`;
+                } else {
+                    const probHtml = (data.kind === 'baseball' && data.isPregame && data.probablePitchers)
+                        ? `<div class="bb-duel-row is-pregame" data-testid="bb-prob-duel">` +
+                            buildDuelCard(data.probablePitchers.away, 'PROBABLE SP', data.away, false) +
+                            `<span class="bb-duel-vs">VS</span>` +
+                            buildDuelCard(data.probablePitchers.home, 'PROBABLE SP', data.home, true) +
+                          `</div>`
+                        : '';
+                    grid.classList.toggle('is-dense', data.tapeMetrics.length >= 5);
+                    grid.innerHTML = probHtml + (data.tapeMetrics.length ? data.tapeMetrics.map((m) => {
+                        if (m.noBar) {
+                            if (hasVal(m.awayVal) && hasVal(m.homeVal)) {
+                                const aNum = m.awayNum ?? num(m.awayVal), hNum = m.homeNum ?? num(m.homeVal);
+                                const canCmp = Number.isFinite(aNum) && Number.isFinite(hNum) && aNum !== hNum;
+                                const aWin = canCmp && (m.compareHigher ? aNum > hNum : aNum < hNum);
+                                const hWin = canCmp && (m.compareHigher ? hNum > aNum : hNum < aNum);
+                                const aCls = aWin ? ' is-lead' : (hWin ? ' is-trail' : '');
+                                const hCls = hWin ? ' is-lead' : (aWin ? ' is-trail' : '');
+                                return `<div class="tape-metric-row">
+                                    <span class="tape-metric-val-away${aCls}">${escapeHtml(m.awayVal)}</span>
+                                    <div class="tape-metric-center"><span class="tape-metric-label">${escapeHtml(m.label)}</span></div>
+                                    <span class="tape-metric-val-home${hCls}">${escapeHtml(m.homeVal)}</span>
+                                </div>`;
+                            }
+                            return `<div class="tape-metric-row no-bar-row">
+                                <span class="tape-metric-label" style="text-align:left;">${escapeHtml(m.label)}</span>
+                                <div style="text-align:right;"><span class="tape-method-pill">${escapeHtml(m.homeVal || m.awayVal)}</span></div>
                             </div>`;
                         }
-                        return `<div class="tape-metric-row no-bar-row">
-                            <span class="tape-metric-label" style="text-align:left;">${escapeHtml(m.label)}</span>
-                            <div style="text-align:right;"><span class="tape-method-pill">${escapeHtml(m.homeVal || m.awayVal)}</span></div>
-                        </div>`;
-                    }
-                    const invert = LOWER_BETTER_RE.test(m.label);
-                    const aWin = m.awayPct !== m.homePct && (invert ? m.awayPct < m.homePct : m.awayPct > m.homePct);
-                    const hWin = m.awayPct !== m.homePct && (invert ? m.homePct < m.awayPct : m.homePct > m.awayPct);
-                    const aCls = aWin ? ' is-lead' : (hWin ? ' is-trail' : '');
-                    const hCls = hWin ? ' is-lead' : (aWin ? ' is-trail' : '');
-                    return `<div class="tape-metric-row">
-                        <span class="tape-metric-val-away${aCls}">${escapeHtml(m.awayVal)}</span>
-                        <div class="tape-metric-center">
-                            <span class="tape-metric-label">${escapeHtml(m.label)}</span>
-                            <div class="tape-bar-container">
-                                <div class="tape-bar-fill-away" style="width: ${m.awayPct}%; background: linear-gradient(90deg, ${data.away.color} 0%, ${awayTxt} 100%);"></div>
-                                <div class="tape-bar-fill-home" style="width: ${m.homePct}%; background: linear-gradient(90deg, ${homeTxt} 0%, ${data.home.color} 100%);"></div>
+                        const invert = LOWER_BETTER_RE.test(m.label);
+                        const aWin = m.awayPct !== m.homePct && (invert ? m.awayPct < m.homePct : m.awayPct > m.homePct);
+                        const hWin = m.awayPct !== m.homePct && (invert ? m.homePct < m.awayPct : m.homePct > m.awayPct);
+                        const aCls = aWin ? ' is-lead' : (hWin ? ' is-trail' : '');
+                        const hCls = hWin ? ' is-lead' : (aWin ? ' is-trail' : '');
+                        return `<div class="tape-metric-row">
+                            <span class="tape-metric-val-away${aCls}">${escapeHtml(m.awayVal)}</span>
+                            <div class="tape-metric-center">
+                                <span class="tape-metric-label">${escapeHtml(m.label)}</span>
+                                <div class="tape-bar-container">
+                                    <div class="tape-bar-fill-away" style="width: ${m.awayPct}%; background: linear-gradient(90deg, ${data.away.color} 0%, ${awayTxt} 100%);"></div>
+                                    <div class="tape-bar-fill-home" style="width: ${m.homePct}%; background: linear-gradient(90deg, ${homeTxt} 0%, ${data.home.color} 100%);"></div>
+                                </div>
                             </div>
-                        </div>
-                        <span class="tape-metric-val-home${hCls}">${escapeHtml(m.homeVal)}</span>
-                    </div>`;
-                }).join('')
-                    : `<div class="tape-empty">Comparison stats appear once ESPN posts them</div>`;
-                fitTapeRows();
+                            <span class="tape-metric-val-home${hCls}">${escapeHtml(m.homeVal)}</span>
+                        </div>`;
+                    }).join('')
+                        : `<div class="tape-empty">Comparison stats appear once ESPN posts them</div>`);
+                    fitTapeRows();
+                }
 
                 // Teams / fighters (or UFC reach & height silhouette comparison)
                 const teamsBox = $('teamsContainer');
@@ -14092,11 +14943,12 @@
                     }
                 }
 
-                // Line score (broadcast strip with team bars, mini logos, live period highlight & winning total)
+                // Line score (broadcast strip under VS for non-MLB sports; live/final MLB uses full R/H/E box score in Tale of the Tape)
                 const lineContainer = $('lineScoreContainer');
-                if (data.linescores && data.linescores.periods.length) {
+                if (!isMlbBox && data.linescores && data.linescores.periods.length) {
                     lineContainer.style.display = 'block';
                     const pCount = data.linescores.periods.length;
+                    lineContainer.classList.toggle('is-many-periods', pCount >= 7);
                     const activeIdx = data.isLive ? pCount - 1 : -1;
                     $('lineScoreHeaderRow').innerHTML = `<th>Team</th>`
                         + data.linescores.periods.map((p, i) => `<th${i === activeIdx ? ' class="is-current"' : ''}>${escapeHtml(p)}</th>`).join('')
@@ -14178,8 +15030,9 @@
                     lpRibbon.classList.remove('active');
                 }
 
-                // Baseball diamond (live MLB only)
+                // Baseball diamond (enlarged portrait/rot90 strip + landscape centered #bbCenterBox under VS)
                 const bbBox = $('baseballContainer');
+                const bbcBox = $('bbCenterBox');
                 if (data.isLive && data.baseball) {
                     const b = data.baseball;
                     bbBox.style.display = 'flex';
@@ -14194,8 +15047,20 @@
                     $('bbInning').textContent = b.inning;
                     $('bbBatter').textContent = b.batter || '—';
                     $('bbPitcher').textContent = b.pitcher || '—';
+                    if (bbcBox) {
+                        bbcBox.classList.add('active');
+                        $('bbcFirst').classList.toggle('on', b.first);
+                        $('bbcSecond').classList.toggle('on', b.second);
+                        $('bbcThird').classList.toggle('on', b.third);
+                        bbcBox.querySelectorAll('.bb-dot').forEach((d) => {
+                            const n = +(d.dataset.b || d.dataset.s || d.dataset.o);
+                            const have = d.dataset.b ? b.balls : (d.dataset.s ? b.strikes : b.outs);
+                            d.classList.toggle('on', n <= have);
+                        });
+                    }
                 } else {
                     bbBox.style.display = 'none';
+                    if (bbcBox) bbcBox.classList.remove('active');
                 }
 
                 // Basketball live court strip
@@ -14262,8 +15127,8 @@
                     } else if (data.isLive && data.baseball) {
                         const b = data.baseball;
                         const bases = [b.first ? '1ST' : '', b.second ? '2ND' : '', b.third ? '3RD' : ''].filter(Boolean).join(' & ') || 'BASES EMPTY';
-                        lTxt = `${b.inning || 'LIVE'} • ${b.balls}-${b.strikes} • ${b.outs} OUT`;
-                        mTxt = b.batter ? `AB: ${b.batter}` : '';
+                        lTxt = `${b.inning || 'LIVE'} • ${b.outs} OUT`;
+                        mTxt = [b.batter ? `AB: ${b.batter}` : '', b.pitcher ? `P: ${b.pitcher}` : ''].filter(Boolean).join('   |   ');
                         rTxt = bases;
                         rHot = b.first && b.second && b.third;
                     }
@@ -15237,6 +16102,7 @@
             if ($('setShowHighlights')) $('setShowHighlights').checked = !!src.showHighlights;
             if ($('setShowCardHighlights')) $('setShowCardHighlights').checked = src.showCardHighlights !== false;
             if ($('setHighlightMaxSec')) $('setHighlightMaxSec').value = String(Number.isFinite(Number(src.highlightMaxSec)) ? Number(src.highlightMaxSec) : 30);
+            if ($('setHighlightQuality')) $('setHighlightQuality').value = ['720p', '480p', '360p', 'mp4'].includes(src.highlightQuality) ? src.highlightQuality : '720p';
             if ($('setHideOutOfSeason')) $('setHideOutOfSeason').checked = src.hideOutOfSeason !== false;
             $('setRotated').checked = $('bodyEl').classList.contains('rotated-90');
             $('setSpoilerDelay').value = String(src.spoilerDelaySec || 0);
@@ -15337,6 +16203,7 @@
                 showHighlights: $('setShowHighlights') ? $('setShowHighlights').checked : false,
                 showCardHighlights: $('setShowCardHighlights') ? $('setShowCardHighlights').checked : true,
                 highlightMaxSec: $('setHighlightMaxSec') ? Number($('setHighlightMaxSec').value) : 30,
+                highlightQuality: ($('setHighlightQuality') && ['720p', '480p', '360p', 'mp4'].includes($('setHighlightQuality').value)) ? $('setHighlightQuality').value : '720p',
                 hideOutOfSeason: $('setHideOutOfSeason') ? $('setHideOutOfSeason').checked : true,
                 spoilerDelaySec: Number($('setSpoilerDelay').value) || 0,
                 showOdds: $('setShowOdds').checked,
@@ -15688,7 +16555,8 @@
             if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
             const hlShowing = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights');
             if (hlShowing) {
-                if (k === 'Escape' || k === 'Backspace' || k === 'h' || k === 'H') {
+                const isOkKey = k === 'Enter' || k === ' ' || k === 'Select' || k === 'Accept' || k === 'OK' || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66;
+                if (k === 'Escape' || k === 'Backspace' || k === 'h' || k === 'H' || e.keyCode === 4 || e.keyCode === 27) {
                     e.preventDefault();
                     closeHighlightReel();
                     return;
@@ -15700,9 +16568,21 @@
                     e.preventDefault();
                     advanceHighlightClip(-1);
                     return;
-                } else if (k === 'Enter' || k === ' ' || k === 'm' || k === 'M') {
+                } else if (k === 'm' || k === 'M') {
                     e.preventDefault();
                     toggleHighlightMute();
+                    return;
+                } else if (isOkKey) {
+                    const activeEl = document.activeElement;
+                    const onOtherBtn = activeEl && activeEl.id !== 'hlMuteBtn' && activeEl.id !== 'hlStatusChip' && activeEl.closest && !!activeEl.closest('#hlCloseBtn, #hlNextBtn, #hlAutoBtn, #hlFullBtn, .hl-q-item, #hlHeader, #settingsBtn, #highlightsBtn');
+                    if (!onOtherBtn) {
+                        e.preventDefault();
+                        toggleHighlightMute();
+                        return;
+                    }
+                } else if (k === 'f' || k === 'F') {
+                    e.preventDefault();
+                    toggleHighlightFullscreen();
                     return;
                 }
             }
@@ -15748,6 +16628,7 @@
                     const ah = window.__activeAlertHl;
                     window.__activeAlertHl = null;
                     $('scoreAlertOverlay').classList.remove('active');
+                    syncAlertActiveBodyClass();
                     openHighlightReel(ah.clips, ah.title, false);
                     return;
                 }
@@ -15774,6 +16655,7 @@
                 const ah = window.__activeAlertHl;
                 window.__activeAlertHl = null;
                 if ($('scoreAlertOverlay')) $('scoreAlertOverlay').classList.remove('active');
+                syncAlertActiveBodyClass();
                 openHighlightReel(ah.clips, ah.title, false);
             });
         }
@@ -15797,7 +16679,13 @@
         if ($('hlAutoBtn')) $('hlAutoBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHlAutoAdvance(); });
         if ($('hlMuteBtn')) $('hlMuteBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHighlightMute(); });
         if ($('hlStatusChip')) $('hlStatusChip').addEventListener('click', (e) => { e.stopPropagation(); if (!hlVideoError) toggleHighlightMute(); });
+        if ($('hlStage')) $('hlStage').addEventListener('click', (e) => {
+            if (e.target && e.target.closest && e.target.closest('button')) return;
+            e.stopPropagation();
+            if (!hlVideoError) toggleHighlightMute();
+        });
         if ($('hlNextBtn')) $('hlNextBtn').addEventListener('click', (e) => { e.stopPropagation(); advanceHighlightClip(1); });
+        if ($('hlFullBtn')) $('hlFullBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleHighlightFullscreen(); });
         if ($('hlCloseBtn')) $('hlCloseBtn').addEventListener('click', (e) => { e.stopPropagation(); closeHighlightReel(); });
         if ($('smOpenHighlightsBtn')) {
             $('smOpenHighlightsBtn').addEventListener('click', (e) => {
@@ -15837,8 +16725,13 @@
             closeHighlights: () => closeHighlightReel(),
             highlightsState: () => ({
                 showing: !!document.querySelector('main')?.classList.contains('showing-highlights'),
+                bodyOpen: document.body.classList.contains('highlights-open'),
+                fullscreen: document.body.classList.contains('hl-fullscreen'),
                 overlayOpen: hlOverlayOpen,
                 autoAdvance: hlAutoAdvance,
+                quality: getHighlightQuality(),
+                hlsActive: !!hlHlsInst,
+                pausedRefresh: hlPausedRefresh,
                 clipIdx: hlActiveIdx,
                 clipCount: hlActiveClips.length,
                 reelCount: lastHighlightSlide?.clips?.length || 0,
