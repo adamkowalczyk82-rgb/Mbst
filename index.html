@@ -2802,11 +2802,11 @@
         .fc-vs { display: none; }
 
         .fc-corner {
-            position: relative; display: flex; flex-direction: column; align-items: center;
+            position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
             justify-content: space-between; min-height: 0; min-width: 0; overflow: hidden;
             padding-top: clamp(10px, 1.8vh, 20px);
         }
-        .fc-corner.is-loser .fc-photo { opacity: 0.72; filter: grayscale(0.28) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)); }
+        .fc-corner.is-loser .fc-photo { opacity: 1; filter: brightness(0.62) grayscale(0.32) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)); }
         .fc-corner.is-loser .fc-nameplate { opacity: 0.78; }
         .fc-glow {
             position: absolute; bottom: 0; width: 92%; height: 74%; border-radius: 50%; z-index: 0; pointer-events: none;
@@ -2886,6 +2886,7 @@
             display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 3;
         }
         .fc-photo {
+            position: relative; z-index: 3; opacity: 1;
             width: 112%; max-width: none; height: auto; max-height: 104%;
             object-fit: contain; object-position: center bottom; margin-bottom: -4px;
             filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9));
@@ -2919,7 +2920,7 @@
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .fc-slab-body {
-            flex: 1 1 auto; min-height: 0;
+            flex: 1 1 auto; min-height: 0; overflow: hidden;
             padding: clamp(8px, 1.5vh, 18px) clamp(12px, 1.6vw, 24px);
             display: flex; flex-direction: column; justify-content: space-evenly; gap: clamp(6px, 1.2vh, 14px);
         }
@@ -2967,6 +2968,74 @@
             line-height: 1.28; flex-shrink: 0; text-transform: uppercase;
         }
         .fc-slab-note b { color: #ffd700; }
+        /* Super Bowl / World Series-style Championship Title Fight Theme */
+        .fight-card.is-title-fight {
+            border-color: rgba(251, 191, 36, 0.72);
+            box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.52), 0 0 32px rgba(217, 119, 6, 0.28);
+            background:
+                radial-gradient(ellipse at 50% 8%, rgba(245, 158, 11, 0.26) 0%, transparent 48%),
+                radial-gradient(ellipse at 18% 42%, rgba(225, 6, 0, 0.30) 0%, transparent 48%),
+                radial-gradient(ellipse at 82% 42%, rgba(37, 99, 235, 0.32) 0%, transparent 48%),
+                linear-gradient(180deg, #14100a 0%, #090c14 68%, #04050a 100%);
+        }
+        .fight-card.is-title-fight .fc-hdr {
+            border-bottom: 1.5px solid rgba(253, 224, 71, 0.55);
+            background: linear-gradient(180deg, rgba(24, 16, 4, 0.92) 0%, rgba(10, 10, 14, 0.38) 100%);
+        }
+        .fc-title-banner {
+            display: none; align-items: center; gap: 8px;
+            padding: 2px 14px; border-radius: 3px;
+            background: linear-gradient(180deg, rgba(24, 18, 6, 0.92) 0%, rgba(8, 6, 2, 0.96) 100%);
+            border: 1px solid rgba(253, 224, 71, 0.72);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+            color: #fef08a; font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.6rem, 1.25vh, 1.02rem); font-weight: 700;
+            letter-spacing: 2.2px; text-transform: uppercase; white-space: nowrap;
+        }
+        .fight-card.is-title-fight .fc-title-banner { display: inline-flex; }
+        /* Studio championship belt banner inside center slab (screen-blended pitch-black bg -> pure glowing belt!) */
+        .fc-belt-wrap {
+            display: none; position: relative; justify-content: center; align-items: center;
+            background: radial-gradient(ellipse at 50% 60%, rgba(245, 158, 11, 0.24) 0%, rgba(6, 5, 3, 0.96) 72%, #040508 100%);
+            border-bottom: 1px solid rgba(253, 224, 71, 0.35);
+            overflow: hidden; flex-shrink: 0;
+            height: clamp(68px, 12.5vh, 112px);
+        }
+        .fight-card.is-title-fight .fc-belt-wrap { display: flex; }
+        .fc-belt-img {
+            height: 126%; width: auto; max-width: 108%; object-fit: contain;
+            mix-blend-mode: screen;
+            filter: contrast(1.12) saturate(1.15) drop-shadow(0 0 18px rgba(251, 191, 36, 0.35));
+            -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 62%, transparent 100%);
+        }
+        .fight-card.is-title-fight .fc-slab {
+            border-color: rgba(253, 224, 71, 0.72);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9), 0 0 28px rgba(217, 119, 6, 0.26);
+        }
+        .fight-card.is-title-fight .fc-slab-hdr {
+            background: linear-gradient(180deg, #1b1407 0%, #0a0906 100%);
+            border-bottom: 3px solid #fde047;
+        }
+        .fight-card.is-title-fight .fc-slab-note {
+            border-top: 1px solid rgba(253, 224, 71, 0.28);
+            background: linear-gradient(90deg, rgba(120, 53, 15, 0.2) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(120, 53, 15, 0.2) 100%);
+        }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .fc-belt-wrap { height: clamp(86px, 8.2vh, 136px); }
+            body:not(.rotated-90) .fc-belt-img { height: 130%; }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-slab-hdr { padding: clamp(6px, 0.8vh, 11px) 12px clamp(5px, 0.65vh, 9px); }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-slab-title { font-size: clamp(2rem, 3.6vh, 3.9rem); }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-slab-body { padding: clamp(6px, 0.7vh, 10px) clamp(12px, 1.6vw, 24px); gap: clamp(2px, 0.4vh, 6px); }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-stat-row { padding-bottom: clamp(4px, 0.55vh, 8px); }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-stat-v { font-size: clamp(1.8rem, 3.6vh, 4.1rem); }
+            body:not(.rotated-90) .fight-card.is-title-fight .fc-stat-v.is-small { font-size: clamp(1.45rem, 2.7vh, 3.1rem); }
+        }
+        body.rotated-90 .fc-belt-wrap { height: 92px; }
+        body.rotated-90 .fc-belt-img { height: 128%; }
+        body.rotated-90 .fight-card.is-title-fight .fc-stat-v { font-size: clamp(1.7rem, 4.8vw, 3.2rem); }
+        body.rotated-90 .fight-card.is-title-fight .fc-slab-body { gap: 4px; padding: 6px 14px; }
+
 
         /* Portrait Fight Card (Native Portrait & Rotated 90° TV) */
         @media (orientation: portrait) {
@@ -6710,6 +6779,7 @@
                             <span class="fc-lg-pill" id="fcLgPill">UFC</span>
                             <span class="fc-hdr-sub" id="fcHdrSub">MAIN CARD</span>
                         </div>
+                        <span class="fc-title-banner" id="fcTitleBanner">— CHAMPIONSHIP TITLE —</span>
                         <div class="fc-hdr-right">
                             <span class="fc-status-chip" id="fcStatusChip">UPCOMING</span>
                             <span id="fcNetwork"></span>
@@ -6960,6 +7030,8 @@
                                     <option value="halloween">Halloween Primetime</option>
                                     <option value="marchmadness">March Madness (NCAA Tourney)</option>
                                     <option value="finalfour">Final Four / National Title</option>
+                                    <option value="titlefight_mma">Championship Belt (MMA / UFC)</option>
+                                    <option value="titlefight_boxing">Championship Belt (Boxing)</option>
                                 </select>
                             </div>
                         </div>
@@ -7324,7 +7396,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #26</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #27</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -7456,7 +7528,7 @@
         const VALID_BG_STYLES = ['spotlights', 'streaks', 'blueprint', 'carbon', 'lite', 'classic', 'off'];
         const VALID_BORDER_STYLES = ['racing', 'brackets', 'breathe', 'bars', 'wp_split'];
         const VALID_FINAL_STYLES = ['cbs_stacked', 'cbs_split', 'classic'];
-        const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour'];
+        const VALID_HOLIDAY_KEYS = ['auto', 'xmas', 'tgiv', 'sb', 'nbafinals', 'worldseries', 'stanleycup', 'opening', 'nye', 'july4', 'patriotic', 'stpat', 'halloween', 'marchmadness', 'finalfour', 'titlefight_mma', 'titlefight_boxing'];
         const DEFAULT_SETTINGS = {
             barTitle: 'MONKEY BAR',
             tz: 'America/Chicago',
@@ -13345,6 +13417,8 @@
             const venueObj = comp.venue || ev.competitions?.[0]?.venue || {};
             const venueStr = [venueObj.fullName, venueObj.address?.city].filter(Boolean).join(', ');
             const isRing = /box|kick|bkfc|bare|muay|glory/i.test(`${ep.label || ''} ${ep.league || ''} ${ep.sport || ''}`);
+            const titleHay = [ev.name, ev.shortName, comp.type?.text, comp.type?.abbreviation, ...((comp.notes || []).map((n) => n?.headline || '')), ...((comp.headlines || []).map((h) => h?.shortLinkText || h?.description || ''))].filter(Boolean).join(' ');
+            const isTitleFight = /\b(title|championship|world champ|interim|undisputed)\b/i.test(titleHay);
 
             // Fetch ESPN core odds (DraftKings athlete ML open/current) & live/final fight stats
             let fightBetting = null;
@@ -13365,7 +13439,7 @@
 
             const statusText = isLive ? `LIVE • R${round || 1}` : (isFinal ? 'FINAL' : 'UPCOMING');
             const fight = {
-                id: comp.id || ev.id, kind: 'fight', isFight: true, isRing, isLive, isFinal, isPregame, isFootball: false,
+                id: comp.id || ev.id, kind: 'fight', isFight: true, isRing, isTitleFight, isLive, isFinal, isPregame, isFootball: false,
                 isFavorite: false, dateLabel, startTimeMs, baseTimeText, clutchBadge: null,
                 league: `${ep.label} • ${dateLabel}`, leagueLabel: ep.label,
                 eventName: ev.shortName || ev.name || ep.label,
@@ -15202,7 +15276,9 @@
             stpat:        { asset: 'assets/holidays/stpat.jpg',        badge: "ST. PATRICK'S DAY",       c1: '#059669', c2: '#b45309', hi: '#d4af37', txt: '#ecfdf5', isTrophy: false },
             halloween:    { asset: 'assets/holidays/halloween.jpg',    badge: 'HALLOWEEN PRIMETIME',     c1: '#9333ea', c2: '#ea580c', hi: '#c084fc', txt: '#f3e8ff', isTrophy: false },
             marchmadness: { asset: 'assets/holidays/marchmadness.jpg', badge: 'MARCH MADNESS',           c1: '#ea580c', c2: '#b45309', hi: '#fbbf24', txt: '#fff7ed', isTrophy: false },
-            finalfour:    { asset: 'assets/holidays/nbafinals.jpg',    frameAsset: 'assets/holidays/marchmadness.jpg', badge: 'FINAL FOUR', c1: '#f59e0b', c2: '#c2410c', hi: '#fde047', txt: '#fffbeb', isTrophy: true }
+            finalfour:    { asset: 'assets/holidays/nbafinals.jpg',    frameAsset: 'assets/holidays/marchmadness.jpg', badge: 'FINAL FOUR', c1: '#f59e0b', c2: '#c2410c', hi: '#fde047', txt: '#fffbeb', isTrophy: true },
+            titlefight_mma:    { asset: 'assets/holidays/title_mma.jpg',    badge: 'CHAMPIONSHIP TITLE BOUT', c1: '#d97706', c2: '#94a3b8', hi: '#fde047', txt: '#fffbeb', isTrophy: true },
+            titlefight_boxing: { asset: 'assets/holidays/title_boxing.jpg', badge: 'WORLD TITLE BOUT',        c1: '#d97706', c2: '#94a3b8', hi: '#fde047', txt: '#fffbeb', isTrophy: true }
         };
         let activeHolidayKey = '';
 
@@ -15272,7 +15348,9 @@
                 const mm = parseTourneyMeta(data);
                 if (mm) return mm.isFinalFour ? 'finalfour' : 'marchmadness';
             }
+            if (!isSpecial && data?.isFight && data?.isTitleFight) return data.isRing ? 'titlefight_boxing' : 'titlefight_mma';
             if (!isSpecial && meta) {
+                if (data?.isFight && (data?.isTitleFight || /\b(title|championship|undisputed|belt|interim)\b/.test(meta))) return data.isRing ? 'titlefight_boxing' : 'titlefight_mma';
                 if (lg === 'nfl' && /super bowl/.test(meta)) return 'sb';
                 if ((lg === 'nba' || lg === 'wnba') && /\b(nba finals|the finals|wnba finals)\b/.test(meta)) return 'nbafinals';
                 if (lg === 'mlb' && /world series/.test(meta)) return 'worldseries';
@@ -16708,7 +16786,13 @@
             const grid = $('fcGrid');
             if (!card || !grid) return;
             const isRing = !!data.isRing;
+            const isTitleTheme = !!(data.isTitleFight || activeHolidayKey === 'titlefight_mma' || activeHolidayKey === 'titlefight_boxing');
+            const beltAsset = activeHolidayKey === 'titlefight_boxing' ? 'assets/holidays/title_boxing.jpg'
+                : (activeHolidayKey === 'titlefight_mma' ? 'assets/holidays/title_mma.jpg'
+                    : (isRing ? 'assets/holidays/title_boxing.jpg' : 'assets/holidays/title_mma.jpg'));
             card.classList.toggle('is-ring', isRing);
+            card.classList.toggle('is-title-fight', isTitleTheme);
+            if ($('fcTitleBanner')) $('fcTitleBanner').textContent = isRing ? '— WORLD TITLE BOUT —' : '— CHAMPIONSHIP TITLE —';
             if ($('fcArenaBg')) $('fcArenaBg').innerHTML = isRing ? FIGHT_RING_SVG : FIGHT_OCTAGON_SVG;
             if ($('fcLgPill')) $('fcLgPill').textContent = data.leagueLabel || 'UFC';
             const u = data.ufcTale || {};
@@ -16832,8 +16916,10 @@
                 : (data.isLive ? (data.timeCenter || 'IN PROGRESS') : (data.baseTimeText ? `${data.dateLabel} • ${data.baseTimeText}` : data.dateLabel));
             const noteBot = data.venueName ? `<br>${escapeHtml(data.venueName)}` : '';
 
+            const beltHtml = isTitleTheme ? `<div class="fc-belt-wrap"><img class="fc-belt-img" src="${beltAsset}" alt="Championship Title Belt" decoding="sync" onerror="this.parentElement.style.display='none'"></div>` : '';
             const slabHtml = `
             <div class="fc-slab">
+                ${beltHtml}
                 <div class="fc-slab-hdr">
                     <div class="fc-slab-title">${escapeHtml(slabTitle)}</div>
                     <div class="fc-slab-sub">${escapeHtml(slabSub)}</div>
