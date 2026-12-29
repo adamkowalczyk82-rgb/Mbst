@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c12">
+<title>Monkey Bar Trivia — Play on Your Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto+Condensed:wght@600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090f;
+    --panel: #121521;
+    --gold: #facc15;
+    --gold-hi: #fef08a;
+    --red: #dc2626;
+    --green: #22c55e;
+    --green-hi: #4ade80;
+    --txt: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--txt);
+    font-family: 'Roboto Condensed', system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse 90% 45% at 20% 0%, rgba(220,38,38,0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 80% 40% at 85% 0%, rgba(250,204,21,0.18) 0%, transparent 60%),
+      linear-gradient(180deg, #101119 0%, #07080e 100%);
+    background-attachment: fixed;
+  }
+  .app {
+    max-width: 480px; margin: 0 auto; min-height: 100dvh;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 12px;
+    background: linear-gradient(90deg, #991b1b 0%, #4c2105 56%, #11131d 100%);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge {
+    background: linear-gradient(135deg, #ffe14d 0%, #f59e0b 100%);
+    color: #090a0f; font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: 0.78rem; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  .brand-title {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.08rem;
+    letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .room-pill {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.76rem;
+    letter-spacing: 1px; color: var(--gold-hi); background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(250,204,21,0.55); border-radius: 6px; padding: 3px 8px; white-space: nowrap;
+  }
+  .me-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(18,21,33,0.94); border: 1px solid rgba(255,255,255,0.14);
+  }
+  .me-bar.show { display: flex; }
+  .me-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .me-ava {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    background: radial-gradient(circle, #2a2f44 0%, #10121b 100%);
+    border: 2px solid var(--gold);
+  }
+  .me-name { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.5px; }
+  .me-rank { font-size: 0.78rem; color: var(--muted); }
+  .me-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .streak-pill {
+    display: none; font-family: 'Oswald', sans-serif; font-size: 0.78rem; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px; background: rgba(234,88,12,0.28);
+    border: 1px solid #fb923c; color: #fed7aa;
+  }
+  .streak-pill.show { display: inline-flex; }
+  .me-score {
+    font-family: 'Teko', sans-serif; font-size: 1.85rem; font-weight: 700;
+    color: var(--gold-hi); line-height: 1;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(20,23,36,0.96) 0%, rgba(10,12,20,0.98) 100%);
+    border: 1.5px solid rgba(250,204,21,0.45); border-radius: 14px;
+    padding: 18px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.58);
+  }
+  .screen { display: none; flex-direction: column; gap: 12px; flex: 1; }
+  .screen.active { display: flex; }
+  /* Join */
+  .join-hero { text-align: center; padding: 6px 0 4px; }
+  .join-hero h1 {
+    margin: 0; font-family: 'Oswald', sans-serif; font-size: 1.95rem;
+    letter-spacing: 0.8px; text-transform: uppercase; color: #fff;
+  }
+  .join-hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.96rem; }
+  .lbl {
+    display: block; font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+    letter-spacing: 1px; color: var(--gold-hi); text-transform: uppercase; margin: 10px 0 5px;
+  }
+  .inp {
+    width: 100%; padding: 13px 14px; border-radius: 10px;
+    background: #090b12; border: 2px solid rgba(255,255,255,0.2);
+    color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.2rem;
+    letter-spacing: 0.8px; text-transform: uppercase; outline: none;
+  }
+  .inp:focus { border-color: var(--gold); }
+  .ava-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+  }
+  .ava-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 2px solid rgba(255,255,255,0.14);
+    background: #0c0f18; font-size: 1.4rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ava-btn.sel {
+    border-color: var(--gold); background: rgba(250,204,21,0.18);
+    box-shadow: 0 0 12px rgba(250,204,21,0.38); transform: scale(1.06);
+  }
+  .btn-go {
+    width: 100%; margin-top: 14px; padding: 15px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #ffe14d 0%, #f59e0b 100%);
+    color: #090a0f; font-family: 'Oswald', sans-serif; font-size: 1.35rem; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(245,158,11,0.4);
+  }
+  .btn-go:active { transform: scale(0.98); }
+  .join-err { color: #fca5a5; font-size: 0.88rem; min-height: 18px; text-align: center; margin-top: 4px; }
+  /* Question */
+  .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .chip {
+    font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+  }
+  .chip.cat { background: var(--red); border-color: #fca5a5; color: #fff; }
+  .chip.pts { background: var(--gold); border-color: var(--gold-hi); color: #090a0f; }
+  .timer-num {
+    font-family: 'Teko', sans-serif; font-size: 2.1rem; font-weight: 700;
+    color: var(--gold-hi); line-height: 0.9;
+  }
+  .timer-num.urg { color: #f87171; }
+  .pbar {
+    height: 8px; border-radius: 99px; background: rgba(255,255,255,0.1);
+    overflow: hidden; margin-top: 8px; border: 1px solid rgba(250,204,21,0.3);
+  }
+  .pbar-fill {
+    width: 100%; height: 100%; transform-origin: left center;
+    background: linear-gradient(90deg, #dc2626 0%, #f97316 45%, #ffd700 100%);
+    transition: transform 0.25s linear;
+  }
+  .q-txt {
+    margin: 12px 0 0; font-family: 'Oswald', sans-serif; font-size: 1.38rem;
+    line-height: 1.18; font-weight: 700; color: #fff;
+  }
+  .hint-box {
+    display: none; margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+    background: rgba(153,27,27,0.32); border: 1px solid rgba(248,113,113,0.45);
+    font-size: 0.9rem; color: #fecaca;
+  }
+  .hint-box.show { display: block; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    position: relative; overflow: hidden; width: 100%; text-align: left;
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 14px; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(115deg, var(--obg) 0%, #0d1019 85%);
+    border: 2px solid rgba(255,255,255,0.16); border-left: 7px solid var(--oacc);
+    color: #fff; transition: transform 0.12s ease, opacity 0.25s ease, border-color 0.2s ease;
+  }
+  .opt-btn:active:not(:disabled) { transform: scale(0.985); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.a { --oacc: #f59e0b; --obg: rgba(96,68,8,0.55); --kt: #f59e0b; --kb: #92400e; }
+  .opt-btn.b { --oacc: #ef4444; --obg: rgba(118,20,20,0.58); --kt: #ef4444; --kb: #7f1d1d; }
+  .opt-btn.c { --oacc: #f97316; --obg: rgba(112,44,10,0.55); --kt: #f97316; --kb: #9a3412; }
+  .opt-btn.d { --oacc: #e2e8f0; --obg: rgba(54,62,76,0.62); --kt: #64748b; --kb: #1e293b; }
+  .opt-vote-bg {
+    position: absolute; inset: 0; width: 100%; transform-origin: left center;
+    transform: scaleX(0); background: rgba(255,255,255,0.08);
+    transition: transform 0.5s ease; pointer-events: none; z-index: 0;
+  }
+  .opt-key {
+    position: relative; z-index: 1; width: 42px; height: 42px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, var(--kt) 0%, var(--kb) 100%);
+    border: 2px solid rgba(255,255,255,0.5);
+    font-family: 'Teko', sans-serif; font-size: 1.85rem; font-weight: 700; line-height: 1;
+    color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+  }
+  .opt-txt {
+    position: relative; z-index: 1; flex: 1; min-width: 0;
+    font-family: 'Oswald', sans-serif; font-size: 1.18rem; font-weight: 700; line-height: 1.12;
+  }
+  .opt-pct {
+    position: relative; z-index: 1; font-family: 'Teko', sans-serif; font-size: 1.55rem;
+    font-weight: 700; color: var(--gold-hi); display: none; padding-left: 6px;
+  }
+  .opt-btn.picked {
+    border-color: var(--gold); box-shadow: 0 0 18px rgba(250,204,21,0.42);
+  }
+  .opt-btn.dimmed { opacity: 0.34; }
+  .opt-btn.correct {
+    opacity: 1 !important; border-color: var(--green-hi); border-left-color: var(--gold-hi);
+    background: linear-gradient(115deg, #166534 0%, #052e16 90%);
+    box-shadow: 0 0 24px rgba(74,222,128,0.42);
+  }
+  .opt-btn.correct .opt-key { background: linear-gradient(145deg, #fde047 0%, #22c55e 100%); color: #052e16; text-shadow: none; }
+  .opt-btn.correct .opt-vote-bg { background: rgba(74,222,128,0.22); }
+  .opt-btn.wrong-pick {
+    opacity: 0.85; border-color: #ef4444;
+    background: linear-gradient(115deg, rgba(127,29,29,0.72) 0%, #160a0d 90%);
+  }
+  .opt-btn.show-pct .opt-pct { display: inline-block; }
+  .lock-banner {
+    text-align: center; padding: 11px 12px; border-radius: 10px;
+    font-family: 'Oswald', sans-serif; font-size: 1.02rem; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    background: rgba(250,204,21,0.14); border: 1.5px solid rgba(250,204,21,0.55); color: var(--gold-hi);
+  }
+  .lock-banner.win {
+    background: rgba(22,101,52,0.52); border-color: var(--green-hi); color: #dcfce7;
+  }
+  .lock-banner.lose {
+    background: rgba(127,29,29,0.45); border-color: #f87171; color: #fee2e2;
+  }
+  .lock-sub { font-family: 'Roboto Condensed', sans-serif; font-size: 0.88rem; margin-top: 3px; opacity: 0.92; text-transform: none; letter-spacing: 0.2px; }
+  .fact-card {
+    padding: 10px 12px; border-radius: 10px; font-size: 0.92rem; line-height: 1.3;
+    background: rgba(5,46,22,0.42); border: 1px solid rgba(74,222,128,0.45); color: #dcfce7;
+    display: none;
+  }
+  .fact-card.show { display: block; }
+  /* Leaderboard mini */
+  .lb-title {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Oswald', sans-serif; font-size: 0.88rem; letter-spacing: 1px;
+    color: var(--gold-hi); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .lb-list { display: flex; flex-direction: column; gap: 6px; }
+  .lb-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .lb-row.r1 { border-color: rgba(250,204,21,0.62); background: rgba(250,204,21,0.1); }
+  .lb-row.r2 { border-color: rgba(203,213,225,0.45); }
+  .lb-row.r3 { border-color: rgba(217,119,6,0.48); }
+  .lb-rk {
+    font-family: 'Teko', sans-serif; font-size: 1.5rem; font-weight: 700; width: 22px; text-align: center;
+    color: var(--muted); line-height: 1;
+  }
+  .lb-row.r1 .lb-rk { color: var(--gold); }
+  .lb-ava { font-size: 1.25rem; }
+  .lb-nm { flex: 1; min-width: 0; font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-st { font-size: 0.78rem; color: #fdba74; font-weight: 700; }
+  .lb-sc { font-family: 'Teko', sans-serif; font-size: 1.65rem; font-weight: 700; color: #fff; line-height: 1; }
+  .wait-box { text-align: center; padding: 24px 14px; }
+  .wait-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); margin-right: 6px;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.35); opacity: 1; } }
+  .foot-link { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: auto; padding-top: 6px; }
+  .foot-link button { background: none; border: none; color: var(--gold); font-weight: 700; cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="brand">
+      <span class="badge">? TRIVIA</span>
+      <span class="brand-title">Bar Showdown</span>
+    </div>
+    <span class="room-pill" id="roomPill">ROOM MB82</span>
+  </div>
+
+  <div class="me-bar" id="meBar">
+    <div class="me-left">
+      <div class="me-ava" id="meAva">🏈</div>
+      <div>
+        <div class="me-name" id="meName">PLAYER</div>
+        <div class="me-rank" id="meRank">RANK #1</div>
+      </div>
+    </div>
+    <div class="me-right">
+      <span class="streak-pill" id="meStreak">🔥 2</span>
+      <span class="me-score" id="meScore">0</span>
+    </div>
+  </div>
+
+  <!-- JOIN SCREEN -->
+  <section class="screen active" id="scrJoin">
+    <div class="card">
+      <div class="join-hero">
+        <h1>Jump Into Trivia</h1>
+        <p>Fastest correct answers earn bonus points &amp; streak multipliers!</p>
+      </div>
+      <label class="lbl" for="inpName">Your Bar Name</label>
+      <input class="inp" id="inpName" maxlength="14" placeholder="e.g. COACH MIKE" autocomplete="nickname">
+      <label class="lbl" for="inpRoom">Room Code (On TV)</label>
+      <input class="inp" id="inpRoom" maxlength="6" placeholder="MB82" autocomplete="off">
+      <span class="lbl">Pick Your Badge</span>
+      <div class="ava-grid" id="avaGrid"></div>
+      <button class="btn-go" id="btnJoin" type="button">JOIN GAME</button>
+      <div class="join-err" id="joinErr"></div>
+    </div>
+    <div class="card">
+      <div class="lb-title"><span>Scoring Rules</span><span>BUZ-STYLE</span></div>
+      <div style="font-size:0.92rem;color:#cbd5e1;line-height:1.45;">
+        <div>★ <b>Base:</b> 100 Rookie • 250 All-Star • 500 Hall of Fame</div>
+        <div>⚡ <b>Speed Bonus:</b> Up to +100% extra for locking in early</div>
+        <div>🔥 <b>Hot Streak:</b> +50 pts per consecutive hit (up to +250!)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAIT / LOBBY SCREEN -->
+  <section class="screen" id="scrWait">
+    <div class="card wait-box">
+      <div style="font-family:'Oswald',sans-serif;font-size:1.4rem;color:#fff;margin-bottom:6px;">
+        <span class="wait-dot"></span>EYES ON THE TV
+      </div>
+      <div style="color:var(--muted);font-size:0.98rem;" id="waitSub">Next trivia question drops automatically…</div>
+      <div style="margin-top:12px;font-family:'Oswald',sans-serif;color:var(--gold-hi);font-size:0.9rem;letter-spacing:1px;" id="waitCount">1 PLAYER IN ROOM</div>
+    </div>
+    <div class="card" id="waitLbCard">
+      <div class="lb-title"><span>🏆 Top Bar Leaders</span><span id="waitStorage">LIVE</span></div>
+      <div class="lb-list" id="waitLb"></div>
+    </div>
+  </section>
+
+  <!-- QUESTION / REVEAL SCREEN -->
+  <section class="screen" id="scrGame">
+    <div class="card">
+      <div class="q-meta">
+        <div class="chips">
+          <span class="chip cat" id="gCat">NFL</span>
+          <span class="chip pts" id="gPts">250 PTS</span>
+          <span class="chip" id="gRound">RD 1</span>
+        </div>
+        <div class="timer-num" id="gTimer">10</div>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="gBar"></div></div>
+      <div class="q-txt" id="gQuestion">Loading question…</div>
+      <div class="hint-box" id="gHint"></div>
+    </div>
+
+    <div class="opts" id="gOpts"></div>
+
+    <div class="lock-banner" id="gBanner" style="display:none;"></div>
+    <div class="fact-card" id="gFact"></div>
+
+    <div class="card" id="gLbCard" style="display:none;">
+      <div class="lb-title"><span>🏆 Top Bar Players</span><span id="gPlayers">0 PLAYING</span></div>
+      <div class="lb-list" id="gLb"></div>
+    </div>
+  </section>
+
+  <div class="foot-link">
+    Monkey Bar Sports Ticker • <button type="button" id="btnSwitch">Change Name / Room</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const AVATARS = ['🏈','🏀','⚾','🏒','🍺','🔥','👑','🐂','🎯','⚡','🏆','🦅'];
+  const KEYS = ['A','B','C','D'];
+  const CLS = ['a','b','c','d'];
+  const $ = (id) => document.getElementById(id);
+
+  const params = new URLSearchParams(location.search);
+  const demoMode = params.get('demo') || '';
+  const initialRoom = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) || 'MB82';
+  let playerId = localStorage.getItem('mb-trv-pid') || '';
+  if (!playerId) {
+    playerId = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem('mb-trv-pid', playerId);
+  }
+  let myName = localStorage.getItem('mb-trv-name') || '';
+  let myAvatar = localStorage.getItem('mb-trv-ava') || '🏈';
+  let room = initialRoom;
+  let joined = false;
+  let pollTimer = null;
+  let tickTimer = null;
+  let lastState = null;
+  let localPickedQid = '';
+  let localPickedIdx = null;
+  let serverOffsetMs = 0;
+
+  // Render avatar picker
+  const avaGrid = $('avaGrid');
+  AVATARS.forEach((em) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ava-btn' + (em === myAvatar ? ' sel' : '');
+    b.textContent = em;
+    b.onclick = () => {
+      myAvatar = em;
+      avaGrid.querySelectorAll('.ava-btn').forEach((x) => x.classList.toggle('sel', x === b));
+    };
+    avaGrid.appendChild(b);
+  });
+
+  $('inpName').value = myName;
+  $('inpRoom').value = room;
+  $('roomPill').textContent = 'ROOM ' + room;
+
+  function showScreen(id) {
+    ['scrJoin','scrWait','scrGame'].forEach((s) => $(s).classList.toggle('active', s === id));
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderLb(targetId, list) {
+    const el = $(targetId);
+    if (!el) return;
+    if (!list || !list.length) {
+      el.innerHTML = '<div style="color:#64748b;text-align:center;padding:8px;font-size:0.9rem;">No scores yet — first round coming up!</div>';
+      return;
+    }
+    el.innerHTML = list.slice(0, 5).map((r) => {
+      const cls = r.rank === 1 ? ' r1' : (r.rank === 2 ? ' r2' : (r.rank === 3 ? ' r3' : ''));
+      const st = r.streak >= 2 ? `<span class="lb-st">🔥${r.streak}</span>` : '';
+      return `<div class="lb-row${cls}"><span class="lb-rk">${r.rank}</span><span class="lb-ava">${esc(r.avatar)}</span><span class="lb-nm">${esc(r.name)}</span>${st}<span class="lb-sc">${Number(r.score || 0).toLocaleString()}</span></div>`;
+    }).join('');
+  }
+
+  function renderState(st) {
+    if (!st || !st.ok) return;
+    lastState = st;
+    if (st.serverNow) serverOffsetMs = st.serverNow - Date.now();
+    $('roomPill').textContent = 'ROOM ' + (st.room || room);
+    if (st.me) {
+      $('meBar').classList.add('show');
+      $('meAva').textContent = st.me.avatar || myAvatar;
+      $('meName').textContent = st.me.name || myName;
+      $('meRank').textContent = `RANK #${st.me.rank || 1} OF ${Math.max(1, st.playersCount || 1)}`;
+      $('meScore').textContent = Number(st.me.score || 0).toLocaleString();
+      const sp = $('meStreak');
+      sp.classList.toggle('show', (st.me.streak || 0) >= 2);
+      sp.textContent = `🔥 ${st.me.streak}`;
+    }
+
+    if (st.phase === 'lobby' || !st.question) {
+      showScreen('scrWait');
+      $('waitCount').textContent = `${st.playersCount || 1} ${(st.playersCount || 1) === 1 ? 'PLAYER' : 'PLAYERS'} IN ROOM`;
+      renderLb('waitLb', st.leaderboard);
+      return;
+    }
+
+    showScreen('scrGame');
+    const q = st.question;
+    const isRev = st.phase === 'reveal';
+    $('gCat').textContent = q.cat || 'SPORTS';
+    $('gPts').textContent = `${q.pts || 100} PTS`;
+    $('gRound').textContent = `RD ${st.round || 1}`;
+    $('gQuestion').textContent = q.q || '';
+
+    const hintEl = $('gHint');
+    if (q.hint && !isRev) {
+      hintEl.classList.add('show');
+      hintEl.innerHTML = `<b>HINT:</b> ${esc(q.hint)}`;
+    } else {
+      hintEl.classList.remove('show');
+    }
+
+    const myChoice = (st.me && st.me.choice !== null && st.me.choice !== undefined)
+      ? Number(st.me.choice)
+      : (localPickedQid === q.qid ? localPickedIdx : null);
+
+    const optsEl = $('gOpts');
+    const alreadyBuilt = optsEl.dataset.qid === q.qid;
+    if (!alreadyBuilt) {
+      optsEl.dataset.qid = q.qid;
+      optsEl.innerHTML = (q.opts || []).map((o, i) => `
+        <button type="button" class="opt-btn ${CLS[i]}" data-idx="${i}">
+          <span class="opt-vote-bg"></span>
+          <span class="opt-key">${KEYS[i]}</span>
+          <span class="opt-txt">${esc(o)}</span>
+          <span class="opt-pct">0%</span>
+        </button>
+      `).join('');
+      optsEl.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.onclick = () => submitAnswer(q.qid, Number(btn.dataset.idx));
+      });
+    }
+
+    const buttons = optsEl.querySelectorAll('.opt-btn');
+    buttons.forEach((btn, i) => {
+      const locked = myChoice !== null || isRev;
+      btn.disabled = locked;
+      btn.classList.toggle('picked', !isRev && myChoice === i);
+      btn.classList.toggle('dimmed', (!isRev && myChoice !== null && myChoice !== i) || (isRev && i !== Number(q.ans) && myChoice !== i));
+      btn.classList.toggle('correct', isRev && i === Number(q.ans));
+      btn.classList.toggle('wrong-pick', isRev && myChoice === i && i !== Number(q.ans));
+      btn.classList.toggle('show-pct', isRev && Array.isArray(st.votes));
+      const pct = (isRev && Array.isArray(st.votes)) ? (st.votes[i] || 0) : 0;
+      const pctEl = btn.querySelector('.opt-pct');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      const bgEl = btn.querySelector('.opt-vote-bg');
+      if (bgEl) bgEl.style.transform = isRev ? `scaleX(${pct / 100})` : 'scaleX(0)';
+    });
+
+    const ban = $('gBanner');
+    const factEl = $('gFact');
+    const lbCard = $('gLbCard');
+    if (isRev) {
+      $('gTimer').textContent = '✓';
+      $('gTimer').className = 'timer-num';
+      $('gBar').style.transform = 'scaleX(1)';
+      $('gBar').style.background = 'linear-gradient(90deg, #16a34a 0%, #4ade80 60%, #fde047 100%)';
+      ban.style.display = 'block';
+      if (st.me && st.me.lastCorrect === true) {
+        ban.className = 'lock-banner win';
+        const parts = [`${st.me.lastBase || q.pts} Base`];
+        if (st.me.lastSpeed) parts.push(`+${st.me.lastSpeed} Speed`);
+        if (st.me.lastStreakBonus) parts.push(`+${st.me.lastStreakBonus} Streak 🔥`);
+        ban.innerHTML = `✓ CORRECT! +${st.me.lastDelta} PTS<div class="lock-sub">${parts.join(' • ')}</div>`;
+      } else if (myChoice !== null) {
+        ban.className = 'lock-banner lose';
+        ban.innerHTML = `✗ NOT QUITE — 0 PTS<div class="lock-sub">Answer: ${KEYS[q.ans]} — ${esc(q.opts[q.ans] || '')}</div>`;
+      } else {
+        ban.className = 'lock-banner';
+        ban.innerHTML = `TIME'S UP!<div class="lock-sub">Answer: ${KEYS[q.ans]} — ${esc(q.opts[q.ans] || '')}</div>`;
+      }
+      if (q.fact) {
+        factEl.classList.add('show');
+        factEl.innerHTML = `<b>DID YOU KNOW?</b> ${esc(q.fact)}`;
+      }
+      lbCard.style.display = 'block';
+      $('gPlayers').textContent = `${st.playersCount || 0} PLAYING`;
+      renderLb('gLb', st.leaderboard);
+    } else {
+      $('gBar').style.background = 'linear-gradient(90deg, #dc2626 0%, #f97316 45%, #ffd700 100%)';
+      factEl.classList.remove('show');
+      lbCard.style.display = 'none';
+      if (myChoice !== null) {
+        ban.style.display = 'block';
+        ban.className = 'lock-banner';
+        ban.innerHTML = `LOCKED IN: ${KEYS[myChoice]}<div class="lock-sub">${st.answeredCount || 1} of ${st.playersCount || 1} players locked in • Revealing soon…</div>`;
+      } else {
+        ban.style.display = 'none';
+      }
+      updateLiveClock();
+    }
+  }
+
+  function updateLiveClock() {
+    if (!lastState || lastState.phase !== 'question' || !lastState.question) return;
+    const q = lastState.question;
+    const durMs = Math.max(4000, Number(q.durSec || 10) * 1000);
+    const now = Date.now() + serverOffsetMs;
+    const rem = Math.max(0, (Number(q.startedAt || now) + durMs) - now);
+    const secs = Math.ceil(rem / 1000);
+    const tEl = $('gTimer');
+    tEl.textContent = String(secs);
+    tEl.classList.toggle('urg', secs <= 3 && secs > 0);
+    $('gBar').style.transform = `scaleX(${Math.max(0, Math.min(1, rem / durMs))})`;
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch('/api/trivia', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  }
+
+  async function poll() {
+    if (!joined || demoMode) return;
+    try {
+      const res = await fetch(`/api/trivia?action=state&room=${encodeURIComponent(room)}&playerId=${encodeURIComponent(playerId)}`, { cache: 'no-store' });
+      const st = await res.json();
+      if (st && st.ok) renderState(st);
+    } catch (e) {}
+  }
+
+  async function submitAnswer(qid, idx) {
+    if (localPickedQid === qid && localPickedIdx !== null) return;
+    localPickedQid = qid;
+    localPickedIdx = idx;
+    if (navigator.vibrate) try { navigator.vibrate(35); } catch {}
+    if (lastState) {
+      const clone = JSON.parse(JSON.stringify(lastState));
+      clone.me = clone.me || { name: myName, avatar: myAvatar, score: 0, rank: 1, streak: 0 };
+      clone.me.choice = idx;
+      renderState(clone);
+    }
+    if (demoMode) return;
+    try {
+      const st = await apiPost({ action: 'answer', room, playerId, qid, choice: idx });
+      if (st && st.ok) renderState(st);
+    } catch (e) {}
+  }
+
+  async function doJoin() {
+    const nm = $('inpName').value.trim();
+    const rm = $('inpRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+    if (!nm) { $('joinErr').textContent = 'Enter a display name first!'; return; }
+    if (!rm) { $('joinErr').textContent = 'Enter the room code shown on the TV.'; return; }
+    $('joinErr').textContent = '';
+    myName = nm; room = rm;
+    localStorage.setItem('mb-trv-name', myName);
+    localStorage.setItem('mb-trv-room', room);
+    localStorage.setItem('mb-trv-ava', myAvatar);
+    $('btnJoin').disabled = true;
+    $('btnJoin').textContent = 'JOINING…';
+    try {
+      const st = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+      if (!st || !st.ok) {
+        $('joinErr').textContent = (st && st.error) || 'Could not join room.';
+      } else {
+        joined = true;
+        renderState(st);
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(poll, 1600);
+        if (tickTimer) clearInterval(tickTimer);
+        tickTimer = setInterval(updateLiveClock, 200);
+      }
+    } catch (e) {
+      $('joinErr').textContent = 'Network error — try again in a second.';
+    } finally {
+      $('btnJoin').disabled = false;
+      $('btnJoin').textContent = 'JOIN GAME';
+    }
+  }
+
+  $('btnJoin').onclick = doJoin;
+  $('btnSwitch').onclick = () => {
+    joined = false;
+    if (pollTimer) clearInterval(pollTimer);
+    showScreen('scrJoin');
+  };
+
+  // Demo mode for previewing UI without live backend
+  if (demoMode === 'question' || demoMode === 'reveal') {
+    const isRev = demoMode === 'reveal';
+    joined = true;
+    const now = Date.now();
+    renderState({
+      ok: true, room: 'MB82', serverNow: now, phase: isRev ? 'reveal' : 'question', round: 4,
+      playersCount: 12, answeredCount: isRev ? 12 : 8,
+      votes: isRev ? [17, 8, 67, 8] : null,
+      question: {
+        qid: 'demo-nhl', cat: 'NHL', diff: 'MEDIUM', pts: 250,
+        q: 'Which player holds the NHL all-time regular-season goals record?',
+        opts: ['Wayne Gretzky', 'Gordie Howe', 'Alex Ovechkin', 'Jaromir Jagr'],
+        hint: 'He spent his entire career wearing #8 in Washington.',
+        ans: isRev ? 2 : undefined,
+        fact: isRev ? 'Alex Ovechkin passed Wayne Gretzky’s 894 goals in April 2025.' : '',
+        startedAt: now - 4000, durSec: 10
+      },
+      me: {
+        name: 'COACH MIKE', avatar: '🔥', rank: 2, score: isRev ? 1840 : 1365, streak: isRev ? 4 : 3,
+        choice: 2, lastCorrect: isRev ? true : null, lastDelta: isRev ? 475 : 0,
+        lastBase: 250, lastSpeed: 125, lastStreakBonus: 100
+      },
+      leaderboard: [
+        { rank: 1, name: 'BEARSFAN85', avatar: '👑', score: 2110, streak: 5 },
+        { rank: 2, name: 'COACH MIKE', avatar: '🔥', score: isRev ? 1840 : 1365, streak: isRev ? 4 : 3 },
+        { rank: 3, name: 'WRIGLEY_SUE', avatar: '⚾', score: 1620, streak: 2 },
+        { rank: 4, name: 'PUCKHEAD', avatar: '🏒', score: 1290, streak: 0 },
+        { rank: 5, name: 'COLD_ONE', avatar: '🍺', score: 1140, streak: 1 }
+      ]
+    });
+  }
+})();
+</script>
+</body>
+</html>
