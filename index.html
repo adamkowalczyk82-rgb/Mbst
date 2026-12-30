@@ -6519,6 +6519,102 @@
         .tk-tag.venue { background: #ffd700; color: #161000; }
 
         /* ===== Slim Top-Bar Audio Standby Chip (never overlaps player stats) ===== */
+        /* ===== Build #51: Next Trivia Countdown Pill & Heads-Up Big Countdown ===== */
+        .trivia-next-pill {
+            display: none; align-items: center; gap: 6px; margin-left: 8px;
+            padding: 3px 10px 3px 5px; border-radius: 999px; cursor: pointer;
+            background: rgba(12, 18, 34, 0.94); border: 1.5px solid #ffd700;
+            color: #fde047; font-family: 'Oswald', sans-serif; font-weight: 700;
+            font-size: clamp(0.62rem, 1.3vh, 0.84rem); letter-spacing: 0.7px;
+            line-height: 1.1; white-space: nowrap; flex-shrink: 0;
+            font-variant-numeric: tabular-nums; text-transform: uppercase;
+        }
+        .trivia-next-pill.active { display: inline-flex; }
+        .trivia-next-pill:hover, .trivia-next-pill:focus { outline: 2px solid #fff; outline-offset: 2px; background: #1e293b; }
+        .trivia-next-pill .tnp-q {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 17px; height: 17px; border-radius: 50%;
+            background: #ffd700; color: #0b1220; font-size: 0.72em; font-weight: 900;
+        }
+        .trivia-next-pill b { color: #ffffff; }
+        .trivia-next-pill.is-soon {
+            background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
+            border-color: #fde047; color: #fef08a;
+        }
+        .trivia-next-pill.is-soon .tnp-q { background: #ffffff; color: #b91c1c; }
+        @media (max-width: 760px) {
+            .trivia-next-pill .tnp-lbl { display: none; }
+        }
+        .trivia-headsup {
+            position: absolute; left: 50%; top: 54px; transform: translateX(-50%);
+            z-index: 95; pointer-events: none; display: none;
+            flex-direction: column; align-items: center; gap: 0;
+        }
+        .trivia-headsup.active { display: flex; }
+        .thu-ribbon {
+            display: flex; align-items: center; gap: 12px;
+            padding: 8px 20px; border-radius: 999px;
+            background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 45%, #7c2d12 100%);
+            border: 2px solid #ffd700; color: #ffffff;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+        }
+        .thu-ribbon .thu-badge {
+            background: #ffd700; color: #0b1220; padding: 2px 9px; border-radius: 999px;
+            font-size: clamp(0.68rem, 1.5vh, 0.92rem); font-weight: 900; letter-spacing: 1px;
+        }
+        .thu-ribbon .thu-msg { font-size: clamp(0.82rem, 1.85vh, 1.15rem); color: #fff7ed; }
+        .thu-ribbon .thu-sec {
+            font-size: clamp(1.1rem, 2.5vh, 1.6rem); color: #fde047;
+            font-variant-numeric: tabular-nums; min-width: 2.1ch; text-align: center;
+        }
+        .thu-bar {
+            width: 82%; height: 4px; margin-top: 4px; border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8); overflow: hidden;
+        }
+        .thu-bar-fill {
+            width: 100%; height: 100%; transform-origin: left center;
+            background: linear-gradient(90deg, #ef4444 0%, #f97316 50%, #fde047 100%);
+        }
+        /* Big center final-5s countdown mode */
+        .trivia-headsup.is-big {
+            top: 50%; transform: translate(-50%, -52%);
+        }
+        .trivia-headsup.is-big .thu-ribbon,
+        .trivia-headsup.is-big .thu-bar { display: none; }
+        .thu-big-wrap { display: none; flex-direction: column; align-items: center; gap: 8px; }
+        .trivia-headsup.is-big .thu-big-wrap { display: flex; }
+        .thu-big-ring {
+            position: relative; width: clamp(150px, 26vh, 235px); height: clamp(150px, 26vh, 235px);
+            border-radius: 50%;
+            background: radial-gradient(circle, #111827 56%, #050812 100%);
+            border: 4px solid #ffd700;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .thu-big-kicker {
+            font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 2px;
+            font-size: clamp(0.72rem, 1.5vh, 1rem); color: #fde047; text-transform: uppercase;
+        }
+        .thu-big-num {
+            font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.9;
+            font-size: clamp(4.6rem, 12vh, 8.2rem); color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 4px 16px rgba(220, 38, 38, 0.65);
+        }
+        .thu-big-ring.is-last2 { border-color: #ef4444; background: radial-gradient(circle, #450a0a 52%, #090305 100%); }
+        .thu-big-ring.is-last2 .thu-big-num { color: #fde047; }
+        .thu-big-sub {
+            padding: 5px 18px; border-radius: 999px;
+            background: rgba(11, 18, 32, 0.95); border: 1.5px solid #ffd700;
+            font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1.2px;
+            font-size: clamp(0.78rem, 1.65vh, 1.05rem); color: #ffffff; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .thu-big-sub b { color: #fde047; }
+        body.rotated-90 .trivia-headsup { top: 68px; }
+        body.rotated-90 .trivia-headsup.is-big { top: 48%; }
         .sound-unlock-pill {
             display: none; position: relative; z-index: 6; cursor: pointer;
             align-items: center; gap: 5px; flex-shrink: 0;
@@ -7918,6 +8014,11 @@
                         <span class="sup-short">SOUND</span>
                     </button>
                     <div class="quiet-badge" id="quietBadge" data-testid="quiet-badge">QUIET MODE</div>
+                    <button type="button" class="trivia-next-pill" id="triviaNextPill" data-testid="trivia-next-pill" title="Jump to next trivia question">
+                        <span class="tnp-q" aria-hidden="true">?</span>
+                        <span class="tnp-lbl">TRIVIA IN</span>
+                        <b id="triviaNextPillVal">--:--</b>
+                    </button>
                 </div>
                 <div class="bar-title" id="barTitle" data-testid="bar-title">MONKEY BAR</div>
                 <div class="global-redzone-badge" id="globalRedzoneBadge" data-testid="global-redzone-badge">RED ZONE</div>
@@ -7988,6 +8089,22 @@
                 <div class="rotator-progress" id="rotatorProgress"></div>
             </div>
         </header>
+        <div class="trivia-headsup" id="triviaHeadsUp" data-testid="trivia-headsup" aria-live="polite">
+            <div class="thu-ribbon">
+                <span class="thu-badge">? UP NEXT</span>
+                <span class="thu-msg">TRIVIA STARTING — GRAB YOUR PHONE!</span>
+                <span class="thu-sec" id="thuRibbonSec">15s</span>
+                <span class="thu-badge" id="thuRoomTag">MB82</span>
+            </div>
+            <div class="thu-bar"><div class="thu-bar-fill" id="thuBarFill"></div></div>
+            <div class="thu-big-wrap">
+                <div class="thu-big-ring" id="thuBigRing">
+                    <span class="thu-big-kicker">TRIVIA IN</span>
+                    <span class="thu-big-num" id="thuBigNum">5</span>
+                </div>
+                <div class="thu-big-sub">GRAB YOUR PHONE • ROOM <b id="thuBigRoom">MB82</b></div>
+            </div>
+        </div>
         <div class="bracket-picker" id="bracketPicker" data-testid="bracket-picker" role="dialog" aria-label="Choose Playoff Bracket">
             <div class="bp-hdr">
                 <span class="bp-title">Playoff &amp; Tournament Brackets</span>
@@ -8970,11 +9087,21 @@
                         <div class="sm-toggles">
                             <label class="sm-toggle"><span>Sports Trivia Cards in Rotation</span><input type="checkbox" id="setShowTrivia"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Phone Trivia QR &amp; Leaderboard</span><input type="checkbox" id="setShowTriviaPlay"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Show Next Trivia Header Countdown</span><input type="checkbox" id="setShowTriviaCountdown"><span class="sm-switch" aria-hidden="true"></span></label>
                         </div>
-                        <div class="sm-grid" style="margin-top:6px;">
+                        <div class="sm-grid-3" style="margin-top:6px;">
                             <div class="sm-field">
                                 <label for="setTriviaRoom">Trivia Room Code</label>
                                 <input class="sm-input" id="setTriviaRoom" maxlength="6" placeholder="MB82" style="text-transform:uppercase;">
+                            </div>
+                            <div class="sm-field">
+                                <label for="setTriviaHeadsUpSec">Big Heads-Up Countdown</label>
+                                <select class="sm-select" id="setTriviaHeadsUpSec">
+                                    <option value="0">Off (Pill Only)</option>
+                                    <option value="5">Last 5 seconds (Big Ring)</option>
+                                    <option value="10">Last 10 seconds (Ribbon + Big 5s)</option>
+                                    <option value="15">Last 15 seconds (Default)</option>
+                                </select>
                             </div>
                             <div class="sm-field">
                                 <label for="setTriviaDurSec">Trivia Answer Timer</label>
@@ -9256,7 +9383,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #50</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #51</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9416,6 +9543,8 @@
             showBracket: true,
             showTrivia: true,
             showTriviaPlay: true,
+            showTriviaCountdown: true,
+            triviaHeadsUpSec: 15,
             triviaRoom: 'MB82',
             triviaDurSec: 15,
             triviaCategories: ['sports'],
@@ -19008,25 +19137,106 @@
         function clearTriviaHostBackup(rm) {
             try { localStorage.removeItem(getTriviaBackupKey(rm)); } catch (_) {}
         }
-        function computeNextTriviaEtaSec() {
-            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) return 10;
+        function computeNextTriviaEtaSec(includeElapsed = false) {
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) return includeElapsed ? 0 : 10;
             if (!Array.isArray(liveMatchups) || liveMatchups.length <= 1) return 0;
             const n = liveMatchups.length;
+            const cur = liveMatchups[currentMatchupIndex % n];
+            if (includeElapsed && cur && cur.isTour && (cur.brand === 'trivia' || cur.brand === 'trivia_lb')) return 0;
             const base = (typeof getActiveDwellMs === 'function' ? getActiveDwellMs() : (Number(settings.dwellSec || 12) * 1000)) || 12000;
             let totalMs = 0;
+            if (includeElapsed && cur) {
+                const curDwell = Number(cur.dwellMs || base);
+                totalMs += Math.max(0, curDwell - Number(rotatorElapsed || 0));
+            }
             for (let step = 1; step < n; step++) {
                 const s = liveMatchups[(currentMatchupIndex + step) % n];
                 if (!s) continue;
-                if (s.isTour && s.brand === 'trivia') return Math.max(5, Math.round(totalMs / 1000));
+                if (s.isTour && s.brand === 'trivia') {
+                    return includeElapsed ? Math.max(1, Math.ceil(totalMs / 1000)) : Math.max(5, Math.round(totalMs / 1000));
+                }
                 totalMs += Number(s.dwellMs || base);
             }
             return 0;
         }
-        function fmtTriviaEta(sec) {
+        function fmtTriviaEta(sec, approx = true) {
             const s = Math.max(0, Math.round(Number(sec) || 0));
             if (s <= 0) return '';
             const m = Math.floor(s / 60), r = s % 60;
-            return m > 0 ? `~${m}:${String(r).padStart(2, '0')}` : `~${r}S`;
+            const pre = approx ? '~' : '';
+            return m > 0 ? `${pre}${m}:${String(r).padStart(2, '0')}` : `${pre}${r}S`;
+        }
+        function jumpToNextTriviaSlide() {
+            if (!Array.isArray(liveMatchups) || !liveMatchups.length) return;
+            const n = liveMatchups.length;
+            for (let step = 1; step < n; step++) {
+                const idx = (currentMatchupIndex + step) % n;
+                if (liveMatchups[idx]?.isTour && liveMatchups[idx]?.brand === 'trivia') {
+                    rotatorElapsed = 0;
+                    lastRotateTs = performance.now();
+                    currentMatchupIndex = idx;
+                    renderMatchup(idx, true);
+                    return;
+                }
+            }
+            if (typeof enterTriviaNightMode === 'function') enterTriviaNightMode();
+        }
+        let __lastTriviaCdSec = -1;
+        function updateTriviaCountdownUI(force = false) {
+            const pill = $('triviaNextPill');
+            const valEl = $('triviaNextPillVal');
+            const hu = $('triviaHeadsUp');
+            if (!pill || !hu) return;
+            const cur = (Array.isArray(liveMatchups) && liveMatchups.length)
+                ? liveMatchups[currentMatchupIndex % liveMatchups.length] : null;
+            const blocked = (settings.showTrivia === false)
+                || (typeof triviaNightMode !== 'undefined' && triviaNightMode)
+                || !!(cur && cur.isTour && (cur.brand === 'trivia' || cur.brand === 'trivia_lb'))
+                || !!pinnedGameId
+                || isSettingsOpen()
+                || isHighlightsOpen()
+                || !!isBracketPickerOpen()
+                || !!alertPlaying
+                || !!$('celebrationOverlay')?.classList.contains('active')
+                || !!$('scoreAlertOverlay')?.classList.contains('active');
+            if (blocked) {
+                pill.classList.remove('active', 'is-soon');
+                hu.classList.remove('active', 'is-big');
+                __lastTriviaCdSec = -1;
+                return;
+            }
+            const eta = computeNextTriviaEtaSec(true);
+            if (eta <= 0) {
+                pill.classList.remove('active', 'is-soon');
+                hu.classList.remove('active', 'is-big');
+                __lastTriviaCdSec = -1;
+                return;
+            }
+            if (!force && eta === __lastTriviaCdSec) return;
+            __lastTriviaCdSec = eta;
+            const showPill = settings.showTriviaCountdown !== false;
+            const huSec = [0, 5, 10, 15].includes(Number(settings.triviaHeadsUpSec)) ? Number(settings.triviaHeadsUpSec) : 15;
+            const rm = getTriviaRoomCode();
+            if (showPill) {
+                pill.classList.add('active');
+                pill.classList.toggle('is-soon', eta <= Math.max(5, huSec || 0) && huSec > 0);
+                if (valEl) valEl.textContent = eta < 60 ? `${eta}S` : fmtTriviaEta(eta, false);
+            } else {
+                pill.classList.remove('active', 'is-soon');
+            }
+            if (huSec > 0 && eta <= huSec) {
+                hu.classList.add('active');
+                const isBig = eta <= 5;
+                hu.classList.toggle('is-big', isBig);
+                if ($('thuRibbonSec')) $('thuRibbonSec').textContent = `${eta}s`;
+                if ($('thuRoomTag')) $('thuRoomTag').textContent = rm;
+                if ($('thuBarFill')) $('thuBarFill').style.transform = `scaleX(${Math.max(0, Math.min(1, eta / huSec)).toFixed(3)})`;
+                if ($('thuBigNum')) $('thuBigNum').textContent = String(eta);
+                if ($('thuBigRoom')) $('thuBigRoom').textContent = rm;
+                if ($('thuBigRing')) $('thuBigRing').classList.toggle('is-last2', eta <= 2);
+            } else {
+                hu.classList.remove('active', 'is-big');
+            }
         }
         async function syncTriviaHost(slide, phase) {
             if (settings.showTriviaPlay === false || !slide || !slide.trivia || location.protocol === 'file:') return;
@@ -23646,6 +23856,7 @@
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
                 const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen();
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
+                    if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
                     return;
                 }
@@ -23656,6 +23867,7 @@
                 rotatorElapsed += dt;
                 const frac = Math.min(1, rotatorElapsed / dwell);
                 progressBar.style.transform = `scaleX(${frac.toFixed(4)})`;
+                if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                 if (rotatorElapsed >= dwell) {
                     if (typeof triviaNightMode !== 'undefined' && triviaNightMode) {
                         advanceTriviaNight();
@@ -24208,6 +24420,8 @@
             if ($('setShowBracket')) $('setShowBracket').checked = src.showBracket !== false;
             if ($('setShowTrivia')) $('setShowTrivia').checked = src.showTrivia !== false;
             if ($('setShowTriviaPlay')) $('setShowTriviaPlay').checked = src.showTriviaPlay !== false;
+            if ($('setShowTriviaCountdown')) $('setShowTriviaCountdown').checked = src.showTriviaCountdown !== false;
+            if ($('setTriviaHeadsUpSec')) $('setTriviaHeadsUpSec').value = String([0, 5, 10, 15].includes(Number(src.triviaHeadsUpSec)) ? Number(src.triviaHeadsUpSec) : 15);
             if ($('setTriviaRoom')) $('setTriviaRoom').value = String(src.triviaRoom || 'MB82').toUpperCase();
             if ($('setTriviaDurSec')) $('setTriviaDurSec').value = String([10, 15, 20].includes(Number(src.triviaDurSec)) ? Number(src.triviaDurSec) : 15);
             renderTriviaCatsChips(Array.isArray(src.triviaCategories) && src.triviaCategories.length ? src.triviaCategories : ['sports']);
@@ -24337,6 +24551,8 @@
                 showBracket: $('setShowBracket') ? $('setShowBracket').checked : true,
                 showTrivia: $('setShowTrivia') ? $('setShowTrivia').checked : true,
                 showTriviaPlay: $('setShowTriviaPlay') ? $('setShowTriviaPlay').checked : true,
+                showTriviaCountdown: $('setShowTriviaCountdown') ? $('setShowTriviaCountdown').checked : true,
+                triviaHeadsUpSec: ($('setTriviaHeadsUpSec') && [0, 5, 10, 15].includes(Number($('setTriviaHeadsUpSec').value))) ? Number($('setTriviaHeadsUpSec').value) : 15,
                 triviaRoom: ($('setTriviaRoom') && $('setTriviaRoom').value.trim()) ? $('setTriviaRoom').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) : 'MB82',
                 triviaDurSec: ($('setTriviaDurSec') && [10, 15, 20].includes(Number($('setTriviaDurSec').value))) ? Number($('setTriviaDurSec').value) : 15,
                 triviaCategories: (() => {
@@ -25126,6 +25342,9 @@
                 else openHighlightReel();
             });
         }
+        if ($('triviaNextPill')) {
+            $('triviaNextPill').addEventListener('click', (e) => { e.stopPropagation(); jumpToNextTriviaSlide(); });
+        }
         if ($('triviaBtn')) {
             $('triviaBtn').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -25377,6 +25596,7 @@
             shouldPlayBullsWinSong,
             isChicagoAlert,
             isTriviaActive,
+            updateTriviaCountdownUI,
             buildRotation,
             findClosestMatchupIndex,
             rotationState: () => {
