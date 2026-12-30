@@ -6586,20 +6586,21 @@
         .thu-big-wrap { display: none; flex-direction: column; align-items: center; gap: 8px; }
         .trivia-headsup.is-big .thu-big-wrap { display: flex; }
         .thu-big-ring {
-            position: relative; width: clamp(150px, 26vh, 235px); height: clamp(150px, 26vh, 235px);
-            border-radius: 50%;
+            position: relative; width: clamp(170px, 30vh, 265px); height: clamp(170px, 30vh, 265px);
+            border-radius: 50%; padding: 8px 14px 10px; box-sizing: border-box;
             background: radial-gradient(circle, #111827 56%, #050812 100%);
             border: 4px solid #ffd700;
             box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
         }
         .thu-big-kicker {
-            font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 2px;
-            font-size: clamp(0.72rem, 1.5vh, 1rem); color: #fde047; text-transform: uppercase;
+            font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1.4px; line-height: 1;
+            font-size: clamp(1.25rem, 3.3vh, 2.05rem); color: #fde047; text-transform: uppercase;
+            white-space: nowrap; max-width: 100%;
         }
         .thu-big-num {
-            font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.9;
-            font-size: clamp(4.6rem, 12vh, 8.2rem); color: #ffffff;
+            font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.86;
+            font-size: clamp(4.4rem, 12.2vh, 8.2rem); color: #ffffff;
             font-variant-numeric: tabular-nums;
             text-shadow: 0 4px 16px rgba(220, 38, 38, 0.65);
         }
@@ -9383,7 +9384,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #51</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #52</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
