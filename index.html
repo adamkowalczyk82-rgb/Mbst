@@ -9384,7 +9384,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #52</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #53</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -12837,19 +12837,15 @@
             return false;
         }
         function shiftNextPlayableAlert() {
-            if (!alertQueue.length) return null;
-            if (!isTriviaActive()) return alertQueue.shift();
-            const idx = alertQueue.findIndex((item) => isChicagoAlert(item));
-            if (idx === -1) return null;
-            return alertQueue.splice(idx, 1)[0];
+            if (!alertQueue.length || isTriviaActive()) return null;
+            return alertQueue.shift();
         }
         function queueAlert(a) {
             if (!a) return;
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
-                else if (isChicagoAlert(a)) alertQueue.unshift(a);
-                if (!alertPlaying && !isHighlightsOpen()) playNextAlert();
+                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive()) playNextAlert();
             };
             if (delayMs > 0) {
                 const tid = setTimeout(() => {
@@ -12968,7 +12964,7 @@
             setTimeout(() => { ov.classList.remove('active'); syncAlertActiveBodyClass(); setTimeout(() => { layer.innerHTML = ''; playNextAlert(); }, 600); }, CELEBRATION_MS);
         }
         function playNextAlert() {
-            if (isHighlightsOpen()) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
+            if (isHighlightsOpen() || isTriviaActive()) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
             const a = shiftNextPlayableAlert();
             const overlay = $('scoreAlertOverlay');
             if (!a) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
@@ -22693,6 +22689,9 @@
                     return;
                 }
                 renderHighlightGameStrip(isSpecial ? null : data);
+                if (!isTriviaActive() && !alertPlaying && !isHighlightsOpen() && alertQueue.length) {
+                    playNextAlert();
+                }
 
                 if (isFightCard) {
                     renderFightCard(data);
@@ -22753,9 +22752,7 @@
                 if (isTour) {
                     renderTourCard(data);
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
-                    if (data.brand !== 'trivia' && data.brand !== 'trivia_lb' && !alertPlaying && !isHighlightsOpen() && alertQueue.length) {
-                        playNextAlert();
-                    }
+                    // Alert queue resume is handled above once leaving trivia
                     return;
                 }
 
