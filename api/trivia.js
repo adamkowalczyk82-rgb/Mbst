@@ -382,6 +382,20 @@ async function fetchCloudTriviaQuestions(limit = 30, rawCats = '') {
             const diff = (diffRaw === 'EASY' || diffRaw === 'HARD') ? diffRaw : 'MEDIUM';
             const pts = diff === 'HARD' ? 500 : (diff === 'MEDIUM' ? 250 : 100);
             const cat = mapTriviaCat(tags, `${qText} ${correct}`, apiCat);
+            const apiHint = String(item?.hint || '').trim();
+            const apiFact = String(item?.explanation || '').trim();
+            const words = correct.split(/\s+/).filter(Boolean).length;
+            const firstCh = correct.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+            const tagClue = tags
+                .map((t) => String(t || ''))
+                .filter((t) => /^(topic|region|decade|era|work):/i.test(t))
+                .map((t) => t.replace(/^[^:]+:/, '').replace(/[-_]+/g, ' ').trim())
+                .filter((t) => t && !correct.toLowerCase().includes(t.toLowerCase()))[0];
+            const fallbackHint = tagClue
+                ? `Clue: related to ${tagClue} (${firstCh ? `starts with "${firstCh}"` : `${words} word${words === 1 ? '' : 's'}`}).`
+                : `${firstCh ? `Starts with "${firstCh}" • ` : ''}${words} word${words === 1 ? '' : 's'}.`;
+            const hint = (apiHint || fallbackHint).slice(0, 200);
+            const fact = (apiFact || `Correct answer: ${correct}.`).slice(0, 280);
             clean.push({
                 id: `api:${String(item.id || clean.length)}`,
                 cat,
@@ -390,11 +404,11 @@ async function fetchCloudTriviaQuestions(limit = 30, rawCats = '') {
                 q: qText,
                 opts,
                 ans,
-                hint: `Category: ${cat} • Difficulty: ${diff.charAt(0) + diff.slice(1).toLowerCase()}`,
+                hint,
                 logo: lgMap[cat] || '',
                 revealLogo: lgMap[cat] || '',
                 logoLbl: cat,
-                fact: `Correct answer: ${correct}. (${sportsOnly ? 'Live Sports Trivia Feed' : 'Live Trivia Night Feed'})`,
+                fact,
                 source: 'the-trivia-api'
             });
         }
@@ -454,8 +468,8 @@ module.exports = async (req, res) => {
                             q: String(incoming.q || '').slice(0, 220),
                             opts: Array.isArray(incoming.opts) ? incoming.opts.slice(0, 4).map((o) => String(o || '').slice(0, 80)) : [],
                             ans: Math.max(0, Math.min(3, Number(incoming.ans || 0))),
-                            fact: String(incoming.fact || '').slice(0, 240),
-                            hint: String(incoming.hint || '').slice(0, 160),
+                            fact: String(incoming.fact || '').slice(0, 280),
+                            hint: String(incoming.hint || '').slice(0, 200),
                             logo: String(incoming.logo || '').slice(0, 240),
                             revealLogo: String(incoming.revealLogo || '').slice(0, 240),
                             logoLbl: String(incoming.logoLbl || '').slice(0, 24),

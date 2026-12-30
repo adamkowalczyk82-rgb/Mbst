@@ -9256,7 +9256,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #48</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #49</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -18535,15 +18535,27 @@
                 const cat = apiCat && apiCat !== 'sport_and_leisure'
                     ? (({ film_and_tv: 'MOVIES & TV', music: 'MUSIC', society_and_culture: 'POP CULTURE', history: 'HISTORY', geography: 'GEOGRAPHY', science: 'SCIENCE', food_and_drink: 'FOOD & DRINK', general_knowledge: 'GENERAL' })[apiCat] || 'GENERAL')
                     : mapCloudTriviaCat(tags, `${qText} ${correct}`);
+                const apiHint = String(item?.hint || '').trim();
+                const apiFact = String(item?.explanation || '').trim();
+                const words = correct.split(/\s+/).filter(Boolean).length;
+                const firstCh = correct.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+                const tagClue = tags
+                    .map((t) => String(t || ''))
+                    .filter((t) => /^(topic|region|decade|era|work):/i.test(t))
+                    .map((t) => t.replace(/^[^:]+:/, '').replace(/[-_]+/g, ' ').trim())
+                    .filter((t) => t && !correct.toLowerCase().includes(t.toLowerCase()))[0];
+                const fallbackHint = tagClue
+                    ? `Clue: related to ${tagClue} (${firstCh ? `starts with "${firstCh}"` : `${words} word${words === 1 ? '' : 's'}`}).`
+                    : `${firstCh ? `Starts with "${firstCh}" • ` : ''}${words} word${words === 1 ? '' : 's'}.`;
                 out.push({
                     cat, diff,
                     pts: diff === 'HARD' ? 500 : (diff === 'MEDIUM' ? 250 : 100),
                     q: qText, opts, ans: opts.indexOf(correct),
-                    hint: `Category: ${cat} • Difficulty: ${diff.charAt(0) + diff.slice(1).toLowerCase()}`,
+                    hint: (apiHint || fallbackHint).slice(0, 200),
                     logo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
                     revealLogo: _LG + ({ NFL: 'nfl.png', NBA: 'nba.png', MLB: 'mlb.png', NHL: 'nhl.png', UFC: 'ufc.png' }[cat] || ''),
                     logoLbl: cat,
-                    fact: `Correct answer: ${correct}. (${sportsOnly ? 'Live Sports Trivia Feed' : 'Live Trivia Night Feed'})`,
+                    fact: (apiFact || `Correct answer: ${correct}.`).slice(0, 280),
                     source: 'cloud'
                 });
                 if (!/^(NFL|NBA|MLB|NHL|UFC)$/.test(cat)) { out[out.length - 1].logo = ''; out[out.length - 1].revealLogo = ''; }
