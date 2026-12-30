@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MONKEY BAR — Bar Bingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050811;
+    --panel: #0d1528;
+    --gold: #ffd700;
+    --red: #dc2626;
+    --green: #16a34a;
+    --txt: #f8fafc;
+    --muted: #94a3b8;
+    --b-accent: #ffd700;
+    --b-accent-txt: #fde047;
+    --b-c1: #172554;
+    --b-c2: #0b1326;
+    --b-bg-top: #1c1016;
+    --b-bg-mid: #070c18;
+    --b-bg-bot: #03050a;
+    --b-hdr-bg: #0f172a;
+    --b-daub-1: #fde047;
+    --b-daub-2: #dc2626;
+    --b-free-1: #b45309;
+    --b-free-2: #ffd700;
+    --b-free-txt: #0b1220;
+    --b-btn-1: #b45309;
+    --b-btn-2: #ffd700;
+    --b-btn-txt: #0b1220;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100dvh;
+    background: radial-gradient(ellipse 90% 45% at 50% 0%, var(--b-bg-top) 0%, var(--b-bg-mid) 55%, var(--b-bg-bot) 100%);
+    color: var(--txt);
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 460px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+  .top {
+    padding: 12px 14px; background: var(--b-hdr-bg); border-bottom: 2px solid var(--b-accent);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; line-height: 1; }
+  .brand span { color: var(--b-accent); }
+  .sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; margin-top: 2px; text-transform: uppercase; }
+  .hol-strip {
+    display: none; align-items: center; justify-content: center; gap: 7px;
+    padding: 5px 10px; text-align: center;
+    font-family: 'Oswald', sans-serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--b-accent-txt);
+    background: linear-gradient(90deg, var(--b-c1) 0%, var(--b-c2) 50%, var(--b-c1) 100%);
+    border-bottom: 1.5px solid var(--b-accent);
+  }
+  .hol-strip.show { display: flex; }
+  .pill {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.8px;
+    padding: 4px 10px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+    border: 1.5px solid var(--b-accent); color: var(--b-accent-txt); background: #0b1326;
+  }
+  .pill.green { background: #14532d; border-color: #4ade80; color: #dcfce7; cursor: pointer; }
+  .pill.off { background: #1e293b; border-color: #64748b; color: #cbd5e1; cursor: pointer; }
+  .pill.live { background: #dc2626; border-color: #fca5a5; color: #fff; }
+  .scr { display: none; flex-direction: column; flex: 1; padding: 14px; gap: 12px; }
+  .scr.active { display: flex; }
+
+  /* Join Screen */
+  .card {
+    background: linear-gradient(180deg, #111b33 0%, #091020 100%);
+    border: 1.5px solid var(--b-accent); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .j-title { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: #fff; text-align: center; letter-spacing: 1px; }
+  .j-title span { color: var(--b-accent); }
+  label { font-family: 'Oswald', sans-serif; font-size: 0.76rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; }
+  input.inp {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    background: #040914; border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.8px;
+  }
+  input.inp:focus { outline: 2px solid var(--b-accent); border-color: var(--b-accent); }
+  .ava-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ava-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: #091225; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .ava-btn.sel { border-color: var(--b-accent); background: rgba(255, 215, 0, 0.18); transform: scale(1.06); }
+  .btn-main {
+    width: 100%; padding: 15px; border-radius: 12px; cursor: pointer;
+    border: 2px solid #fff; font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: 1.35rem; letter-spacing: 1.8px; text-transform: uppercase;
+    background: linear-gradient(90deg, var(--b-btn-1) 0%, var(--b-btn-2) 100%); color: var(--b-btn-txt);
+  }
+  .btn-main:disabled { opacity: 0.55; cursor: not-allowed; background: #1e293b; border-color: #475569; color: #64748b; }
+  .btn-main.ready {
+    background: linear-gradient(90deg, var(--b-daub-2) 0%, var(--b-accent) 100%);
+    color: var(--b-btn-txt); border-color: #fff; box-shadow: 0 8px 26px rgba(255, 215, 0, 0.4);
+    animation: pulseWin 1s ease-in-out infinite alternate;
+  }
+  @keyframes pulseWin { from { transform: scale(1); } to { transform: scale(1.025); } }
+  .err { color: #fca5a5; font-size: 0.88rem; text-align: center; min-height: 1.1em; font-weight: 700; }
+
+  /* Now Calling Banner */
+  .call-bar {
+    border-radius: 12px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1.5px solid var(--b-accent);
+    background: linear-gradient(90deg, var(--b-c1) 0%, var(--b-c2) 85%);
+  }
+  .call-bar.sports { background: linear-gradient(90deg, var(--b-c1) 0%, #111827 88%); }
+  .call-ball {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    background: #fff; border: 3px solid var(--b-accent); color: #0b1220;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.9;
+  }
+  .call-ball small { font-size: 0.72rem; color: #dc2626; }
+  .call-ball strong { font-size: 1.45rem; }
+  .call-meta { flex: 1; min-width: 0; }
+  .call-kicker { font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: var(--b-accent-txt); letter-spacing: 1px; font-weight: 700; text-transform: uppercase; }
+  .call-main { font-family: 'Oswald', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .call-main.win { color: #4ade80; }
+
+  /* Bingo 5x5 Board */
+  .cols-hdr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+  .col-h {
+    text-align: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.25rem;
+    padding: 3px 0; border-radius: 7px; color: #fff; letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .col-h.sp { background: transparent; color: var(--b-accent-txt); font-size: 1.3rem; border-color: transparent; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .cell {
+    aspect-ratio: 1; border-radius: 9px; padding: 3px; border: 2px solid rgba(148,163,184,0.24);
+    background: #0f172a; color: #e2e8f0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; position: relative; user-select: none;
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+  }
+  .cell .num { font-size: 1.32rem; line-height: 1; }
+  .cell .lbl { font-size: 0.72rem; line-height: 1.05; letter-spacing: 0.2px; }
+  .cell .tag { font-size: 0.54rem; letter-spacing: 0.5px; margin-top: 2px; color: #dcfce7; font-weight: 700; text-transform: uppercase; }
+  .cell.is-free {
+    background: linear-gradient(135deg, var(--b-free-1), var(--b-free-2)); border-color: var(--b-accent-txt); color: var(--b-free-txt);
+  }
+  .cell.is-free .tag { color: var(--b-free-txt); }
+  /* Classic daub circle */
+  .cell.classic.is-daub { border-color: var(--b-accent); }
+  .cell.classic.is-daub .daub-dot {
+    width: 78%; height: 78%; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, var(--b-daub-1) 0%, var(--b-daub-2) 78%);
+    border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.15rem; text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+  }
+  .cell.classic.is-win { background: var(--b-accent) !important; border-color: #fff !important; }
+  /* Sports squares */
+  .cell.sports.is-auto { background: linear-gradient(135deg, #065f46, #059669); border-color: #4ade80; color: #fff; }
+  .cell.sports.is-latest { background: linear-gradient(135deg, var(--b-c1), var(--b-daub-2)); border-color: var(--b-accent-txt); color: #fff; }
+  .cell.sports.is-manual { background: rgba(120, 53, 15, 0.85); border-color: #f59e0b; color: #fff; }
+  .cell.sports.is-win { box-shadow: inset 0 0 0 2px var(--b-accent-txt); border-color: #fff !important; }
+  .cell.sports.is-can-tap { border-style: dashed; border-color: rgba(245, 158, 11, 0.55); }
+
+  .legend {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 7px 10px; border-radius: 8px; background: #0e182d;
+    border: 1px solid rgba(255,255,255,0.1); font-size: 0.72rem; color: #cbd5e1; font-weight: 700;
+  }
+  .legend b.g { color: #4ade80; }
+  .legend b.a { color: #f59e0b; }
+  .legend b.y { color: var(--b-accent-txt); }
+  .hint-line { text-align: center; font-family: 'Oswald', sans-serif; font-size: 0.85rem; color: var(--b-accent-txt); font-weight: 700; letter-spacing: 0.6px; min-height: 1.2em; }
+  .foot-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); padding: 0 2px; }
+  .link-btn { background: none; border: none; color: #93c5fd; font-family: inherit; font-size: 0.74rem; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; }
+
+  /* Winner Banner */
+  .win-box {
+    display: none; border-radius: 12px; padding: 14px; text-align: center;
+    background: linear-gradient(135deg, var(--b-c1) 0%, var(--b-c2) 55%, var(--b-free-1) 100%);
+    border: 2px solid var(--b-accent);
+  }
+  .win-box.show { display: block; }
+  .win-box h2 { margin: 0; font-family: 'Oswald', sans-serif; font-size: 2rem; color: var(--b-accent-txt); letter-spacing: 2px; line-height: 1; }
+  .win-box p { margin: 6px 0 0; font-family: 'Oswald', sans-serif; font-size: 1rem; color: #fff; }
+  .toast {
+    text-align: center; font-size: 0.82rem; font-weight: 700; color: #fca5a5; min-height: 1.1em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">MONKEY BAR <span>BINGO</span></div>
+      <div class="sub" id="hdrSub">ROOM MB82 • JOIN GAME</div>
+    </div>
+    <button type="button" class="pill green" id="topRightBtn" style="display:none;">AUTO-DAUB: ON</button>
+    <span class="pill" id="roomBadge">ROOM MB82</span>
+  </div>
+  <div class="hol-strip" id="holStrip"></div>
+
+  <!-- Join Screen -->
+  <div class="scr active" id="scrJoin">
+    <div class="card">
+      <div class="j-title">PLAY <span>BAR BINGO</span></div>
+      <div>
+        <label for="inpName">Your Name</label>
+        <input class="inp" id="inpName" maxlength="14" placeholder="e.g. COACH MIKE" autocomplete="off">
+      </div>
+      <div>
+        <label for="inpRoom">Room Code (Shown on TV)</label>
+        <input class="inp" id="inpRoom" maxlength="6" placeholder="MB82" style="text-transform:uppercase;">
+      </div>
+      <div>
+        <label>Pick Avatar</label>
+        <div class="ava-grid" id="avaGrid"></div>
+      </div>
+      <div class="err" id="joinErr"></div>
+      <button type="button" class="btn-main" id="btnJoin">GET MY CARD</button>
+    </div>
+  </div>
+
+  <!-- Live Card Screen -->
+  <div class="scr" id="scrCard">
+    <div class="call-bar" id="callBar">
+      <div class="call-ball" id="callBall"><small>B</small><strong>--</strong></div>
+      <div class="call-meta">
+        <div class="call-kicker" id="callKicker">WAITING FOR FIRST CALL</div>
+        <div class="call-main" id="callMain">Keep this screen open — cards auto-save!</div>
+      </div>
+      <span class="pill" id="awayPill" style="display:none;">1 AWAY!</span>
+    </div>
+
+    <div class="win-box" id="winBox">
+      <h2>🎉 BINGO!</h2>
+      <p id="winText">WINNER!</p>
+    </div>
+
+    <div>
+      <div class="cols-hdr" id="colsHdr"></div>
+      <div class="grid" id="cardGrid"></div>
+    </div>
+
+    <div class="legend" id="legendBar"></div>
+
+    <div style="margin-top:auto; display:flex; flex-direction:column; gap:7px;">
+      <div class="hint-line" id="hintLine"></div>
+      <div class="toast" id="claimMsg"></div>
+      <button type="button" class="btn-main" id="btnClaim" disabled>BINGO!</button>
+      <div class="foot-row">
+        <span id="meFoot">PLAYER</span>
+        <span id="cardFoot">CARD #1 • <button type="button" class="link-btn" id="btnSwitch">Switch Room</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const AVATARS = ['🏈','🏀','⚾','🏒','🍺','🔥','👑','🐂','🎯','⚡','🏆','🦅'];
+  const CLASSIC_COLS = [['B','#ef4444'],['I','#f59e0b'],['N','#22c55e'],['G','#3b82f6'],['O','#a855f7']];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo') || '';
+  const holidayOverride = (params.get('holiday') || '').toLowerCase().trim();
+
+  const BINGO_HOLIDAY_THEMES = {
+    xmas:         { icon: '🎄', label: 'CHRISTMAS DAY BINGO',       accent: '#fbbf24', accentTxt: '#fef3c7', c1: '#15803d', c2: '#991b1b', bgTop: '#241215', bgMid: '#07140d', hdrBg: '#122117', daub1: '#86efac', daub2: '#991b1b', free1: '#15803d', free2: '#b91c1c', freeTxt: '#fef3c7', btn1: '#15803d', btn2: '#d4af37', btnTxt: '#0b1220', cols: ['#dc2626','#15803d','#b45309','#dc2626','#15803d'] },
+    tgiv:         { icon: '🦃', label: 'THANKSGIVING BINGO',        accent: '#f59e0b', accentTxt: '#fef3c7', c1: '#b45309', c2: '#7c2d12', bgTop: '#2c180a', bgMid: '#120a05', hdrBg: '#1f1007', daub1: '#fde68a', daub2: '#b45309', free1: '#7c2d12', free2: '#d97706', freeTxt: '#fffbeb', btn1: '#b45309', btn2: '#f59e0b', btnTxt: '#0b1220', cols: ['#b45309','#9a3412','#ca8a04','#7c2d12','#d97706'] },
+    nye:          { icon: '🥂', label: "NEW YEAR'S BINGO",          accent: '#eab308', accentTxt: '#fef08a', c1: '#1e1b4b', c2: '#854d0e', bgTop: '#1f1a0a', bgMid: '#050814', hdrBg: '#0b0e1f', daub1: '#fef08a', daub2: '#a16207', free1: '#a16207', free2: '#eab308', freeTxt: '#0b1220', btn1: '#a16207', btn2: '#facc15', btnTxt: '#0b1220', cols: ['#ca8a04','#334155','#eab308','#1e293b','#a16207'] },
+    stpat:        { icon: '☘️', label: "ST. PATRICK'S DAY BINGO",   accent: '#d4af37', accentTxt: '#ecfdf5', c1: '#059669', c2: '#065f46', bgTop: '#0a2a1e', bgMid: '#04120c', hdrBg: '#071c14', daub1: '#fde68a', daub2: '#059669', free1: '#065f46', free2: '#10b981', freeTxt: '#fff',    btn1: '#059669', btn2: '#d4af37', btnTxt: '#0b1220', cols: ['#059669','#047857','#ca8a04','#065f46','#10b981'] },
+    halloween:    { icon: '🎃', label: 'HALLOWEEN BINGO',           accent: '#f97316', accentTxt: '#f3e8ff', c1: '#6b21a8', c2: '#c2410c', bgTop: '#241033', bgMid: '#0b0610', hdrBg: '#160921', daub1: '#fdba74', daub2: '#7e22ce', free1: '#7e22ce', free2: '#ea580c', freeTxt: '#fff',    btn1: '#7e22ce', btn2: '#f97316', btnTxt: '#fff',    cols: ['#9333ea','#ea580c','#6b21a8','#c2410c','#7e22ce'] },
+    july4:        { icon: '🎆', label: 'JULY 4TH BINGO',            accent: '#e2e8f0', accentTxt: '#ffffff', c1: '#dc2626', c2: '#1d4ed8', bgTop: '#241118', bgMid: '#071024', hdrBg: '#0d1530', daub1: '#93c5fd', daub2: '#dc2626', free1: '#1d4ed8', free2: '#dc2626', freeTxt: '#fff',    btn1: '#1d4ed8', btn2: '#dc2626', btnTxt: '#fff',    cols: ['#dc2626','#1d4ed8','#475569','#dc2626','#1d4ed8'] },
+    patriotic:    { icon: '🇺🇸', label: 'SALUTE & REMEMBRANCE',      accent: '#cbd5e1', accentTxt: '#f8fafc', c1: '#1e3a8a', c2: '#991b1b', bgTop: '#161b2e', bgMid: '#060912', hdrBg: '#0b1021', daub1: '#cbd5e1', daub2: '#991b1b', free1: '#1e3a8a', free2: '#991b1b', freeTxt: '#fff',    btn1: '#1e3a8a', btn2: '#991b1b', btnTxt: '#fff',    cols: ['#1e3a8a','#475569','#991b1b','#1d4ed8','#7f1d1d'] },
+    sb:           { icon: '🏆', label: 'SUPER BOWL BINGO',          accent: '#fde047', accentTxt: '#fffbeb', c1: '#d97706', c2: '#334155', bgTop: '#241c0a', bgMid: '#06090f', hdrBg: '#121210', daub1: '#fef08a', daub2: '#b45309', free1: '#92400e', free2: '#facc15', freeTxt: '#0b1220', btn1: '#b45309', btn2: '#fde047', btnTxt: '#0b1220', cols: ['#d97706','#475569','#ca8a04','#334155','#b45309'] },
+    worldseries:  { icon: '⚾', label: 'WORLD SERIES BINGO',        accent: '#fef08a', accentTxt: '#f8fafc', c1: '#1e293b', c2: '#b45309', bgTop: '#1e190d', bgMid: '#060910', hdrBg: '#0e1118', daub1: '#e2e8f0', daub2: '#b45309', free1: '#475569', free2: '#b45309', freeTxt: '#fff',    btn1: '#b45309', btn2: '#e2e8f0', btnTxt: '#0b1220', cols: ['#b45309','#475569','#94a3b8','#78350f','#64748b'] },
+    nbafinals:    { icon: '🏀', label: 'FINALS BINGO',              accent: '#fde047', accentTxt: '#fffbeb', c1: '#78350f', c2: '#d97706', bgTop: '#261808', bgMid: '#090605', hdrBg: '#170f06', daub1: '#fef08a', daub2: '#b45309', free1: '#78350f', free2: '#eab308', freeTxt: '#fff',    btn1: '#b45309', btn2: '#fde047', btnTxt: '#0b1220', cols: ['#d97706','#78350f','#ca8a04','#92400e','#b45309'] },
+    stanleycup:   { icon: '🏒', label: 'STANLEY CUP BINGO',         accent: '#7dd3fc', accentTxt: '#e0f2fe', c1: '#0369a1', c2: '#334155', bgTop: '#0b2236', bgMid: '#050b14', hdrBg: '#081524', daub1: '#e0f2fe', daub2: '#0284c7', free1: '#0369a1', free2: '#94a3b8', freeTxt: '#fff',    btn1: '#0284c7', btn2: '#cbd5e1', btnTxt: '#0b1220', cols: ['#0284c7','#475569','#38bdf8','#334155','#0369a1'] },
+    marchmadness: { icon: '🏀', label: 'MARCH MADNESS BINGO',       accent: '#fbbf24', accentTxt: '#fff7ed', c1: '#c2410c', c2: '#1e293b', bgTop: '#2b1306', bgMid: '#080b12', hdrBg: '#170e09', daub1: '#fed7aa', daub2: '#c2410c', free1: '#ea580c', free2: '#f59e0b', freeTxt: '#0b1220', btn1: '#c2410c', btn2: '#fbbf24', btnTxt: '#0b1220', cols: ['#ea580c','#b45309','#c2410c','#334155','#d97706'] },
+    opening:      { icon: '⚾', label: 'OPENING DAY BINGO',         accent: '#fcd34d', accentTxt: '#fef9c3', c1: '#15803d', c2: '#92400e', bgTop: '#0e2414', bgMid: '#060c08', hdrBg: '#0b1a10', daub1: '#fde68a', daub2: '#15803d', free1: '#15803d', free2: '#d97706', freeTxt: '#fff',    btn1: '#15803d', btn2: '#fcd34d', btnTxt: '#0b1220', cols: ['#15803d','#b45309','#16a34a','#78350f','#059669'] }
+  };
+  let activeHolKey = '';
+  function applyHolidayTheme(rawKey) {
+    const k = (holidayOverride || rawKey || '').toLowerCase().trim();
+    const key = k === 'finalfour' ? 'marchmadness' : (BINGO_HOLIDAY_THEMES[k] ? k : '');
+    activeHolKey = key;
+    const root = document.documentElement.style;
+    const strip = $('holStrip');
+    const th = key ? BINGO_HOLIDAY_THEMES[key] : null;
+    if (!th) {
+      ['--b-accent','--b-accent-txt','--b-c1','--b-c2','--b-bg-top','--b-bg-mid','--b-hdr-bg','--b-daub-1','--b-daub-2','--b-free-1','--b-free-2','--b-free-txt','--b-btn-1','--b-btn-2','--b-btn-txt'].forEach((v) => root.removeProperty(v));
+      if (strip) { strip.classList.remove('show'); strip.textContent = ''; }
+      return null;
+    }
+    root.setProperty('--b-accent', th.accent);
+    root.setProperty('--b-accent-txt', th.accentTxt);
+    root.setProperty('--b-c1', th.c1);
+    root.setProperty('--b-c2', th.c2);
+    root.setProperty('--b-bg-top', th.bgTop);
+    root.setProperty('--b-bg-mid', th.bgMid);
+    root.setProperty('--b-hdr-bg', th.hdrBg);
+    root.setProperty('--b-daub-1', th.daub1);
+    root.setProperty('--b-daub-2', th.daub2);
+    root.setProperty('--b-free-1', th.free1);
+    root.setProperty('--b-free-2', th.free2);
+    root.setProperty('--b-free-txt', th.freeTxt);
+    root.setProperty('--b-btn-1', th.btn1);
+    root.setProperty('--b-btn-2', th.btn2);
+    root.setProperty('--b-btn-txt', th.btnTxt);
+    if (strip) {
+      strip.textContent = `${th.icon} ${th.label} ${th.icon}`;
+      strip.classList.add('show');
+    }
+    return th;
+  }
+  if (holidayOverride) applyHolidayTheme(holidayOverride);
+
+  const initialRoom = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) || 'MB82';
+  let playerId = localStorage.getItem('mb-trv-pid') || '';
+  if (!playerId) {
+    playerId = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem('mb-trv-pid', playerId);
+  }
+  let myName = localStorage.getItem('mb-trv-name') || '';
+  let myAvatar = localStorage.getItem('mb-trv-ava') || '🏈';
+  let room = initialRoom;
+  let autoDaub = localStorage.getItem('mb-bingo-autodaub') !== 'off';
+  let joined = false;
+  let lastState = null;
+  let pollInt = null;
+  let rejoining = false;
+
+  const ballLetter = (n) => n <= 15 ? 'B' : n <= 30 ? 'I' : n <= 45 ? 'N' : n <= 60 ? 'G' : 'O';
+  const ballColor = (n) => n <= 15 ? '#ef4444' : n <= 30 ? '#f59e0b' : n <= 45 ? '#22c55e' : n <= 60 ? '#3b82f6' : '#a855f7';
+
+  // Avatar grid
+  const ag = $('avaGrid');
+  AVATARS.forEach((em) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ava-btn' + (em === myAvatar ? ' sel' : '');
+    b.textContent = em;
+    b.onclick = () => {
+      myAvatar = em;
+      ag.querySelectorAll('.ava-btn').forEach((x) => x.classList.toggle('sel', x === b));
+    };
+    ag.appendChild(b);
+  });
+  $('inpName').value = myName;
+  $('inpRoom').value = room;
+  $('roomBadge').textContent = 'ROOM ' + room;
+
+  function show(id) {
+    ['scrJoin', 'scrCard'].forEach((s) => $(s).classList.toggle('active', s === id));
+  }
+
+  function syncTopRight(isSports) {
+    const btn = $('topRightBtn');
+    const rb = $('roomBadge');
+    if (!joined || isSports) {
+      btn.style.display = 'none';
+      rb.style.display = '';
+      rb.className = isSports ? 'pill live' : 'pill';
+      rb.textContent = isSports ? (lastState?.gameLabel || 'SPORTS') : ('ROOM ' + room);
+    } else {
+      rb.style.display = 'none';
+      btn.style.display = '';
+      btn.className = autoDaub ? 'pill green' : 'pill off';
+      btn.textContent = `AUTO-DAUB: ${autoDaub ? 'ON' : 'OFF'}`;
+    }
+  }
+  $('topRightBtn').onclick = () => {
+    autoDaub = !autoDaub;
+    localStorage.setItem('mb-bingo-autodaub', autoDaub ? 'on' : 'off');
+    if (lastState) render(lastState);
+  };
+
+  function render(st) {
+    if (!st || !st.ok || !st.me) return;
+    lastState = st;
+    const holTheme = applyHolidayTheme(st.holidayTheme);
+    const isSports = st.mode === 'sports';
+    const me = st.me;
+    const patLbl = st.pattern === 'corners' ? '4 CORNERS' : (st.pattern === 'blackout' ? 'BLACKOUT' : '5-IN-A-ROW');
+    $('hdrSub').textContent = `${isSports ? 'SPORTS BINGO' : 'CLASSIC 1–75'} • ROOM ${st.room} • RD ${st.round}`;
+    syncTopRight(isSports);
+
+    // Call Bar
+    const cb = $('callBar');
+    cb.className = 'call-bar' + (isSports ? ' sports' : '');
+    if (isSports) {
+      const ev = st.latestEvent;
+      $('callBall').style.borderColor = holTheme ? holTheme.accent : '#fde047';
+      $('callBall').innerHTML = `<small>AUTO</small><strong>${esc(ev ? ev.id.slice(0,4).toUpperCase() : 'LIVE')}</strong>`;
+      $('callKicker').textContent = ev ? 'JUST AUTO-MARKED' : `${st.gameLabel || 'LIVE GAME'} • ${(st.calledEvents || []).length} HIT`;
+      $('callMain').textContent = me.hasBingo ? '★ YOU HAVE BINGO!' : (ev ? ev.label : 'Waiting for live game plays…');
+      $('callMain').className = 'call-main' + (me.hasBingo ? ' win' : '');
+    } else {
+      const lastNum = (st.called && st.called.length) ? st.called[st.called.length - 1] : 0;
+      if (lastNum) {
+        const col = holTheme ? holTheme.cols[Math.min(4, Math.floor((lastNum - 1) / 15))] : ballColor(lastNum);
+        $('callBall').style.borderColor = holTheme ? holTheme.accent : '#ffd700';
+        $('callBall').innerHTML = `<small style="color:${col};">${ballLetter(lastNum)}</small><strong>${lastNum}</strong>`;
+        $('callKicker').textContent = `NOW CALLING • #${st.called.length} OF 75`;
+        $('callMain').textContent = me.hasBingo ? '★ YOU HAVE BINGO!' : `${ballLetter(lastNum)}-${lastNum} — Check your card!`;
+      } else {
+        $('callBall').innerHTML = '<small>--</small><strong>?</strong>';
+        $('callKicker').textContent = 'WAITING FOR FIRST BALL';
+        $('callMain').textContent = 'Round ' + st.round + ' ready — watch the TV!';
+      }
+      $('callMain').className = 'call-main' + (me.hasBingo ? ' win' : '');
+    }
+    const ap = $('awayPill');
+    if (me.hasBingo) { ap.style.display = ''; ap.className = 'pill gold'; ap.style.background = holTheme ? holTheme.accent : '#ffd700'; ap.style.color = '#0b1220'; ap.textContent = 'BINGO!'; }
+    else if (me.need === 1) { ap.style.display = ''; ap.className = 'pill'; ap.style.background = '#0b1326'; ap.style.color = holTheme ? holTheme.accentTxt : '#fde047'; ap.textContent = '1 AWAY!'; }
+    else { ap.style.display = 'none'; }
+
+    // Winner box
+    const wb = $('winBox');
+    if (st.winner) {
+      wb.classList.add('show');
+      $('winText').textContent = `${st.winner.avatar || '🏆'} ${st.winner.name} WINS ROUND ${st.round}! (${(st.winner.labels || []).join(' • ')})`;
+    } else {
+      wb.classList.remove('show');
+    }
+
+    // Column Headers
+    const ch = $('colsHdr');
+    if (isSports) {
+      const hdr = (st.gameHeader || 'BINGO').padEnd(5, '★').slice(0, 5);
+      ch.innerHTML = hdr.split('').map((c) => `<div class="col-h sp">${esc(c)}</div>`).join('');
+    } else {
+      ch.innerHTML = CLASSIC_COLS.map(([l, c], idx) => `<div class="col-h" style="background:${holTheme ? holTheme.cols[idx] : c};">${l}</div>`).join('');
+    }
+
+    // 5x5 Card
+    const grid = $('cardGrid');
+    const winSet = new Set(me.winLine || []);
+    const daubSet = new Set(me.daubs || []);
+    const calledSet = new Set(st.called || []);
+    const calledEvtSet = new Set(st.calledEvents || []);
+    const sqMap = {};
+    if (isSports && Array.isArray(st.deck)) st.deck.forEach((sq) => { sqMap[sq.id] = sq; });
+    const latestEvtId = st.latestEvent ? st.latestEvent.id : '';
+
+    grid.innerHTML = '';
+    (me.card || []).forEach((val, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isFree = idx === 12 || val === 0 || val === 'FREE';
+      const isWinCell = winSet.has(idx);
+      if (isFree) {
+        btn.className = `cell is-free${isWinCell ? ' is-win' : ''}`;
+        btn.innerHTML = `<span class="${isSports ? 'lbl' : 'num'}" style="${holTheme ? 'font-size:1.35rem;' : ''}">${holTheme ? holTheme.icon : '★'}</span><span class="tag">FREE</span>`;
+        btn.disabled = true;
+      } else if (isSports) {
+        const meta = sqMap[val] || { short: String(val).toUpperCase(), auto: true };
+        const isAutoHit = calledEvtSet.has(val);
+        const isLatest = isAutoHit && val === latestEvtId;
+        const isManualHit = !meta.auto && daubSet.has(val);
+        btn.className = `cell sports${isLatest ? ' is-latest' : (isAutoHit ? ' is-auto' : (isManualHit ? ' is-manual' : (!meta.auto ? ' is-can-tap' : '')))}${isWinCell ? ' is-win' : ''}`;
+        btn.innerHTML = `<span class="lbl">${esc(meta.short)}</span>${isAutoHit ? '<span class="tag">AUTO</span>' : (isManualHit ? '<span class="tag">TAP ✓</span>' : (!meta.auto ? '<span class="tag" style="color:#fcd34d;">TAP</span>' : ''))}`;
+        btn.disabled = meta.auto || !!st.winner;
+        if (!meta.auto && !st.winner) btn.onclick = () => toggleDaub(val);
+      } else {
+        const num = Number(val);
+        const isCalled = calledSet.has(num);
+        const isDaubed = autoDaub ? isCalled : (daubSet.has(num) && isCalled);
+        btn.className = `cell classic${isDaubed ? ' is-daub' : ''}${isWinCell ? ' is-win' : ''}`;
+        btn.innerHTML = isDaubed
+          ? `<span class="daub-dot">${num}</span>`
+          : `<span class="num">${num}</span>`;
+        btn.onclick = () => {
+          if (!autoDaub && isCalled && !st.winner) toggleDaub(num);
+        };
+      }
+      grid.appendChild(btn);
+    });
+
+    // Legend
+    $('legendBar').innerHTML = isSports
+      ? `<span><b class="g">●</b> AUTO (ESPN)</span><span><b class="a">●</b> TAP BAR SQUARE</span><span>PATTERN: <b class="y">${patLbl}</b></span>`
+      : `<span>CALLED: <b class="y">${(st.called || []).length}/75</b></span><span>PLAYERS: <b class="g">${st.playersCount || 1}</b></span><span><b class="y">${patLbl}</b></span>`;
+
+    // Hint + Claim button
+    const btnClaim = $('btnClaim');
+    if (st.winner) {
+      $('hintLine').textContent = `WAIT FOR ROUND ${(st.round || 1) + 1}`;
+      btnClaim.disabled = true;
+      btnClaim.className = 'btn-main';
+      btnClaim.textContent = 'ROUND OVER';
+    } else if (me.hasBingo) {
+      $('hintLine').textContent = '✓ WINNING PATTERN COMPLETE — TAP BELOW TO CLAIM!';
+      btnClaim.disabled = false;
+      btnClaim.className = 'btn-main ready';
+      btnClaim.textContent = '🎉 CLAIM BINGO!';
+    } else {
+      const needTxt = (me.neededLabels && me.neededLabels.length) ? ` — NEED ${me.neededLabels.join(' OR ')}` : '';
+      $('hintLine').textContent = `${me.need} AWAY${needTxt}`;
+      btnClaim.disabled = true;
+      btnClaim.className = 'btn-main';
+      btnClaim.textContent = `BINGO! (${me.need} AWAY)`;
+    }
+
+    $('meFoot').textContent = `${me.avatar || '🏈'} ${me.name}${me.wins ? ` • 🏆${me.wins}` : ''}`;
+    $('cardFoot').innerHTML = `CARD #${me.cardNum || 1} • <button type="button" class="link-btn" id="btnSwitch">Switch</button>`;
+    if ($('btnSwitch')) $('btnSwitch').onclick = () => { joined = false; clearInterval(pollInt); show('scrJoin'); };
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch('/api/bingo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    return res.json();
+  }
+  async function toggleDaub(val) {
+    if (demo) return;
+    try {
+      const st = await apiPost({ action: 'daub', room, playerId, value: val });
+      if (st && st.ok) render(st);
+    } catch (_) {}
+  }
+  async function claimBingo() {
+    if (demo) return;
+    $('claimMsg').textContent = '';
+    $('btnClaim').disabled = true;
+    try {
+      const st = await apiPost({ action: 'claim', room, playerId });
+      if (st && st.ok) {
+        if (navigator.vibrate) try { navigator.vibrate([80, 50, 120]); } catch {}
+        render(st);
+      } else {
+        $('claimMsg').textContent = (st && st.error) || 'Not a valid Bingo yet.';
+        if (st && st.me) render(st);
+      }
+    } catch (_) {
+      $('claimMsg').textContent = 'Network error — try tapping again.';
+    }
+  }
+  $('btnClaim').onclick = claimBingo;
+
+  async function poll() {
+    if (!joined || demo) return;
+    try {
+      const res = await fetch(`/api/bingo?room=${encodeURIComponent(room)}&playerId=${encodeURIComponent(playerId)}`, { cache: 'no-store' });
+      const st = await res.json();
+      if (st && st.ok) {
+        if (!st.me && myName && !rejoining) {
+          rejoining = true;
+          try {
+            const rj = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+            if (rj && rj.ok) { render(rj); return; }
+          } finally { rejoining = false; }
+        }
+        render(st);
+      }
+    } catch (_) {}
+  }
+
+  async function doJoin() {
+    const nm = $('inpName').value.trim();
+    const rm = $('inpRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+    if (!nm) { $('joinErr').textContent = 'Enter your name first!'; return; }
+    if (!rm) { $('joinErr').textContent = 'Enter the room code shown on the TV.'; return; }
+    $('joinErr').textContent = '';
+    myName = nm; room = rm;
+    localStorage.setItem('mb-trv-name', myName);
+    localStorage.setItem('mb-trv-room', room);
+    localStorage.setItem('mb-trv-ava', myAvatar);
+    $('btnJoin').disabled = true;
+    $('btnJoin').textContent = 'JOINING…';
+    try {
+      const st = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+      if (!st || !st.ok) {
+        $('joinErr').textContent = (st && st.error) || 'Could not join room.';
+      } else {
+        joined = true;
+        show('scrCard');
+        render(st);
+        if (pollInt) clearInterval(pollInt);
+        pollInt = setInterval(poll, 2000);
+      }
+    } catch (_) {
+      $('joinErr').textContent = 'Network error — try again.';
+    } finally {
+      $('btnJoin').disabled = false;
+      $('btnJoin').textContent = 'GET MY CARD';
+    }
+  }
+  $('btnJoin').onclick = doJoin;
+
+  if (!demo && myName && localStorage.getItem('mb-trv-room')) doJoin();
+
+  // Demo mode for instant visual inspection
+  if (demo === 'sports') {
+    joined = true; show('scrCard');
+    render({
+      ok: true, room: 'MB82', mode: 'sports', sport: 'nfl', pattern: 'line', round: 1,
+      gameLabel: 'CHI 17 - GB 14', gameHeader: 'BEARS',
+      calledEvents: ['td', 'fg', 'int', 'sack', 'redzone', 'punt', 'big_play', 'turnover'],
+      latestEvent: { id: 'int', label: 'INTERCEPTION! (BEARS)' },
+      playersCount: 14, winner: null,
+      deck: [
+        { id:'td',short:'TD',auto:true },{ id:'fg',short:'FG',auto:true },{ id:'int',short:'INT',auto:true },
+        { id:'sack',short:'SACK',auto:true },{ id:'redzone',short:'RED ZONE',auto:true },{ id:'punt',short:'PUNT',auto:true },
+        { id:'big_play',short:'30+ YD',auto:true },{ id:'turnover',short:'TURNOVER',auto:true },{ id:'lead_change',short:'LEAD CHG',auto:true },
+        { id:'timeout',short:'TIMEOUT',auto:true },{ id:'fourth_stop',short:'4TH STOP',auto:true },{ id:'missed_fg',short:'MISS FG',auto:true },
+        { id:'two_pt',short:'2-PT TRY',auto:true },{ id:'ot',short:'OVERTIME',auto:true },{ id:'safety',short:'SAFETY',auto:true },
+        { id:'penalty',short:'PENALTY',auto:false },{ id:'fan_tv',short:'FAN TV',auto:false },{ id:'challenge',short:'REVIEW',auto:false },
+        { id:'scramble',short:'SCRAMBLE',auto:false },{ id:'holding',short:'HOLDING',auto:false },{ id:'coach_mad',short:'COACH',auto:false },
+        { id:'kick_ret',short:'RETURN',auto:false },{ id:'drop',short:'DROP',auto:false },{ id:'xp',short:'PAT',auto:true }
+      ],
+      me: {
+        name: 'COACH MIKE', avatar: '🔥', cardNum: 14, wins: 1, need: 1, hasBingo: false, neededLabels: ['LEAD CHG'],
+        card: ['td','sack','int','fg','lead_change','redzone','penalty','punt','timeout','fourth_stop','big_play','fan_tv','FREE','turnover','missed_fg','scramble','two_pt','challenge','safety','xp','ot','holding','kick_ret','coach_mad','drop'],
+        daubs: ['penalty', 'fan_tv']
+      }
+    });
+  } else if (demo === 'classic') {
+    joined = true; show('scrCard');
+    render({
+      ok: true, room: 'MB82', mode: 'classic', pattern: 'line', round: 1,
+      called: [3, 7, 12, 18, 22, 29, 34, 41, 47, 54, 63, 68, 72],
+      playersCount: 18, winner: null,
+      me: {
+        name: 'COACH MIKE', avatar: '🔥', cardNum: 14, wins: 0, need: 0, hasBingo: true, winLine: [0,1,2,3,4], neededLabels: [],
+        card: [12,22,34,54,68, 3,29,39,50,61, 7,18,0,47,72, 14,24,41,58,63, 9,30,44,59,75],
+        daubs: []
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

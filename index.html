@@ -4800,6 +4800,271 @@
         body.betting-mode-on #bettingBtn { display: inline-flex; }
         .betting-btn.active { background: rgba(255, 215, 0, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
         .rotate-btn-icon.trivia-btn.active { background: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(220, 38, 38, 0.34)); border-color: #facc15; color: #fef08a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
+        .rotate-btn-icon.bingo-btn.active { background: linear-gradient(135deg, rgba(22, 163, 74, 0.35), rgba(250, 204, 21, 0.32)); border-color: #4ade80; color: #dcfce7; box-shadow: 0 0 14px rgba(74, 222, 128, 0.42); }
+        /* Bar Bingo Picker Popover (opaque, TV-remote ready, zero blur) */
+        .bingo-picker {
+            position: absolute; top: clamp(50px, 6.2vh, 68px); right: clamp(8px, 1.5vw, 22px);
+            width: min(94%, 520px); z-index: 1062;
+            display: none; flex-direction: column; gap: 9px;
+            padding: 12px 14px; border-radius: 10px;
+            background: #060b16; border: 2px solid #4ade80;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+            contain: layout style paint; transform: translateZ(0);
+        }
+        .bingo-picker.open { display: flex; }
+        .bgp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .bgp-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; color: #4ade80; text-transform: uppercase; }
+        .bgp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .bgp-row label { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; white-space: nowrap; }
+        .bgp-sel {
+            flex: 1 1 140px; min-width: 120px; padding: 6px 9px; border-radius: 6px;
+            background: #0d1629; color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+            font-family: 'Roboto Condensed', sans-serif; font-size: 0.8rem; font-weight: 700;
+        }
+        .bgp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+        .bgp-item {
+            display: flex; align-items: center; gap: 8px; text-align: left;
+            padding: 9px 10px; border-radius: 7px; cursor: pointer;
+            background: #0c1424; border: 1.5px solid rgba(255,255,255,0.15);
+            color: #f1f5f9; font-family: 'Oswald', sans-serif;
+        }
+        .bgp-item:hover, .bgp-item:focus { background: #14223a; border-color: #4ade80; outline: 2px solid #4ade80; outline-offset: 1px; }
+        .bgp-badge {
+            flex: 0 0 46px; text-align: center; padding: 4px 0; border-radius: 5px;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.7px; color: #fff;
+            background: var(--bgp-c, #dc2626); border: 1px solid rgba(255,255,255,0.25);
+        }
+        .bgp-games { display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto; }
+        .bgp-game-btn {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 7px 10px; border-radius: 6px; cursor: pointer;
+            background: #0e182d; border: 1px solid rgba(255,255,255,0.14);
+            color: #f1f5f9; font-family: 'Oswald', sans-serif; font-size: 0.78rem; letter-spacing: 0.5px;
+        }
+        .bgp-game-btn:hover, .bgp-game-btn:focus { border-color: #fbbf24; background: #192642; outline: none; }
+
+        /* Full-screen Bar Bingo Overlay (TV-first, zero blur, Holiday-themeable) */
+        .bingo-overlay {
+            --bg-acc: #fbbf24;
+            --bg-acc-txt: #fde047;
+            --bg-c1: #0d213d;
+            --bg-c2: #7f1d1d;
+            --bg-base: #040812;
+            --bg-panel: #0a1222;
+            --bg-ball-ring: #fbbf24;
+            --bg-call-fill: #dc2626;
+            --bg-call-txt: #fff;
+            position: absolute; inset: 0; z-index: 1055;
+            display: none; flex-direction: column; overflow: hidden;
+            background: radial-gradient(ellipse 90% 50% at 50% 0%, var(--bg-c1) 0%, var(--bg-base) 68%);
+            color: #f8fafc;
+            contain: layout style paint; transform: translateZ(0);
+        }
+        .bingo-overlay.open { display: flex; }
+        .bingo-hol-bg {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            opacity: 0; pointer-events: none; z-index: 0;
+        }
+        .bingo-overlay.has-holiday .bingo-hol-bg { opacity: 0.36; }
+        .bingo-overlay.has-holiday::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+            background: linear-gradient(180deg, rgba(4,8,18,0.48) 0%, rgba(4,8,18,0.68) 55%, rgba(4,8,18,0.78) 100%);
+        }
+        .bingo-top {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+            padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.8vw, 24px);
+            background: linear-gradient(90deg, var(--bg-c1) 0%, #091122 52%, var(--bg-c2) 100%);
+            border-bottom: 3px solid var(--bg-acc);
+        }
+        .bingo-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+        .bingo-logo {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.1rem, 2.5vh, 1.75rem);
+            letter-spacing: 1.8px; color: #fff; white-space: nowrap; line-height: 1;
+        }
+        .bingo-logo span { color: var(--bg-acc); }
+        .bingo-pill {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.66rem, 1.35vh, 0.86rem);
+            letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+            text-transform: uppercase; border: 1.5px solid var(--bg-acc);
+            background: rgba(5, 10, 22, 0.88); color: var(--bg-acc-txt);
+        }
+        .bingo-pill.hol { background: linear-gradient(90deg, var(--bg-c1), var(--bg-c2)); color: #fff; border-color: var(--bg-acc-txt); }
+        .bingo-pill.live { background: #dc2626; border-color: #fca5a5; color: #fff; }
+        .bingo-top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .bingo-act-btn {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.66rem, 1.35vh, 0.84rem);
+            letter-spacing: 0.9px; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+            text-transform: uppercase; border: 1.5px solid rgba(255,255,255,0.28);
+            background: rgba(9, 17, 34, 0.92); color: #f8fafc; white-space: nowrap;
+        }
+        .bingo-act-btn:hover, .bingo-act-btn:focus { border-color: var(--bg-acc); outline: none; }
+        .bingo-act-btn.primary { background: var(--bg-acc); border-color: #fff; color: #0b1220; }
+        .bingo-act-btn.danger { background: rgba(127, 29, 29, 0.92); border-color: #f87171; color: #fecaca; }
+
+        .bingo-body {
+            position: relative; z-index: 2; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: minmax(210px, 24%) minmax(0, 1fr) minmax(200px, 22%);
+            gap: clamp(8px, 1.2vw, 16px);
+            padding: clamp(8px, 1.4vh, 16px) clamp(12px, 1.8vw, 24px);
+        }
+        .bingo-card-box {
+            background: rgba(8, 15, 30, 0.9); border: 1.5px solid rgba(255,255,255,0.16);
+            border-radius: 12px; padding: clamp(8px, 1.2vh, 14px);
+            display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+        }
+        .bingo-overlay.has-holiday .bingo-card-box { border-color: var(--bg-acc); }
+        .bingo-sec-lbl {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.68rem, 1.35vh, 0.85rem);
+            letter-spacing: 1.4px; color: var(--bg-acc-txt); text-transform: uppercase;
+            padding-bottom: 5px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.14);
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        }
+        /* Left Column: Tumbler Ball / Latest Event + QR */
+        .bingo-stage-left { gap: clamp(8px, 1.2vh, 12px); align-items: center; text-align: center; justify-content: space-between; }
+        .bingo-ball-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+        .bingo-ball {
+            width: clamp(92px, 16vh, 152px); height: clamp(92px, 16vh, 152px); border-radius: 50%;
+            background: radial-gradient(circle at 30% 26%, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+            border: 6px solid var(--bg-ball-ring); color: #0b1220;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.9;
+        }
+        .bingo-ball small { font-size: clamp(1rem, 2.5vh, 1.7rem); color: #dc2626; letter-spacing: 1px; }
+        .bingo-ball strong { font-size: clamp(2.4rem, 6vh, 4.1rem); color: #0b1220; }
+        .bingo-recent { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+        .bingo-rec-chip {
+            padding: 2px 8px; border-radius: 999px; font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.68rem, 1.3vh, 0.86rem); font-weight: 700;
+            background: #132038; border: 1.5px solid var(--bg-acc); color: #fff;
+        }
+        .bingo-ev-hero {
+            width: 100%; padding: 10px 8px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--bg-c1), var(--bg-c2));
+            border: 2px solid var(--bg-acc);
+        }
+        .bingo-ev-hero .k { font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: var(--bg-acc-txt); letter-spacing: 1.2px; text-transform: uppercase; }
+        .bingo-ev-hero .v { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.6vh, 1.65rem); font-weight: 700; color: #fff; line-height: 1.1; margin-top: 3px; }
+        .bingo-ev-hero .d { font-size: 0.72rem; color: #e2e8f0; margin-top: 2px; font-weight: 700; }
+        .bingo-qr-box {
+            width: 100%; padding: 8px; border-radius: 10px; background: #0f172a;
+            border: 1.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 9px; text-align: left;
+        }
+        .bingo-qr-svg {
+            width: clamp(60px, 10vh, 88px); height: clamp(60px, 10vh, 88px); flex-shrink: 0;
+            background: #fff; border-radius: 6px; padding: 3px; display: flex; align-items: center; justify-content: center;
+        }
+        .bingo-qr-svg svg { width: 100%; height: 100%; display: block; }
+        .bingo-qr-meta { min-width: 0; flex: 1; }
+        .bingo-qr-meta .t { font-family: 'Oswald', sans-serif; font-size: clamp(0.76rem, 1.5vh, 0.96rem); color: var(--bg-acc-txt); font-weight: 700; letter-spacing: 0.8px; }
+        .bingo-qr-meta .u { font-size: clamp(0.64rem, 1.2vh, 0.76rem); color: #cbd5e1; word-break: break-word; line-height: 1.2; }
+        .bingo-cd-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+        .bingo-cd-fill { height: 100%; background: var(--bg-acc); width: 0%; transition: width 0.2s linear; }
+
+        /* Center Column: 1-75 Board OR Sports Event Tracker Grid */
+        .bingo-board-wrap { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-height: 0; justify-content: center; }
+        .bingo-b-row { display: grid; grid-template-columns: clamp(32px, 4.4vh, 52px) repeat(15, minmax(0, 1fr)); gap: clamp(2px, 0.35vw, 5px); align-items: stretch; flex: 1 1 0; max-height: 68px; }
+        .bingo-b-hdr {
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.3vh, 1.55rem); color: #fff;
+            border: 1.5px solid rgba(255,255,255,0.22);
+        }
+        .bingo-b-cell {
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.72rem, 1.85vh, 1.2rem);
+            background: rgba(15, 23, 42, 0.72); color: rgba(203, 213, 225, 0.45);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .bingo-b-cell.called {
+            background: var(--bg-call-fill); color: var(--bg-call-txt); border-color: var(--bg-acc-txt);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        .bingo-b-cell.latest {
+            background: var(--bg-acc); color: #0b1220; border-color: #fff;
+            transform: scale(1.06); z-index: 2;
+        }
+        .bingo-sp-grid {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 0.8vw, 10px);
+            flex: 1 1 auto; min-height: 0; align-content: stretch; overflow-y: auto;
+        }
+        .bingo-sp-btn {
+            padding: clamp(6px, 1vh, 11px) 6px; border-radius: 8px; cursor: pointer;
+            border: 1.5px solid rgba(148,163,184,0.24); background: #0f172a; color: #cbd5e1;
+            font-family: 'Oswald', sans-serif; font-weight: 700; text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        }
+        .bingo-sp-btn .nm { font-size: clamp(0.72rem, 1.55vh, 0.96rem); line-height: 1.08; letter-spacing: 0.4px; }
+        .bingo-sp-btn .tg { font-size: 0.58rem; letter-spacing: 0.7px; color: #94a3b8; text-transform: uppercase; }
+        .bingo-sp-btn.is-man { border-style: dashed; border-color: rgba(245, 158, 11, 0.55); }
+        .bingo-sp-btn.is-hit-auto { background: linear-gradient(135deg, #065f46, #059669); border-color: #4ade80; color: #fff; border-style: solid; }
+        .bingo-sp-btn.is-hit-auto .tg { color: #dcfce7; }
+        .bingo-sp-btn.is-hit-man { background: rgba(180, 83, 9, 0.88); border-color: #fde047; color: #fff; border-style: solid; }
+        .bingo-sp-btn.is-hit-man .tg { color: #fef3c7; }
+        .bingo-sp-btn.is-latest { background: linear-gradient(135deg, var(--bg-c1), var(--bg-call-fill)); border-color: #fff; color: #fff; }
+
+        /* Right Column: Closest to Bingo Rail */
+        .bingo-closest-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1 1 auto; }
+        .bingo-cl-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 7px 9px; border-radius: 8px; background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .bingo-cl-row.one { border-color: var(--bg-acc); background: linear-gradient(90deg, var(--bg-c2), rgba(15,23,42,0.92)); }
+        .bingo-cl-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.78rem, 1.55vh, 0.98rem); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bingo-cl-badge {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.7px;
+            padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+            background: #1e293b; color: #cbd5e1;
+        }
+        .bingo-cl-row.one .bingo-cl-badge { background: var(--bg-acc); color: #0b1220; }
+        .bingo-empty { font-size: 0.82rem; color: #94a3b8; text-align: center; padding: 14px 6px; line-height: 1.35; }
+
+        /* Winner Takeover */
+        .bingo-win-banner {
+            display: none; position: absolute; inset: 0; z-index: 20;
+            align-items: center; justify-content: center; flex-direction: column; text-align: center; gap: 12px;
+            background: radial-gradient(circle at 50% 42%, var(--bg-c2) 0%, rgba(4,8,18,0.94) 72%);
+            padding: 24px;
+        }
+        .bingo-win-banner.show { display: flex; }
+        .bingo-win-title {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(3rem, 11vh, 6rem);
+            letter-spacing: 4px; color: var(--bg-acc); line-height: 0.95;
+            text-shadow: 0 6px 26px rgba(0,0,0,0.8);
+        }
+        .bingo-win-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 4.8vh, 3rem); color: #fff; }
+        .bingo-win-line { font-family: 'Oswald', sans-serif; font-size: clamp(0.95rem, 2.2vh, 1.35rem); color: var(--bg-acc-txt); letter-spacing: 1px; }
+        .bingo-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .bingo-cf {
+            position: absolute; top: -18px; width: 10px; height: 18px; border-radius: 2px;
+            animation: bingoCfFall linear infinite;
+        }
+        @keyframes bingoCfFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(540deg); opacity: 0.35; }
+        }
+        /* Portrait layout (rotated-90 TV or narrow screen) */
+        body.rotated-90 .bingo-top {
+            flex-wrap: wrap; align-items: flex-start; gap: 6px;
+            padding: 8px 12px;
+        }
+        body.rotated-90 .bingo-top-left { width: 100%; gap: 6px; }
+        body.rotated-90 .bingo-top-right { width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+        body.rotated-90 .bingo-body {
+            grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 8px; padding: 8px 12px;
+        }
+        body.rotated-90 .bingo-stage-left { flex-direction: row; flex-wrap: nowrap; gap: 10px; padding: 8px 10px; align-items: center; }
+        body.rotated-90 .bingo-ball { width: 78px; height: 78px; border-width: 4px; }
+        body.rotated-90 .bingo-ball strong { font-size: 2.1rem; }
+        body.rotated-90 .bingo-ball small { font-size: 0.9rem; }
+        body.rotated-90 .bingo-qr-box { max-width: 240px; }
+        body.rotated-90 .bingo-sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); align-content: stretch; }
+        body.rotated-90 .bingo-closest-list { flex-direction: row; flex-wrap: wrap; max-height: 92px; }
+        body.rotated-90 .bingo-cl-row { flex: 1 1 140px; }
+        body.bingo-active #triviaNextPill, body.bingo-active #triviaHeadsUp { display: none !important; }
+
         .tr-exit-btn {
             display: none; align-items: center; gap: 5px; cursor: pointer;
             font-family: 'Oswald', sans-serif; font-weight: 800; font-size: clamp(0.62rem, 1.55cqh, 0.82rem);
@@ -8069,6 +8334,11 @@
                             <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 1 0-4 0H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/>
                         </svg>
                     </button>
+                    <button class="rotate-btn-icon bingo-btn" id="bingoBtn" data-testid="bingo-toggle-button" title="Bar Bingo (N)" aria-label="Bar Bingo" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 3h18v18H3V3zm2 2v4h4V5H5zm6 0v4h4V5h-4zm6 0v4h2V5h-2zM5 11v4h4v-4H5zm6 0v4h4v-4h-4zm6 0v4h2v-4h-2zM5 17v2h4v-2H5zm6 0v2h4v-2h-4zm6 0v2h2v-2h-2z"/>
+                        </svg>
+                    </button>
                     <button class="rotate-btn-icon settings-btn" id="settingsBtn" data-testid="settings-toggle-button" title="Settings (S)" aria-label="Settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 13.9 2h-3.8a.49.49 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.8c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
@@ -8104,6 +8374,113 @@
                     <span class="thu-big-num" id="thuBigNum">5</span>
                 </div>
                 <div class="thu-big-sub">GRAB YOUR PHONE • ROOM <b id="thuBigRoom">MB82</b></div>
+            </div>
+        </div>
+        <div class="bingo-picker" id="bingoPicker" data-testid="bingo-picker" role="dialog" aria-label="Launch Bar Bingo">
+            <div class="bgp-hdr">
+                <span class="bgp-title">Bar Bingo • Choose Mode</span>
+                <button type="button" class="bp-close" id="bgpCloseBtn" aria-label="Close Bingo menu">✕</button>
+            </div>
+            <div class="bgp-grid">
+                <button type="button" class="bgp-item" id="bgpClassicBtn" data-testid="bingo-launch-classic">
+                    <span class="bgp-badge" style="--bgp-c:#dc2626;">1–75</span>
+                    <span class="bp-meta"><span class="bp-name">Classic Bingo</span><span class="bp-sub">Auto ball caller • Phone cards</span></span>
+                </button>
+                <button type="button" class="bgp-item" id="bgpSportsBtn" data-testid="bingo-launch-sports">
+                    <span class="bgp-badge" style="--bgp-c:#15803d;">LIVE</span>
+                    <span class="bp-meta"><span class="bp-name">Sports Bingo</span><span class="bp-sub">Auto ESPN plays + Bar squares</span></span>
+                </button>
+            </div>
+            <div class="bgp-row">
+                <label for="bgpHolidaySel">Theme</label>
+                <select class="bgp-sel" id="bgpHolidaySel" data-testid="bingo-picker-holiday">
+                    <option value="auto">Auto (Follow Holiday Date)</option>
+                    <option value="none">Classic Bar Bingo (No Holiday)</option>
+                    <option value="xmas">🎄 Christmas Day</option>
+                    <option value="tgiv">🦃 Thanksgiving Classic</option>
+                    <option value="nye">🥂 New Year's / Bowl Game</option>
+                    <option value="stpat">☘️ St. Patrick's Day</option>
+                    <option value="halloween">🎃 Halloween Primetime</option>
+                    <option value="july4">🎆 Independence Day (July 4)</option>
+                    <option value="patriotic">🇺🇸 Memorial / Veterans Day</option>
+                    <option value="sb">🏆 Super Bowl</option>
+                    <option value="worldseries">⚾ World Series</option>
+                    <option value="nbafinals">🏀 NBA / WNBA Finals</option>
+                    <option value="stanleycup">🏒 Stanley Cup Final</option>
+                    <option value="marchmadness">🏀 March Madness</option>
+                    <option value="opening">⚾ MLB Opening Day</option>
+                </select>
+                <label for="bgpPatternSel">Win</label>
+                <select class="bgp-sel" id="bgpPatternSel" style="flex:0 0 112px;min-width:100px;">
+                    <option value="line">5-in-a-Row</option>
+                    <option value="corners">4 Corners</option>
+                    <option value="blackout">Blackout</option>
+                </select>
+            </div>
+            <div id="bgpGamesWrap" style="display:none;flex-direction:column;gap:4px;">
+                <span style="font-family:'Oswald',sans-serif;font-size:0.68rem;letter-spacing:1px;color:#9ab0cc;text-transform:uppercase;">Pick Live / Upcoming Game</span>
+                <div class="bgp-games" id="bgpGamesList"></div>
+            </div>
+            <div class="bp-foot">
+                <span class="bp-hint">N Menu • Space Call Ball • P Pause • Esc Exit</span>
+                <button type="button" class="bp-foot-btn" id="bgpResumeBtn" style="display:none;">Back to Game</button>
+            </div>
+        </div>
+        <div class="bingo-overlay" id="bingoOverlay" data-testid="bingo-overlay" role="dialog" aria-label="Bar Bingo">
+            <img class="bingo-hol-bg" id="bingoHolBg" alt="" aria-hidden="true">
+            <div class="bingo-top">
+                <div class="bingo-top-left">
+                    <div class="bingo-logo" id="bingoLogo">MONKEY BAR <span>BINGO</span></div>
+                    <span class="bingo-pill" id="bingoModePill">CLASSIC 1–75</span>
+                    <span class="bingo-pill hol" id="bingoHolPill" style="display:none;"></span>
+                    <span class="bingo-pill" id="bingoRoomPill">ROOM MB82</span>
+                    <span class="bingo-pill" id="bingoPatPill">5-IN-A-ROW</span>
+                </div>
+                <div class="bingo-top-right">
+                    <button type="button" class="bingo-act-btn primary" id="bingoDrawBtn">Draw Ball</button>
+                    <button type="button" class="bingo-act-btn" id="bingoPauseBtn">Pause</button>
+                    <button type="button" class="bingo-act-btn" id="bingoNewRoundBtn">New Round</button>
+                    <button type="button" class="bingo-act-btn danger" id="bingoExitBtn">Exit (Esc)</button>
+                </div>
+            </div>
+            <div class="bingo-body">
+                <div class="bingo-card-box bingo-stage-left">
+                    <div style="width:100%;" id="bingoLeftHero"></div>
+                    <div style="width:100%;display:flex;flex-direction:column;gap:6px;">
+                        <div class="bingo-cd-bar" id="bingoCdBar" style="display:none;"><div class="bingo-cd-fill" id="bingoCdFill"></div></div>
+                        <div class="bingo-qr-box">
+                            <div class="bingo-qr-svg" id="bingoQrSvg"></div>
+                            <div class="bingo-qr-meta">
+                                <div class="t">SCAN TO PLAY</div>
+                                <div class="u" id="bingoJoinUrl">bingo.html</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bingo-card-box">
+                    <div class="bingo-sec-lbl">
+                        <span id="bingoCenterTitle">CALLER BOARD • 1–75</span>
+                        <span id="bingoCenterMeta">0 / 75 CALLED</span>
+                    </div>
+                    <div class="bingo-board-wrap" id="bingoCenterBody"></div>
+                </div>
+                <div class="bingo-card-box">
+                    <div class="bingo-sec-lbl">
+                        <span>CLOSEST TO BINGO</span>
+                        <span id="bingoPlayersMeta">0 PLAYING</span>
+                    </div>
+                    <div class="bingo-closest-list" id="bingoClosestList"></div>
+                </div>
+            </div>
+            <div class="bingo-win-banner" id="bingoWinBanner" data-testid="bingo-win-banner">
+                <div class="bingo-confetti" id="bingoConfetti"></div>
+                <div class="bingo-win-title" id="bingoWinTitle">🎉 BINGO!</div>
+                <div class="bingo-win-name" id="bingoWinName">WINNER!</div>
+                <div class="bingo-win-line" id="bingoWinLine"></div>
+                <div style="display:flex;gap:10px;margin-top:8px;position:relative;z-index:2;">
+                    <button type="button" class="bingo-act-btn primary" id="bingoWinNextBtn" style="padding:10px 22px;font-size:1rem;">Start Next Round</button>
+                    <button type="button" class="bingo-act-btn" id="bingoWinCloseBtn" style="padding:10px 18px;font-size:1rem;">View Board</button>
+                </div>
             </div>
         </div>
         <div class="bracket-picker" id="bracketPicker" data-testid="bracket-picker" role="dialog" aria-label="Choose Playoff Bracket">
@@ -9133,6 +9510,57 @@
                         </div>
                         <span class="sm-hint">Trivia Night Mode pauses game rotation and loops Question → Reveal → Leaderboard continuously. Guests scan the on-screen QR code to answer from their phones.</span>
                     </div>
+
+                    <div class="sm-section">
+                        <div class="sm-sec-title">Bar Bingo (Classic 1–75 &amp; Live Sports)</div>
+                        <div class="sm-grid-3">
+                            <div class="sm-field">
+                                <label for="setBingoHoliday">Holiday Theme</label>
+                                <select class="sm-select" id="setBingoHoliday" data-testid="set-bingo-holiday">
+                                    <option value="auto">Auto (Follow Holiday Date)</option>
+                                    <option value="none">Classic Bar Bingo (Off)</option>
+                                    <option value="xmas">Christmas Day</option>
+                                    <option value="tgiv">Thanksgiving Classic</option>
+                                    <option value="nye">New Year's / Bowl Game</option>
+                                    <option value="stpat">St. Patrick's Day</option>
+                                    <option value="halloween">Halloween Primetime</option>
+                                    <option value="july4">Independence Day (July 4)</option>
+                                    <option value="patriotic">Memorial / Veterans Day</option>
+                                    <option value="sb">Super Bowl (NFL)</option>
+                                    <option value="worldseries">World Series (MLB)</option>
+                                    <option value="nbafinals">NBA / WNBA Finals</option>
+                                    <option value="stanleycup">Stanley Cup Final (NHL)</option>
+                                    <option value="marchmadness">March Madness</option>
+                                    <option value="opening">MLB Opening Day</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setBingoPattern">Winning Pattern</label>
+                                <select class="sm-select" id="setBingoPattern">
+                                    <option value="line">5-in-a-Row (Default)</option>
+                                    <option value="corners">4 Corners</option>
+                                    <option value="blackout">Blackout (All 25)</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setBingoAutoSec">Classic Auto-Draw Speed</label>
+                                <select class="sm-select" id="setBingoAutoSec">
+                                    <option value="0">Manual Only</option>
+                                    <option value="6">Every 6 seconds (Fast)</option>
+                                    <option value="10">Every 10 seconds (Default)</option>
+                                    <option value="15">Every 15 seconds (Relaxed)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top:8px;">
+                            <button type="button" class="sm-btn primary" id="smLaunchBingoBtn" data-testid="launch-bingo-btn" style="width:100%;">Launch Bar Bingo (N)</button>
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button class="sm-btn" id="bingoCopyBtn" type="button">Copy Bingo Phone Link</button>
+                            <button class="sm-btn danger" id="bingoResetBtn" type="button">Reset Bingo Room</button>
+                        </div>
+                        <span class="sm-hint">Holiday Theme styles both the TV caller board and every guest's phone card automatically. All score alerts pause during Bingo.</span>
+                    </div>
                 </div>
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="alerts">
@@ -9384,7 +9812,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #53</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #54</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9549,6 +9977,9 @@
             triviaRoom: 'MB82',
             triviaDurSec: 15,
             triviaCategories: ['sports'],
+            bingoPattern: 'line',
+            bingoAutoSec: 10,
+            bingoHoliday: 'auto',
             showHighlights: false,
             showCardHighlights: true,
             highlightMaxSec: 30,
@@ -12804,6 +13235,12 @@
         function isHighlightsOpen() {
             return !!(hlOverlayOpen || document.body.classList.contains('highlights-open') || document.querySelector('main')?.classList.contains('showing-highlights'));
         }
+        function isBingoActive() {
+            return typeof bingoModeActive !== 'undefined' && !!bingoModeActive;
+        }
+        function isBingoPickerOpen() {
+            return !!$('bingoPicker')?.classList.contains('open');
+        }
         function isTriviaActive() {
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) return true;
             const cur = (Array.isArray(liveMatchups) && liveMatchups.length)
@@ -12837,7 +13274,7 @@
             return false;
         }
         function shiftNextPlayableAlert() {
-            if (!alertQueue.length || isTriviaActive()) return null;
+            if (!alertQueue.length || isTriviaActive() || isBingoActive()) return null;
             return alertQueue.shift();
         }
         function queueAlert(a) {
@@ -12845,7 +13282,7 @@
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
-                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive()) playNextAlert();
+                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive()) playNextAlert();
             };
             if (delayMs > 0) {
                 const tid = setTimeout(() => {
@@ -13606,7 +14043,7 @@
             const mlbAlertGame = g.leagueLabel === 'MLB' && customTeamAlertGame;
             const allowGameAlerts = ALERT_LEAGUES.has(g.leagueLabel) || mlbAlertGame || (isGameAlertTeam && !g.isFight);
             const chicagoGame = isChicagoGame(g);
-            const pushGameAlert = (aObj) => { if (aObj) queueAlert(chicagoGame ? { ...aObj, isChicago: true } : aObj); };
+            const pushGameAlert = (aObj) => { if (aObj) { try { detectBingoEventsFromAlert(aObj, g); } catch (_) {} queueAlert(chicagoGame ? { ...aObj, isChicago: true } : aObj); } };
             const eoqFired = Array.isArray(prev?.eoqFired) ? prev.eoqFired.slice() : [];
             const dramaFired = Array.isArray(prev?.dramaFired) ? prev.dramaFired.slice() : [];
             const milestoneFired = Array.isArray(prev?.milestoneFired) ? prev.milestoneFired.slice() : [];
@@ -13685,7 +14122,7 @@
             // Turnovers (interception / fumble lost), once per play, with the player who made it
             if (g.kind === 'football' && g.isLive && lastPlayId && lastPlayId !== prev.lastPlayId) {
                 const to = describeTurnover(g);
-                if (to) queueAlert(to);
+                if (to) { try { detectBingoEventsFromAlert(to, g); } catch (_) {} queueAlert(to); }
             }
             const realTeam = (abbr) => [g.away.abbr, g.home.abbr].includes(abbr);
             const newTeam = prev.rz && prev.rzTeam !== g.field?.redZoneTeam && realTeam(prev.rzTeam) && realTeam(g.field?.redZoneTeam);
@@ -13708,6 +14145,7 @@
                     driveLabel: 'CURRENT DRIVE',
                     c1: '#d90429', c2: '#ffea00', sound: ''
                 });
+                try { detectBingoEventsFromAlert({ isRedZone: true, title: 'RED ZONE!' }, g); } catch (_) {}
             }
 
             if (g.isFight) {
@@ -13745,6 +14183,7 @@
                         drive: g.kind === 'football' ? describeScoringDrive(g, side) : '',
                         scorer: detail ? detail.scorer : null
                     });
+                    try { detectBingoEventsFromAlert({ title: bb ? bb.title : scoreAlertTitle(g.kind, delta), play: detail ? detail.play : '', delta }, g); } catch (_) {}
                 }
             });
             if (g.isFinal && !prev.final) {
@@ -19193,6 +19632,8 @@
                 || isSettingsOpen()
                 || isHighlightsOpen()
                 || !!isBracketPickerOpen()
+                || isBingoActive()
+                || isBingoPickerOpen()
                 || !!alertPlaying
                 || !!$('celebrationOverlay')?.classList.contains('active')
                 || !!$('scoreAlertOverlay')?.classList.contains('active');
@@ -23852,7 +24293,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen();
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen();
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
@@ -24452,6 +24893,9 @@
             if ($('setFinalCardStyle')) $('setFinalCardStyle').value = VALID_FINAL_STYLES.includes(src.finalCardStyle) ? src.finalCardStyle : 'cbs_stacked';
             if ($('setHolidayFx')) $('setHolidayFx').checked = src.holidayFx !== false;
             if ($('setHolidayPreview')) $('setHolidayPreview').value = VALID_HOLIDAY_KEYS.includes(src.holidayPreview) ? src.holidayPreview : 'auto';
+            if ($('setBingoHoliday')) $('setBingoHoliday').value = VALID_BINGO_HOLIDAYS.includes(src.bingoHoliday) ? src.bingoHoliday : 'auto';
+            if ($('setBingoPattern')) $('setBingoPattern').value = ['line', 'corners', 'blackout'].includes(src.bingoPattern) ? src.bingoPattern : 'line';
+            if ($('setBingoAutoSec')) $('setBingoAutoSec').value = String([0, 6, 10, 15].includes(Number(src.bingoAutoSec)) ? Number(src.bingoAutoSec) : 10);
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
@@ -24582,6 +25026,9 @@
                 finalCardStyle: ($('setFinalCardStyle') && VALID_FINAL_STYLES.includes($('setFinalCardStyle').value)) ? $('setFinalCardStyle').value : 'cbs_stacked',
                 holidayFx: $('setHolidayFx') ? $('setHolidayFx').checked : true,
                 holidayPreview: ($('setHolidayPreview') && VALID_HOLIDAY_KEYS.includes($('setHolidayPreview').value)) ? $('setHolidayPreview').value : 'auto',
+                bingoHoliday: ($('setBingoHoliday') && VALID_BINGO_HOLIDAYS.includes($('setBingoHoliday').value)) ? $('setBingoHoliday').value : 'auto',
+                bingoPattern: ($('setBingoPattern') && ['line', 'corners', 'blackout'].includes($('setBingoPattern').value)) ? $('setBingoPattern').value : 'line',
+                bingoAutoSec: ($('setBingoAutoSec') && [0, 6, 10, 15].includes(Number($('setBingoAutoSec').value))) ? Number($('setBingoAutoSec').value) : 10,
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
                 autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
@@ -25291,6 +25738,22 @@
             } else if (k === 'q' || k === 'Q') {
                 e.preventDefault();
                 toggleTriviaNightMode();
+            } else if (k === 'n' || k === 'N') {
+                e.preventDefault();
+                toggleBingoPicker();
+            } else if (k === ' ' && isBingoActive() && bingoStateObj.mode === 'classic') {
+                e.preventDefault();
+                drawBingoBall();
+            } else if ((k === 'p' || k === 'P') && isBingoActive()) {
+                e.preventDefault();
+                bingoStateObj.autoPaused = !bingoStateObj.autoPaused;
+                renderBingoOverlay();
+            } else if (k === 'Escape' && isBingoPickerOpen()) {
+                e.preventDefault();
+                closeBingoPicker();
+            } else if (k === 'Escape' && isBingoActive()) {
+                e.preventDefault();
+                exitBingoMode();
             } else if (k === 'Escape' && isBracketPickerOpen()) {
                 e.preventDefault();
                 closeBracketPicker();
@@ -25489,6 +25952,575 @@
         if (soundOn) ensureAudio();
         setTimeout(updateSoundBtn, 300);
 
+
+        /* ================= BAR BINGO (CLASSIC 1–75 + LIVE SPORTS + HOLIDAY THEMES) ================= */
+        const VALID_BINGO_HOLIDAYS = ['auto', 'none', 'xmas', 'tgiv', 'nye', 'stpat', 'halloween', 'july4', 'patriotic', 'sb', 'worldseries', 'nbafinals', 'stanleycup', 'marchmadness', 'opening'];
+        const BINGO_HOLIDAY_MAP = {
+            xmas:         { icon: '🎄', badge: 'CHRISTMAS DAY BINGO',     asset: 'assets/holidays/xmas.jpg',         acc: '#fbbf24', accTxt: '#fef3c7', c1: '#15803d', c2: '#991b1b', base: '#06120b', ring: '#fbbf24', callFill: '#15803d', callTxt: '#fff', cols: ['#dc2626','#15803d','#b45309','#dc2626','#15803d'], cf: ['#ef4444','#22c55e','#fbbf24','#ffffff'] },
+            tgiv:         { icon: '🦃', badge: 'THANKSGIVING BINGO',      asset: 'assets/holidays/tgiv.jpg',         acc: '#f59e0b', accTxt: '#fef3c7', c1: '#b45309', c2: '#7c2d12', base: '#120a04', ring: '#f59e0b', callFill: '#b45309', callTxt: '#fff', cols: ['#b45309','#9a3412','#ca8a04','#7c2d12','#d97706'], cf: ['#f59e0b','#ea580c','#fde047','#9a3412'] },
+            nye:          { icon: '🥂', badge: "NEW YEAR'S BINGO",        asset: 'assets/holidays/nye.jpg',          acc: '#eab308', accTxt: '#fef08a', c1: '#1e1b4b', c2: '#854d0e', base: '#050814', ring: '#facc15', callFill: '#ca8a04', callTxt: '#0b1220', cols: ['#ca8a04','#334155','#eab308','#1e293b','#a16207'], cf: ['#facc15','#fef08a','#ffffff','#94a3b8'] },
+            stpat:        { icon: '☘️', badge: "ST. PATRICK'S DAY BINGO", asset: 'assets/holidays/stpat.jpg',        acc: '#d4af37', accTxt: '#ecfdf5', c1: '#059669', c2: '#065f46', base: '#04120c', ring: '#d4af37', callFill: '#059669', callTxt: '#fff', cols: ['#059669','#047857','#ca8a04','#065f46','#10b981'], cf: ['#10b981','#22c55e','#fbbf24','#ecfdf5'] },
+            halloween:    { icon: '🎃', badge: 'HALLOWEEN BINGO',         asset: 'assets/holidays/halloween.jpg',    acc: '#f97316', accTxt: '#f3e8ff', c1: '#6b21a8', c2: '#c2410c', base: '#09040f', ring: '#f97316', callFill: '#7e22ce', callTxt: '#fff', cols: ['#9333ea','#ea580c','#6b21a8','#c2410c','#7e22ce'], cf: ['#f97316','#a855f7','#fde047','#ffffff'] },
+            july4:        { icon: '🎆', badge: 'JULY 4TH BINGO',          asset: 'assets/holidays/july4.jpg',        acc: '#e2e8f0', accTxt: '#ffffff', c1: '#dc2626', c2: '#1d4ed8', base: '#060d1f', ring: '#dc2626', callFill: '#1d4ed8', callTxt: '#fff', cols: ['#dc2626','#1d4ed8','#475569','#dc2626','#1d4ed8'], cf: ['#ef4444','#3b82f6','#ffffff','#fde047'] },
+            patriotic:    { icon: '🇺🇸', badge: 'SALUTE & REMEMBRANCE',    asset: 'assets/holidays/patriotic.jpg',    acc: '#cbd5e1', accTxt: '#f8fafc', c1: '#1e3a8a', c2: '#991b1b', base: '#060914', ring: '#cbd5e1', callFill: '#1e3a8a', callTxt: '#fff', cols: ['#1e3a8a','#475569','#991b1b','#1d4ed8','#7f1d1d'], cf: ['#ef4444','#3b82f6','#e2e8f0','#ffffff'] },
+            sb:           { icon: '🏆', badge: 'SUPER BOWL BINGO',        asset: 'assets/holidays/sb.jpg',           acc: '#fde047', accTxt: '#fffbeb', c1: '#b45309', c2: '#334155', base: '#07090f', ring: '#fde047', callFill: '#b45309', callTxt: '#fff', cols: ['#d97706','#475569','#ca8a04','#334155','#b45309'], cf: ['#fbbf24','#fde047','#e2e8f0','#ffffff'] },
+            worldseries:  { icon: '⚾', badge: 'WORLD SERIES BINGO',      asset: 'assets/holidays/worldseries.jpg',  acc: '#fef08a', accTxt: '#f8fafc', c1: '#1e293b', c2: '#b45309', base: '#060910', ring: '#cbd5e1', callFill: '#b45309', callTxt: '#fff', cols: ['#b45309','#475569','#94a3b8','#78350f','#64748b'], cf: ['#fbbf24','#cbd5e1','#ffffff','#d97706'] },
+            nbafinals:    { icon: '🏀', badge: 'FINALS BINGO',            asset: 'assets/holidays/nbafinals.jpg',    acc: '#fde047', accTxt: '#fffbeb', c1: '#78350f', c2: '#d97706', base: '#090605', ring: '#f59e0b', callFill: '#d97706', callTxt: '#0b1220', cols: ['#d97706','#78350f','#ca8a04','#92400e','#b45309'], cf: ['#fbbf24','#fde047','#f97316','#ffffff'] },
+            stanleycup:   { icon: '🏒', badge: 'STANLEY CUP BINGO',       asset: 'assets/holidays/stanleycup.jpg',   acc: '#7dd3fc', accTxt: '#e0f2fe', c1: '#0369a1', c2: '#334155', base: '#050b14', ring: '#7dd3fc', callFill: '#0284c7', callTxt: '#fff', cols: ['#0284c7','#475569','#38bdf8','#334155','#0369a1'], cf: ['#38bdf8','#e0f2fe','#cbd5e1','#ffffff'] },
+            marchmadness: { icon: '🏀', badge: 'MARCH MADNESS BINGO',     asset: 'assets/holidays/marchmadness.jpg', acc: '#fbbf24', accTxt: '#fff7ed', c1: '#c2410c', c2: '#1e293b', base: '#080a12', ring: '#f97316', callFill: '#ea580c', callTxt: '#fff', cols: ['#ea580c','#b45309','#c2410c','#334155','#d97706'], cf: ['#fb923c','#fbbf24','#ffffff','#ea580c'] },
+            opening:      { icon: '⚾', badge: 'OPENING DAY BINGO',       asset: 'assets/holidays/opening.jpg',      acc: '#fcd34d', accTxt: '#fef9c3', c1: '#15803d', c2: '#92400e', base: '#060d08', ring: '#fcd34d', callFill: '#15803d', callTxt: '#fff', cols: ['#15803d','#b45309','#16a34a','#78350f','#059669'], cf: ['#22c55e','#fbbf24','#ffffff','#ef4444'] }
+        };
+        const BINGO_CLASSIC_COLS = [['B', '#ef4444'], ['I', '#f59e0b'], ['N', '#22c55e'], ['G', '#3b82f6'], ['O', '#a855f7']];
+        const BINGO_SPORTS_DECKS = {
+            nfl: { header: 'BEARS', label: 'NFL', squares: [
+                {id:'td',short:'TD',label:'TOUCHDOWN',auto:true},{id:'fg',short:'FG',label:'FIELD GOAL',auto:true},{id:'int',short:'INT',label:'INTERCEPTION',auto:true},
+                {id:'fumble',short:'FUMBLE',label:'FUMBLE REC',auto:true},{id:'redzone',short:'RED ZONE',label:'RED ZONE',auto:true},{id:'sack',short:'SACK',label:'SACK',auto:true},
+                {id:'big_play',short:'30+ YD',label:'30+ YD PLAY',auto:true},{id:'lead_change',short:'LEAD CHG',label:'LEAD CHANGE',auto:true},{id:'turnover',short:'TURNOVER',label:'TURNOVER',auto:true},
+                {id:'xp',short:'PAT',label:'EXTRA POINT',auto:true},{id:'two_pt',short:'2-PT TRY',label:'2-PT ATTEMPT',auto:true},{id:'punt',short:'PUNT',label:'PUNT',auto:true},
+                {id:'timeout',short:'TIMEOUT',label:'TIMEOUT',auto:true},{id:'fourth_stop',short:'4TH STOP',label:'4TH DN STOP',auto:true},{id:'ot',short:'OVERTIME',label:'OVERTIME',auto:true},
+                {id:'safety',short:'SAFETY',label:'SAFETY',auto:true},{id:'missed_fg',short:'MISS FG',label:'MISSED KICK',auto:true},{id:'tie_game',short:'TIED',label:'TIED SCORE',auto:true},
+                {id:'penalty',short:'PENALTY',label:'FLAG / PENALTY',auto:false},{id:'challenge',short:'REVIEW',label:'CHALLENGE',auto:false},{id:'fan_tv',short:'FAN TV',label:'FAN ON TV',auto:false},
+                {id:'scramble',short:'SCRAMBLE',label:'QB SCRAMBLE',auto:false},{id:'holding',short:'HOLDING',label:'HOLDING CALL',auto:false},{id:'coach_mad',short:'COACH',label:'COACH YELLS',auto:false}
+            ]},
+            nba: { header: 'BULLS', label: 'NBA', squares: [
+                {id:'three_pt',short:'3-PT',label:'3-POINTER',auto:true},{id:'dunk',short:'DUNK',label:'SLAM DUNK',auto:true},{id:'lead_change',short:'LEAD CHG',label:'LEAD CHANGE',auto:true},
+                {id:'tie_game',short:'TIED',label:'TIED SCORE',auto:true},{id:'run_10',short:'10-0 RUN',label:'10-0 RUN',auto:true},{id:'ot',short:'OVERTIME',label:'OVERTIME',auto:true},
+                {id:'timeout',short:'TIMEOUT',label:'TIMEOUT',auto:true},{id:'steal',short:'STEAL',label:'STEAL',auto:true},{id:'block',short:'BLOCK',label:'BLOCK SHOT',auto:true},
+                {id:'and_one',short:'AND-1',label:'AND-1 PLAY',auto:true},{id:'free_throw',short:'2 FTS',label:'FREE THROWS',auto:true},{id:'turnover',short:'TURNOVER',label:'TURNOVER',auto:true},
+                {id:'pt_20',short:'20+ PTS',label:'20+ PT PLAYER',auto:true},{id:'pt_30',short:'30+ PTS',label:'30+ PT PLAYER',auto:true},{id:'fast_break',short:'FAST BRK',label:'FAST BREAK',auto:true},
+                {id:'alley_oop',short:'OOP',label:'ALLEY-OOP',auto:false},{id:'tech_foul',short:'TECH',label:'TECH FOUL',auto:false},{id:'air_ball',short:'AIR BALL',label:'AIR BALL',auto:false},
+                {id:'challenge',short:'REVIEW',label:'REVIEW',auto:false},{id:'fan_tv',short:'FAN TV',label:'FAN ON TV',auto:false},{id:'coach_mad',short:'COACH',label:'COACH YELLS',auto:false},
+                {id:'buzzer',short:'BUZZER',label:'BUZZER SHOT',auto:false},{id:'travel',short:'TRAVEL',label:'TRAVELING',auto:false},{id:'brick_ft',short:'MISS FT',label:'MISSED FT',auto:false}
+            ]},
+            nhl: { header: 'HAWKS', label: 'NHL', squares: [
+                {id:'goal',short:'GOAL',label:'GOAL!',auto:true},{id:'pp_goal',short:'PP GOAL',label:'POWER PLAY GOAL',auto:true},{id:'lead_change',short:'LEAD CHG',label:'LEAD CHANGE',auto:true},
+                {id:'tie_game',short:'TIED',label:'TIED SCORE',auto:true},{id:'ot',short:'OVERTIME',label:'OVERTIME',auto:true},{id:'shootout',short:'SHOOTOUT',label:'SHOOTOUT',auto:true},
+                {id:'hat_trick',short:'2+ GOALS',label:'2+ GOAL PLAYER',auto:true},{id:'timeout',short:'TIMEOUT',label:'TIMEOUT',auto:true},{id:'penalty',short:'PENALTY',label:'PENALTY BOX',auto:true},
+                {id:'empty_net',short:'EMPTY NET',label:'EMPTY NET',auto:true},{id:'save_10',short:'10 SAVES',label:'10+ SAVES',auto:true},{id:'short_hand',short:'SHG',label:'SHORTHANDED',auto:true},
+                {id:'hit_post',short:'POST!',label:'HIT THE POST',auto:false},{id:'icing',short:'ICING',label:'ICING',auto:false},{id:'offside',short:'OFFSIDE',label:'OFFSIDE',auto:false},
+                {id:'big_save',short:'BIG SAVE',label:'ROBBERY SAVE',auto:false},{id:'scrum',short:'SCRUM',label:'NET SCRUM',auto:false},{id:'fight',short:'FIGHT',label:'GLOVES DROP',auto:false},
+                {id:'broken_stick',short:'STICK!',label:'BROKEN STICK',auto:false},{id:'fan_tv',short:'FAN TV',label:'FAN ON TV',auto:false},{id:'challenge',short:'REVIEW',label:'REVIEW',auto:false},
+                {id:'zamboni',short:'ZAMBONI',label:'ZAMBONI SHOT',auto:false},{id:'two_min',short:'TRIP',label:'TRIPPING CALL',auto:false},{id:'shove',short:'WHISTLE',label:'AFTER WHISTLE',auto:false}
+            ]},
+            mlb: { header: 'SOX', label: 'MLB', squares: [
+                {id:'hr',short:'HR',label:'HOME RUN',auto:true},{id:'grand_slam',short:'SLAM',label:'GRAND SLAM',auto:true},{id:'run',short:'RUN',label:'RUN SCORES',auto:true},
+                {id:'lead_change',short:'LEAD CHG',label:'LEAD CHANGE',auto:true},{id:'tie_game',short:'TIED',label:'TIED SCORE',auto:true},{id:'extra_inn',short:'EXTRAS',label:'EXTRA INNINGS',auto:true},
+                {id:'double_play',short:'DP',label:'DOUBLE PLAY',auto:true},{id:'strikeout',short:'K!',label:'STRIKEOUT',auto:true},{id:'walk',short:'WALK',label:'BASE ON BALLS',auto:true},
+                {id:'double',short:'2B',label:'DOUBLE',auto:true},{id:'error',short:'ERROR',label:'ERROR',auto:true},{id:'steal',short:'SB',label:'STOLEN BASE',auto:true},
+                {id:'pitch_chg',short:'NEW P',label:'PITCHING CHG',auto:true},{id:'hit_pitch',short:'HBP',label:'HIT BY PITCH',auto:true},{id:'foul_fan',short:'FOUL',label:'FOUL TO FANS',auto:false},
+                {id:'mound_visit',short:'MOUND',label:'MOUND VISIT',auto:false},{id:'diving',short:'WEB GEM',label:'DIVING CATCH',auto:false},{id:'bunt',short:'BUNT',label:'BUNT PLAY',auto:false},
+                {id:'review',short:'REVIEW',label:'REPLAY REVIEW',auto:false},{id:'fan_tv',short:'FAN TV',label:'FAN ON TV',auto:false},{id:'bat_flip',short:'FLIP',label:'BAT FLIP',auto:false},
+                {id:'broken_bat',short:'BAT!',label:'BROKEN BAT',auto:false},{id:'pickoff',short:'PICKOFF',label:'PICKOFF TRY',auto:false},{id:'coach_mad',short:'ARGUE',label:'UMP ARGUE',auto:false}
+            ]}
+        };
+
+        let bingoModeActive = false;
+        let bingoPollTimer = null;
+        let bingoAutoTimer = null;
+        let bingoCdTimer = null;
+        let bingoWinDismissedRound = 0;
+        let bingoStateObj = {
+            room: 'MB82', mode: 'classic', sport: 'nfl', gameId: '', gameLabel: '', gameHeader: 'BEARS',
+            pattern: 'line', holidayTheme: '', round: 1, autoDrawSec: 10, autoPaused: false, nextDrawAt: 0,
+            called: [], calledEvents: [], latestEvent: null, winner: null, playersCount: 0, closest: []
+        };
+        const BINGO_PLAYERS_STORAGE = 'mb-bingo-host-players';
+        function loadBingoHostPlayers() {
+            try { return JSON.parse(localStorage.getItem(BINGO_PLAYERS_STORAGE) || '[]') || []; } catch { return []; }
+        }
+        function saveBingoHostPlayers(list) {
+            if (!Array.isArray(list)) return;
+            try { localStorage.setItem(BINGO_PLAYERS_STORAGE, JSON.stringify(list.slice(0, 80))); } catch (_) {}
+        }
+        function bingoRoomCode() {
+            return String(settings.triviaRoom || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'MB82';
+        }
+        function bingoJoinUrl() {
+            const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
+                ? location.origin
+                : 'https://monkey-bar-sports-ticker.vercel.app';
+            return `${base}/bingo.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        function resolveBingoHolidayKey(override) {
+            const raw = String(override !== undefined ? override : (settings.bingoHoliday || 'auto')).toLowerCase().trim();
+            if (raw === 'none') return '';
+            if (raw !== 'auto') {
+                const mapped = raw === 'finalfour' ? 'marchmadness' : raw;
+                return BINGO_HOLIDAY_MAP[mapped] ? mapped : '';
+            }
+            const autoKey = (typeof detectHolidayTheme === 'function') ? detectHolidayTheme(null) : '';
+            const mapped = autoKey === 'finalfour' ? 'marchmadness' : autoKey;
+            return BINGO_HOLIDAY_MAP[mapped] ? mapped : '';
+        }
+        function applyBingoHolidayUI(holKey) {
+            const ov = $('bingoOverlay');
+            const bgImg = $('bingoHolBg');
+            const holPill = $('bingoHolPill');
+            if (!ov) return null;
+            const th = holKey ? BINGO_HOLIDAY_MAP[holKey] : null;
+            if (!th) {
+                ov.classList.remove('has-holiday');
+                ['--bg-acc','--bg-acc-txt','--bg-c1','--bg-c2','--bg-base','--bg-panel','--bg-ball-ring','--bg-call-fill','--bg-call-txt'].forEach((v) => ov.style.removeProperty(v));
+                if (bgImg) bgImg.removeAttribute('src');
+                if (holPill) { holPill.style.display = 'none'; holPill.textContent = ''; }
+                return null;
+            }
+            ov.classList.add('has-holiday');
+            ov.style.setProperty('--bg-acc', th.acc);
+            ov.style.setProperty('--bg-acc-txt', th.accTxt);
+            ov.style.setProperty('--bg-c1', th.c1);
+            ov.style.setProperty('--bg-c2', th.c2);
+            ov.style.setProperty('--bg-base', th.base);
+            ov.style.setProperty('--bg-panel', th.base);
+            ov.style.setProperty('--bg-ball-ring', th.ring);
+            ov.style.setProperty('--bg-call-fill', th.callFill);
+            ov.style.setProperty('--bg-call-txt', th.callTxt);
+            if (bgImg && bgImg.getAttribute('src') !== th.asset) bgImg.setAttribute('src', th.asset);
+            if (holPill) {
+                holPill.textContent = `${th.icon} ${th.badge}`;
+                holPill.style.display = '';
+            }
+            return th;
+        }
+        function bingoBallLetter(n) { return n <= 15 ? 'B' : n <= 30 ? 'I' : n <= 45 ? 'N' : n <= 60 ? 'G' : 'O'; }
+        function bingoBallColor(n, th) {
+            const idx = Math.min(4, Math.floor((n - 1) / 15));
+            return th ? th.cols[idx] : BINGO_CLASSIC_COLS[idx][1];
+        }
+        function syncBingoBtnUI() {
+            const btn = $('bingoBtn');
+            if (btn) {
+                btn.classList.toggle('active', bingoModeActive);
+                btn.setAttribute('aria-pressed', bingoModeActive ? 'true' : 'false');
+            }
+            document.body.classList.toggle('bingo-active', bingoModeActive);
+        }
+        function canUseBingoApi() {
+            return location.protocol === 'http:' || location.protocol === 'https:';
+        }
+        async function bingoApiPost(payload) {
+            if (!canUseBingoApi()) return null;
+            try {
+                const body = { ...payload, room: bingoRoomCode(), knownPlayers: loadBingoHostPlayers() };
+                const res = await fetch('/api/bingo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                const data = await res.json();
+                if (data && data.ok) {
+                    if (Array.isArray(data.hostPlayers)) saveBingoHostPlayers(data.hostPlayers);
+                    bingoStateObj = { ...bingoStateObj, ...data };
+                    renderBingoOverlay();
+                    return data;
+                }
+            } catch (_) {}
+            return null;
+        }
+        async function syncBingoHostNow() {
+            const holKey = resolveBingoHolidayKey();
+            bingoStateObj.holidayTheme = holKey;
+            await bingoApiPost({
+                action: 'host_sync',
+                mode: bingoStateObj.mode,
+                sport: bingoStateObj.sport,
+                pattern: bingoStateObj.pattern,
+                holidayTheme: holKey,
+                gameId: bingoStateObj.gameId,
+                gameLabel: bingoStateObj.gameLabel,
+                gameHeader: bingoStateObj.gameHeader,
+                autoDrawSec: bingoStateObj.autoDrawSec,
+                autoPaused: bingoStateObj.autoPaused
+            });
+        }
+        function renderBingoConfetti(th) {
+            const cf = $('bingoConfetti');
+            if (!cf) return;
+            const cols = th ? th.cf : ['#fbbf24', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
+            cf.innerHTML = Array.from({ length: 28 }, (_, i) => {
+                const left = (i * 3.7 + 1) % 98;
+                const dur = 2.6 + (i % 5) * 0.55;
+                const delay = (i % 7) * 0.35;
+                return `<span class="bingo-cf" style="left:${left}%;background:${cols[i % cols.length]};animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+            }).join('');
+        }
+        function renderBingoOverlay() {
+            const ov = $('bingoOverlay');
+            if (!ov || !bingoModeActive) return;
+            const st = bingoStateObj;
+            const isSports = st.mode === 'sports';
+            const holKey = resolveBingoHolidayKey();
+            st.holidayTheme = holKey;
+            const th = applyBingoHolidayUI(holKey);
+            const patLbl = st.pattern === 'corners' ? '4 CORNERS' : (st.pattern === 'blackout' ? 'BLACKOUT' : '5-IN-A-ROW');
+
+            if ($('bingoModePill')) {
+                $('bingoModePill').textContent = isSports ? (st.gameLabel || 'LIVE SPORTS') : `CLASSIC 1–75 • RD ${st.round || 1}`;
+                $('bingoModePill').className = isSports ? 'bingo-pill live' : 'bingo-pill';
+            }
+            if ($('bingoRoomPill')) $('bingoRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('bingoPatPill')) $('bingoPatPill').textContent = patLbl;
+            if ($('bingoDrawBtn')) $('bingoDrawBtn').style.display = isSports ? 'none' : '';
+            if ($('bingoPauseBtn')) {
+                $('bingoPauseBtn').style.display = (!isSports && st.autoDrawSec > 0) ? '' : 'none';
+                $('bingoPauseBtn').textContent = st.autoPaused ? 'Resume' : 'Pause';
+            }
+
+            // QR code
+            const joinUrl = bingoJoinUrl();
+            if ($('bingoJoinUrl')) $('bingoJoinUrl').textContent = joinUrl.replace(/^https?:\/\//, '');
+            if ($('bingoQrSvg') && typeof makeQrSvg === 'function') {
+                $('bingoQrSvg').innerHTML = makeQrSvg(joinUrl, { margin: 1 });
+            }
+
+            // Left Hero + Center Board
+            const leftEl = $('bingoLeftHero');
+            const centerEl = $('bingoCenterBody');
+            const cdBar = $('bingoCdBar');
+            if (!isSports) {
+                const called = Array.isArray(st.called) ? st.called : [];
+                const calledSet = new Set(called.map(Number));
+                const lastNum = called.length ? Number(called[called.length - 1]) : 0;
+                const recent = called.slice(-5).reverse();
+                const lastColor = lastNum ? bingoBallColor(lastNum, th) : (th ? th.ring : '#dc2626');
+                if (leftEl) {
+                    leftEl.innerHTML = `<div class="bingo-ball-wrap">
+                        <div class="bingo-ball" style="border-color:${lastNum ? lastColor : (th ? th.ring : '#fbbf24')};">
+                            <small style="color:${lastColor};">${lastNum ? bingoBallLetter(lastNum) : (th ? th.icon : 'BINGO')}</small>
+                            <strong>${lastNum || '--'}</strong>
+                        </div>
+                        <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:1px;color:${th ? th.accTxt : '#fde047'};text-transform:uppercase;">${lastNum ? `CALL #${called.length} OF 75` : 'READY TO DRAW'}</div>
+                        <div class="bingo-recent">${recent.map((n) => `<span class="bingo-rec-chip">${bingoBallLetter(n)}-${n}</span>`).join('')}</div>
+                    </div>`;
+                }
+                if (cdBar) cdBar.style.display = (st.autoDrawSec > 0 && !st.winner) ? '' : 'none';
+                if ($('bingoCenterTitle')) $('bingoCenterTitle').textContent = th ? `${th.icon} CALLER BOARD • 1–75` : 'CALLER BOARD • 1–75';
+                if ($('bingoCenterMeta')) $('bingoCenterMeta').textContent = `${called.length} / 75 CALLED`;
+                if (centerEl) {
+                    centerEl.innerHTML = BINGO_CLASSIC_COLS.map(([letter, defCol], r) => {
+                        const rowCol = th ? th.cols[r] : defCol;
+                        const cells = [];
+                        for (let k = 1; k <= 15; k++) {
+                            const num = r * 15 + k;
+                            const isCalled = calledSet.has(num);
+                            const isLatest = num === lastNum;
+                            cells.push(`<div class="bingo-b-cell${isCalled ? ' called' : ''}${isLatest ? ' latest' : ''}">${num}</div>`);
+                        }
+                        return `<div class="bingo-b-row"><div class="bingo-b-hdr" style="background:${rowCol};">${letter}</div>${cells.join('')}</div>`;
+                    }).join('');
+                }
+            } else {
+                const deck = BINGO_SPORTS_DECKS[st.sport] || BINGO_SPORTS_DECKS.nfl;
+                const hitSet = new Set(st.calledEvents || []);
+                const ev = st.latestEvent;
+                if (leftEl) {
+                    leftEl.innerHTML = `<div class="bingo-ev-hero">
+                        <div class="k">${ev ? 'JUST HIT!' : `${escapeHtml(st.gameLabel || deck.label)} • LIVE`}</div>
+                        <div class="v">${escapeHtml(ev ? ev.label : 'Waiting for plays…')}</div>
+                        <div class="d">${escapeHtml(ev ? (ev.detail || 'AUTO-DETECTED') : `${hitSet.size} squares active`)}</div>
+                    </div>`;
+                }
+                if (cdBar) cdBar.style.display = 'none';
+                if ($('bingoCenterTitle')) $('bingoCenterTitle').textContent = `${th ? th.icon + ' ' : ''}${deck.label} EVENT TRACKER — TAP TO TOGGLE`;
+                if ($('bingoCenterMeta')) $('bingoCenterMeta').textContent = `${hitSet.size} / ${deck.squares.length} HIT`;
+                if (centerEl) {
+                    centerEl.innerHTML = `<div class="bingo-sp-grid">${deck.squares.map((sq) => {
+                        const hit = hitSet.has(sq.id);
+                        const latest = hit && ev && ev.id === sq.id;
+                        const cls = latest ? ' is-latest' : (hit ? (sq.auto ? ' is-hit-auto' : ' is-hit-man') : (!sq.auto ? ' is-man' : ''));
+                        const tag = hit ? (sq.auto ? 'AUTO ✓' : 'HOUSE ✓') : (sq.auto ? 'AUTO' : 'BAR TAP');
+                        return `<button type="button" class="bingo-sp-btn${cls}" data-ev="${escapeHtml(sq.id)}"><span class="nm">${escapeHtml(sq.short)}</span><span class="tg">${tag}</span></button>`;
+                    }).join('')}</div>`;
+                    centerEl.querySelectorAll('.bingo-sp-btn').forEach((b) => {
+                        b.addEventListener('click', () => toggleBingoEvent(b.dataset.ev, false));
+                    });
+                }
+            }
+
+            // Closest to Bingo rail
+            const list = Array.isArray(st.closest) ? st.closest : [];
+            if ($('bingoPlayersMeta')) $('bingoPlayersMeta').textContent = `${st.playersCount || list.length} PLAYING`;
+            const clEl = $('bingoClosestList');
+            if (clEl) {
+                if (!list.length) {
+                    clEl.innerHTML = `<div class="bingo-empty">Scan the QR code on your phone to join Room <b>${escapeHtml(bingoRoomCode())}</b>!<br>Cards appear instantly.</div>`;
+                } else {
+                    clEl.innerHTML = list.map((p) => `<div class="bingo-cl-row${p.need <= 1 ? ' one' : ''}">
+                        <span class="bingo-cl-name">${escapeHtml(p.avatar || '🏈')} ${escapeHtml(p.name || 'PLAYER')}</span>
+                        <span class="bingo-cl-badge">${p.hasBingo ? 'BINGO!' : `${p.need} AWAY`}</span>
+                    </div>`).join('');
+                }
+            }
+
+            // Winner takeover
+            const wb = $('bingoWinBanner');
+            if (wb) {
+                if (st.winner && bingoWinDismissedRound !== (st.round || 1)) {
+                    wb.classList.add('show');
+                    if ($('bingoWinTitle')) $('bingoWinTitle').textContent = th ? `${th.icon} BINGO!` : '🎉 BINGO!';
+                    if ($('bingoWinName')) $('bingoWinName').textContent = `${st.winner.avatar || '🏆'} ${st.winner.name} WINS!`;
+                    if ($('bingoWinLine')) $('bingoWinLine').textContent = `ROUND ${st.round || 1} • ${(st.winner.labels || []).join(' • ')}`;
+                    renderBingoConfetti(th);
+                } else {
+                    wb.classList.remove('show');
+                }
+            }
+        }
+        function clearBingoTimers() {
+            if (bingoPollTimer) { clearInterval(bingoPollTimer); bingoPollTimer = null; }
+            if (bingoAutoTimer) { clearInterval(bingoAutoTimer); bingoAutoTimer = null; }
+            if (bingoCdTimer) { clearInterval(bingoCdTimer); bingoCdTimer = null; }
+        }
+        function scheduleBingoTimers() {
+            clearBingoTimers();
+            if (!bingoModeActive) return;
+            bingoPollTimer = setInterval(() => {
+                if (!bingoModeActive || !canUseBingoApi()) return;
+                syncBingoHostNow();
+            }, 3500);
+            if (bingoStateObj.mode === 'classic') {
+                bingoCdTimer = setInterval(() => {
+                    if (!bingoModeActive || bingoStateObj.mode !== 'classic' || bingoStateObj.autoPaused || bingoStateObj.winner || !bingoStateObj.autoDrawSec) return;
+                    const now = Date.now();
+                    if (!bingoStateObj.nextDrawAt) bingoStateObj.nextDrawAt = now + bingoStateObj.autoDrawSec * 1000;
+                    const rem = Math.max(0, bingoStateObj.nextDrawAt - now);
+                    const pct = Math.min(100, Math.max(0, 100 - (rem / (bingoStateObj.autoDrawSec * 1000)) * 100));
+                    if ($('bingoCdFill')) $('bingoCdFill').style.width = `${pct}%`;
+                    if (rem <= 0) {
+                        bingoStateObj.nextDrawAt = now + bingoStateObj.autoDrawSec * 1000;
+                        drawBingoBall();
+                    }
+                }, 250);
+            }
+        }
+        async function drawBingoBall() {
+            if (bingoStateObj.mode !== 'classic' || bingoStateObj.winner) return;
+            if (canUseBingoApi()) {
+                const res = await bingoApiPost({ action: 'draw' });
+                if (res && res.ok) return;
+            }
+            // Offline / local fallback
+            const used = new Set(bingoStateObj.called || []);
+            const avail = [];
+            for (let n = 1; n <= 75; n++) if (!used.has(n)) avail.push(n);
+            if (avail.length) {
+                const pick = avail[Math.floor(Math.random() * avail.length)];
+                bingoStateObj.called = [...(bingoStateObj.called || []), pick];
+                bingoStateObj.latestEvent = { id: String(pick), label: `${bingoBallLetter(pick)}-${pick}`, detail: `CALL #${bingoStateObj.called.length} OF 75`, at: Date.now() };
+                bingoStateObj.nextDrawAt = Date.now() + (bingoStateObj.autoDrawSec || 10) * 1000;
+                renderBingoOverlay();
+            }
+        }
+        async function toggleBingoEvent(evId, isAuto) {
+            if (!evId || bingoStateObj.mode !== 'sports') return;
+            if (canUseBingoApi()) {
+                const res = await bingoApiPost({ action: 'toggle_event', eventId: evId, auto: !!isAuto });
+                if (res && res.ok) return;
+            }
+            const deck = BINGO_SPORTS_DECKS[bingoStateObj.sport] || BINGO_SPORTS_DECKS.nfl;
+            const sq = deck.squares.find((x) => x.id === evId);
+            if (!sq) return;
+            const set = new Set(bingoStateObj.calledEvents || []);
+            if (set.has(evId)) set.delete(evId);
+            else { set.add(evId); bingoStateObj.latestEvent = { id: evId, label: sq.label, detail: isAuto ? 'AUTO-DETECTED • ESPN' : 'CALLED BY HOUSE', at: Date.now() }; }
+            bingoStateObj.calledEvents = Array.from(set);
+            renderBingoOverlay();
+        }
+        function detectBingoEventsFromAlert(aObj, g) {
+            if (!bingoModeActive || bingoStateObj.mode !== 'sports' || !g) return;
+            if (bingoStateObj.gameId && g.id !== bingoStateObj.gameId) return;
+            const txt = `${aObj?.title || ''} ${aObj?.line || ''} ${aObj?.play || ''} ${aObj?.kicker || ''}`.toUpperCase();
+            const hits = [];
+            const sp = bingoStateObj.sport;
+            if (sp === 'nfl') {
+                if (aObj?.isRedZone || txt.includes('RED ZONE')) hits.push('redzone');
+                if (txt.includes('TOUCHDOWN')) hits.push('td');
+                if (txt.includes('FIELD GOAL')) hits.push('fg');
+                if (txt.includes('INTERCEPTION')) hits.push('int', 'turnover');
+                if (txt.includes('FUMBLE')) hits.push('fumble', 'turnover');
+                if (txt.includes('SACK')) hits.push('sack');
+                if (txt.includes('SAFETY')) hits.push('safety');
+                if (txt.includes('OVERTIME')) hits.push('ot');
+                if (txt.includes('LEAD')) hits.push('lead_change');
+                if (/\b(3[0-9]|[4-9][0-9]|1[0-9]{2})\s*(YD|YARD)/.test(txt)) hits.push('big_play');
+                if (g.away && g.home && g.away.score === g.home.score) hits.push('tie_game');
+            } else if (sp === 'nba') {
+                if (/3-?PT|3-?POINTER|THREE/.test(txt)) hits.push('three_pt');
+                if (txt.includes('DUNK')) hits.push('dunk');
+                if (txt.includes('STEAL')) hits.push('steal');
+                if (txt.includes('BLOCK')) hits.push('block');
+                if (txt.includes('OVERTIME')) hits.push('ot');
+                if (/30\+|\b3\d\b.*PTS/.test(txt)) hits.push('pt_30', 'pt_20');
+                else if (/20\+|\b2\d\b.*PTS/.test(txt)) hits.push('pt_20');
+                if (txt.includes('LEAD')) hits.push('lead_change');
+                if (g.away && g.home && g.away.score === g.home.score) hits.push('tie_game');
+            } else if (sp === 'nhl') {
+                if (txt.includes('GOAL')) hits.push('goal');
+                if (txt.includes('POWER PLAY')) hits.push('pp_goal');
+                if (txt.includes('SHORTHAND')) hits.push('short_hand');
+                if (txt.includes('EMPTY NET')) hits.push('empty_net');
+                if (txt.includes('SHOOTOUT')) hits.push('shootout');
+                if (txt.includes('OVERTIME')) hits.push('ot');
+                if (txt.includes('PENALTY')) hits.push('penalty');
+                if (g.away && g.home && g.away.score === g.home.score) hits.push('tie_game');
+            } else if (sp === 'mlb') {
+                if (txt.includes('GRAND SLAM')) hits.push('grand_slam', 'hr', 'run');
+                else if (txt.includes('HOME RUN')) hits.push('hr', 'run');
+                if (aObj?.delta > 0 || txt.includes('RUN')) hits.push('run');
+                if (txt.includes('DOUBLE PLAY')) hits.push('double_play');
+                if (txt.includes('STRIKEOUT')) hits.push('strikeout');
+                if (txt.includes('STOLEN')) hits.push('steal');
+                if (txt.includes('EXTRA INNING')) hits.push('extra_inn');
+                if (g.away && g.home && g.away.score === g.home.score) hits.push('tie_game');
+            }
+            const unique = Array.from(new Set(hits)).filter((id) => !(bingoStateObj.calledEvents || []).includes(id));
+            if (unique.length) {
+                unique.forEach((id) => toggleBingoEvent(id, true));
+            }
+        }
+        function pickSportsGameForBingo(gameObj) {
+            if (gameObj && !gameObj.isOverview && !gameObj.isStandings && !gameObj.isLeaders && !gameObj.isSeason && !gameObj.isBracket && !gameObj.isTour) {
+                const lg = String(gameObj.leagueSlug || gameObj.league || '').toLowerCase();
+                const sport = lg.includes('nba') ? 'nba' : (lg.includes('nhl') ? 'nhl' : (lg.includes('mlb') ? 'mlb' : 'nfl'));
+                const label = `${gameObj.away?.abbr || 'AWY'} vs ${gameObj.home?.abbr || 'HME'}`;
+                const hdr = (gameObj.isFavorite && gameObj.away?.fav ? gameObj.away?.name : (gameObj.home?.name || BINGO_SPORTS_DECKS[sport].header)).split(' ').pop().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || BINGO_SPORTS_DECKS[sport].header;
+                return { sport, gameId: gameObj.id || '', gameLabel: label, gameHeader: hdr };
+            }
+            return { sport: 'nfl', gameId: '', gameLabel: 'NFL LIVE BINGO', gameHeader: 'BEARS' };
+        }
+        async function enterBingoMode(mode, gameObj) {
+            closeBingoPicker();
+            if (typeof hlOverlayOpen !== 'undefined' && hlOverlayOpen) closeHighlightReel();
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
+            const pick = mode === 'sports' ? pickSportsGameForBingo(gameObj) : { sport: 'nfl', gameId: '', gameLabel: 'CLASSIC 1–75', gameHeader: 'BINGO' };
+            const pat = $('bgpPatternSel')?.value || settings.bingoPattern || 'line';
+            const autoSec = Number.isFinite(Number(settings.bingoAutoSec)) ? Number(settings.bingoAutoSec) : 10;
+            bingoStateObj = {
+                ...bingoStateObj,
+                room: bingoRoomCode(),
+                mode: mode === 'sports' ? 'sports' : 'classic',
+                sport: pick.sport,
+                gameId: pick.gameId,
+                gameLabel: pick.gameLabel,
+                gameHeader: pick.gameHeader,
+                pattern: pat,
+                holidayTheme: resolveBingoHolidayKey(),
+                autoDrawSec: autoSec,
+                autoPaused: false,
+                nextDrawAt: (mode === 'classic' && autoSec > 0) ? (Date.now() + autoSec * 1000) : 0,
+                called: [], calledEvents: [], latestEvent: null, winner: null
+            };
+            bingoWinDismissedRound = 0;
+            bingoModeActive = true;
+            $('bingoOverlay')?.classList.add('open');
+            syncBingoBtnUI();
+            renderBingoOverlay();
+            scheduleBingoTimers();
+            if (canUseBingoApi()) {
+                await bingoApiPost({
+                    action: 'new_round',
+                    mode: bingoStateObj.mode,
+                    sport: bingoStateObj.sport,
+                    pattern: bingoStateObj.pattern,
+                    holidayTheme: bingoStateObj.holidayTheme,
+                    gameId: bingoStateObj.gameId,
+                    gameLabel: bingoStateObj.gameLabel,
+                    gameHeader: bingoStateObj.gameHeader
+                });
+            }
+        }
+        function exitBingoMode() {
+            if (!bingoModeActive) return;
+            clearBingoTimers();
+            bingoModeActive = false;
+            $('bingoOverlay')?.classList.remove('open');
+            syncBingoBtnUI();
+            if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && alertQueue.length) playNextAlert();
+        }
+        function openBingoPicker() {
+            const p = $('bingoPicker');
+            if (!p) return;
+            if (isBracketPickerOpen()) closeBracketPicker();
+            if ($('bgpHolidaySel')) $('bgpHolidaySel').value = VALID_BINGO_HOLIDAYS.includes(settings.bingoHoliday) ? settings.bingoHoliday : 'auto';
+            if ($('bgpPatternSel')) $('bgpPatternSel').value = ['line', 'corners', 'blackout'].includes(settings.bingoPattern) ? settings.bingoPattern : 'line';
+            if ($('bgpResumeBtn')) $('bgpResumeBtn').style.display = bingoModeActive ? '' : 'none';
+            const sportsGames = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isLeaders && !g.isSeason && !g.isBracket && !g.isTour && ['football','basketball','hockey','baseball'].includes(g.kind) && ['NFL','NBA','NHL','MLB'].includes(g.leagueLabel)).slice(0, 6);
+            const gw = $('bgpGamesWrap');
+            const gl = $('bgpGamesList');
+            if (gw && gl) {
+                if (sportsGames.length) {
+                    gw.style.display = 'flex';
+                    gl.innerHTML = sportsGames.map((g, idx) => `<button type="button" class="bgp-game-btn" data-gi="${idx}"><span><b>${escapeHtml(g.leagueLabel)}</b> • ${escapeHtml(g.away?.abbr || '')} @ ${escapeHtml(g.home?.abbr || '')}</span><span style="color:${g.isLive ? '#4ade80' : '#94a3b8'};">${escapeHtml(g.isLive ? 'LIVE' : (g.status || 'UP'))}</span></button>`).join('');
+                    gl.querySelectorAll('.bgp-game-btn').forEach((b) => {
+                        b.addEventListener('click', () => enterBingoMode('sports', sportsGames[Number(b.dataset.gi)]));
+                    });
+                } else {
+                    gw.style.display = 'none';
+                }
+            }
+            p.classList.add('open');
+            $('bingoBtn')?.setAttribute('aria-expanded', 'true');
+            setTimeout(() => $('bgpClassicBtn')?.focus(), 30);
+        }
+        function closeBingoPicker() {
+            $('bingoPicker')?.classList.remove('open');
+            $('bingoBtn')?.setAttribute('aria-expanded', 'false');
+        }
+        function toggleBingoPicker() {
+            if (isBingoPickerOpen()) closeBingoPicker();
+            else openBingoPicker();
+        }
+        function setBingoHoliday(k) {
+            if (!VALID_BINGO_HOLIDAYS.includes(k)) return;
+            settings.bingoHoliday = k;
+            saveSettings();
+            if ($('bgpHolidaySel')) $('bgpHolidaySel').value = k;
+            if ($('setBingoHoliday')) $('setBingoHoliday').value = k;
+            bingoStateObj.holidayTheme = resolveBingoHolidayKey(k);
+            if (bingoModeActive) {
+                renderBingoOverlay();
+                syncBingoHostNow();
+            }
+        }
+        if ($('bingoBtn')) $('bingoBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleBingoPicker(); });
+        if ($('bgpCloseBtn')) $('bgpCloseBtn').addEventListener('click', () => closeBingoPicker());
+        if ($('bgpClassicBtn')) $('bgpClassicBtn').addEventListener('click', () => enterBingoMode('classic'));
+        if ($('bgpSportsBtn')) $('bgpSportsBtn').addEventListener('click', () => {
+            const liveFav = (liveMatchups || []).find((g) => g && g.isLive && !g.isOverview && !g.isStandings && ['NFL','NBA','NHL','MLB'].includes(g.leagueLabel));
+            enterBingoMode('sports', liveFav || null);
+        });
+        if ($('bgpResumeBtn')) $('bgpResumeBtn').addEventListener('click', () => closeBingoPicker());
+        if ($('bgpHolidaySel')) $('bgpHolidaySel').addEventListener('change', (e) => setBingoHoliday(e.target.value));
+        if ($('bgpPatternSel')) $('bgpPatternSel').addEventListener('change', (e) => {
+            settings.bingoPattern = e.target.value;
+            saveSettings();
+            bingoStateObj.pattern = e.target.value;
+            if (bingoModeActive) { renderBingoOverlay(); syncBingoHostNow(); }
+        });
+        if ($('bingoDrawBtn')) $('bingoDrawBtn').addEventListener('click', () => drawBingoBall());
+        if ($('bingoPauseBtn')) $('bingoPauseBtn').addEventListener('click', () => {
+            bingoStateObj.autoPaused = !bingoStateObj.autoPaused;
+            if (!bingoStateObj.autoPaused) bingoStateObj.nextDrawAt = Date.now() + (bingoStateObj.autoDrawSec || 10) * 1000;
+            renderBingoOverlay();
+            syncBingoHostNow();
+        });
+        if ($('bingoNewRoundBtn')) $('bingoNewRoundBtn').addEventListener('click', () => enterBingoMode(bingoStateObj.mode, bingoStateObj.gameId ? (liveMatchups || []).find((g) => g.id === bingoStateObj.gameId) : null));
+        if ($('bingoExitBtn')) $('bingoExitBtn').addEventListener('click', () => exitBingoMode());
+        if ($('bingoWinNextBtn')) $('bingoWinNextBtn').addEventListener('click', () => enterBingoMode(bingoStateObj.mode, bingoStateObj.gameId ? (liveMatchups || []).find((g) => g.id === bingoStateObj.gameId) : null));
+        if ($('bingoWinCloseBtn')) $('bingoWinCloseBtn').addEventListener('click', () => { bingoWinDismissedRound = bingoStateObj.round || 1; renderBingoOverlay(); });
+        if ($('smLaunchBingoBtn')) $('smLaunchBingoBtn').addEventListener('click', () => { closeSettings(); openBingoPicker(); });
+        if ($('setBingoHoliday')) $('setBingoHoliday').addEventListener('change', (e) => setBingoHoliday(e.target.value));
+        if ($('bingoCopyBtn')) $('bingoCopyBtn').addEventListener('click', async () => {
+            const url = bingoJoinUrl();
+            try { await navigator.clipboard.writeText(url); $('bingoCopyBtn').textContent = 'Copied Link!'; }
+            catch (_) { $('bingoCopyBtn').textContent = url.slice(-26); }
+            setTimeout(() => { if ($('bingoCopyBtn')) $('bingoCopyBtn').textContent = 'Copy Bingo Phone Link'; }, 2200);
+        });
+        if ($('bingoResetBtn')) $('bingoResetBtn').addEventListener('click', async () => {
+            localStorage.removeItem(BINGO_PLAYERS_STORAGE);
+            bingoStateObj.called = []; bingoStateObj.calledEvents = []; bingoStateObj.winner = null; bingoStateObj.closest = []; bingoStateObj.playersCount = 0; bingoStateObj.round = 1;
+            if (canUseBingoApi()) await bingoApiPost({ action: 'reset' });
+            renderBingoOverlay();
+            $('bingoResetBtn').textContent = 'Room Reset!';
+            setTimeout(() => { if ($('bingoResetBtn')) $('bingoResetBtn').textContent = 'Reset Bingo Room'; }, 1800);
+        });
+
         // Inspection hook (used for verification): jump to a game without waiting for rotation.
         window.__monkeyBar = {
             games: () => liveMatchups.map((g, i) => ({
@@ -25594,6 +26626,14 @@
             shouldPlayBullsWinSong,
             isChicagoAlert,
             isTriviaActive,
+            isBingoActive,
+            openBingoPicker,
+            closeBingoPicker,
+            enterBingoMode,
+            exitBingoMode,
+            setBingoHoliday,
+            bingoState: () => ({ ...bingoStateObj, active: bingoModeActive, pickerOpen: isBingoPickerOpen(), resolvedHoliday: resolveBingoHolidayKey() }),
+            bingoDemoPatch: (patch) => { bingoStateObj = { ...bingoStateObj, ...patch }; renderBingoOverlay(); },
             updateTriviaCountdownUI,
             buildRotation,
             findClosestMatchupIndex,
