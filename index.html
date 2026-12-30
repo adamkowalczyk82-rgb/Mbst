@@ -6286,6 +6286,26 @@
         }
         .sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .sm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .sm-sound-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        @media (max-width: 720px) { .sm-sound-grid { grid-template-columns: 1fr; } }
+        body.rotated-90 .sm-sound-grid { grid-template-columns: 1fr; }
+        .sm-sound-card { background: #071022; border: 1px solid rgba(168, 200, 255, 0.16); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .sm-sound-card.is-off { opacity: 0.62; border-color: rgba(148, 163, 184, 0.18); }
+        .sm-sound-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .sm-sound-title { font-family: 'Oswald', sans-serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sm-sound-sub { color: #ffd700; font-size: 0.66rem; margin-left: 4px; }
+        .sm-sound-tog { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; position: relative; font-family: 'Oswald', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #94a3b8; }
+        .sm-sound-tog input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .sm-sound-tog input:checked + .sm-switch { background: #22c55e; border-color: #86efac; }
+        .sm-sound-tog input:checked + .sm-switch::after { transform: translateX(18px); }
+        .sm-sound-tog .sm-switch { width: 38px; height: 20px; }
+        .sm-sound-tog .sm-switch::after { width: 14px; height: 14px; top: 2px; left: 2px; }
+        .sm-sound-tog:focus-within { outline: 2px solid #ffe44d; outline-offset: 2px; border-radius: 99px; }
+        .sm-sound-card .sm-input, .sm-sound-card .sm-select { padding: 5px 8px; font-size: 0.82rem; }
+        .sm-sound-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .sm-sound-btns.has-mp3 { grid-template-columns: 1.15fr 0.92fr 0.92fr; }
+        .sm-sound-btns .sm-btn { padding: 5px 6px; font-size: 0.7rem; letter-spacing: 0.5px; }
+        .sm-sound-card .sm-audio-status { font-size: 0.68rem; line-height: 1.2; }
         @media (max-width: 600px) {
             .sm-grid, .sm-grid-3 { grid-template-columns: 1fr; }
             .sm-tab { font-size: 0.68rem; letter-spacing: 0.5px; padding: 10px 2px; }
@@ -9087,74 +9107,97 @@
                     </div>
 
                     <div class="sm-section">
-                        <div class="sm-sec-title">Custom Score Songs (Chicago Teams)</div>
-                        <div class="sm-grid">
-                            <div class="sm-field">
-                                <label for="setCustomSoundTrigger">Bears / Local MP3 Trigger</label>
-                                <select class="sm-select" id="setCustomSoundTrigger">
-                                    <option value="bears_td">Chicago Bears Touchdown / Win (Default)</option>
-                                    <option value="bears_score">Chicago Bears Any Score (TD / FG / Win)</option>
-                                    <option value="all_scores">Any Scoring Alert Popup</option>
+                        <div class="sm-sec-head">
+                            <div class="sm-sec-title">Custom Score Songs (Chicago Teams)</div>
+                            <span class="sm-hint">Toggle any song on/off without losing its URL.</span>
+                        </div>
+                        <div class="sm-sound-grid">
+                            <div class="sm-sound-card" id="cardBearsSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">Bears <span class="sm-sound-sub">TD / WIN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setBearsSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <select class="sm-select" id="setCustomSoundTrigger" aria-label="Bears trigger">
+                                    <option value="bears_td">Bears Touchdown / Win</option>
+                                    <option value="bears_score">Bears Any Score</option>
+                                    <option value="all_scores">Any Scoring Alert</option>
                                 </select>
+                                <input class="sm-input" id="setCustomSoundUrl" type="url" placeholder="Bears Fight Song MP3 URL" aria-label="Bears Fight Song URL">
+                                <div class="sm-sound-btns has-mp3">
+                                    <button type="button" class="sm-btn" id="smCustomSoundFileBtn" data-testid="custom-sound-pick-btn">Local MP3</button>
+                                    <button type="button" class="sm-btn" id="smCustomSoundTestBtn" data-testid="custom-sound-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smCustomSoundClearBtn" data-testid="custom-sound-clear-btn">Clear</button>
+                                </div>
+                                <input type="file" id="smCustomSoundFile" accept="audio/*" style="display:none;">
+                                <span class="sm-audio-status" id="smCustomSoundStatus">Using Bears Fight Song default URL.</span>
                             </div>
-                            <div class="sm-field">
-                                <label for="setCustomSoundUrl">Bears Fight Song URL</label>
-                                <input class="sm-input" id="setCustomSoundUrl" type="url" placeholder="https://example.com/bears-score.mp3">
+
+                            <div class="sm-sound-card" id="cardHawksSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">Blackhawks <span class="sm-sound-sub">GOAL / WIN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setHawksSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <input class="sm-input" id="setBlackhawksSoundUrl" type="url" placeholder="Blackhawks Goal Song MP3 URL" aria-label="Blackhawks Goal and Win Song URL">
+                                <div class="sm-sound-btns">
+                                    <button type="button" class="sm-btn" id="smHawksSoundTestBtn" data-testid="hawks-sound-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smHawksSoundClearBtn" data-testid="hawks-sound-clear-btn">Clear</button>
+                                </div>
+                                <span class="sm-audio-status" id="smHawksSoundStatus">Using Blackhawks default URL.</span>
+                            </div>
+
+                            <div class="sm-sound-card" id="cardSoxHrSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">White Sox <span class="sm-sound-sub">HOME RUN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setSoxHrSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <input class="sm-input" id="setSoxHrSoundUrl" type="url" placeholder="Thunderstruck MP3 URL" aria-label="White Sox Home Run Song URL">
+                                <div class="sm-sound-btns">
+                                    <button type="button" class="sm-btn" id="smSoxHrTestBtn" data-testid="sox-hr-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smSoxHrClearBtn" data-testid="sox-hr-clear-btn">Clear</button>
+                                </div>
+                                <span class="sm-audio-status" id="smSoxHrStatus">Using Thunderstruck default URL.</span>
+                            </div>
+
+                            <div class="sm-sound-card" id="cardSoxWinSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">White Sox <span class="sm-sound-sub">WIN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setSoxWinSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <input class="sm-input" id="setSoxWinSoundUrl" type="url" placeholder="Go Go White Sox MP3 URL" aria-label="White Sox Win Song URL">
+                                <div class="sm-sound-btns">
+                                    <button type="button" class="sm-btn" id="smSoxWinTestBtn" data-testid="sox-win-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smSoxWinClearBtn" data-testid="sox-win-clear-btn">Clear</button>
+                                </div>
+                                <span class="sm-audio-status" id="smSoxWinStatus">Using Go Go White Sox default URL.</span>
+                            </div>
+
+                            <div class="sm-sound-card" id="cardCubsWinSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">Cubs <span class="sm-sound-sub">WIN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setCubsWinSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <input class="sm-input" id="setCubsWinSoundUrl" type="url" placeholder="Harry Caray MP3 URL" aria-label="Cubs Win Song URL">
+                                <div class="sm-sound-btns">
+                                    <button type="button" class="sm-btn" id="smCubsWinTestBtn" data-testid="cubs-win-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smCubsWinClearBtn" data-testid="cubs-win-clear-btn">Clear</button>
+                                </div>
+                                <span class="sm-audio-status" id="smCubsWinStatus">Using Harry Caray default URL.</span>
+                            </div>
+
+                            <div class="sm-sound-card" id="cardBullsWinSound">
+                                <div class="sm-sound-head">
+                                    <span class="sm-sound-title">Bulls <span class="sm-sound-sub">WIN</span></span>
+                                    <label class="sm-sound-tog"><input type="checkbox" id="setBullsWinSoundOn" checked><span class="sm-switch" aria-hidden="true"></span></label>
+                                </div>
+                                <input class="sm-input" id="setBullsWinSoundUrl" type="url" placeholder="Drive Home Safely MP3 URL" aria-label="Bulls Win Song URL">
+                                <div class="sm-sound-btns">
+                                    <button type="button" class="sm-btn" id="smBullsWinTestBtn" data-testid="bulls-win-test-btn">Test</button>
+                                    <button type="button" class="sm-btn danger" id="smBullsWinClearBtn" data-testid="bulls-win-clear-btn">Clear</button>
+                                </div>
+                                <span class="sm-audio-status" id="smBullsWinStatus">Using Drive Home Safely default URL.</span>
                             </div>
                         </div>
-                        <div class="sm-grid-3" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smCustomSoundFileBtn" data-testid="custom-sound-pick-btn">Choose Local MP3</button>
-                            <button type="button" class="sm-btn" id="smCustomSoundTestBtn" data-testid="custom-sound-test-btn">Test Bears</button>
-                            <button type="button" class="sm-btn danger" id="smCustomSoundClearBtn" data-testid="custom-sound-clear-btn">Clear Bears</button>
-                        </div>
-                        <input type="file" id="smCustomSoundFile" accept="audio/*" style="display:none;">
-                        <span class="sm-audio-status" id="smCustomSoundStatus">No custom audio saved yet — falls back to stadium crowd roar.</span>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setBlackhawksSoundUrl">Blackhawks Goal &amp; Win Song URL</label>
-                            <input class="sm-input" id="setBlackhawksSoundUrl" type="url" placeholder="https://example.com/blackhawks-goal.mp3">
-                        </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smHawksSoundTestBtn" data-testid="hawks-sound-test-btn">Test Blackhawks</button>
-                            <button type="button" class="sm-btn danger" id="smHawksSoundClearBtn" data-testid="hawks-sound-clear-btn">Clear Blackhawks</button>
-                        </div>
-                        <span class="sm-audio-status" id="smHawksSoundStatus">Using Blackhawks Goal &amp; Win Song default URL (all setups).</span>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setSoxHrSoundUrl">White Sox Home Run Song URL (Thunderstruck)</label>
-                            <input class="sm-input" id="setSoxHrSoundUrl" type="url" placeholder="https://example.com/thunderstruck.mp3">
-                        </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smSoxHrTestBtn" data-testid="sox-hr-test-btn">Test Sox HR</button>
-                            <button type="button" class="sm-btn danger" id="smSoxHrClearBtn" data-testid="sox-hr-clear-btn">Clear Sox HR</button>
-                        </div>
-                        <span class="sm-audio-status" id="smSoxHrStatus">Using White Sox Home Run default URL (all setups).</span>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setSoxWinSoundUrl">White Sox Win Song URL (Go Go White Sox)</label>
-                            <input class="sm-input" id="setSoxWinSoundUrl" type="url" placeholder="https://example.com/go-go-white-sox.mp3">
-                        </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smSoxWinTestBtn" data-testid="sox-win-test-btn">Test Sox Win</button>
-                            <button type="button" class="sm-btn danger" id="smSoxWinClearBtn" data-testid="sox-win-clear-btn">Clear Sox Win</button>
-                        </div>
-                        <span class="sm-audio-status" id="smSoxWinStatus">Using White Sox Win default URL (all setups).</span>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setCubsWinSoundUrl">Cubs Win Song URL (Harry Caray)</label>
-                            <input class="sm-input" id="setCubsWinSoundUrl" type="url" placeholder="https://example.com/harry-caray-cubs.mp3">
-                        </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smCubsWinTestBtn" data-testid="cubs-win-test-btn">Test Cubs Win</button>
-                            <button type="button" class="sm-btn danger" id="smCubsWinClearBtn" data-testid="cubs-win-clear-btn">Clear Cubs Win</button>
-                        </div>
-                        <span class="sm-audio-status" id="smCubsWinStatus">Using Cubs Win default URL (all setups).</span>
-                        <div class="sm-field" style="margin-top:10px;">
-                            <label for="setBullsWinSoundUrl">Bulls Win Song URL (Drive Home Safely)</label>
-                            <input class="sm-input" id="setBullsWinSoundUrl" type="url" placeholder="https://example.com/drive-home-safely.mp3">
-                        </div>
-                        <div class="sm-grid" style="margin-top:8px;">
-                            <button type="button" class="sm-btn" id="smBullsWinTestBtn" data-testid="bulls-win-test-btn">Test Bulls Win</button>
-                            <button type="button" class="sm-btn danger" id="smBullsWinClearBtn" data-testid="bulls-win-clear-btn">Clear Bulls Win</button>
-                        </div>
-                        <span class="sm-audio-status" id="smBullsWinStatus">Using Bulls Win default URL (all setups).</span>
-                        <span class="sm-hint">Plays automatically on Bears TD/win, Blackhawks goals/wins, White Sox HRs/grand slams (Thunderstruck), White Sox wins (Go Go White Sox), Cubs wins (Harry Caray), &amp; Bulls wins (Drive Home Safely). Local MP3 saves privately in IndexedDB (up to 12 MB).</span>
+                        <span class="sm-hint">Local MP3 saves privately in this TV/browser (IndexedDB, up to 12 MB). Turned-off songs fall back to default crowd roar / goal horn.</span>
                     </div>
 
                     <div class="sm-section">
@@ -9213,7 +9256,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #47</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #48</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9430,6 +9473,12 @@
             cubsWinSoundV1: true,
             bullsWinSoundUrl: DEFAULT_BULLS_WIN_SOUND_URL,
             bullsWinSoundV1: true,
+            bearsSoundOn: true,
+            hawksSoundOn: true,
+            soxHrSoundOn: true,
+            soxWinSoundOn: true,
+            cubsWinSoundOn: true,
+            bullsWinSoundOn: true,
             showTicker: true,
             tickerMode: 'all',
             tickerSpeed: 'normal',
@@ -11570,35 +11619,50 @@
             else if (kind === 'final-horn') playHorn(ctx, 1.4);
             else if (kind === 'celebrate') { playCrowd(ctx, 5, 1.0); playHorn(ctx, 1.6); }
         }
+        function syncSoundCardOffUI() {
+            const pairs = [
+                ['cardBearsSound', 'setBearsSoundOn', settings.bearsSoundOn !== false],
+                ['cardHawksSound', 'setHawksSoundOn', settings.hawksSoundOn !== false],
+                ['cardSoxHrSound', 'setSoxHrSoundOn', settings.soxHrSoundOn !== false],
+                ['cardSoxWinSound', 'setSoxWinSoundOn', settings.soxWinSoundOn !== false],
+                ['cardCubsWinSound', 'setCubsWinSoundOn', settings.cubsWinSoundOn !== false],
+                ['cardBullsWinSound', 'setBullsWinSoundOn', settings.bullsWinSoundOn !== false]
+            ];
+            pairs.forEach(([cardId, cbId, fallback]) => {
+                const c = $(cardId), cb = $(cbId);
+                const on = cb ? cb.checked : fallback;
+                if (c) c.classList.toggle('is-off', !on);
+            });
+        }
         function playAlertSound(kind, alertObj) {
             if (!kind || !soundOn || isQuietMutedNow()) return;
             const bullsWinUrl = safeUrl(settings.bullsWinSoundUrl || '');
-            if (bullsWinUrl && shouldPlayBullsWinSong(alertObj)) {
+            if (settings.bullsWinSoundOn !== false && bullsWinUrl && shouldPlayBullsWinSong(alertObj)) {
                 playCustomScoreAudio(kind, false, bullsWinUrl);
                 return;
             }
             const cubsWinUrl = safeUrl(settings.cubsWinSoundUrl || '');
-            if (cubsWinUrl && shouldPlayCubsWinSong(alertObj)) {
+            if (settings.cubsWinSoundOn !== false && cubsWinUrl && shouldPlayCubsWinSong(alertObj)) {
                 playCustomScoreAudio(kind, false, cubsWinUrl);
                 return;
             }
             const soxWinUrl = safeUrl(settings.soxWinSoundUrl || '');
-            if (soxWinUrl && shouldPlayWhiteSoxWinSong(alertObj)) {
+            if (settings.soxWinSoundOn !== false && soxWinUrl && shouldPlayWhiteSoxWinSong(alertObj)) {
                 playCustomScoreAudio(kind, false, soxWinUrl);
                 return;
             }
             const soxHrUrl = safeUrl(settings.soxHrSoundUrl || '');
-            if (soxHrUrl && shouldPlayWhiteSoxHrSong(alertObj)) {
+            if (settings.soxHrSoundOn !== false && soxHrUrl && shouldPlayWhiteSoxHrSong(alertObj)) {
                 playCustomScoreAudio(kind, false, soxHrUrl);
                 return;
             }
             const bhUrl = safeUrl(settings.blackhawksSoundUrl || '');
-            if (bhUrl && shouldPlayBlackhawksSong(alertObj)) {
+            if (settings.hawksSoundOn !== false && bhUrl && shouldPlayBlackhawksSong(alertObj)) {
                 playCustomScoreAudio(kind, false, bhUrl);
                 return;
             }
             const hasCustom = !!(customAudioMeta || safeUrl(settings.customSoundUrl || ''));
-            if (hasCustom && shouldPlayCustomScoreSound(alertObj)) {
+            if (settings.bearsSoundOn !== false && hasCustom && shouldPlayCustomScoreSound(alertObj)) {
                 playCustomScoreAudio(kind, false);
                 return;
             }
@@ -12610,10 +12674,51 @@
         function isHighlightsOpen() {
             return !!(hlOverlayOpen || document.body.classList.contains('highlights-open') || document.querySelector('main')?.classList.contains('showing-highlights'));
         }
+        function isTriviaActive() {
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) return true;
+            const cur = (Array.isArray(liveMatchups) && liveMatchups.length)
+                ? liveMatchups[currentMatchupIndex % liveMatchups.length]
+                : null;
+            return !!(cur && cur.isTour && (cur.brand === 'trivia' || cur.brand === 'trivia_lb'));
+        }
+        const CHICAGO_TEAM_KEYS = new Set(['nfl:3', 'nba:4', 'wnba:19', 'nhl:4', 'mlb:16', 'mlb:4', 'usa.1:182']);
+        function isChicagoTeamName(txt) {
+            const t = String(txt || '');
+            if (!t) return false;
+            if (/\bchicago\b/i.test(t)) return true;
+            if (/\bblackhawks\b|\bwhite sox\b|\bcubs\b/i.test(t)) return true;
+            if (/\bbears\b/i.test(t) && !/\b(baylor|california|golden bears|black bears|morgan state|missouri state|mercer|brown|cornell|ucla)\b/i.test(t)) return true;
+            if (/\bbulls\b/i.test(t) && !/\b(south florida|usf|buffalo|red bulls|new york red bulls|windy city)\b/i.test(t)) return true;
+            return false;
+        }
+        function isChicagoGame(g) {
+            if (!g) return false;
+            const lg = String(g.leagueSlug || '');
+            if (g.away && (CHICAGO_TEAM_KEYS.has(`${lg}:${g.away.id}`) || isChicagoTeamName(g.away.name))) return true;
+            if (g.home && (CHICAGO_TEAM_KEYS.has(`${lg}:${g.home.id}`) || isChicagoTeamName(g.home.name))) return true;
+            return false;
+        }
+        function isChicagoAlert(a) {
+            if (!a) return false;
+            if (a.isChicago) return true;
+            if (a.league && a.teamId && CHICAGO_TEAM_KEYS.has(`${a.league}:${a.teamId}`)) return true;
+            if (isChicagoTeamName(a.name) || isChicagoTeamName(a.title) || isChicagoTeamName(a.line)) return true;
+            if (a.eoq && (isChicagoTeamName(a.eoq.away?.name) || isChicagoTeamName(a.eoq.home?.name))) return true;
+            return false;
+        }
+        function shiftNextPlayableAlert() {
+            if (!alertQueue.length) return null;
+            if (!isTriviaActive()) return alertQueue.shift();
+            const idx = alertQueue.findIndex((item) => isChicagoAlert(item));
+            if (idx === -1) return null;
+            return alertQueue.splice(idx, 1)[0];
+        }
         function queueAlert(a) {
+            if (!a) return;
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
+                else if (isChicagoAlert(a)) alertQueue.unshift(a);
                 if (!alertPlaying && !isHighlightsOpen()) playNextAlert();
             };
             if (delayMs > 0) {
@@ -12734,7 +12839,7 @@
         }
         function playNextAlert() {
             if (isHighlightsOpen()) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
-            const a = alertQueue.shift();
+            const a = shiftNextPlayableAlert();
             const overlay = $('scoreAlertOverlay');
             if (!a) { alertPlaying = false; syncAlertActiveBodyClass(); return; }
             alertPlaying = true;
@@ -13370,40 +13475,46 @@
             const isBreakStatus = /\b(HALFTIME|HALF\s*TIME|END\s+OF|END\s+\d|DELAY)\b/i.test(String(g.status || ''));
             const rzNow = !!(g.isLive && !isBreakStatus && g.field?.isRedZone);
             const lastPlayId = g.lastPlay?.id || '';
+            const isGameAlertTeam = isAlertTeamMatch(g.leagueSlug, g.away.id) || isAlertTeamMatch(g.leagueSlug, g.home.id);
+            const customTeamAlertGame = g.isFavorite || isGameAlertTeam;
+            const mlbAlertGame = g.leagueLabel === 'MLB' && customTeamAlertGame;
+            const allowGameAlerts = ALERT_LEAGUES.has(g.leagueLabel) || mlbAlertGame || (isGameAlertTeam && !g.isFight);
+            const chicagoGame = isChicagoGame(g);
+            const pushGameAlert = (aObj) => { if (aObj) queueAlert(chicagoGame ? { ...aObj, isChicago: true } : aObj); };
             const eoqFired = Array.isArray(prev?.eoqFired) ? prev.eoqFired.slice() : [];
             const dramaFired = Array.isArray(prev?.dramaFired) ? prev.dramaFired.slice() : [];
             const milestoneFired = Array.isArray(prev?.milestoneFired) ? prev.milestoneFired.slice() : [];
             const endedQ = detectNbaEndedQuarter(g, prev);
             if (endedQ >= 1 && !eoqFired.includes(endedQ)) {
                 eoqFired.push(endedQ);
-                queueAlert(buildNbaQuarterEndAlert(g, endedQ));
+                if (allowGameAlerts) pushGameAlert(buildNbaQuarterEndAlert(g, endedQ));
             }
             const curPeriod = Number(g.period) || 0;
-            if (prev && settings.dramaAlerts !== false && g.isLive) {
+            if (prev && allowGameAlerts && settings.dramaAlerts !== false && g.isLive) {
                 const reg = regPeriodCount(g);
                 if (reg > 0 && curPeriod > reg && prev.period > 0 && prev.period <= reg) {
                     const otKey = `ot:${curPeriod}`;
                     if (!dramaFired.includes(otKey)) {
                         dramaFired.push(otKey);
-                        queueAlert(buildDramaOtAlert(g));
+                        pushGameAlert(buildDramaOtAlert(g));
                     }
                 } else if (g.kind === 'hockey' && curPeriod >= 5 && prev.period === 4 && !dramaFired.includes('so:5')) {
                     dramaFired.push('so:5');
-                    queueAlert(buildDramaOtAlert(g));
+                    pushGameAlert(buildDramaOtAlert(g));
                 }
                 if (!dramaFired.includes('upset')) {
                     const up = detectUpsetAlert(g);
                     if (up) {
                         dramaFired.push('upset');
-                        queueAlert(up);
+                        pushGameAlert(up);
                     }
                 }
             }
-            if (prev && settings.milestoneAlerts !== false && g.isLive && Array.isArray(g.milestoneCands)) {
+            if (prev && allowGameAlerts && settings.milestoneAlerts !== false && g.isLive && Array.isArray(g.milestoneCands)) {
                 g.milestoneCands.forEach((mc) => {
                     if (milestoneFired.includes(mc.key)) return;
                     milestoneFired.push(mc.key);
-                    queueAlert(mc.alert);
+                    pushGameAlert(mc.alert);
                 });
             }
             previousScoresCache[g.id] = {
@@ -13413,7 +13524,6 @@
                 lastPlayId, seenAt: Date.now()
             };
 
-            const isGameAlertTeam = isAlertTeamMatch(g.leagueSlug, g.away.id) || isAlertTeamMatch(g.leagueSlug, g.home.id);
             // Win celebration: favorites OR any custom Score Alert Team (when enabled)
             if (prev && g.isFinal && !prev.final && !g.isFight && g.away.score !== g.home.score) {
                 const w = g.away.score > g.home.score ? g.away : g.home;
@@ -13421,6 +13531,7 @@
                 if (w.fav || wIsAlert) {
                     queueAlert({
                         celebrate: true,
+                        isChicago: isChicagoTeamName(w.name) || CHICAGO_TEAM_KEYS.has(`${g.leagueSlug}:${w.id}`),
                         title: `${w.name.toUpperCase()} WIN!`,
                         name: w.name,
                         logo: w.logo,
@@ -13441,9 +13552,7 @@
                     prev.final = true;   // replaces the normal final alert for this game
                 }
             }
-            const customTeamAlertGame = g.isFavorite || isGameAlertTeam;
-            const mlbAlertGame = g.leagueLabel === 'MLB' && customTeamAlertGame;
-            if (!prev || !(ALERT_LEAGUES.has(g.leagueLabel) || mlbAlertGame || (isGameAlertTeam && !g.isFight))) return;
+            if (!prev || !allowGameAlerts) return;
 
             const scoredNow = g.away.score !== prev.away || g.home.score !== prev.home;
 
@@ -18998,6 +19107,7 @@
             rotatorElapsed = 0;
             lastRotateTs = performance.now();
             if (liveMatchups.length) renderMatchup(currentMatchupIndex, true);
+            if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && alertQueue.length) playNextAlert();
         }
         function toggleTriviaNightMode() {
             if (triviaNightMode) exitTriviaNightMode();
@@ -22373,6 +22483,9 @@
                 if (isTour) {
                     renderTourCard(data);
                     cards.forEach((c) => c && c.classList.remove('fade-out'));
+                    if (data.brand !== 'trivia' && data.brand !== 'trivia_lb' && !alertPlaying && !isHighlightsOpen() && alertQueue.length) {
+                        playNextAlert();
+                    }
                     return;
                 }
 
@@ -24094,6 +24207,13 @@
             if ($('setSoxWinSoundUrl')) $('setSoxWinSoundUrl').value = src.soxWinSoundUrl || '';
             if ($('setCubsWinSoundUrl')) $('setCubsWinSoundUrl').value = src.cubsWinSoundUrl || '';
             if ($('setBullsWinSoundUrl')) $('setBullsWinSoundUrl').value = src.bullsWinSoundUrl || '';
+            if ($('setBearsSoundOn')) $('setBearsSoundOn').checked = src.bearsSoundOn !== false;
+            if ($('setHawksSoundOn')) $('setHawksSoundOn').checked = src.hawksSoundOn !== false;
+            if ($('setSoxHrSoundOn')) $('setSoxHrSoundOn').checked = src.soxHrSoundOn !== false;
+            if ($('setSoxWinSoundOn')) $('setSoxWinSoundOn').checked = src.soxWinSoundOn !== false;
+            if ($('setCubsWinSoundOn')) $('setCubsWinSoundOn').checked = src.cubsWinSoundOn !== false;
+            if ($('setBullsWinSoundOn')) $('setBullsWinSoundOn').checked = src.bullsWinSoundOn !== false;
+            syncSoundCardOffUI();
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             syncFavModeUI();
@@ -24216,6 +24336,12 @@
                 cubsWinSoundV1: true,
                 bullsWinSoundUrl: safeUrl(($('setBullsWinSoundUrl')?.value || '').trim()),
                 bullsWinSoundV1: true,
+                bearsSoundOn: $('setBearsSoundOn') ? $('setBearsSoundOn').checked : true,
+                hawksSoundOn: $('setHawksSoundOn') ? $('setHawksSoundOn').checked : true,
+                soxHrSoundOn: $('setSoxHrSoundOn') ? $('setSoxHrSoundOn').checked : true,
+                soxWinSoundOn: $('setSoxWinSoundOn') ? $('setSoxWinSoundOn').checked : true,
+                cubsWinSoundOn: $('setCubsWinSoundOn') ? $('setCubsWinSoundOn').checked : true,
+                bullsWinSoundOn: $('setBullsWinSoundOn') ? $('setBullsWinSoundOn').checked : true,
                 showTicker: $('setShowTicker').checked,
                 tickerMode: $('setTickerMode') ? $('setTickerMode').value : 'all',
                 tickerSpeed: ($('setTickerSpeed') && TICKER_SPEED_MAP[$('setTickerSpeed').value]) ? $('setTickerSpeed').value : 'normal',
@@ -24717,6 +24843,10 @@
                 }
             });
         }
+        ['setBearsSoundOn', 'setHawksSoundOn', 'setSoxHrSoundOn', 'setSoxWinSoundOn', 'setCubsWinSoundOn', 'setBullsWinSoundOn'].forEach((id) => {
+            const el = $(id);
+            if (el) el.addEventListener('change', syncSoundCardOffUI);
+        });
         if ($('smBullsWinClearBtn')) {
             $('smBullsWinClearBtn').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -25186,6 +25316,8 @@
             shouldPlayWhiteSoxWinSong,
             shouldPlayCubsWinSong,
             shouldPlayBullsWinSong,
+            isChicagoAlert,
+            isTriviaActive,
             buildRotation,
             findClosestMatchupIndex,
             rotationState: () => {
