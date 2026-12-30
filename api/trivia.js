@@ -118,7 +118,9 @@ function sortedLeaderboard(state) {
         answered: p.answered || 0,
         prevRank: p.prevRank || (idx + 1),
         lastDelta: p.lastDelta || 0,
-        lastCorrect: p.lastCorrect === true ? true : (p.lastCorrect === false ? false : null)
+        lastCorrect: p.lastCorrect === true ? true : (p.lastCorrect === false ? false : null),
+        joinedAt: p.joinedAt || 0,
+        lastQid: p.lastQid || null
     }));
 }
 
@@ -179,7 +181,7 @@ function scoreRound(state) {
     });
 }
 
-function buildPublicPayload(state, storage, playerId) {
+function buildPublicPayload(state, storage, playerId, includeHostPlayers = false) {
     const q = state.question;
     const now = Date.now();
     const isReveal = state.phase === 'reveal';
@@ -242,7 +244,9 @@ function buildPublicPayload(state, storage, playerId) {
             lastDelta: isReveal ? (p.lastQid === q?.qid ? (p.lastDelta || 0) : 0) : 0,
             lastBase: isReveal ? (p.lastBase || 0) : 0,
             lastSpeed: isReveal ? (p.lastSpeed || 0) : 0,
-            lastStreakBonus: isReveal ? (p.lastStreakBonus || 0) : 0
+            lastStreakBonus: isReveal ? (p.lastStreakBonus || 0) : 0,
+            changed: !!(curAns && q && curAns.qid === q.qid && (curAns.changes || 0) > 0),
+            changes: (curAns && q && curAns.qid === q.qid) ? (curAns.changes || 0) : 0
         };
     }
 
@@ -260,6 +264,7 @@ function buildPublicPayload(state, storage, playerId) {
         voteCounts: isReveal ? voteCounts : null,
         question: pubQ,
         leaderboard: fullLb.slice(0, 10).map(({ id, ...rest }) => rest),
+        ...(includeHostPlayers ? { hostPlayers: fullLb.slice(0, MAX_PLAYERS) } : {}),
         me
     };
 }
@@ -480,13 +485,37 @@ module.exports = async (req, res) => {
                     }
                     state.round = Number(body.round || state.round || 1);
                 }
+                // Restore players from TV host backup only if serverless instance cold-started empty
+                if (Object.keys(state.players || {}).length === 0 && Array.isArray(body.knownPlayers) && body.knownPlayers.length) {
+                    body.knownPlayers.slice(0, MAX_PLAYERS).forEach((kp) => {
+                        const pid = sanitizePlayerId(kp && kp.id);
+                        if (!pid) return;
+                        state.players[pid] = {
+                            id: pid,
+                            name: sanitizeName(kp.name),
+                            avatar: sanitizeAvatar(kp.avatar),
+                            score: Math.max(0, Number(kp.score || 0)),
+                            streak: Math.max(0, Number(kp.streak || 0)),
+                            bestStreak: Math.max(0, Number(kp.bestStreak || 0)),
+                            correct: Math.max(0, Number(kp.correct || 0)),
+                            answered: Math.max(0, Number(kp.answered || 0)),
+                            joinedAt: Number(kp.joinedAt || Date.now()),
+                            prevRank: Math.max(1, Number(kp.prevRank || 1)),
+                            lastQid: kp.lastQid || null,
+                            lastChoice: null,
+                            lastCorrect: kp.lastCorrect === true ? true : (kp.lastCorrect === false ? false : null),
+                            lastDelta: Number(kp.lastDelta || 0),
+                            lastBase: 0, lastSpeed: 0, lastStreakBonus: 0
+                        };
+                    });
+                }
                 const prevPhase = state.phase;
                 state.phase = phase;
                 if (phase === 'reveal' && prevPhase !== 'reveal') {
                     scoreRound(state);
                 }
                 const storage = await saveRoom(roomCode, state);
-                res.status(200).json(buildPublicPayload(state, storage, ''));
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
                 return;
             }
 
@@ -531,11 +560,13 @@ module.exports = async (req, res) => {
                     res.status(400).json({ ok: false, error: 'Invalid choice' });
                     return;
                 }
-                if (!state.answers[pid] || state.answers[pid].qid !== qid) {
+                const prevAns = (state.answers[pid] && state.answers[pid].qid === qid) ? state.answers[pid] : null;
+                if (!prevAns || Number(prevAns.choice) !== choice) {
                     state.answers[pid] = {
                         qid,
                         choice,
-                        answeredAt: Date.now()
+                        answeredAt: Date.now(),
+                        changes: prevAns ? ((prevAns.changes || 0) + 1) : 0
                     };
                 }
                 const storage = await saveRoom(roomCode, state);

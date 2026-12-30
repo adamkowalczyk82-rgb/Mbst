@@ -9256,7 +9256,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #49</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-29 #50</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -18990,20 +18990,61 @@
                 });
             }
         }
+        function getTriviaBackupKey(rm) { return `mb-trv-host-backup:${rm || getTriviaRoomCode()}`; }
+        function saveTriviaHostBackup(st) {
+            try {
+                const list = (st && Array.isArray(st.hostPlayers) && st.hostPlayers.length) ? st.hostPlayers : null;
+                if (!list) return;
+                localStorage.setItem(getTriviaBackupKey(st.room), JSON.stringify(list.slice(0, 80)));
+            } catch (_) {}
+        }
+        function loadTriviaHostBackup(rm) {
+            try {
+                const raw = localStorage.getItem(getTriviaBackupKey(rm));
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        }
+        function clearTriviaHostBackup(rm) {
+            try { localStorage.removeItem(getTriviaBackupKey(rm)); } catch (_) {}
+        }
+        function computeNextTriviaEtaSec() {
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) return 10;
+            if (!Array.isArray(liveMatchups) || liveMatchups.length <= 1) return 0;
+            const n = liveMatchups.length;
+            const base = (typeof getActiveDwellMs === 'function' ? getActiveDwellMs() : (Number(settings.dwellSec || 12) * 1000)) || 12000;
+            let totalMs = 0;
+            for (let step = 1; step < n; step++) {
+                const s = liveMatchups[(currentMatchupIndex + step) % n];
+                if (!s) continue;
+                if (s.isTour && s.brand === 'trivia') return Math.max(5, Math.round(totalMs / 1000));
+                totalMs += Number(s.dwellMs || base);
+            }
+            return 0;
+        }
+        function fmtTriviaEta(sec) {
+            const s = Math.max(0, Math.round(Number(sec) || 0));
+            if (s <= 0) return '';
+            const m = Math.floor(s / 60), r = s % 60;
+            return m > 0 ? `~${m}:${String(r).padStart(2, '0')}` : `~${r}S`;
+        }
         async function syncTriviaHost(slide, phase) {
             if (settings.showTriviaPlay === false || !slide || !slide.trivia || location.protocol === 'file:') return;
             const tv = slide.trivia;
             const diffUpper = String(tv.diff || 'MEDIUM').toUpperCase();
             const pts = tv.pts || (diffUpper === 'HARD' ? 500 : (diffUpper === 'MEDIUM' ? 250 : 100));
+            const roomCode = getTriviaRoomCode();
+            const knownPlayers = loadTriviaHostBackup(roomCode);
             try {
                 const res = await fetch('/api/trivia', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         action: 'host_sync',
-                        room: getTriviaRoomCode(),
+                        room: roomCode,
                         phase,
                         round: triviaRound || 1,
+                        knownPlayers: knownPlayers.length ? knownPlayers : undefined,
                         question: {
                             qid: slide.id,
                             cat: tv.cat, diff: diffUpper, pts, q: tv.q, opts: tv.opts, ans: tv.ans,
@@ -19017,6 +19058,7 @@
                 const j = await res.json();
                 if (j && j.ok) {
                     triviaLiveState = j;
+                    saveTriviaHostBackup(j);
                     updateTriviaLiveBadges($('tourCard'), j);
                 }
             } catch (_) {}
@@ -19038,13 +19080,16 @@
                     const j = await res.json();
                     if (j && j.ok) {
                         triviaLiveState = j;
+                        saveTriviaHostBackup(j);
                         updateTriviaLiveBadges(card, j);
                     }
                 } catch (_) {}
             }, 1800);
         }
         async function resetTriviaRoom() {
-            triviaLiveState = { playersCount: 0, answeredCount: 0, votes: null, leaderboard: [], room: getTriviaRoomCode() };
+            const rm = getTriviaRoomCode();
+            clearTriviaHostBackup(rm);
+            triviaLiveState = { playersCount: 0, answeredCount: 0, votes: null, leaderboard: [], room: rm };
             triviaRound = 0;
             if (location.protocol === 'file:') return true;
             try {
@@ -19070,7 +19115,7 @@
                 subtitle: 'BAR SHOWDOWN LEADERBOARD',
                 seasonPill: `ROOM ${getTriviaRoomCode()}`,
                 footLeft: `MONKEY BAR TRIVIA • ${players} ${players === 1 ? 'PLAYER' : 'PLAYERS'} REGISTERED • SCAN QR TO JUMP IN`,
-                footRight: st.storage === 'redis' ? 'CLOUD SYNC • LIVE' : 'LIVE ROOM',
+                footRight: (() => { const eta = fmtTriviaEta(computeNextTriviaEtaSec()); return eta ? `NEXT TRIVIA IN ${eta}` : (st.storage === 'redis' ? 'CLOUD SYNC • LIVE' : 'LIVE ROOM'); })(),
                 dwellMs: 12000,
                 leaderboard: lb,
                 playersCount: players,
@@ -19180,7 +19225,9 @@
             }
             const fact = card.querySelector('.trv-fact');
             if (fact && fact.dataset.fact) {
-                fact.innerHTML = `<span class="trv-fact-anim"><span class="trv-fact-tag ans">DID YOU KNOW?</span><span><b>${escapeHtml(fact.dataset.ans || '')}</b> • ${escapeHtml(fact.dataset.fact)}</span></span>`;
+                const etaStr = fmtTriviaEta(computeNextTriviaEtaSec());
+                const etaSpan = (!triviaNightMode && etaStr) ? ` • <b style="color:#fde047;">NEXT TRIVIA ${escapeHtml(etaStr)}</b>` : '';
+                fact.innerHTML = `<span class="trv-fact-anim"><span class="trv-fact-tag ans">DID YOU KNOW?</span><span><b>${escapeHtml(fact.dataset.ans || '')}</b> • ${escapeHtml(fact.dataset.fact)}${etaSpan}</span></span>`;
             }
             if (activeTriviaSlide) {
                 syncTriviaHost(activeTriviaSlide, 'reveal');

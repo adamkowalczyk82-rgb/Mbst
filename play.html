@@ -390,7 +390,9 @@
   let lastState = null;
   let localPickedQid = '';
   let localPickedIdx = null;
+  let localChangedQid = '';
   let serverOffsetMs = 0;
+  let rejoining = false;
 
   // Render avatar picker
   const avaGrid = $('avaGrid');
@@ -494,8 +496,8 @@
 
     const buttons = optsEl.querySelectorAll('.opt-btn');
     buttons.forEach((btn, i) => {
-      const locked = myChoice !== null || isRev;
-      btn.disabled = locked;
+      // Allow changing answer until reveal / time up (switching later = fewer speed bonus pts)
+      btn.disabled = isRev;
       btn.classList.toggle('picked', !isRev && myChoice === i);
       btn.classList.toggle('dimmed', (!isRev && myChoice !== null && myChoice !== i) || (isRev && i !== Number(q.ans) && myChoice !== i));
       btn.classList.toggle('correct', isRev && i === Number(q.ans));
@@ -542,9 +544,14 @@
       factEl.classList.remove('show');
       lbCard.style.display = 'none';
       if (myChoice !== null) {
+        const switched = !!(st.me && st.me.changed) || localChangedQid === q.qid;
+        const hintOpen = !!q.hint;
+        const switchMsg = switched
+          ? 'Answer updated — speed bonus based on final lock time'
+          : (hintOpen ? 'Tap another choice to switch (lower speed bonus)' : 'Tap another choice to switch (less time = fewer bonus pts)');
         ban.style.display = 'block';
         ban.className = 'lock-banner';
-        ban.innerHTML = `LOCKED IN: ${KEYS[myChoice]}<div class="lock-sub">${st.answeredCount || 1} of ${st.playersCount || 1} players locked in • Revealing soon…</div>`;
+        ban.innerHTML = `LOCKED IN: ${KEYS[myChoice]}${switched ? ' (SWITCHED)' : ''}<div class="lock-sub">${st.answeredCount || 1} of ${st.playersCount || 1} answered • ${switchMsg}</div>`;
       } else {
         ban.style.display = 'none';
       }
@@ -579,19 +586,36 @@
     try {
       const res = await fetch(`/api/trivia?action=state&room=${encodeURIComponent(room)}&playerId=${encodeURIComponent(playerId)}`, { cache: 'no-store' });
       const st = await res.json();
-      if (st && st.ok) renderState(st);
+      if (st && st.ok) {
+        if (!st.me && myName && !rejoining) {
+          rejoining = true;
+          try {
+            const rj = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+            if (rj && rj.ok) { renderState(rj); return; }
+          } finally { rejoining = false; }
+        }
+        renderState(st);
+      }
     } catch (e) {}
   }
 
   async function submitAnswer(qid, idx) {
-    if (localPickedQid === qid && localPickedIdx !== null) return;
+    const prevChoice = (lastState && lastState.me && lastState.question && lastState.question.qid === qid && lastState.me.choice !== null && lastState.me.choice !== undefined)
+      ? Number(lastState.me.choice)
+      : (localPickedQid === qid ? localPickedIdx : null);
+    if (prevChoice === idx) return;
+    if (lastState && lastState.phase === 'reveal') return;
+    const isSwitch = prevChoice !== null && prevChoice !== idx;
     localPickedQid = qid;
     localPickedIdx = idx;
+    if (isSwitch) localChangedQid = qid;
+    else if (localChangedQid !== qid) localChangedQid = '';
     if (navigator.vibrate) try { navigator.vibrate(35); } catch {}
     if (lastState) {
       const clone = JSON.parse(JSON.stringify(lastState));
       clone.me = clone.me || { name: myName, avatar: myAvatar, score: 0, rank: 1, streak: 0 };
       clone.me.choice = idx;
+      if (isSwitch) clone.me.changed = true;
       renderState(clone);
     }
     if (demoMode) return;
@@ -639,6 +663,11 @@
     if (pollTimer) clearInterval(pollTimer);
     showScreen('scrJoin');
   };
+
+  // Auto-rejoin returning players if phone browser was closed & reopened
+  if (!demoMode && myName && localStorage.getItem('mb-trv-room')) {
+    doJoin();
+  }
 
   // Demo mode for previewing UI without live backend
   if (demoMode === 'question' || demoMode === 'reveal') {
