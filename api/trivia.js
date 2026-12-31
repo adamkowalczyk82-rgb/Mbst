@@ -35,16 +35,39 @@ function sanitizeAvatar(raw) {
     return ALLOWED_AVATARS.includes(s) ? s : '🏈';
 }
 
+function sanitizeTeam(raw) {
+    const s = String(raw || '').replace(/[^\w\s\-'&]/g, '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 14);
+    return s;
+}
+
 function emptyRoom(code) {
     return {
         room: code,
         updatedAt: Date.now(),
-        phase: 'lobby', // 'lobby' | 'question' | 'reveal'
+        phase: 'lobby', // 'lobby' | 'question' | 'reveal' | 'intermission' | 'podium'
         round: 0,
-        question: null, // { qid, cat, diff, pts, q, opts, ans, fact, hint, logo, revealLogo, logoLbl, revealLbl, startedAt, durSec }
-        players: {},    // { [id]: { id, name, avatar, score, streak, bestStreak, correct, answered, joinedAt, prevRank, lastQid, lastChoice, lastCorrect, lastDelta, lastBase, lastSpeed, lastStreakBonus } }
-        answers: {}     // { [playerId]: { qid, choice, answeredAt, scored } }
+        totalRounds: 10,
+        roundTheme: '',
+        isDouble: false,
+        isFinalWager: false,
+        paused: false,
+        pausedRemMs: 0,
+        intermissionEndsAt: 0,
+        gameId: 'g_' + Date.now().toString(36),
+        hofRecordedForGame: '',
+        fastestFinger: null,
+        biggestMover: null,
+        champion: null,
+        question: null, // { qid, cat, diff, pts, q, opts, ans, fact, hint, logo, revealLogo, logoLbl, revealLbl, startedAt, durSec, isDouble, isFinalWager, roundTheme }
+        players: {},    // { [id]: { id, name, avatar, team, score, streak, bestStreak, correct, answered, joinedAt, prevRank, used5050, lifeline5050Qid, hiddenOpts, lastQid, lastChoice, lastCorrect, lastDelta, lastBase, lastSpeed, lastStreakBonus, lastWager } }
+        answers: {},    // { [playerId]: { qid, choice, answeredAt, changes } }
+        wagers: {},     // { [playerId]: { qid, amount, lockedAt } }
+        hallOfFame: []  // [{ name, avatar, team, wins, bestScore, lastWinAt }]
     };
+}
+
+function getHofListFromState(state) {
+    return Array.isArray(state && state.hallOfFame) ? state.hallOfFame : [];
 }
 
 async function kvFetch(cfg, args) {
@@ -60,21 +83,61 @@ async function kvFetch(cfg, args) {
     return res.json();
 }
 
+async function loadHof(code, fallbackArr) {
+    const cfg = getKvConfig();
+    if (cfg) {
+        try {
+            const j = await kvFetch(cfg, ['GET', `mbtrv:hof:${code}`]);
+            if (j && typeof j.result === 'string' && j.result) {
+                const parsed = JSON.parse(j.result);
+                if (Array.isArray(parsed)) return parsed;
+            }
+        } catch (err) {}
+    }
+    if (!globalThis.__mbTriviaHof) globalThis.__mbTriviaHof = new Map();
+    return globalThis.__mbTriviaHof.get(code) || (Array.isArray(fallbackArr) ? fallbackArr : []);
+}
+
+async function saveHof(code, list) {
+    const clean = Array.isArray(list) ? list.slice(0, 12) : [];
+    if (!globalThis.__mbTriviaHof) globalThis.__mbTriviaHof = new Map();
+    globalThis.__mbTriviaHof.set(code, clean);
+    const cfg = getKvConfig();
+    if (cfg) {
+        try {
+            await kvFetch(cfg, ['SET', `mbtrv:hof:${code}`, JSON.stringify(clean)]);
+        } catch (err) {}
+    }
+    return clean;
+}
+
 async function loadRoom(code) {
     const cfg = getKvConfig();
     if (cfg) {
         try {
             const j = await kvFetch(cfg, ['GET', `mbtrv:${code}`]);
             if (j && typeof j.result === 'string' && j.result) {
-                return { state: JSON.parse(j.result), storage: 'redis' };
+                const st = JSON.parse(j.result);
+                if (!st.wagers) st.wagers = {};
+                if (!Array.isArray(st.hallOfFame)) st.hallOfFame = await loadHof(code, []);
+                return { state: st, storage: 'redis' };
             }
-            return { state: emptyRoom(code), storage: 'redis' };
+            const empty = emptyRoom(code);
+            empty.hallOfFame = await loadHof(code, []);
+            return { state: empty, storage: 'redis' };
         } catch (err) {
             // Fall through to memory cleanly if KV transiently fails
         }
     }
     const existing = globalThis.__mbTriviaRooms.get(code);
-    return { state: existing ? existing : emptyRoom(code), storage: 'memory' };
+    if (existing) {
+        if (!existing.wagers) existing.wagers = {};
+        if (!Array.isArray(existing.hallOfFame)) existing.hallOfFame = await loadHof(code, []);
+        return { state: existing, storage: 'memory' };
+    }
+    const empty = emptyRoom(code);
+    empty.hallOfFame = await loadHof(code, []);
+    return { state: empty, storage: 'memory' };
 }
 
 async function saveRoom(code, state) {
@@ -111,6 +174,7 @@ function sortedLeaderboard(state) {
         id: p.id,
         name: p.name,
         avatar: p.avatar || '🏈',
+        team: p.team || '',
         score: p.score || 0,
         streak: p.streak || 0,
         bestStreak: p.bestStreak || 0,
@@ -119,9 +183,34 @@ function sortedLeaderboard(state) {
         prevRank: p.prevRank || (idx + 1),
         lastDelta: p.lastDelta || 0,
         lastCorrect: p.lastCorrect === true ? true : (p.lastCorrect === false ? false : null),
+        used5050: !!p.used5050,
         joinedAt: p.joinedAt || 0,
         lastQid: p.lastQid || null
     }));
+}
+
+function buildTeamsLeaderboard(fullLb) {
+    const map = new Map();
+    for (const p of fullLb) {
+        const t = sanitizeTeam(p.team);
+        if (!t) continue;
+        let row = map.get(t);
+        if (!row) {
+            row = { team: t, score: 0, members: 0, correct: 0, answered: 0, lastDelta: 0 };
+            map.set(t, row);
+        }
+        row.score += Number(p.score || 0);
+        row.members += 1;
+        row.correct += Number(p.correct || 0);
+        row.answered += Number(p.answered || 0);
+        row.lastDelta += Number(p.lastDelta || 0);
+    }
+    const out = Array.from(map.values()).map((r) => ({
+        ...r,
+        avgScore: r.members ? Math.round(r.score / r.members) : 0
+    }));
+    out.sort((a, b) => b.score - a.score || b.avgScore - a.avgScore || b.correct - a.correct);
+    return out.map((r, i) => ({ rank: i + 1, ...r }));
 }
 
 function scoreRound(state) {
@@ -134,32 +223,75 @@ function scoreRound(state) {
     const durMs = Math.max(4000, Number(q.durSec || 10) * 1000);
     const startedAt = Number(q.startedAt || Date.now());
     const basePts = Number(q.pts || 100);
+    const isDouble = !!(q.isDouble || state.isDouble);
+    const isFinalWager = !!(q.isFinalWager || state.isFinalWager);
+    const mult = isDouble ? 2 : 1;
     const correctIdx = Number(q.ans);
+
+    let fastest = null; // { name, avatar, delta, sec, ms }
 
     Object.values(state.players || {}).forEach((p) => {
         if (p.lastQid === q.qid) return; // Already scored this round
         p.prevRank = prevRankMap[p.id] || 0;
         const a = state.answers && state.answers[p.id];
+        const wObj = state.wagers && state.wagers[p.id] && state.wagers[p.id].qid === q.qid ? state.wagers[p.id] : null;
+        const used5050Here = p.lifeline5050Qid === q.qid;
+
         if (a && a.qid === q.qid) {
             p.answered = (p.answered || 0) + 1;
             p.lastChoice = a.choice;
             p.lastQid = q.qid;
-            if (Number(a.choice) === correctIdx) {
-                const elapsedMs = Math.max(0, Math.min(durMs, Number(a.answeredAt || (startedAt + durMs)) - startedAt));
+            const elapsedMs = Math.max(0, Math.min(durMs, Number(a.answeredAt || (startedAt + durMs)) - startedAt));
+            if (isFinalWager) {
+                const maxW = Math.max(0, Number(p.score || 0));
+                const rawW = wObj ? Number(wObj.amount || 0) : 0;
+                const wager = Math.max(0, Math.min(maxW, Math.round(rawW)));
+                p.lastWager = wager;
+                if (Number(a.choice) === correctIdx) {
+                    const gain = maxW === 0 ? basePts : wager;
+                    p.score = maxW + gain;
+                    p.correct = (p.correct || 0) + 1;
+                    p.streak = (p.streak || 0) + 1;
+                    p.bestStreak = Math.max(p.bestStreak || 0, p.streak);
+                    p.lastCorrect = true;
+                    p.lastDelta = gain;
+                    p.lastBase = maxW === 0 ? basePts : wager;
+                    p.lastSpeed = 0;
+                    p.lastStreakBonus = 0;
+                    if (!fastest || elapsedMs < fastest.ms) {
+                        fastest = { name: p.name, avatar: p.avatar || '🏈', delta: gain, sec: Number((elapsedMs / 1000).toFixed(1)), ms: elapsedMs };
+                    }
+                } else {
+                    p.score = Math.max(0, maxW - wager);
+                    p.streak = 0;
+                    p.lastCorrect = false;
+                    p.lastDelta = -wager;
+                    p.lastBase = 0;
+                    p.lastSpeed = 0;
+                    p.lastStreakBonus = 0;
+                }
+            } else if (Number(a.choice) === correctIdx) {
                 const speedFrac = Math.max(0, Math.min(1, 1 - (elapsedMs / durMs)));
-                const speedBonus = Math.round((basePts * speedFrac) / 5) * 5;
+                const rawSpeed = Math.round((basePts * speedFrac) / 5) * 5;
+                const speedAdj = used5050Here ? Math.round((rawSpeed * 0.5) / 5) * 5 : rawSpeed;
                 const newStreak = (p.streak || 0) + 1;
                 const streakBonus = newStreak >= 2 ? Math.min(250, (newStreak - 1) * 50) : 0;
-                const delta = basePts + speedBonus + streakBonus;
+                const effBase = basePts * mult;
+                const effSpeed = speedAdj * mult;
+                const delta = effBase + effSpeed + streakBonus;
                 p.score = (p.score || 0) + delta;
                 p.correct = (p.correct || 0) + 1;
                 p.streak = newStreak;
                 p.bestStreak = Math.max(p.bestStreak || 0, newStreak);
                 p.lastCorrect = true;
                 p.lastDelta = delta;
-                p.lastBase = basePts;
-                p.lastSpeed = speedBonus;
+                p.lastBase = effBase;
+                p.lastSpeed = effSpeed;
                 p.lastStreakBonus = streakBonus;
+                p.lastWager = 0;
+                if (!fastest || elapsedMs < fastest.ms) {
+                    fastest = { name: p.name, avatar: p.avatar || '🏈', delta, sec: Number((elapsedMs / 1000).toFixed(1)), ms: elapsedMs };
+                }
             } else {
                 p.streak = 0;
                 p.lastCorrect = false;
@@ -167,18 +299,75 @@ function scoreRound(state) {
                 p.lastBase = 0;
                 p.lastSpeed = 0;
                 p.lastStreakBonus = 0;
+                p.lastWager = 0;
             }
         } else {
-            // Did not answer this round — keep score, reset last round delta
+            // Did not answer this round — keep score (final wager forfeits wager only if locked)
             p.lastQid = q.qid;
             p.lastChoice = null;
             p.lastCorrect = null;
-            p.lastDelta = 0;
             p.lastBase = 0;
             p.lastSpeed = 0;
             p.lastStreakBonus = 0;
+            if (isFinalWager && wObj && Number(wObj.amount || 0) > 0) {
+                const maxW = Math.max(0, Number(p.score || 0));
+                const wager = Math.max(0, Math.min(maxW, Math.round(Number(wObj.amount || 0))));
+                p.score = Math.max(0, maxW - wager);
+                p.lastDelta = -wager;
+                p.lastWager = wager;
+                p.lastCorrect = false;
+                p.streak = 0;
+            } else {
+                p.lastDelta = 0;
+                p.lastWager = 0;
+            }
         }
     });
+
+    // Compute Biggest Mover from rank changes
+    const newLb = sortedLeaderboard(state);
+    let mover = null;
+    newLb.forEach((r) => {
+        const gain = (r.prevRank || r.rank) - r.rank;
+        if (gain > 0 && (!mover || gain > mover.gain || (gain === mover.gain && r.lastDelta > mover.delta))) {
+            mover = { name: r.name, avatar: r.avatar || '🏈', gain, rank: r.rank, delta: r.lastDelta || 0 };
+        }
+    });
+    state.fastestFinger = fastest ? { name: fastest.name, avatar: fastest.avatar, delta: fastest.delta, sec: fastest.sec } : null;
+    state.biggestMover = mover ? { name: mover.name, avatar: mover.avatar, gain: mover.gain, rank: mover.rank } : null;
+}
+
+async function recordChampionToHof(roomCode, state) {
+    const lb = sortedLeaderboard(state);
+    if (!lb.length) return null;
+    const champ = lb[0];
+    if (!champ || (champ.score || 0) <= 0) return null;
+    const gameId = String(state.gameId || 'default');
+    if (state.hofRecordedForGame === gameId) return state.champion || champ;
+    state.hofRecordedForGame = gameId;
+    state.champion = { name: champ.name, avatar: champ.avatar, team: champ.team || '', score: champ.score, correct: champ.correct, bestStreak: champ.bestStreak };
+    const hof = getHofListFromState(state).slice();
+    const key = champ.name.toUpperCase();
+    const existing = hof.find((e) => String(e.name || '').toUpperCase() === key);
+    if (existing) {
+        existing.wins = Number(existing.wins || 0) + 1;
+        existing.bestScore = Math.max(Number(existing.bestScore || 0), Number(champ.score || 0));
+        existing.avatar = champ.avatar || existing.avatar;
+        if (champ.team) existing.team = champ.team;
+        existing.lastWinAt = Date.now();
+    } else {
+        hof.push({
+            name: champ.name,
+            avatar: champ.avatar || '👑',
+            team: champ.team || '',
+            wins: 1,
+            bestScore: Number(champ.score || 0),
+            lastWinAt: Date.now()
+        });
+    }
+    hof.sort((a, b) => (b.wins || 0) - (a.wins || 0) || (b.bestScore || 0) - (a.bestScore || 0) || (b.lastWinAt || 0) - (a.lastWinAt || 0));
+    state.hallOfFame = await saveHof(roomCode, hof);
+    return state.champion;
 }
 
 function buildPublicPayload(state, storage, playerId, includeHostPlayers = false) {
@@ -187,11 +376,17 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
     const isReveal = state.phase === 'reveal';
     const isQuestion = state.phase === 'question';
     const durMs = q ? Math.max(4000, Number(q.durSec || 10) * 1000) : 10000;
-    const remainingMs = (q && isQuestion) ? Math.max(0, (Number(q.startedAt || now) + durMs) - now) : 0;
+    const remainingMs = (q && isQuestion)
+        ? (state.paused ? Math.max(0, Number(state.pausedRemMs || 0)) : Math.max(0, (Number(q.startedAt || now) + durMs) - now))
+        : 0;
+    const intermissionRemMs = (state.phase === 'intermission' && state.intermissionEndsAt)
+        ? Math.max(0, Number(state.intermissionEndsAt) - now)
+        : 0;
 
     let pubQ = null;
     const voteCounts = [0, 0, 0, 0];
     let answeredCount = 0;
+    let wagersCount = 0;
     if (q) {
         Object.values(state.answers || {}).forEach((a) => {
             if (a && a.qid === q.qid) {
@@ -199,6 +394,9 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
                 const c = Number(a.choice);
                 if (c >= 0 && c <= 3) voteCounts[c] += 1;
             }
+        });
+        Object.values(state.wagers || {}).forEach((w) => {
+            if (w && w.qid === q.qid) wagersCount += 1;
         });
         pubQ = {
             qid: q.qid,
@@ -211,7 +409,10 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
             logo: q.logo || '',
             logoLbl: q.logoLbl || '',
             startedAt: q.startedAt,
-            durSec: q.durSec
+            durSec: q.durSec,
+            isDouble: !!(q.isDouble || state.isDouble),
+            isFinalWager: !!(q.isFinalWager || state.isFinalWager),
+            roundTheme: q.roundTheme || state.roundTheme || ''
         };
         if (isReveal) {
             pubQ.ans = q.ans;
@@ -222,7 +423,10 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
     }
 
     const fullLb = sortedLeaderboard(state);
+    const teamsLeaderboard = buildTeamsLeaderboard(fullLb);
     const votesPct = voteCounts.map((c) => answeredCount > 0 ? Math.round((c / answeredCount) * 100) : 0);
+    const playersCount = fullLb.length;
+    const allAnswered = isQuestion && playersCount > 0 && answeredCount >= playersCount;
 
     let me = null;
     if (playerId && state.players && state.players[playerId]) {
@@ -230,21 +434,30 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
         const lbEntry = fullLb.find((x) => x.id === playerId);
         const curAns = state.answers && state.answers[playerId];
         const myChoice = (q && curAns && curAns.qid === q.qid) ? curAns.choice : null;
+        const curW = state.wagers && state.wagers[playerId];
+        const myWager = (q && curW && curW.qid === q.qid) ? Number(curW.amount || 0) : null;
+        const hiddenOpts = (q && p.lifeline5050Qid === q.qid && Array.isArray(p.hiddenOpts)) ? p.hiddenOpts : [];
         me = {
             id: p.id,
             name: p.name,
             avatar: p.avatar || '🏈',
+            team: p.team || '',
             rank: lbEntry ? lbEntry.rank : fullLb.length,
             score: p.score || 0,
             streak: p.streak || 0,
             correct: p.correct || 0,
             answered: p.answered || 0,
             choice: myChoice,
+            wager: myWager,
+            used5050: !!p.used5050,
+            used5050ThisQ: !!(q && p.lifeline5050Qid === q.qid),
+            hiddenOpts,
             lastCorrect: isReveal ? (p.lastQid === q?.qid ? p.lastCorrect : null) : null,
             lastDelta: isReveal ? (p.lastQid === q?.qid ? (p.lastDelta || 0) : 0) : 0,
             lastBase: isReveal ? (p.lastBase || 0) : 0,
             lastSpeed: isReveal ? (p.lastSpeed || 0) : 0,
             lastStreakBonus: isReveal ? (p.lastStreakBonus || 0) : 0,
+            lastWager: isReveal ? (p.lastWager || 0) : 0,
             changed: !!(curAns && q && curAns.qid === q.qid && (curAns.changes || 0) > 0),
             changes: (curAns && q && curAns.qid === q.qid) ? (curAns.changes || 0) : 0
         };
@@ -257,13 +470,28 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
         serverNow: now,
         phase: state.phase,
         round: state.round || 0,
+        totalRounds: state.totalRounds || 10,
+        roundTheme: state.roundTheme || '',
+        isDouble: !!state.isDouble,
+        isFinalWager: !!state.isFinalWager,
+        paused: !!state.paused,
+        pausedRemMs: state.paused ? Math.max(0, Number(state.pausedRemMs || 0)) : 0,
+        intermissionEndsAt: state.intermissionEndsAt || 0,
+        intermissionRemMs,
         remainingMs,
-        playersCount: fullLb.length,
+        playersCount,
         answeredCount,
+        wagersCount,
+        allAnswered,
+        fastestFinger: isReveal ? (state.fastestFinger || null) : null,
+        biggestMover: isReveal ? (state.biggestMover || null) : null,
+        champion: state.champion || null,
         votes: isReveal ? votesPct : null,
         voteCounts: isReveal ? voteCounts : null,
         question: pubQ,
         leaderboard: fullLb.slice(0, 10).map(({ id, ...rest }) => rest),
+        teamsLeaderboard: teamsLeaderboard.slice(0, 8),
+        hallOfFame: getHofListFromState(state).slice(0, 10),
         ...(includeHostPlayers ? { hostPlayers: fullLb.slice(0, MAX_PLAYERS) } : {}),
         me
     };
@@ -459,12 +687,29 @@ module.exports = async (req, res) => {
             const { state } = await loadRoom(roomCode);
 
             if (action === 'host_sync') {
-                const phase = (body.phase === 'reveal' || body.phase === 'lobby') ? body.phase : 'question';
+                const validPhases = ['lobby', 'question', 'reveal', 'intermission', 'podium'];
+                const phase = validPhases.includes(body.phase) ? body.phase : 'question';
+                if (body.totalRounds !== undefined) {
+                    const tr = Number(body.totalRounds);
+                    state.totalRounds = (tr === 0 || (tr >= 3 && tr <= 30)) ? tr : 10;
+                }
+                if (body.roundTheme !== undefined) state.roundTheme = String(body.roundTheme || '').slice(0, 32);
+                if (body.isDouble !== undefined) state.isDouble = !!body.isDouble;
+                if (body.isFinalWager !== undefined) state.isFinalWager = !!body.isFinalWager;
+                if (body.intermissionEndsAt !== undefined) state.intermissionEndsAt = Number(body.intermissionEndsAt || 0);
+                if (body.paused !== undefined) state.paused = !!body.paused;
+                if (body.pausedRemMs !== undefined) state.pausedRemMs = Math.max(0, Number(body.pausedRemMs || 0));
+
                 if (body.question && body.question.qid) {
                     const incoming = body.question;
                     const isNewQ = !state.question || state.question.qid !== incoming.qid;
                     if (isNewQ) {
                         state.answers = {};
+                        state.wagers = {};
+                        state.fastestFinger = null;
+                        state.biggestMover = null;
+                        state.paused = false;
+                        state.pausedRemMs = 0;
                         state.question = {
                             qid: String(incoming.qid).slice(0, 64),
                             cat: String(incoming.cat || 'SPORTS').slice(0, 20),
@@ -480,10 +725,20 @@ module.exports = async (req, res) => {
                             logoLbl: String(incoming.logoLbl || '').slice(0, 24),
                             revealLbl: String(incoming.revealLbl || '').slice(0, 24),
                             startedAt: Number(incoming.startedAt || Date.now()),
-                            durSec: Math.max(5, Math.min(30, Number(incoming.durSec || 10)))
+                            durSec: Math.max(5, Math.min(45, Number(incoming.durSec || 10))),
+                            isDouble: !!(incoming.isDouble || body.isDouble),
+                            isFinalWager: !!(incoming.isFinalWager || body.isFinalWager),
+                            roundTheme: String(incoming.roundTheme || body.roundTheme || '').slice(0, 32)
                         };
+                        state.isDouble = !!state.question.isDouble;
+                        state.isFinalWager = !!state.question.isFinalWager;
+                        state.roundTheme = state.question.roundTheme;
+                    } else if (incoming.startedAt && !state.paused) {
+                        state.question.startedAt = Number(incoming.startedAt);
                     }
                     state.round = Number(body.round || state.round || 1);
+                } else if (phase === 'intermission' || phase === 'podium') {
+                    if (body.round) state.round = Number(body.round);
                 }
                 // Restore players from TV host backup only if serverless instance cold-started empty
                 if (Object.keys(state.players || {}).length === 0 && Array.isArray(body.knownPlayers) && body.knownPlayers.length) {
@@ -494,6 +749,7 @@ module.exports = async (req, res) => {
                             id: pid,
                             name: sanitizeName(kp.name),
                             avatar: sanitizeAvatar(kp.avatar),
+                            team: sanitizeTeam(kp.team),
                             score: Math.max(0, Number(kp.score || 0)),
                             streak: Math.max(0, Number(kp.streak || 0)),
                             bestStreak: Math.max(0, Number(kp.bestStreak || 0)),
@@ -501,18 +757,26 @@ module.exports = async (req, res) => {
                             answered: Math.max(0, Number(kp.answered || 0)),
                             joinedAt: Number(kp.joinedAt || Date.now()),
                             prevRank: Math.max(1, Number(kp.prevRank || 1)),
+                            used5050: !!kp.used5050,
+                            lifeline5050Qid: null,
+                            hiddenOpts: [],
                             lastQid: kp.lastQid || null,
                             lastChoice: null,
                             lastCorrect: kp.lastCorrect === true ? true : (kp.lastCorrect === false ? false : null),
                             lastDelta: Number(kp.lastDelta || 0),
-                            lastBase: 0, lastSpeed: 0, lastStreakBonus: 0
+                            lastBase: 0, lastSpeed: 0, lastStreakBonus: 0, lastWager: 0
                         };
                     });
                 }
                 const prevPhase = state.phase;
                 state.phase = phase;
                 if (phase === 'reveal' && prevPhase !== 'reveal') {
+                    state.paused = false;
+                    state.pausedRemMs = 0;
                     scoreRound(state);
+                }
+                if (phase === 'podium' && prevPhase !== 'podium') {
+                    await recordChampionToHof(roomCode, state);
                 }
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', true));
@@ -524,20 +788,23 @@ module.exports = async (req, res) => {
                 if (!pid) { res.status(400).json({ ok: false, error: 'Missing playerId' }); return; }
                 const name = sanitizeName(body.name);
                 const avatar = sanitizeAvatar(body.avatar);
+                const team = body.team !== undefined ? sanitizeTeam(body.team) : '';
                 if (!state.players[pid]) {
                     if (Object.keys(state.players).length >= MAX_PLAYERS) {
                         res.status(400).json({ ok: false, error: 'Room is full' });
                         return;
                     }
                     state.players[pid] = {
-                        id: pid, name, avatar,
+                        id: pid, name, avatar, team,
                         score: 0, streak: 0, bestStreak: 0, correct: 0, answered: 0,
                         joinedAt: Date.now(), prevRank: Object.keys(state.players).length + 1,
-                        lastQid: null, lastChoice: null, lastCorrect: null, lastDelta: 0
+                        used5050: false, lifeline5050Qid: null, hiddenOpts: [],
+                        lastQid: null, lastChoice: null, lastCorrect: null, lastDelta: 0, lastWager: 0
                     };
                 } else {
                     state.players[pid].name = name;
                     state.players[pid].avatar = avatar;
+                    if (body.team !== undefined) state.players[pid].team = team;
                 }
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid));
@@ -553,11 +820,16 @@ module.exports = async (req, res) => {
                     return;
                 }
                 if (state.phase !== 'question' || !state.question || state.question.qid !== qid) {
-                    res.status(200).json({ ok: false, error: 'Question closed', ...buildPublicPayload(state, 'memory', pid) });
+                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: 'Question closed' });
                     return;
                 }
                 if (!(choice >= 0 && choice <= 3)) {
                     res.status(400).json({ ok: false, error: 'Invalid choice' });
+                    return;
+                }
+                const p = state.players[pid];
+                if (p.lifeline5050Qid === qid && Array.isArray(p.hiddenOpts) && p.hiddenOpts.includes(choice)) {
+                    res.status(400).json({ ok: false, error: 'Choice eliminated by 50/50' });
                     return;
                 }
                 const prevAns = (state.answers[pid] && state.answers[pid].qid === qid) ? state.answers[pid] : null;
@@ -565,7 +837,9 @@ module.exports = async (req, res) => {
                     state.answers[pid] = {
                         qid,
                         choice,
-                        answeredAt: Date.now(),
+                        answeredAt: state.paused && state.question.durSec
+                            ? (Number(state.question.startedAt || Date.now()) + Math.max(0, Number(state.question.durSec) * 1000 - Number(state.pausedRemMs || 0)))
+                            : Date.now(),
                         changes: prevAns ? ((prevAns.changes || 0) + 1) : 0
                     };
                 }
@@ -574,12 +848,121 @@ module.exports = async (req, res) => {
                 return;
             }
 
+            if (action === 'wager') {
+                const pid = sanitizePlayerId(body.playerId);
+                const qid = String(body.qid || '');
+                if (!pid || !state.players[pid]) {
+                    res.status(400).json({ ok: false, error: 'Join the room first' });
+                    return;
+                }
+                if (state.phase !== 'question' || !state.question || state.question.qid !== qid || !state.isFinalWager) {
+                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: 'Wager closed' });
+                    return;
+                }
+                const maxW = Math.max(0, Number(state.players[pid].score || 0));
+                const amount = Math.max(0, Math.min(maxW, Math.round(Number(body.amount || 0))));
+                if (!state.wagers) state.wagers = {};
+                state.wagers[pid] = { qid, amount, lockedAt: Date.now() };
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, pid));
+                return;
+            }
+
+            if (action === 'lifeline') {
+                const pid = sanitizePlayerId(body.playerId);
+                const qid = String(body.qid || '');
+                if (!pid || !state.players[pid]) {
+                    res.status(400).json({ ok: false, error: 'Join the room first' });
+                    return;
+                }
+                const p = state.players[pid];
+                if (state.phase !== 'question' || !state.question || state.question.qid !== qid) {
+                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: 'Question closed' });
+                    return;
+                }
+                if (p.used5050 && p.lifeline5050Qid !== qid) {
+                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: '50/50 already used this game' });
+                    return;
+                }
+                if (p.lifeline5050Qid !== qid) {
+                    const correctIdx = Number(state.question.ans);
+                    const wrongs = [0, 1, 2, 3].filter((i) => i !== correctIdx);
+                    // Deterministic pick so retries return the same 2 eliminated choices
+                    const hash = (pid.length * 7 + qid.length * 13 + correctIdx) % wrongs.length;
+                    const keepWrong = wrongs[hash];
+                    p.hiddenOpts = wrongs.filter((i) => i !== keepWrong).slice(0, 2);
+                    p.used5050 = true;
+                    p.lifeline5050Qid = qid;
+                }
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, pid));
+                return;
+            }
+
+            if (action === 'pause') {
+                if (state.phase === 'question' && state.question && !state.paused) {
+                    const durMs = Math.max(4000, Number(state.question.durSec || 10) * 1000);
+                    state.pausedRemMs = Math.max(0, (Number(state.question.startedAt || Date.now()) + durMs) - Date.now());
+                    state.paused = true;
+                }
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
+                return;
+            }
+
+            if (action === 'resume') {
+                if (state.phase === 'question' && state.question && state.paused) {
+                    const durMs = Math.max(4000, Number(state.question.durSec || 10) * 1000);
+                    const rem = Math.max(0, Math.min(durMs, Number(state.pausedRemMs || 0)));
+                    state.question.startedAt = Date.now() - (durMs - rem);
+                    state.paused = false;
+                    state.pausedRemMs = 0;
+                }
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
+                return;
+            }
+
+            if (action === 'end_game') {
+                state.paused = false;
+                state.pausedRemMs = 0;
+                if (state.phase === 'question' && state.question) {
+                    scoreRound(state);
+                }
+                state.phase = 'podium';
+                await recordChampionToHof(roomCode, state);
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
+                return;
+            }
+
             if (action === 'reset') {
+                const keptHof = getHofListFromState(state);
                 state.players = {};
                 state.answers = {};
+                state.wagers = {};
                 state.round = 0;
+                state.roundTheme = '';
+                state.isDouble = false;
+                state.isFinalWager = false;
+                state.paused = false;
+                state.pausedRemMs = 0;
+                state.intermissionEndsAt = 0;
+                state.fastestFinger = null;
+                state.biggestMover = null;
+                state.champion = null;
+                state.gameId = 'g_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+                state.hofRecordedForGame = '';
                 state.phase = 'lobby';
                 state.question = null;
+                state.hallOfFame = keptHof;
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, ''));
+                return;
+            }
+
+            if (action === 'reset_hof') {
+                state.hallOfFame = await saveHof(roomCode, []);
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, ''));
                 return;

@@ -267,6 +267,65 @@
   @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.35); opacity: 1; } }
   .foot-link { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: auto; padding-top: 6px; }
   .foot-link button { background: none; border: none; color: var(--gold); font-weight: 700; cursor: pointer; text-decoration: underline; }
+  /* === Trivia Night Enhancements === */
+  .chip.lightning { background: linear-gradient(135deg, #facc15 0%, #f97316 100%); border-color: #fef08a; color: #090a0f; }
+  .chip.wager { background: linear-gradient(135deg, #10b981 0%, #facc15 100%); border-color: #fef08a; color: #052e16; }
+  .chip.house { background: rgba(236,72,153,0.3); border-color: #f472b6; color: #fce7f3; }
+  .pause-pill {
+    display: none; text-align: center; padding: 8px 12px; border-radius: 10px;
+    background: rgba(15,23,42,0.94); border: 1.5px solid var(--gold); color: var(--gold-hi);
+    font-family: 'Oswald', sans-serif; font-size: 0.94rem; font-weight: 700; letter-spacing: 0.9px;
+  }
+  .pause-pill.show { display: block; }
+  .lifeline-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .btn-5050 {
+    flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid #38bdf8; background: rgba(14,165,233,0.22); color: #e0f2fe;
+    font-family: 'Oswald', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.8px;
+  }
+  .btn-5050:disabled { opacity: 0.36; cursor: default; border-color: #475569; color: #94a3b8; background: rgba(30,41,59,0.5); }
+  .ll-note { font-size: 0.78rem; color: var(--muted); text-align: right; }
+  .opt-btn.eliminated { opacity: 0.16 !important; text-decoration: line-through; pointer-events: none; filter: grayscale(1); }
+  .wager-card {
+    display: none; flex-direction: column; gap: 8px;
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(6,78,59,0.55) 0%, rgba(15,23,42,0.94) 100%);
+    border: 1.5px solid #34d399;
+  }
+  .wager-card.show { display: flex; }
+  .wager-hdr { display: flex; justify-content: space-between; align-items: center; font-family: 'Oswald', sans-serif; font-size: 0.92rem; color: #a7f3d0; letter-spacing: 0.8px; }
+  .wager-amt { font-family: 'Teko', sans-serif; font-size: 1.95rem; font-weight: 700; color: var(--gold-hi); line-height: 0.9; }
+  .wager-slider { width: 100%; accent-color: #facc15; }
+  .wager-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .wp-btn {
+    padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(15,23,42,0.85); color: #f8fafc; font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .wp-btn.sel { background: #10b981; color: #052e16; border-color: #a7f3d0; }
+  .btn-wager-lock {
+    padding: 9px; border-radius: 9px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #34d399 0%, #facc15 100%); color: #052e16;
+    font-family: 'Oswald', sans-serif; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.8px;
+  }
+  .callout-strip { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .callout-strip.show { display: flex; }
+  .shout-pill {
+    font-family: 'Oswald', sans-serif; font-size: 0.78rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 99px; letter-spacing: 0.5px;
+  }
+  .shout-pill.fast { background: rgba(250,204,21,0.2); border: 1px solid #facc15; color: #fef08a; }
+  .shout-pill.mover { background: rgba(56,189,248,0.2); border: 1px solid #38bdf8; color: #e0f2fe; }
+  .me-team { font-size: 0.72rem; color: #93c5fd; font-weight: 700; }
+  .break-cd {
+    font-family: 'Teko', sans-serif; font-size: 3.4rem; font-weight: 700;
+    color: var(--gold-hi); line-height: 0.95; margin: 6px 0;
+  }
+  .champ-hero {
+    text-align: center; padding: 14px 10px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(161,98,7,0.45) 0%, rgba(15,23,42,0.92) 100%);
+    border: 1.5px solid var(--gold);
+  }
 </style>
 </head>
 <body>
@@ -285,6 +344,7 @@
       <div>
         <div class="me-name" id="meName">PLAYER</div>
         <div class="me-rank" id="meRank">RANK #1</div>
+        <div class="me-team" id="meTeam" style="display:none;"></div>
       </div>
     </div>
     <div class="me-right">
@@ -302,6 +362,8 @@
       </div>
       <label class="lbl" for="inpName">Your Bar Name</label>
       <input class="inp" id="inpName" maxlength="14" placeholder="e.g. COACH MIKE" autocomplete="nickname">
+      <label class="lbl" for="inpTeam">Table / Team Name <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>
+      <input class="inp" id="inpTeam" maxlength="14" placeholder="e.g. TABLE 4 or BARSTOOLS" autocomplete="off">
       <label class="lbl" for="inpRoom">Room Code (On TV)</label>
       <input class="inp" id="inpRoom" maxlength="6" placeholder="MB82" autocomplete="off">
       <span class="lbl">Pick Your Badge</span>
@@ -310,10 +372,12 @@
       <div class="join-err" id="joinErr"></div>
     </div>
     <div class="card">
-      <div class="lb-title"><span>Scoring Rules</span><span>BUZ-STYLE</span></div>
+      <div class="lb-title"><span>Scoring Rules</span><span>SHOWDOWN</span></div>
       <div style="font-size:0.92rem;color:#cbd5e1;line-height:1.45;">
         <div>★ <b>Base:</b> 100 Rookie • 250 All-Star • 500 Hall of Fame</div>
-        <div>⚡ <b>Speed Bonus:</b> Up to +100% extra for locking in early</div>
+        <div>⚡ <b>2× Lightning:</b> Every 5th round pays DOUBLE!</div>
+        <div>💰 <b>Final Wager:</b> Bet up to all your points on the finale</div>
+        <div>🛡 <b>50/50 Lifeline:</b> Once per game (halves speed bonus)</div>
         <div>🔥 <b>Hot Streak:</b> +50 pts per consecutive hit (up to +250!)</div>
       </div>
     </div>
@@ -332,13 +396,54 @@
       <div class="lb-title"><span>🏆 Top Bar Leaders</span><span id="waitStorage">LIVE</span></div>
       <div class="lb-list" id="waitLb"></div>
     </div>
+    <div class="card" id="waitTeamsCard" style="display:none;">
+      <div class="lb-title"><span>🍺 Top Tables / Teams</span><span>TOTAL</span></div>
+      <div class="lb-list" id="waitTeams"></div>
+    </div>
+    <div class="card" id="waitHofCard" style="display:none;">
+      <div class="lb-title"><span>🏛 Hall of Fame</span><span>ALL-TIME</span></div>
+      <div class="lb-list" id="waitHof"></div>
+    </div>
+  </section>
+
+  <!-- INTERMISSION / HALFTIME BREAK SCREEN -->
+  <section class="screen" id="scrBreak">
+    <div class="card wait-box">
+      <div style="font-size:2.6rem;line-height:1;">🍻</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:1.55rem;color:#fef08a;margin-top:6px;">HALFTIME DRINK BREAK</div>
+      <div style="color:var(--muted);font-size:0.96rem;">Grab a round — 2nd Half starts in:</div>
+      <div class="break-cd" id="breakCd">0:30</div>
+    </div>
+    <div class="card">
+      <div class="lb-title"><span>🏆 Halftime Standings</span><span>LIVE</span></div>
+      <div class="lb-list" id="breakLb"></div>
+    </div>
+  </section>
+
+  <!-- CHAMPION PODIUM SCREEN -->
+  <section class="screen" id="scrPodium">
+    <div class="champ-hero">
+      <div style="font-size:2.6rem;line-height:1;">👑</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:1.55rem;color:#fef08a;margin-top:4px;" id="podTitle">TRIVIA NIGHT COMPLETE!</div>
+      <div style="color:#e2e8f0;font-size:1.05rem;margin-top:4px;" id="podSub">Final Standings</div>
+    </div>
+    <div class="card">
+      <div class="lb-title"><span>🏆 Final Podium</span><span>FINAL</span></div>
+      <div class="lb-list" id="podLb"></div>
+    </div>
+    <div class="card" id="podHofCard" style="display:none;">
+      <div class="lb-title"><span>🏛 Hall of Fame</span><span>ALL-TIME</span></div>
+      <div class="lb-list" id="podHof"></div>
+    </div>
   </section>
 
   <!-- QUESTION / REVEAL SCREEN -->
   <section class="screen" id="scrGame">
+    <div class="pause-pill" id="gPausePill">⏸ PAUSED BY HOST — HOLD TIGHT</div>
     <div class="card">
       <div class="q-meta">
         <div class="chips">
+          <span class="chip" id="gSpecial" style="display:none;"></span>
           <span class="chip cat" id="gCat">NFL</span>
           <span class="chip pts" id="gPts">250 PTS</span>
           <span class="chip" id="gRound">RD 1</span>
@@ -348,16 +453,40 @@
       <div class="pbar"><div class="pbar-fill" id="gBar"></div></div>
       <div class="q-txt" id="gQuestion">Loading question…</div>
       <div class="hint-box" id="gHint"></div>
+      <div class="lifeline-row" id="gLifelineRow">
+        <button type="button" class="btn-5050" id="btn5050">50/50 LIFELINE</button>
+        <span class="ll-note" id="llNote">Once per game (½ speed bonus)</span>
+      </div>
+    </div>
+
+    <div class="wager-card" id="wagerCard">
+      <div class="wager-hdr">
+        <span>💰 FINAL TRIVIA WAGER</span>
+        <span class="wager-amt" id="wagerAmt">0</span>
+      </div>
+      <input type="range" class="wager-slider" id="wagerSlider" min="0" max="100" value="0">
+      <div class="wager-presets">
+        <button type="button" class="wp-btn" data-wp="0">SAFE (0)</button>
+        <button type="button" class="wp-btn" data-wp="0.25">25%</button>
+        <button type="button" class="wp-btn" data-wp="0.5">50%</button>
+        <button type="button" class="wp-btn" data-wp="1">ALL IN</button>
+      </div>
+      <button type="button" class="btn-wager-lock" id="btnWagerLock">LOCK IN WAGER</button>
     </div>
 
     <div class="opts" id="gOpts"></div>
 
     <div class="lock-banner" id="gBanner" style="display:none;"></div>
+    <div class="callout-strip" id="gCallouts"></div>
     <div class="fact-card" id="gFact"></div>
 
     <div class="card" id="gLbCard" style="display:none;">
       <div class="lb-title"><span>🏆 Top Bar Players</span><span id="gPlayers">0 PLAYING</span></div>
       <div class="lb-list" id="gLb"></div>
+    </div>
+    <div class="card" id="gTeamsCard" style="display:none;">
+      <div class="lb-title"><span>🍺 Top Tables / Teams</span><span>TOTAL</span></div>
+      <div class="lb-list" id="gTeams"></div>
     </div>
   </section>
 
@@ -382,6 +511,7 @@
     localStorage.setItem('mb-trv-pid', playerId);
   }
   let myName = localStorage.getItem('mb-trv-name') || '';
+  let myTeam = localStorage.getItem('mb-trv-team') || '';
   let myAvatar = localStorage.getItem('mb-trv-ava') || '🏈';
   let room = initialRoom;
   let joined = false;
@@ -391,6 +521,10 @@
   let localPickedQid = '';
   let localPickedIdx = null;
   let localChangedQid = '';
+  let localWagerQid = '';
+  let localWagerAmt = 0;
+  let localHiddenQid = '';
+  let localHiddenOpts = [];
   let serverOffsetMs = 0;
   let rejoining = false;
 
@@ -409,11 +543,15 @@
   });
 
   $('inpName').value = myName;
+  if ($('inpTeam')) $('inpTeam').value = myTeam;
   $('inpRoom').value = room;
   $('roomPill').textContent = 'ROOM ' + room;
 
   function showScreen(id) {
-    ['scrJoin','scrWait','scrGame'].forEach((s) => $(s).classList.toggle('active', s === id));
+    ['scrJoin','scrWait','scrBreak','scrPodium','scrGame'].forEach((s) => {
+      const el = $(s);
+      if (el) el.classList.toggle('active', s === id);
+    });
   }
 
   function esc(s) {
@@ -430,8 +568,43 @@
     el.innerHTML = list.slice(0, 5).map((r) => {
       const cls = r.rank === 1 ? ' r1' : (r.rank === 2 ? ' r2' : (r.rank === 3 ? ' r3' : ''));
       const st = r.streak >= 2 ? `<span class="lb-st">🔥${r.streak}</span>` : '';
-      return `<div class="lb-row${cls}"><span class="lb-rk">${r.rank}</span><span class="lb-ava">${esc(r.avatar)}</span><span class="lb-nm">${esc(r.name)}</span>${st}<span class="lb-sc">${Number(r.score || 0).toLocaleString()}</span></div>`;
+      const tm = r.team ? ` <small style="color:#93c5fd;font-size:0.74em;">(${esc(r.team)})</small>` : '';
+      return `<div class="lb-row${cls}"><span class="lb-rk">${r.rank}</span><span class="lb-ava">${esc(r.avatar)}</span><span class="lb-nm">${esc(r.name)}${tm}</span>${st}<span class="lb-sc">${Number(r.score || 0).toLocaleString()}</span></div>`;
     }).join('');
+  }
+
+  function renderTeams(cardId, listId, list) {
+    const card = $(cardId), el = $(listId);
+    if (!card || !el) return;
+    if (!Array.isArray(list) || !list.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    el.innerHTML = list.slice(0, 5).map((t) =>
+      `<div class="lb-row${t.rank === 1 ? ' r1' : ''}"><span class="lb-rk">${t.rank}</span><span class="lb-ava">🍺</span><span class="lb-nm">${esc(t.team)} <small style="color:#94a3b8;font-size:0.74em;">(${t.members})</small></span><span class="lb-sc">${Number(t.score || 0).toLocaleString()}</span></div>`
+    ).join('');
+  }
+
+  function renderHof(cardId, listId, list) {
+    const card = $(cardId), el = $(listId);
+    if (!card || !el) return;
+    if (!Array.isArray(list) || !list.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    el.innerHTML = list.slice(0, 5).map((h, i) =>
+      `<div class="lb-row${i === 0 ? ' r1' : ''}"><span class="lb-rk">${i + 1}</span><span class="lb-ava">${esc(h.avatar || '👑')}</span><span class="lb-nm">${esc(h.name)}</span><span class="lb-st">${h.wins}W</span><span class="lb-sc">${Number(h.bestScore || 0).toLocaleString()}</span></div>`
+    ).join('');
+  }
+
+  function syncWagerUI(maxScore, lockedAmt) {
+    const sl = $('wagerSlider'), amtEl = $('wagerAmt'), lockBtn = $('btnWagerLock');
+    if (!sl || !amtEl || !lockBtn) return;
+    sl.max = String(Math.max(0, maxScore));
+    const cur = lockedAmt !== null && lockedAmt !== undefined ? Math.min(maxScore, Math.max(0, lockedAmt)) : Math.min(maxScore, Math.max(0, Number(sl.value || 0)));
+    sl.value = String(cur);
+    amtEl.textContent = maxScore === 0 ? 'FREE PTS' : cur.toLocaleString();
+    lockBtn.textContent = lockedAmt !== null && lockedAmt !== undefined ? `✓ WAGER LOCKED: ${cur.toLocaleString()}` : 'LOCK IN WAGER';
+    document.querySelectorAll('.wp-btn').forEach((b) => {
+      const f = Number(b.dataset.wp || 0);
+      b.classList.toggle('sel', maxScore > 0 && Math.round(maxScore * f) === cur);
+    });
   }
 
   function renderState(st) {
@@ -444,25 +617,64 @@
       $('meAva').textContent = st.me.avatar || myAvatar;
       $('meName').textContent = st.me.name || myName;
       $('meRank').textContent = `RANK #${st.me.rank || 1} OF ${Math.max(1, st.playersCount || 1)}`;
+      const mt = $('meTeam');
+      if (mt) {
+        if (st.me.team) { mt.style.display = 'block'; mt.textContent = `🍺 ${st.me.team}`; }
+        else mt.style.display = 'none';
+      }
       $('meScore').textContent = Number(st.me.score || 0).toLocaleString();
       const sp = $('meStreak');
       sp.classList.toggle('show', (st.me.streak || 0) >= 2);
       sp.textContent = `🔥 ${st.me.streak}`;
     }
 
+    if (st.phase === 'intermission') {
+      showScreen('scrBreak');
+      renderLb('breakLb', st.leaderboard);
+      updateLiveClock();
+      return;
+    }
+
+    if (st.phase === 'podium') {
+      showScreen('scrPodium');
+      const ch = st.champion || (st.leaderboard && st.leaderboard[0]);
+      if ($('podTitle')) $('podTitle').textContent = ch ? `CHAMPION: ${ch.name}!` : 'TRIVIA NIGHT COMPLETE!';
+      if ($('podSub')) $('podSub').textContent = ch ? `${ch.avatar || '👑'} ${Number(ch.score || 0).toLocaleString()} PTS${ch.team ? ` • ${ch.team}` : ''}` : 'Thanks for playing!';
+      renderLb('podLb', st.leaderboard);
+      renderHof('podHofCard', 'podHof', st.hallOfFame);
+      return;
+    }
+
     if (st.phase === 'lobby' || !st.question) {
       showScreen('scrWait');
       $('waitCount').textContent = `${st.playersCount || 1} ${(st.playersCount || 1) === 1 ? 'PLAYER' : 'PLAYERS'} IN ROOM`;
       renderLb('waitLb', st.leaderboard);
+      renderTeams('waitTeamsCard', 'waitTeams', st.teamsLeaderboard);
+      renderHof('waitHofCard', 'waitHof', st.hallOfFame);
       return;
     }
 
     showScreen('scrGame');
     const q = st.question;
     const isRev = st.phase === 'reveal';
+    const isDouble = !!(q.isDouble || st.isDouble);
+    const isFinalWager = !!(q.isFinalWager || st.isFinalWager);
+    const isPaused = !!st.paused && !isRev;
+
+    if ($('gPausePill')) $('gPausePill').classList.toggle('show', isPaused);
+
+    const spChip = $('gSpecial');
+    if (spChip) {
+      if (isFinalWager) { spChip.style.display = ''; spChip.className = 'chip wager'; spChip.textContent = '💰 FINAL WAGER'; }
+      else if (isDouble) { spChip.style.display = ''; spChip.className = 'chip lightning'; spChip.textContent = '⚡ 2× LIGHTNING'; }
+      else if (q.cat === 'HOUSE') { spChip.style.display = ''; spChip.className = 'chip house'; spChip.textContent = '🏠 HOUSE Q'; }
+      else spChip.style.display = 'none';
+    }
+
     $('gCat').textContent = q.cat || 'SPORTS';
-    $('gPts').textContent = `${q.pts || 100} PTS`;
-    $('gRound').textContent = `RD ${st.round || 1}`;
+    const basePts = Number(q.pts || 100);
+    $('gPts').textContent = isFinalWager ? 'WAGER' : `${isDouble ? basePts * 2 : basePts} PTS`;
+    $('gRound').textContent = st.totalRounds > 0 ? `RD ${st.round || 1}/${st.totalRounds}` : `RD ${st.round || 1}`;
     $('gQuestion').textContent = q.q || '';
 
     const hintEl = $('gHint');
@@ -473,9 +685,38 @@
       hintEl.classList.remove('show');
     }
 
+    // 50/50 Lifeline button
+    const llRow = $('gLifelineRow'), btn50 = $('btn5050'), llNote = $('llNote');
+    const usedEver = !!(st.me && st.me.used5050);
+    const usedHere = !!(st.me && st.me.used5050ThisQ) || localHiddenQid === q.qid;
+    if (llRow && btn50 && llNote) {
+      llRow.style.display = (isRev || isFinalWager) ? 'none' : 'flex';
+      btn50.disabled = usedEver || usedHere || isRev;
+      btn50.textContent = usedHere ? '50/50 ACTIVE' : (usedEver ? '50/50 USED' : '50/50 LIFELINE');
+      llNote.textContent = usedHere ? '2 wrong choices hidden (½ speed bonus)' : (usedEver ? 'Already used this game' : 'Once per game (½ speed bonus)');
+    }
+
+    // Final Wager card
+    const wCard = $('wagerCard');
+    if (wCard) {
+      if (isFinalWager && !isRev) {
+        wCard.classList.add('show');
+        const maxScore = Math.max(0, Number(st.me?.score || 0));
+        const serverWager = (st.me && st.me.wager !== null && st.me.wager !== undefined) ? Number(st.me.wager) : null;
+        const locked = serverWager !== null ? serverWager : (localWagerQid === q.qid ? localWagerAmt : null);
+        syncWagerUI(maxScore, locked);
+      } else {
+        wCard.classList.remove('show');
+      }
+    }
+
     const myChoice = (st.me && st.me.choice !== null && st.me.choice !== undefined)
       ? Number(st.me.choice)
       : (localPickedQid === q.qid ? localPickedIdx : null);
+
+    const hiddenOpts = (st.me && Array.isArray(st.me.hiddenOpts) && st.me.hiddenOpts.length)
+      ? st.me.hiddenOpts
+      : (localHiddenQid === q.qid ? localHiddenOpts : []);
 
     const optsEl = $('gOpts');
     const alreadyBuilt = optsEl.dataset.qid === q.qid;
@@ -496,8 +737,9 @@
 
     const buttons = optsEl.querySelectorAll('.opt-btn');
     buttons.forEach((btn, i) => {
-      // Allow changing answer until reveal / time up (switching later = fewer speed bonus pts)
-      btn.disabled = isRev;
+      const isElim = !isRev && hiddenOpts.includes(i);
+      btn.disabled = isRev || isElim;
+      btn.classList.toggle('eliminated', isElim);
       btn.classList.toggle('picked', !isRev && myChoice === i);
       btn.classList.toggle('dimmed', (!isRev && myChoice !== null && myChoice !== i) || (isRev && i !== Number(q.ans) && myChoice !== i));
       btn.classList.toggle('correct', isRev && i === Number(q.ans));
@@ -512,6 +754,7 @@
 
     const ban = $('gBanner');
     const factEl = $('gFact');
+    const callEl = $('gCallouts');
     const lbCard = $('gLbCard');
     if (isRev) {
       $('gTimer').textContent = '✓';
@@ -521,16 +764,30 @@
       ban.style.display = 'block';
       if (st.me && st.me.lastCorrect === true) {
         ban.className = 'lock-banner win';
-        const parts = [`${st.me.lastBase || q.pts} Base`];
-        if (st.me.lastSpeed) parts.push(`+${st.me.lastSpeed} Speed`);
-        if (st.me.lastStreakBonus) parts.push(`+${st.me.lastStreakBonus} Streak 🔥`);
+        const parts = isFinalWager
+          ? [`Wager Won: +${Number(st.me.lastDelta || 0).toLocaleString()}`]
+          : [`${st.me.lastBase || q.pts} Base${isDouble ? ' (2×)' : ''}`];
+        if (!isFinalWager && st.me.lastSpeed) parts.push(`+${st.me.lastSpeed} Speed`);
+        if (!isFinalWager && st.me.lastStreakBonus) parts.push(`+${st.me.lastStreakBonus} Streak 🔥`);
         ban.innerHTML = `✓ CORRECT! +${st.me.lastDelta} PTS<div class="lock-sub">${parts.join(' • ')}</div>`;
-      } else if (myChoice !== null) {
+      } else if (myChoice !== null || (isFinalWager && (st.me?.lastWager || 0) > 0)) {
         ban.className = 'lock-banner lose';
-        ban.innerHTML = `✗ NOT QUITE — 0 PTS<div class="lock-sub">Answer: ${KEYS[q.ans]} — ${esc(q.opts[q.ans] || '')}</div>`;
+        const lossTxt = isFinalWager && (st.me?.lastDelta || 0) < 0 ? `${st.me.lastDelta} PTS (WAGER LOST)` : '0 PTS';
+        ban.innerHTML = `✗ NOT QUITE — ${lossTxt}<div class="lock-sub">Answer: ${KEYS[q.ans]} — ${esc(q.opts[q.ans] || '')}</div>`;
       } else {
         ban.className = 'lock-banner';
         ban.innerHTML = `TIME'S UP!<div class="lock-sub">Answer: ${KEYS[q.ans]} — ${esc(q.opts[q.ans] || '')}</div>`;
+      }
+      if (callEl) {
+        const pills = [];
+        if (st.fastestFinger && st.fastestFinger.name) {
+          pills.push(`<span class="shout-pill fast">⚡ Fastest: ${esc(st.fastestFinger.avatar || '')} ${esc(st.fastestFinger.name)} (+${st.fastestFinger.delta} • ${st.fastestFinger.sec}s)</span>`);
+        }
+        if (st.biggestMover && st.biggestMover.name) {
+          pills.push(`<span class="shout-pill mover">🚀 Mover: ${esc(st.biggestMover.avatar || '')} ${esc(st.biggestMover.name)} (▲${st.biggestMover.gain})</span>`);
+        }
+        callEl.innerHTML = pills.join('');
+        callEl.classList.toggle('show', pills.length > 0);
       }
       if (q.fact) {
         factEl.classList.add('show');
@@ -539,16 +796,20 @@
       lbCard.style.display = 'block';
       $('gPlayers').textContent = `${st.playersCount || 0} PLAYING`;
       renderLb('gLb', st.leaderboard);
+      renderTeams('gTeamsCard', 'gTeams', st.teamsLeaderboard);
     } else {
-      $('gBar').style.background = 'linear-gradient(90deg, #dc2626 0%, #f97316 45%, #ffd700 100%)';
+      $('gBar').style.background = isDouble
+        ? 'linear-gradient(90deg, #f97316 0%, #facc15 50%, #fef08a 100%)'
+        : 'linear-gradient(90deg, #dc2626 0%, #f97316 45%, #ffd700 100%)';
       factEl.classList.remove('show');
+      if (callEl) callEl.classList.remove('show');
       lbCard.style.display = 'none';
+      if ($('gTeamsCard')) $('gTeamsCard').style.display = 'none';
       if (myChoice !== null) {
         const switched = !!(st.me && st.me.changed) || localChangedQid === q.qid;
-        const hintOpen = !!q.hint;
         const switchMsg = switched
           ? 'Answer updated — speed bonus based on final lock time'
-          : (hintOpen ? 'Tap another choice to switch (lower speed bonus)' : 'Tap another choice to switch (less time = fewer bonus pts)');
+          : 'Tap another choice to switch (less time = fewer bonus pts)';
         ban.style.display = 'block';
         ban.className = 'lock-banner';
         ban.innerHTML = `LOCKED IN: ${KEYS[myChoice]}${switched ? ' (SWITCHED)' : ''}<div class="lock-sub">${st.answeredCount || 1} of ${st.playersCount || 1} answered • ${switchMsg}</div>`;
@@ -560,15 +821,23 @@
   }
 
   function updateLiveClock() {
-    if (!lastState || lastState.phase !== 'question' || !lastState.question) return;
+    if (!lastState) return;
+    if (lastState.phase === 'intermission') {
+      const rem = Math.max(0, Math.ceil(((lastState.intermissionEndsAt || Date.now()) - (Date.now() + serverOffsetMs)) / 1000));
+      const el = $('breakCd');
+      if (el) el.textContent = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+      return;
+    }
+    if (lastState.phase !== 'question' || !lastState.question) return;
     const q = lastState.question;
     const durMs = Math.max(4000, Number(q.durSec || 10) * 1000);
-    const now = Date.now() + serverOffsetMs;
-    const rem = Math.max(0, (Number(q.startedAt || now) + durMs) - now);
+    const rem = lastState.paused
+      ? Math.max(0, Number(lastState.pausedRemMs || 0))
+      : Math.max(0, (Number(q.startedAt || (Date.now() + serverOffsetMs)) + durMs) - (Date.now() + serverOffsetMs));
     const secs = Math.ceil(rem / 1000);
     const tEl = $('gTimer');
-    tEl.textContent = String(secs);
-    tEl.classList.toggle('urg', secs <= 3 && secs > 0);
+    tEl.textContent = lastState.paused ? '⏸' : String(secs);
+    tEl.classList.toggle('urg', !lastState.paused && secs <= 3 && secs > 0);
     $('gBar').style.transform = `scaleX(${Math.max(0, Math.min(1, rem / durMs))})`;
   }
 
@@ -590,12 +859,49 @@
         if (!st.me && myName && !rejoining) {
           rejoining = true;
           try {
-            const rj = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+            const rj = await apiPost({ action: 'join', room, playerId, name: myName, team: myTeam, avatar: myAvatar });
             if (rj && rj.ok) { renderState(rj); return; }
           } finally { rejoining = false; }
         }
         renderState(st);
       }
+    } catch (e) {}
+  }
+
+  async function use5050() {
+    if (!lastState || !lastState.question || lastState.phase !== 'question') return;
+    const q = lastState.question;
+    if (demoMode) {
+      const wrongs = [0, 1, 2, 3].filter((i) => i !== 2).slice(0, 2);
+      localHiddenQid = q.qid;
+      localHiddenOpts = wrongs;
+      const clone = JSON.parse(JSON.stringify(lastState));
+      clone.me.used5050 = true; clone.me.used5050ThisQ = true; clone.me.hiddenOpts = wrongs;
+      renderState(clone);
+      return;
+    }
+    try {
+      const st = await apiPost({ action: 'lifeline', room, playerId, qid: q.qid });
+      if (st && st.ok) renderState(st);
+    } catch (e) {}
+  }
+
+  async function lockWager() {
+    if (!lastState || !lastState.question || lastState.phase !== 'question') return;
+    const q = lastState.question;
+    const amount = Math.max(0, Number($('wagerSlider')?.value || 0));
+    localWagerQid = q.qid;
+    localWagerAmt = amount;
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch {}
+    if (demoMode) {
+      const clone = JSON.parse(JSON.stringify(lastState));
+      clone.me.wager = amount;
+      renderState(clone);
+      return;
+    }
+    try {
+      const st = await apiPost({ action: 'wager', room, playerId, qid: q.qid, amount });
+      if (st && st.ok) renderState(st);
     } catch (e) {}
   }
 
@@ -613,7 +919,7 @@
     if (navigator.vibrate) try { navigator.vibrate(35); } catch {}
     if (lastState) {
       const clone = JSON.parse(JSON.stringify(lastState));
-      clone.me = clone.me || { name: myName, avatar: myAvatar, score: 0, rank: 1, streak: 0 };
+      clone.me = clone.me || { name: myName, avatar: myAvatar, team: myTeam, score: 0, rank: 1, streak: 0 };
       clone.me.choice = idx;
       if (isSwitch) clone.me.changed = true;
       renderState(clone);
@@ -627,18 +933,20 @@
 
   async function doJoin() {
     const nm = $('inpName').value.trim();
+    const tm = ($('inpTeam')?.value || '').trim().toUpperCase().slice(0, 14);
     const rm = $('inpRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
     if (!nm) { $('joinErr').textContent = 'Enter a display name first!'; return; }
     if (!rm) { $('joinErr').textContent = 'Enter the room code shown on the TV.'; return; }
     $('joinErr').textContent = '';
-    myName = nm; room = rm;
+    myName = nm; myTeam = tm; room = rm;
     localStorage.setItem('mb-trv-name', myName);
+    localStorage.setItem('mb-trv-team', myTeam);
     localStorage.setItem('mb-trv-room', room);
     localStorage.setItem('mb-trv-ava', myAvatar);
     $('btnJoin').disabled = true;
     $('btnJoin').textContent = 'JOINING…';
     try {
-      const st = await apiPost({ action: 'join', room, playerId, name: myName, avatar: myAvatar });
+      const st = await apiPost({ action: 'join', room, playerId, name: myName, team: myTeam, avatar: myAvatar });
       if (!st || !st.ok) {
         $('joinErr').textContent = (st && st.error) || 'Could not join room.';
       } else {
@@ -658,6 +966,21 @@
   }
 
   $('btnJoin').onclick = doJoin;
+  if ($('btn5050')) $('btn5050').onclick = use5050;
+  if ($('btnWagerLock')) $('btnWagerLock').onclick = lockWager;
+  if ($('wagerSlider')) $('wagerSlider').oninput = () => {
+    const val = Number($('wagerSlider').value || 0);
+    if ($('wagerAmt')) $('wagerAmt').textContent = val.toLocaleString();
+  };
+  document.querySelectorAll('.wp-btn').forEach((b) => {
+    b.onclick = () => {
+      const maxS = Math.max(0, Number(lastState?.me?.score || 0));
+      const amt = Math.round(maxS * Number(b.dataset.wp || 0));
+      if ($('wagerSlider')) $('wagerSlider').value = String(amt);
+      if ($('wagerAmt')) $('wagerAmt').textContent = amt.toLocaleString();
+      document.querySelectorAll('.wp-btn').forEach((x) => x.classList.toggle('sel', x === b));
+    };
+  });
   $('btnSwitch').onclick = () => {
     joined = false;
     if (pollTimer) clearInterval(pollTimer);
@@ -670,34 +993,55 @@
   }
 
   // Demo mode for previewing UI without live backend
-  if (demoMode === 'question' || demoMode === 'reveal') {
-    const isRev = demoMode === 'reveal';
+  if (demoMode) {
     joined = true;
     const now = Date.now();
+    const isRev = demoMode === 'reveal';
+    const isWag = demoMode === 'wager';
+    const isBrk = demoMode === 'intermission';
+    const isPod = demoMode === 'podium';
     renderState({
-      ok: true, room: 'MB82', serverNow: now, phase: isRev ? 'reveal' : 'question', round: 4,
-      playersCount: 12, answeredCount: isRev ? 12 : 8,
+      ok: true, room: 'MB82', serverNow: now,
+      phase: isBrk ? 'intermission' : (isPod ? 'podium' : (isRev ? 'reveal' : 'question')),
+      round: isWag || isPod ? 10 : 5, totalRounds: 10,
+      isDouble: !isWag && !isBrk && !isPod,
+      isFinalWager: isWag,
+      intermissionEndsAt: now + 28000,
+      playersCount: 12, answeredCount: isRev ? 12 : 9,
       votes: isRev ? [17, 8, 67, 8] : null,
+      fastestFinger: isRev ? { name: 'BEARSFAN85', avatar: '👑', delta: 920, sec: 1.4 } : null,
+      biggestMover: isRev ? { name: 'COACH MIKE', avatar: '🔥', gain: 2, rank: 2 } : null,
+      champion: isPod ? { name: 'BEARSFAN85', avatar: '👑', team: 'TABLE 4', score: 4280 } : null,
       question: {
-        qid: 'demo-nhl', cat: 'NHL', diff: 'MEDIUM', pts: 250,
+        qid: 'demo-nhl', cat: 'NHL', diff: 'MEDIUM', pts: 250, isDouble: !isWag, isFinalWager: isWag,
         q: 'Which player holds the NHL all-time regular-season goals record?',
         opts: ['Wayne Gretzky', 'Gordie Howe', 'Alex Ovechkin', 'Jaromir Jagr'],
         hint: 'He spent his entire career wearing #8 in Washington.',
         ans: isRev ? 2 : undefined,
         fact: isRev ? 'Alex Ovechkin passed Wayne Gretzky’s 894 goals in April 2025.' : '',
-        startedAt: now - 4000, durSec: 10
+        startedAt: now - 4000, durSec: isWag ? 20 : 15
       },
       me: {
-        name: 'COACH MIKE', avatar: '🔥', rank: 2, score: isRev ? 1840 : 1365, streak: isRev ? 4 : 3,
-        choice: 2, lastCorrect: isRev ? true : null, lastDelta: isRev ? 475 : 0,
-        lastBase: 250, lastSpeed: 125, lastStreakBonus: 100
+        name: 'COACH MIKE', team: 'TABLE 4', avatar: '🔥', rank: 2, score: isRev ? 2340 : 1420, streak: isRev ? 4 : 3,
+        choice: isWag ? null : 2, used5050: false, used5050ThisQ: false, hiddenOpts: [],
+        wager: isWag ? 710 : null,
+        lastCorrect: isRev ? true : null, lastDelta: isRev ? 920 : 0,
+        lastBase: 500, lastSpeed: 320, lastStreakBonus: 100
       },
       leaderboard: [
-        { rank: 1, name: 'BEARSFAN85', avatar: '👑', score: 2110, streak: 5 },
-        { rank: 2, name: 'COACH MIKE', avatar: '🔥', score: isRev ? 1840 : 1365, streak: isRev ? 4 : 3 },
-        { rank: 3, name: 'WRIGLEY_SUE', avatar: '⚾', score: 1620, streak: 2 },
-        { rank: 4, name: 'PUCKHEAD', avatar: '🏒', score: 1290, streak: 0 },
-        { rank: 5, name: 'COLD_ONE', avatar: '🍺', score: 1140, streak: 1 }
+        { rank: 1, name: 'BEARSFAN85', team: 'TABLE 4', avatar: '👑', score: 4280, streak: 5 },
+        { rank: 2, name: 'COACH MIKE', team: 'TABLE 4', avatar: '🔥', score: 2340, streak: 4 },
+        { rank: 3, name: 'WRIGLEY_SUE', team: 'BARSTOOLS', avatar: '⚾', score: 1960, streak: 2 },
+        { rank: 4, name: 'PUCKHEAD', team: 'BARSTOOLS', avatar: '🏒', score: 1490, streak: 0 },
+        { rank: 5, name: 'COLD_ONE', team: '', avatar: '🍺', score: 1140, streak: 1 }
+      ],
+      teamsLeaderboard: [
+        { rank: 1, team: 'TABLE 4', members: 2, score: 6620 },
+        { rank: 2, team: 'BARSTOOLS', members: 2, score: 3450 }
+      ],
+      hallOfFame: [
+        { name: 'BEARSFAN85', avatar: '👑', wins: 4, bestScore: 4820 },
+        { name: 'WRIGLEY_SUE', avatar: '⚾', wins: 2, bestScore: 3910 }
       ]
     });
   }

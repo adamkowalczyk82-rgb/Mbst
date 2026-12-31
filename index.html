@@ -3970,6 +3970,183 @@
         body.rotated-90 .trl-side { flex-direction: row; text-align: left; justify-content: space-between; padding: 14px 18px; gap: 16px; }
         body.rotated-90 .trl-qr-hero { width: 132px; height: 132px; flex-shrink: 0; }
         body.rotated-90 .trl-side-info { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+        /* === Trivia Night Enhancements (11 Features) === */
+        .trv-chip.lightning {
+            background: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+            color: #090a0f; border-color: #fef08a;
+            box-shadow: 0 0 18px rgba(250,204,21,0.55);
+            font-weight: 900;
+        }
+        .trv-chip.wager {
+            background: linear-gradient(135deg, #10b981 0%, #facc15 100%);
+            color: #052e16; border-color: #fef08a;
+            box-shadow: 0 0 18px rgba(16,185,129,0.5);
+            font-weight: 900;
+        }
+        .trv-chip.theme {
+            background: rgba(168,85,247,0.28); border-color: rgba(216,180,254,0.65); color: #f3e8ff;
+        }
+        .trv-chip.locked {
+            background: rgba(15,23,42,0.88); border-color: rgba(74,222,128,0.65); color: #86efac;
+        }
+        .trv-chip.locked.all-in {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #fff; border-color: #bbf7d0;
+        }
+        .trv-chip.custom-q {
+            background: rgba(236,72,153,0.28); border-color: rgba(244,114,182,0.7); color: #fce7f3;
+        }
+        .tour-card.is-trivia.is-double {
+            border-color: #fde047 !important;
+            box-shadow: 0 0 0 2px rgba(250,204,21,0.45), 0 0 42px rgba(249,115,22,0.32) !important;
+        }
+        .tour-card.is-trivia.is-final-wager {
+            border-color: #34d399 !important;
+            box-shadow: 0 0 0 2px rgba(52,211,153,0.5), 0 0 42px rgba(250,204,21,0.28) !important;
+        }
+        .tour-card.is-trivia.is-paused .trv-clock { border-color: #facc15; opacity: 0.85; }
+        .tour-card.is-trivia.is-paused .trv-clock-num { color: #fde047 !important; }
+        .trv-pause-banner {
+            display: none; position: absolute; inset: 14px 18px auto 18px; z-index: 12;
+            padding: 8px 16px; border-radius: 10px; text-align: center;
+            background: rgba(15,23,42,0.94); border: 2px solid #facc15;
+            color: #fef08a; font-family: 'Oswald', sans-serif; font-size: 1.08rem;
+            font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+        }
+        .tour-card.is-trivia.is-paused .trv-pause-banner { display: block; }
+        .trv-callouts-strip {
+            display: none; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center;
+            margin-top: 6px;
+        }
+        .tour-card.is-trivia.is-revealed .trv-callouts-strip.has-data { display: flex; }
+        .trv-shout {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 99px;
+            font-family: 'Oswald', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.6px;
+        }
+        .trv-shout.fast { background: rgba(250,204,21,0.2); border: 1.5px solid #facc15; color: #fef08a; }
+        .trv-shout.mover { background: rgba(56,189,248,0.2); border: 1.5px solid #38bdf8; color: #e0f2fe; }
+        .trv-shout.streak { background: rgba(249,115,22,0.22); border: 1.5px solid #fb923c; color: #fed7aa; }
+
+        /* Bartender Floating Host Bar (docks cleanly inside footer slot in Trivia Night mode) */
+        .trv-host-bar {
+            display: none; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;
+            position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 95;
+            padding: 3px 10px; border-radius: 999px;
+            background: rgba(9, 12, 22, 0.96); border: 1.5px solid rgba(250,204,21,0.65);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+        }
+        body.trivia-night-on .trv-host-bar { display: flex; }
+        body.trivia-night-on .tour-card .tr-foot { opacity: 0; pointer-events: none; min-height: 44px; }
+        body.trivia-night-on .trl-champ-actions { margin-bottom: 12px; }
+        .trv-hb-tag {
+            font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 1px; color: #facc15; padding: 0 6px; text-transform: uppercase;
+            border-right: 1px solid rgba(255,255,255,0.16);
+        }
+        .trv-hb-btn {
+            border: 1px solid rgba(255,255,255,0.22); background: #161c2e; color: #f8fafc;
+            border-radius: 999px; padding: 4px 11px; cursor: pointer;
+            font-family: 'Oswald', sans-serif; font-size: 0.76rem; font-weight: 700;
+            letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap;
+        }
+        .trv-hb-btn:hover { background: #222c46; border-color: #facc15; }
+        .trv-hb-btn.gold { background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%); color: #090a0f; border-color: #fef08a; }
+        .trv-hb-btn.warn { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
+        .trv-hb-btn.active { background: #15803d; border-color: #4ade80; color: #fff; }
+        body.rotated-90 .trv-host-bar {
+            bottom: 12px; padding: 4px 8px; gap: 5px;
+        }
+        body.rotated-90 .trv-hb-btn { font-size: 0.7rem; padding: 4px 9px; }
+
+        /* Top Tables & Hall of Fame plaques inside Leaderboard / Podium */
+        .trl-extras {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;
+        }
+        .trl-extras.single { grid-template-columns: 1fr; }
+        .trl-plaque {
+            background: linear-gradient(180deg, rgba(15,23,42,0.92) 0%, rgba(9,11,20,0.96) 100%);
+            border: 1px solid rgba(250,204,21,0.4); border-radius: 10px; padding: 8px 12px;
+        }
+        .trl-plaque-hdr {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Oswald', sans-serif; font-size: 0.76rem; font-weight: 700;
+            letter-spacing: 0.9px; color: #fde047; text-transform: uppercase; margin-bottom: 5px;
+        }
+        .trl-plaque-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif; font-size: 0.88rem; color: #e2e8f0;
+            padding: 2px 0; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .trl-plaque-row:first-of-type { border-top: none; }
+        .trl-plaque-row b { color: #fde047; font-family: 'Oswald', sans-serif; }
+        .trl-plaque-row .dim { color: #94a3b8; font-size: 0.78rem; }
+
+        /* Intermission / Halftime Drink Break */
+        .trv-break-body {
+            flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px;
+            padding: 22px 28px; align-items: center; min-height: 0;
+        }
+        .trv-break-hero {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 10px; padding: 24px 20px; border-radius: 16px;
+            background: radial-gradient(circle at 50% 30%, rgba(250,204,21,0.22) 0%, rgba(15,23,42,0.92) 72%);
+            border: 2px solid rgba(250,204,21,0.65);
+        }
+        .trv-break-emoji { font-size: 3.4rem; line-height: 1; }
+        .trv-break-title {
+            font-family: 'Oswald', sans-serif; font-size: clamp(1.8rem, 3.6cqh, 2.8rem);
+            font-weight: 700; letter-spacing: 1px; color: #fef08a; text-transform: uppercase;
+        }
+        .trv-break-sub { color: #cbd5e1; font-size: 1.05rem; letter-spacing: 0.4px; }
+        .trv-break-cd {
+            font-family: 'Teko', sans-serif; font-size: clamp(4.2rem, 11cqh, 6.8rem);
+            font-weight: 700; color: #fff; line-height: 0.88;
+            text-shadow: 0 0 28px rgba(250,204,21,0.55);
+        }
+        .trv-break-btn {
+            margin-top: 6px; padding: 9px 22px; border-radius: 999px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%); color: #090a0f;
+            font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+        }
+        @media (orientation: portrait) {
+            body:not(.rotated-90) .trv-break-body { grid-template-columns: 1fr; }
+            body:not(.rotated-90) .trl-extras { grid-template-columns: 1fr; }
+        }
+        body.rotated-90 .trv-break-body { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
+        body.rotated-90 .trl-extras { grid-template-columns: 1fr; }
+
+        /* Champion Podium Banner */
+        .trl-champ-banner {
+            display: flex; align-items: center; justify-content: center; gap: 14px;
+            padding: 10px 18px; border-radius: 12px; margin-bottom: 8px;
+            background: linear-gradient(90deg, rgba(161,98,7,0.55) 0%, rgba(250,204,21,0.28) 50%, rgba(161,98,7,0.55) 100%);
+            border: 2px solid #fde047; color: #fef9c3;
+            font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; text-align: center;
+        }
+        .trl-champ-actions { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+        .trl-champ-btn {
+            padding: 8px 18px; border-radius: 999px; border: 1.5px solid #facc15; cursor: pointer;
+            background: #facc15; color: #090a0f; font-family: 'Oswald', sans-serif;
+            font-size: 0.92rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+        }
+        .trl-champ-btn.alt { background: #1e293b; color: #f8fafc; border-color: rgba(255,255,255,0.3); }
+
+        /* Custom House Questions list in Settings */
+        .trv-cq-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 180px; overflow-y: auto; }
+        .trv-cq-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 6px 10px; border-radius: 7px; background: rgba(15,23,42,0.75);
+            border: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; color: #e2e8f0;
+        }
+        .trv-cq-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .trv-cq-del {
+            background: #7f1d1d; color: #fecaca; border: 1px solid #f87171; border-radius: 5px;
+            padding: 2px 7px; cursor: pointer; font-size: 0.72rem; font-weight: 700;
+        }
         @media (orientation: portrait) {
             body:not(.rotated-90) .tr-ev-grid { grid-template-columns: 1fr; grid-template-rows: auto 1.1fr 0.9fr; }
             body:not(.rotated-90) .tr-st-grid,
@@ -8698,6 +8875,14 @@
                 <div class="thu-big-sub">GRAB YOUR PHONE • ROOM <b id="thuBigRoom">MB82</b></div>
             </div>
         </div>
+        <div class="trv-host-bar" id="trvHostBar" data-testid="trivia-host-bar" role="toolbar" aria-label="Trivia Night Host Controls">
+            <span class="trv-hb-tag" id="trvHbRound">RD 1/10</span>
+            <button type="button" class="trv-hb-btn" id="trvHbPauseBtn">⏸ Pause</button>
+            <button type="button" class="trv-hb-btn gold" id="trvHbRevealBtn">✓ Reveal</button>
+            <button type="button" class="trv-hb-btn" id="trvHbSkipBtn">⏭ Skip Q</button>
+            <button type="button" class="trv-hb-btn" id="trvHbSfxBtn">🔊 SFX</button>
+            <button type="button" class="trv-hb-btn warn" id="trvHbEndBtn">🏆 End &amp; Crown</button>
+        </div>
         <div class="juke-overlay" id="jukeboxOverlay" data-testid="jukebox-overlay" role="dialog" aria-label="TouchTunes Spotify Jukebox">
             <div class="jk-toast" id="jkToast"></div>
             <div class="jk-top">
@@ -9916,6 +10101,30 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="sm-grid-3" style="margin-top:6px;">
+                            <div class="sm-field">
+                                <label for="setTriviaTotalRounds">Trivia Night Rounds</label>
+                                <select class="sm-select" id="setTriviaTotalRounds">
+                                    <option value="5">5 Rounds (Quick)</option>
+                                    <option value="10">10 Rounds (Classic + Wager)</option>
+                                    <option value="15">15 Rounds (Full Show)</option>
+                                    <option value="0">Endless (No Finale)</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setTriviaIntermissionSec">Halftime Drink Break</label>
+                                <select class="sm-select" id="setTriviaIntermissionSec">
+                                    <option value="0">Off</option>
+                                    <option value="30">30s Break</option>
+                                    <option value="45">45s Break</option>
+                                    <option value="60">60s Break</option>
+                                </select>
+                            </div>
+                            <div class="sm-field">
+                                <label>Specials &amp; Sound</label>
+                                <div class="sm-hint" style="margin:0;line-height:1.25;">2× Lightning every 5th • Final Wager on last round • Web Audio SFX</div>
+                            </div>
+                        </div>
                         <div style="margin-top:8px;">
                             <div class="sm-sec-head" style="margin-bottom:6px;">
                                 <label style="font-family:'Oswald',sans-serif;font-size:0.7rem;letter-spacing:0.9px;text-transform:uppercase;color:#9ab0cc;">Trivia Night Categories</label>
@@ -9927,14 +10136,40 @@
                             <div class="sm-chips" id="setTriviaCatsChips" data-testid="trivia-cats-chips"></div>
                             <span class="sm-hint" style="margin-top:4px;display:block;">Pick any mix for Trivia Night (e.g. Sports + Movies + Music + Pop Culture). Sports-only keeps regular bar rotation focused on sports.</span>
                         </div>
+                        <div style="margin-top:10px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
+                            <div class="sm-sec-head" style="margin-bottom:6px;">
+                                <label style="font-family:'Oswald',sans-serif;font-size:0.7rem;letter-spacing:0.9px;text-transform:uppercase;color:#f9a8d4;">Custom Bar / Local Questions (<span id="trvCqCount">0</span>)</label>
+                                <button type="button" class="sm-mini-btn" id="trvCqSampleBtn">Add Sample</button>
+                            </div>
+                            <input class="sm-input" id="trvCqQuestion" placeholder="Question (e.g. What year did Monkey Bar open?)" maxlength="180" style="margin-bottom:5px;">
+                            <div class="sm-grid" style="gap:5px;margin-bottom:5px;">
+                                <input class="sm-input" id="trvCqOptA" placeholder="Option A" maxlength="60">
+                                <input class="sm-input" id="trvCqOptB" placeholder="Option B" maxlength="60">
+                                <input class="sm-input" id="trvCqOptC" placeholder="Option C" maxlength="60">
+                                <input class="sm-input" id="trvCqOptD" placeholder="Option D" maxlength="60">
+                            </div>
+                            <div class="sm-grid-3" style="gap:5px;">
+                                <select class="sm-select" id="trvCqAns">
+                                    <option value="0">Correct: A</option>
+                                    <option value="1">Correct: B</option>
+                                    <option value="2">Correct: C</option>
+                                    <option value="3">Correct: D</option>
+                                </select>
+                                <input class="sm-input" id="trvCqHint" placeholder="Hint (optional)" maxlength="120">
+                                <button type="button" class="sm-btn" id="trvCqAddBtn">+ Add Question</button>
+                            </div>
+                            <div class="trv-cq-list" id="trvCqList"></div>
+                            <span class="sm-hint" style="margin-top:4px;display:block;">House questions mix into Trivia Night &amp; regular rotation with a HOUSE badge.</span>
+                        </div>
                         <div style="margin-top:10px;">
                             <button type="button" class="sm-btn primary" id="smLaunchTriviaNightBtn" data-testid="launch-trivia-night-btn" style="width:100%;">Launch Trivia Night Mode (Q)</button>
                         </div>
-                        <div class="sm-grid" style="margin-top:8px;">
+                        <div class="sm-grid-3" style="margin-top:8px;">
                             <button class="sm-btn" id="trvCopyBtn" type="button">Copy Phone Link</button>
-                            <button class="sm-btn danger" id="trvResetBtn" type="button">Reset Scores</button>
+                            <button class="sm-btn danger" id="trvResetBtn" type="button">Reset Game</button>
+                            <button class="sm-btn danger" id="trvResetHofBtn" type="button">Clear Hall of Fame</button>
                         </div>
-                        <span class="sm-hint">Trivia Night Mode pauses game rotation and loops Question → Reveal → Leaderboard continuously. Guests scan the on-screen QR code to answer from their phones.</span>
+                        <span class="sm-hint">Trivia Night pauses game rotation and runs Question → Reveal → Leaderboard (plus Halftime Drink Break, 2× Lightning Rounds, Final Wager, and Champion Podium + Hall of Fame!).</span>
                     </div>
 
                     <div class="sm-section">
@@ -10429,7 +10664,10 @@
             triviaHeadsUpSec: 15,
             triviaRoom: 'MB82',
             triviaDurSec: 15,
+            triviaTotalRounds: 10,
+            triviaIntermissionSec: 30,
             triviaCategories: ['sports'],
+            customTriviaQuestions: [],
             bingoPattern: 'line',
             bingoAutoSec: 10,
             bingoHoliday: 'auto',
@@ -19434,6 +19672,7 @@
             if (c.includes('FOOD')) return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M24 32h40v40a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14V32z"/><path d="M64 42h12a8 8 0 0 1 0 16H64"/><path d="M22 24c4-8 14-10 22-4 8-6 18-4 22 4" opacity="0.8"/></svg>';
             return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="34"/><path d="M40 39c0-6 5-11 11-11s11 5 11 10c0 6-5 8-9 11-3 2-3 5-3 9" stroke-linecap="round"/><circle cx="50" cy="70" r="3.5" fill="currentColor"/></svg>';
         }
+        window.trvSportSvg = trvSportSvg;
         const TRIVIA_CAT_CATALOG = [
             { key: 'sports',      label: 'Sports',       api: 'sport_and_leisure',   badge: 'SPORTS' },
             { key: 'movies',      label: 'Movies & TV',  api: 'film_and_tv',         badge: 'MOVIES & TV' },
@@ -19779,18 +20018,134 @@
         let triviaTimer = null;
         let triviaTickInt = null;
         let triviaRound = 0;
+        let triviaPaused = false;
+        let triviaRemSec = 0;
+        let triviaDurActive = 15;
+        let triviaEarlyRevealTimer = null;
+        let triviaBreakInt = null;
+        let triviaBreakEndsAt = 0;
         const TRV_RING_CIRC = 2 * Math.PI * 44;
+
+        function getTriviaTotalRounds() {
+            const v = Number(settings.triviaTotalRounds);
+            return [0, 5, 10, 15].includes(v) ? v : 10;
+        }
+        function getTriviaIntermissionSec() {
+            const v = Number(settings.triviaIntermissionSec);
+            return [0, 30, 45, 60].includes(v) ? v : 30;
+        }
+        function getCustomTriviaList() {
+            const arr = Array.isArray(settings.customTriviaQuestions) ? settings.customTriviaQuestions : [];
+            return arr.filter((x) => x && String(x.q || '').trim() && Array.isArray(x.opts) && x.opts.filter((o) => String(o || '').trim()).length >= 4);
+        }
+        function getTriviaRoundMeta(rdNum, inNightMode) {
+            const total = inNightMode ? getTriviaTotalRounds() : 0;
+            const isFinalWager = !!(inNightMode && total > 0 && rdNum === total);
+            const isDouble = !!(inNightMode && !isFinalWager && rdNum > 0 && rdNum % 5 === 0);
+            let roundTheme = 'SHOWDOWN';
+            if (isFinalWager) roundTheme = '💰 FINAL WAGER';
+            else if (isDouble) roundTheme = '⚡ 2× LIGHTNING';
+            else if (inNightMode) {
+                const themes = ['WARM-UP', 'BAR CLASSIC', 'HEAT CHECK', 'ALL-STAR', '⚡ 2× LIGHTNING', 'SECOND HALF', 'SPEED ROUND', 'CLUTCH TIME', 'SEMI-FINAL', 'FINALE'];
+                roundTheme = themes[(Math.max(1, rdNum) - 1) % themes.length] || 'SHOWDOWN';
+            }
+            const pill = (inNightMode && total > 0) ? `RD ${rdNum}/${total}` : `ROUND ${rdNum}`;
+            return { total, isDouble, isFinalWager, roundTheme, pill };
+        }
+        function playTriviaSfx(kind) {
+            if (!soundOn || isQuietMutedNow()) return;
+            const ctx = ensureAudio();
+            if (!ctx || ctx.state !== 'running') return;
+            const now = ctx.currentTime;
+            const note = (freq, t, dur, type = 'triangle', vol = 0.08) => {
+                try {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.type = type;
+                    o.frequency.setValueAtTime(freq, now + t);
+                    g.gain.setValueAtTime(0.0001, now + t);
+                    g.gain.exponentialRampToValueAtTime(vol, now + t + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + t + dur);
+                    o.connect(g); g.connect(ctx.destination);
+                    o.start(now + t); o.stop(now + t + dur + 0.03);
+                } catch (_) {}
+            };
+            if (kind === 'intro') {
+                note(523.25, 0, 0.14, 'triangle', 0.08);
+                note(659.25, 0.11, 0.14, 'triangle', 0.08);
+                note(783.99, 0.22, 0.24, 'triangle', 0.09);
+            } else if (kind === 'lightning') {
+                note(440, 0, 0.09, 'sawtooth', 0.05);
+                note(587.33, 0.08, 0.09, 'sawtooth', 0.05);
+                note(880, 0.16, 0.28, 'triangle', 0.09);
+            } else if (kind === 'tick') {
+                note(880, 0, 0.05, 'sine', 0.05);
+            } else if (kind === 'tock') {
+                note(660, 0, 0.05, 'sine', 0.045);
+            } else if (kind === 'reveal') {
+                note(523.25, 0, 0.22, 'triangle', 0.08);
+                note(659.25, 0.06, 0.24, 'triangle', 0.08);
+                note(1046.5, 0.12, 0.36, 'triangle', 0.075);
+            } else if (kind === 'podium') {
+                note(523.25, 0, 0.16, 'triangle', 0.09);
+                note(659.25, 0.14, 0.16, 'triangle', 0.09);
+                note(783.99, 0.28, 0.16, 'triangle', 0.09);
+                note(1046.5, 0.42, 0.52, 'triangle', 0.11);
+                note(783.99, 0.42, 0.52, 'sine', 0.06);
+            }
+        }
+
+        let customTriviaIdx = 0;
         function buildTriviaSlide(forceIdx = null) {
             triviaRound += 1;
-            const dur = getTriviaDurSec();
+            const inNight = (typeof triviaNightMode !== 'undefined' && triviaNightMode);
+            const meta = getTriviaRoundMeta(triviaRound, inNight);
+            const dur = getTriviaDurSec() + (meta.isFinalWager ? 5 : 0);
             const selCats = getSelectedTriviaCats();
             const sportsOnly = selCats.length === 1 && selCats[0] === 'sports';
             const includesSports = selCats.includes('sports');
             const deckTitle = sportsOnly ? 'BAR SPORTS TRIVIA' : 'BAR TRIVIA NIGHT';
             const catSummary = selCats.length === TRIVIA_CAT_CATALOG.length ? 'ALL CATEGORIES' : selCats.map((k) => TRIVIA_CAT_CATALOG.find((c) => c.key === k)?.label || k).slice(0, 3).join(' • ').toUpperCase() + (selCats.length > 3 ? ` +${selCats.length - 3}` : '');
+            const attachMeta = (slideObj) => ({
+                ...slideObj,
+                roundNum: triviaRound,
+                totalRounds: meta.total,
+                isDouble: meta.isDouble,
+                isFinalWager: meta.isFinalWager,
+                roundTheme: meta.roundTheme,
+                durSec: dur,
+                seasonPill: meta.pill,
+                dwellMs: (dur + 7) * 1000
+            });
             if (forceIdx !== null) {
                 const it = TRIVIA_BANK[((forceIdx % TRIVIA_BANK.length) + TRIVIA_BANK.length) % TRIVIA_BANK.length];
-                return { id: `trivia:${forceIdx}`, isTour: true, brand: 'trivia', mode: 'trivia_card', leagueLabel: 'TRIVIA', status: 'SHOWDOWN', title: deckTitle, subtitle: 'THINK FAST • CALL IT OUT', seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it };
+                return attachMeta({ id: `trivia:${forceIdx}`, isTour: true, brand: 'trivia', mode: 'trivia_card', leagueLabel: 'TRIVIA', status: meta.isFinalWager ? 'WAGER' : (meta.isDouble ? '2× PTS' : 'SHOWDOWN'), title: deckTitle, subtitle: meta.roundTheme, trivia: it });
+            }
+            // 0. Custom Bar / House Questions Deck (mixed in every 2nd round when configured!)
+            const customQs = getCustomTriviaList();
+            if (customQs.length && (triviaRound % 2 === 1 || triviaRound === 2)) {
+                const cq = customQs[customTriviaIdx % customQs.length];
+                customTriviaIdx += 1;
+                if (cq && isTriviaUnused(cq.q)) {
+                    markTriviaUsed(cq.q);
+                    const it = {
+                        cat: String(cq.cat || 'HOUSE').toUpperCase(),
+                        diff: String(cq.diff || 'MEDIUM').toUpperCase(),
+                        pts: Number(cq.pts || 250),
+                        q: String(cq.q).trim(),
+                        opts: cq.opts.slice(0, 4).map((o) => String(o || '').trim()),
+                        ans: Math.max(0, Math.min(3, Number(cq.ans || 0))),
+                        hint: String(cq.hint || 'House special — ask a regular!').trim(),
+                        fact: String(cq.fact || 'Custom house trivia question.').trim(),
+                        logo: '', revealLogo: '', logoLbl: 'HOUSE', isCustom: true
+                    };
+                    return attachMeta({
+                        id: `trivia:custom:${triviaRound}:${Date.now()}`,
+                        isTour: true, brand: 'trivia', mode: 'trivia_card',
+                        leagueLabel: 'TRIVIA', status: 'HOUSE Q',
+                        title: deckTitle, subtitle: 'BAR HOUSE SPECIAL', trivia: it
+                    });
+                }
             }
             // Refill cloud trivia pool proactively in background
             if (cloudTriviaPool.length < 8) fetchCloudTriviaQuestions(false);
@@ -19800,13 +20155,12 @@
                 if (liveQs.length) {
                     const it = liveQs[Math.floor(Math.random() * liveQs.length)];
                     markTriviaUsed(it.q);
-                    return {
+                    return attachMeta({
                         id: `trivia:live:${triviaRound}:${Date.now()}`,
                         isTour: true, brand: 'trivia', mode: 'trivia_card',
                         leagueLabel: 'TRIVIA', status: 'LIVE STATS',
-                        title: deckTitle, subtitle: 'FRESH FROM TODAY’S SCORES',
-                        seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
-                    };
+                        title: deckTitle, subtitle: 'FRESH FROM TODAY’S SCORES', trivia: it
+                    });
                 }
             }
             // 2. Cloud endless trivia pool (preferred every round when non-sports Trivia Night categories are selected!)
@@ -19814,16 +20168,15 @@
                 const it = cloudTriviaPool.pop();
                 if (it && isTriviaUnused(it.q)) {
                     markTriviaUsed(it.q);
-                    return {
+                    return attachMeta({
                         id: `trivia:cloud:${triviaRound}:${Date.now()}`,
                         isTour: true, brand: 'trivia', mode: 'trivia_card',
                         leagueLabel: 'TRIVIA', status: sportsOnly ? 'LIVE FEED' : 'TRIVIA NIGHT',
-                        title: deckTitle, subtitle: sportsOnly ? 'ENDLESS SPORTS DECK' : catSummary,
-                        seasonPill: `ROUND ${triviaRound}`, dwellMs: (dur + 6) * 1000, trivia: it
-                    };
+                        title: deckTitle, subtitle: sportsOnly ? 'ENDLESS SPORTS DECK' : catSummary, trivia: it
+                    });
                 }
             }
-            // 3. Curated 40-question TRIVIA_BANK (instant startup + Chicago picks + offline fallback)
+            // 3. Curated TRIVIA_BANK (instant startup + Chicago picks + offline fallback)
             if (!triviaDeck.length) {
                 triviaDeck = TRIVIA_BANK.map((_, i) => i);
                 for (let i = triviaDeck.length - 1; i > 0; i--) {
@@ -19834,19 +20187,12 @@
             const pick = triviaDeck.pop();
             const it = TRIVIA_BANK[pick];
             markTriviaUsed(it.q);
-            return {
+            return attachMeta({
                 id: `trivia:${pick}:${Date.now()}`,
-                isTour: true,
-                brand: 'trivia',
-                mode: 'trivia_card',
-                leagueLabel: 'TRIVIA',
-                status: 'SHOWDOWN',
-                title: 'BAR SPORTS TRIVIA',
-                subtitle: 'THINK FAST • CALL IT OUT',
-                seasonPill: `ROUND ${triviaRound}`,
-                dwellMs: (dur + 6) * 1000,
-                trivia: it
-            };
+                isTour: true, brand: 'trivia', mode: 'trivia_card',
+                leagueLabel: 'TRIVIA', status: meta.isFinalWager ? 'WAGER' : (meta.isDouble ? '2× PTS' : 'SHOWDOWN'),
+                title: deckTitle, subtitle: meta.roundTheme || 'THINK FAST • CALL IT OUT', trivia: it
+            });
         }
         // Verified ISO 18004 Byte-Mode QR Code SVG Encoder (ECC Level L, Versions 1..6)
         const _qrSvgCache = new Map();
@@ -19998,17 +20344,51 @@
         function getTriviaShortUrl() {
             return getTriviaPlayUrl().replace(/^https?:\/\//, '');
         }
+        function getTriviaHofKey(rm) { return `mb-trv-hof:${rm || getTriviaRoomCode()}`; }
+        function saveTriviaHofLocal(rm, hof) {
+            try { if (Array.isArray(hof)) localStorage.setItem(getTriviaHofKey(rm), JSON.stringify(hof.slice(0, 12))); } catch (_) {}
+        }
+        function loadTriviaHofLocal(rm) {
+            try {
+                const arr = JSON.parse(localStorage.getItem(getTriviaHofKey(rm)) || '[]');
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        }
         function updateTriviaLiveBadges(card, st) {
             if (!card || !st) return;
+            if (Array.isArray(st.hallOfFame) && st.hallOfFame.length) saveTriviaHofLocal(st.room, st.hallOfFame);
+            const p = st.playersCount || 0;
+            const a = st.answeredCount || 0;
             const live = card.querySelector('.trv-qr-live');
             if (live) {
-                const p = st.playersCount || 0;
-                const a = st.answeredCount || 0;
                 if (card.classList.contains('is-revealed')) {
                     live.textContent = p > 0 ? `● ${p} PLAYING` : 'SCAN TO JOIN';
                 } else {
                     live.textContent = p > 0 ? `● ${p} IN • ${a} LOCKED` : 'SCAN TO JOIN';
                 }
+            }
+            const lockChip = card.querySelector('.trv-chip.locked');
+            if (lockChip) {
+                if (p > 0) {
+                    lockChip.style.display = '';
+                    const isAll = a >= p;
+                    lockChip.classList.toggle('all-in', isAll);
+                    const wSuffix = (st.isFinalWager && st.wagersCount > 0 && !card.classList.contains('is-revealed')) ? ` • ${st.wagersCount} WAGER` : '';
+                    lockChip.textContent = isAll ? `✓ ${a}/${p} ALL IN!` : `${a}/${p} LOCKED IN${wSuffix}`;
+                } else {
+                    lockChip.style.display = 'none';
+                }
+            }
+            // Early auto-reveal once 100% of active players lock in (1.2s grace beat)
+            if (card.classList.contains('is-trivia') && !card.classList.contains('is-revealed') && !triviaPaused && st.allAnswered && p >= 1 && !triviaEarlyRevealTimer) {
+                const call = card.querySelector('.trv-callout');
+                if (call) { call.textContent = '✓ EVERYONE LOCKED IN — REVEALING!'; call.className = 'trv-callout urgent'; }
+                triviaEarlyRevealTimer = setTimeout(() => {
+                    triviaEarlyRevealTimer = null;
+                    if (!triviaPaused && $('tourCard')?.classList.contains('is-trivia') && !$('tourCard').classList.contains('is-revealed')) {
+                        revealTriviaCard(true);
+                    }
+                }, 1200);
             }
             if (Array.isArray(st.votes) && st.answeredCount > 0 && card.classList.contains('is-revealed')) {
                 card.classList.add('has-votes');
@@ -20019,6 +20399,27 @@
                     const pe = el.querySelector('.trv-opt-pct');
                     if (pe) pe.textContent = `${pct}%`;
                 });
+            }
+            // Reveal callouts: Fastest Finger, Biggest Mover, Hot Streak
+            const strip = card.querySelector('.trv-callouts-strip');
+            if (strip && card.classList.contains('is-revealed')) {
+                const items = [];
+                if (st.fastestFinger && st.fastestFinger.name) {
+                    const ff = st.fastestFinger;
+                    items.push(`<span class="trv-shout fast">⚡ FASTEST: ${escapeHtml(ff.avatar || '')} ${escapeHtml(ff.name)} (+${ff.delta} • ${ff.sec}s)</span>`);
+                }
+                if (st.biggestMover && st.biggestMover.name) {
+                    const bm = st.biggestMover;
+                    items.push(`<span class="trv-shout mover">🚀 BIGGEST MOVER: ${escapeHtml(bm.avatar || '')} ${escapeHtml(bm.name)} (▲${bm.gain} to #${bm.rank})</span>`);
+                }
+                const hot = (Array.isArray(st.leaderboard) ? st.leaderboard : []).find((r) => (r.streak || 0) >= 3);
+                if (hot) {
+                    items.push(`<span class="trv-shout streak">🔥 HOT STREAK: ${escapeHtml(hot.name)} (${hot.streak} IN A ROW)</span>`);
+                }
+                if (items.length) {
+                    strip.innerHTML = items.join('');
+                    strip.classList.add('has-data');
+                }
             }
         }
         function getTriviaBackupKey(rm) { return `mb-trv-host-backup:${rm || getTriviaRoomCode()}`; }
@@ -20145,31 +20546,45 @@
                 hu.classList.remove('active', 'is-big');
             }
         }
-        async function syncTriviaHost(slide, phase) {
-            if (settings.showTriviaPlay === false || !slide || !slide.trivia || location.protocol === 'file:') return;
-            const tv = slide.trivia;
-            const diffUpper = String(tv.diff || 'MEDIUM').toUpperCase();
-            const pts = tv.pts || (diffUpper === 'HARD' ? 500 : (diffUpper === 'MEDIUM' ? 250 : 100));
+        async function syncTriviaHost(slide, phase, extra = null) {
+            if (settings.showTriviaPlay === false || location.protocol === 'file:') return;
             const roomCode = getTriviaRoomCode();
             const knownPlayers = loadTriviaHostBackup(roomCode);
+            const payload = {
+                action: 'host_sync',
+                room: roomCode,
+                phase,
+                round: triviaRound || 1,
+                totalRounds: (typeof triviaNightMode !== 'undefined' && triviaNightMode) ? getTriviaTotalRounds() : 0,
+                roundTheme: slide?.roundTheme || '',
+                isDouble: !!slide?.isDouble,
+                isFinalWager: !!slide?.isFinalWager,
+                paused: !!triviaPaused,
+                pausedRemMs: triviaPaused ? Math.max(0, triviaRemSec * 1000) : 0,
+                intermissionEndsAt: (extra && extra.intermissionEndsAt) ? extra.intermissionEndsAt : (phase === 'intermission' ? triviaBreakEndsAt : 0),
+                knownPlayers: knownPlayers.length ? knownPlayers : undefined
+            };
+            if (slide && slide.trivia) {
+                const tv = slide.trivia;
+                const diffUpper = String(tv.diff || 'MEDIUM').toUpperCase();
+                const pts = tv.pts || (diffUpper === 'HARD' ? 500 : (diffUpper === 'MEDIUM' ? 250 : 100));
+                payload.question = {
+                    qid: slide.id,
+                    cat: tv.cat, diff: diffUpper, pts, q: tv.q, opts: tv.opts, ans: tv.ans,
+                    fact: tv.fact, hint: tv.hint, logo: tv.logo, revealLogo: tv.revealLogo,
+                    logoLbl: tv.logoLbl, revealLbl: tv.revealLbl,
+                    startedAt: slide._startedAt || Date.now(),
+                    durSec: slide.durSec || getTriviaDurSec(),
+                    isDouble: !!slide.isDouble,
+                    isFinalWager: !!slide.isFinalWager,
+                    roundTheme: slide.roundTheme || ''
+                };
+            }
             try {
                 const res = await fetch('/api/trivia', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'host_sync',
-                        room: roomCode,
-                        phase,
-                        round: triviaRound || 1,
-                        knownPlayers: knownPlayers.length ? knownPlayers : undefined,
-                        question: {
-                            qid: slide.id,
-                            cat: tv.cat, diff: diffUpper, pts, q: tv.q, opts: tv.opts, ans: tv.ans,
-                            fact: tv.fact, hint: tv.hint, logo: tv.logo, revealLogo: tv.revealLogo,
-                            logoLbl: tv.logoLbl, revealLbl: tv.revealLbl,
-                            startedAt: slide._startedAt || Date.now(), durSec: getTriviaDurSec()
-                        }
-                    })
+                    body: JSON.stringify(payload)
                 });
                 if (!res.ok) return;
                 const j = await res.json();
@@ -20180,6 +20595,24 @@
                 }
             } catch (_) {}
         }
+        async function postTriviaHostAction(action) {
+            if (location.protocol === 'file:') return null;
+            try {
+                const res = await fetch('/api/trivia', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action, room: getTriviaRoomCode() })
+                });
+                if (!res.ok) return null;
+                const j = await res.json();
+                if (j && j.ok) {
+                    triviaLiveState = j;
+                    saveTriviaHostBackup(j);
+                    updateTriviaLiveBadges($('tourCard'), j);
+                }
+                return j;
+            } catch (_) { return null; }
+        }
         function stopTriviaHostPoll() {
             if (triviaPollInt) { clearInterval(triviaPollInt); triviaPollInt = null; }
         }
@@ -20188,7 +20621,7 @@
             if (settings.showTriviaPlay === false || location.protocol === 'file:') return;
             triviaPollInt = setInterval(async () => {
                 const card = $('tourCard');
-                if (!card || (!card.classList.contains('is-trivia') && !card.classList.contains('is-trivia-lb'))) {
+                if (!card || (!card.classList.contains('is-trivia') && !card.classList.contains('is-trivia-lb') && !card.classList.contains('is-trivia-break') && !card.classList.contains('is-trivia-podium'))) {
                     stopTriviaHostPoll(); return;
                 }
                 try {
@@ -20201,13 +20634,15 @@
                         updateTriviaLiveBadges(card, j);
                     }
                 } catch (_) {}
-            }, 1800);
+            }, 1600);
         }
         async function resetTriviaRoom() {
             const rm = getTriviaRoomCode();
             clearTriviaHostBackup(rm);
-            triviaLiveState = { playersCount: 0, answeredCount: 0, votes: null, leaderboard: [], room: rm };
+            const keptHof = loadTriviaHofLocal(rm);
+            triviaLiveState = { playersCount: 0, answeredCount: 0, votes: null, leaderboard: [], teamsLeaderboard: [], hallOfFame: keptHof, room: rm };
             triviaRound = 0;
+            triviaPaused = false;
             if (location.protocol === 'file:') return true;
             try {
                 const res = await fetch('/api/trivia', {
@@ -20217,10 +20652,26 @@
                 return res.ok;
             } catch (_) { return false; }
         }
+        async function resetTriviaHof() {
+            const rm = getTriviaRoomCode();
+            try { localStorage.removeItem(getTriviaHofKey(rm)); } catch (_) {}
+            if (triviaLiveState) triviaLiveState.hallOfFame = [];
+            if (location.protocol === 'file:') return true;
+            return !!(await postTriviaHostAction('reset_hof'));
+        }
+        function getActiveTriviaHof() {
+            const rm = getTriviaRoomCode();
+            const live = Array.isArray(triviaLiveState?.hallOfFame) ? triviaLiveState.hallOfFame : [];
+            return live.length ? live : loadTriviaHofLocal(rm);
+        }
         function buildTriviaLeaderboardSlide(demoOverride = null) {
             const st = demoOverride || triviaLiveState || {};
             const lb = Array.isArray(st.leaderboard) ? st.leaderboard : [];
+            const teams = Array.isArray(st.teamsLeaderboard) ? st.teamsLeaderboard : [];
+            const hof = Array.isArray(st.hallOfFame) && st.hallOfFame.length ? st.hallOfFame : getActiveTriviaHof();
             const players = st.playersCount || lb.length || 0;
+            const total = (typeof triviaNightMode !== 'undefined' && triviaNightMode) ? getTriviaTotalRounds() : 0;
+            const rdLabel = total > 0 ? `AFTER RD ${Math.min(triviaRound || 1, total)}/${total}` : `ROOM ${getTriviaRoomCode()}`;
             return {
                 id: `trivia_lb:${Date.now()}`,
                 isTour: true,
@@ -20230,19 +20681,96 @@
                 status: players > 0 ? 'LIVE' : 'JOIN NOW',
                 title: 'TOP TRIVIA PLAYERS',
                 subtitle: 'BAR SHOWDOWN LEADERBOARD',
-                seasonPill: `ROOM ${getTriviaRoomCode()}`,
-                footLeft: `MONKEY BAR TRIVIA • ${players} ${players === 1 ? 'PLAYER' : 'PLAYERS'} REGISTERED • SCAN QR TO JUMP IN`,
+                seasonPill: rdLabel,
+                footLeft: `MONKEY BAR TRIVIA • ${players} ${players === 1 ? 'PLAYER' : 'PLAYERS'} • SCAN QR TO JUMP IN`,
                 footRight: (() => { const eta = fmtTriviaEta(computeNextTriviaEtaSec()); return eta ? `NEXT TRIVIA IN ${eta}` : (st.storage === 'redis' ? 'CLOUD SYNC • LIVE' : 'LIVE ROOM'); })(),
-                dwellMs: 12000,
+                dwellMs: 10000,
                 leaderboard: lb,
+                teamsLeaderboard: teams,
+                hallOfFame: hof,
                 playersCount: players,
                 round: st.round || triviaRound || 1
+            };
+        }
+        function buildTriviaIntermissionSlide(secOverride = null) {
+            const st = triviaLiveState || {};
+            const lb = Array.isArray(st.leaderboard) ? st.leaderboard : [];
+            const teams = Array.isArray(st.teamsLeaderboard) ? st.teamsLeaderboard : [];
+            const sec = Math.max(10, Number(secOverride || getTriviaIntermissionSec() || 30));
+            triviaBreakEndsAt = Date.now() + sec * 1000;
+            return {
+                id: `trivia_break:${Date.now()}`,
+                isTour: true,
+                brand: 'trivia_break',
+                mode: 'trivia_intermission',
+                leagueLabel: 'TRIVIA',
+                status: 'HALFTIME',
+                title: 'HALFTIME DRINK BREAK',
+                subtitle: 'GRAB A ROUND • STRETCH • SECOND HALF COMING UP',
+                seasonPill: `HALFWAY • RD ${triviaRound}`,
+                footLeft: 'MONKEY BAR TRIVIA NIGHT • NEXT ROUND STARTS AUTOMATICALLY',
+                footRight: `ROOM ${getTriviaRoomCode()}`,
+                dwellMs: sec * 1000 + 800,
+                breakSec: sec,
+                breakEndsAt: triviaBreakEndsAt,
+                leaderboard: lb,
+                teamsLeaderboard: teams
+            };
+        }
+        function buildTriviaPodiumSlide(demoOverride = null) {
+            const st = demoOverride || triviaLiveState || {};
+            const lb = Array.isArray(st.leaderboard) ? st.leaderboard : [];
+            const teams = Array.isArray(st.teamsLeaderboard) ? st.teamsLeaderboard : [];
+            const hof = Array.isArray(st.hallOfFame) && st.hallOfFame.length ? st.hallOfFame : getActiveTriviaHof();
+            const champ = st.champion || (lb[0] && lb[0].score > 0 ? lb[0] : null);
+            return {
+                id: `trivia_podium:${Date.now()}`,
+                isTour: true,
+                brand: 'trivia_podium',
+                mode: 'trivia_podium',
+                leagueLabel: 'TRIVIA',
+                status: 'FINAL',
+                title: 'TRIVIA NIGHT CHAMPIONS',
+                subtitle: champ ? `WINNER: ${champ.name}` : 'FINAL STANDINGS',
+                seasonPill: 'FINAL PODIUM',
+                footLeft: 'MONKEY BAR TRIVIA NIGHT • RECORDED IN HALL OF FAME',
+                footRight: `ROOM ${getTriviaRoomCode()}`,
+                dwellMs: 9999999,
+                leaderboard: lb,
+                teamsLeaderboard: teams,
+                hallOfFame: hof,
+                champion: champ,
+                playersCount: st.playersCount || lb.length || 0
             };
         }
         let triviaNightMode = false;
         let triviaSavedMatchups = null;
         let triviaSavedIdx = 0;
         let triviaNightLastKind = '';
+        let triviaHalfwayShown = false;
+        function syncTriviaHostBarUI() {
+            const hbRd = $('trvHbRound');
+            if (hbRd) {
+                const total = getTriviaTotalRounds();
+                hbRd.textContent = triviaNightLastKind === 'podium' ? 'FINAL' : (triviaNightLastKind === 'intermission' ? 'BREAK' : (total > 0 ? `RD ${Math.max(1, triviaRound)}/${total}` : `RD ${Math.max(1, triviaRound)}`));
+            }
+            const pBtn = $('trvHbPauseBtn');
+            if (pBtn) {
+                pBtn.textContent = triviaPaused ? '▶ Resume' : '⏸ Pause';
+                pBtn.classList.toggle('active', triviaPaused);
+            }
+            const sBtn = $('trvHbSfxBtn');
+            if (sBtn) {
+                sBtn.textContent = soundOn ? '🔊 SFX' : '🔇 Muted';
+                sBtn.classList.toggle('active', soundOn);
+            }
+            const rBtn = $('trvHbRevealBtn');
+            if (rBtn) {
+                const card = $('tourCard');
+                const canRev = !!(card && card.classList.contains('is-trivia') && !card.classList.contains('is-revealed'));
+                rBtn.style.opacity = canRev ? '1' : '0.45';
+            }
+        }
         function syncTriviaNightBtnUI() {
             const btn = $('triviaBtn');
             if (btn) {
@@ -20250,6 +20778,7 @@
                 btn.setAttribute('aria-pressed', triviaNightMode ? 'true' : 'false');
             }
             document.body.classList.toggle('trivia-night-on', triviaNightMode);
+            syncTriviaHostBarUI();
         }
         function enterTriviaNightMode() {
             if (triviaNightMode) return;
@@ -20257,7 +20786,10 @@
             triviaSavedMatchups = liveMatchups.slice();
             triviaSavedIdx = currentMatchupIndex;
             triviaNightMode = true;
+            triviaPaused = false;
+            triviaHalfwayShown = false;
             triviaNightLastKind = 'question';
+            if (getTriviaTotalRounds() > 0 && triviaRound >= getTriviaTotalRounds()) triviaRound = 0;
             syncTriviaNightBtnUI();
             if (typeof fetchCloudTriviaQuestions === 'function') fetchCloudTriviaQuestions(false).catch(() => {});
             const slide = buildTriviaSlide();
@@ -20266,11 +20798,13 @@
             rotatorElapsed = 0;
             lastRotateTs = performance.now();
             renderMatchup(0, true);
+            syncTriviaHostBarUI();
         }
         function exitTriviaNightMode() {
             if (!triviaNightMode) return;
             clearTriviaTimers();
             triviaNightMode = false;
+            triviaPaused = false;
             triviaNightLastKind = '';
             syncTriviaNightBtnUI();
             if (Array.isArray(triviaSavedMatchups) && triviaSavedMatchups.length) {
@@ -20287,33 +20821,122 @@
             if (triviaNightMode) exitTriviaNightMode();
             else enterTriviaNightMode();
         }
-        function advanceTriviaNight() {
+        async function endTriviaGameNow() {
             if (!triviaNightMode) return;
+            clearTriviaTimers();
+            triviaPaused = false;
+            triviaNightLastKind = 'podium';
+            const card = $('tourCard');
+            if (card && card.classList.contains('is-trivia') && !card.classList.contains('is-revealed')) {
+                revealTriviaCard(true);
+            }
+            const res = await postTriviaHostAction('end_game');
+            const pod = buildTriviaPodiumSlide(res || triviaLiveState);
+            liveMatchups = [pod];
+            currentMatchupIndex = 0;
             rotatorElapsed = 0;
             lastRotateTs = performance.now();
+            renderMatchup(0, true);
+            playTriviaSfx('podium');
+            syncTriviaHostBarUI();
+        }
+        async function playAgainTriviaNight() {
+            await resetTriviaRoom();
+            triviaRound = 0;
+            triviaHalfwayShown = false;
+            triviaPaused = false;
+            triviaNightLastKind = 'question';
+            liveMatchups = [buildTriviaSlide()];
+            currentMatchupIndex = 0;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            renderMatchup(0, true);
+            syncTriviaHostBarUI();
+        }
+        function skipTriviaQuestion() {
+            if (!triviaNightMode) return;
+            clearTriviaTimers();
+            triviaPaused = false;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            triviaNightLastKind = 'question';
+            liveMatchups = [buildTriviaSlide()];
+            currentMatchupIndex = 0;
+            renderMatchup(0, true);
+            syncTriviaHostBarUI();
+        }
+        function toggleTriviaPause() {
+            if (!triviaNightMode) return;
+            const card = $('tourCard');
+            if (!card || !card.classList.contains('is-trivia') || card.classList.contains('is-revealed')) {
+                triviaPaused = !triviaPaused;
+                card?.classList.toggle('is-paused', triviaPaused);
+                syncTriviaHostBarUI();
+                return;
+            }
+            triviaPaused = !triviaPaused;
+            card.classList.toggle('is-paused', triviaPaused);
+            if (triviaPaused) {
+                if (triviaTimer) { clearTimeout(triviaTimer); triviaTimer = null; }
+                if (triviaEarlyRevealTimer) { clearTimeout(triviaEarlyRevealTimer); triviaEarlyRevealTimer = null; }
+                postTriviaHostAction('pause');
+            } else {
+                postTriviaHostAction('resume');
+                if (triviaTimer) clearTimeout(triviaTimer);
+                triviaTimer = setTimeout(() => revealTriviaCard(true), Math.max(1000, triviaRemSec * 1000));
+            }
+            syncTriviaHostBarUI();
+        }
+        function advanceTriviaNight() {
+            if (!triviaNightMode || triviaPaused) return;
+            if (triviaNightLastKind === 'podium') return;
+            rotatorElapsed = 0;
+            lastRotateTs = performance.now();
+            const total = getTriviaTotalRounds();
+            const breakSec = getTriviaIntermissionSec();
+            const halfway = total >= 8 ? Math.floor(total / 2) : 0;
+
             if (triviaNightLastKind === 'question') {
+                if (total > 0 && triviaRound >= total) {
+                    endTriviaGameNow();
+                    return;
+                }
                 triviaNightLastKind = 'leaderboard';
                 const lb = buildTriviaLeaderboardSlide();
-                lb.dwellMs = 10000;
+                lb.dwellMs = 9500;
                 liveMatchups = [lb];
+            } else if (triviaNightLastKind === 'leaderboard' && breakSec > 0 && halfway > 0 && triviaRound === halfway && !triviaHalfwayShown) {
+                triviaHalfwayShown = true;
+                triviaNightLastKind = 'intermission';
+                const brk = buildTriviaIntermissionSlide(breakSec);
+                liveMatchups = [brk];
+                syncTriviaHost(brk, 'intermission', { intermissionEndsAt: brk.breakEndsAt });
             } else {
                 triviaNightLastKind = 'question';
                 liveMatchups = [buildTriviaSlide()];
             }
             currentMatchupIndex = 0;
             renderMatchup(0, true);
+            syncTriviaHostBarUI();
         }
         function clearTriviaTimers() {
             if (triviaTimer) { clearTimeout(triviaTimer); triviaTimer = null; }
             if (triviaTickInt) { clearInterval(triviaTickInt); triviaTickInt = null; }
+            if (triviaEarlyRevealTimer) { clearTimeout(triviaEarlyRevealTimer); triviaEarlyRevealTimer = null; }
+            if (triviaBreakInt) { clearInterval(triviaBreakInt); triviaBreakInt = null; }
             stopTriviaHostPoll();
         }
         function revealTriviaCard(force = true) {
             if (triviaTimer) { clearTimeout(triviaTimer); triviaTimer = null; }
             if (triviaTickInt) { clearInterval(triviaTickInt); triviaTickInt = null; }
+            if (triviaEarlyRevealTimer) { clearTimeout(triviaEarlyRevealTimer); triviaEarlyRevealTimer = null; }
+            triviaPaused = false;
             const card = $('tourCard');
             if (!card || !card.classList.contains('is-trivia')) return;
+            card.classList.remove('is-paused');
+            const wasRev = card.classList.contains('is-revealed');
             if (force) card.classList.add('is-revealed');
+            if (!wasRev) playTriviaSfx('reveal');
             const call = card.querySelector('.trv-callout');
             if (call) { call.textContent = '✓ ANSWER REVEALED'; call.className = 'trv-callout revealed'; }
             const clk = card.querySelector('.trv-clock');
@@ -20349,9 +20972,10 @@
             if (activeTriviaSlide) {
                 syncTriviaHost(activeTriviaSlide, 'reveal');
             }
-            if (triviaLiveState && Array.isArray(triviaLiveState.votes)) {
+            if (triviaLiveState) {
                 updateTriviaLiveBadges(card, triviaLiveState);
             }
+            syncTriviaHostBarUI();
         }
         function tagNeedsUpdate(med) {
             const t = med.querySelector('.trv-medallion-tag');
@@ -20365,14 +20989,18 @@
         }
         function startTriviaCountdown(durSec = 10, slide = null) {
             clearTriviaTimers();
-            let left = durSec;
+            triviaPaused = false;
+            triviaDurActive = durSec;
+            triviaRemSec = durSec;
             const card = $('tourCard');
             if (!card || !card.classList.contains('is-trivia')) return;
+            card.classList.remove('is-paused');
             activeTriviaSlide = slide || activeTriviaSlide;
             if (activeTriviaSlide) {
                 activeTriviaSlide._startedAt = Date.now();
                 syncTriviaHost(activeTriviaSlide, 'question');
             }
+            playTriviaSfx(slide?.isDouble || slide?.isFinalWager ? 'lightning' : 'intro');
             startTriviaHostPoll();
             const call = card.querySelector('.trv-callout');
             const clk = card.querySelector('.trv-clock');
@@ -20380,32 +21008,57 @@
             const sub = card.querySelector('.trv-clock-sub');
             const ring = card.querySelector('.trv-ring-fg');
             const updateClock = () => {
-                if (num) num.textContent = String(left);
-                if (sub) sub.textContent = left === 1 ? 'SEC' : 'SECS';
+                if (num) num.textContent = String(triviaRemSec);
+                if (sub) sub.textContent = triviaRemSec === 1 ? 'SEC' : 'SECS';
                 if (ring) {
-                    const frac = Math.max(0, Math.min(1, left / durSec));
+                    const frac = Math.max(0, Math.min(1, triviaRemSec / Math.max(1, triviaDurActive)));
                     ring.style.strokeDashoffset = String(TRV_RING_CIRC * (1 - frac));
                 }
-                if (clk) clk.classList.toggle('is-urgent', left <= 3 && left > 0);
+                if (clk) clk.classList.toggle('is-urgent', triviaRemSec <= 3 && triviaRemSec > 0);
                 if (call && !card.classList.contains('is-revealed')) {
-                    if (left <= 3 && left > 0) {
-                        call.textContent = `FINAL ${left}… LOCK IT IN!`;
+                    if (triviaPaused) {
+                        call.textContent = '⏸ PAUSED BY HOST';
+                        call.className = 'trv-callout';
+                    } else if (triviaRemSec <= 3 && triviaRemSec > 0) {
+                        call.textContent = `FINAL ${triviaRemSec}… LOCK IT IN!`;
                         call.className = 'trv-callout urgent';
-                    } else if (left > 0) {
-                        call.textContent = settings.showTriviaPlay !== false ? 'ANSWER ON YOUR PHONE • TAP TO REVEAL' : 'CALL IT OUT AT THE BAR • TAP TO REVEAL';
+                    } else if (triviaRemSec > 0) {
+                        call.textContent = slide?.isFinalWager
+                            ? 'SET YOUR WAGER & ANSWER ON YOUR PHONE!'
+                            : (settings.showTriviaPlay !== false ? 'ANSWER ON YOUR PHONE • TAP TO REVEAL' : 'CALL IT OUT AT THE BAR • TAP TO REVEAL');
                         call.className = 'trv-callout';
                     } else {
                         call.textContent = 'REVEALING...';
                     }
                 }
-                if (left <= 5 && left > 0) showTriviaHint(card);
+                if (triviaRemSec <= 5 && triviaRemSec > 0) showTriviaHint(card);
             };
             updateClock();
             triviaTickInt = setInterval(() => {
-                left = Math.max(0, left - 1);
-                if (!card.classList.contains('is-revealed')) updateClock();
+                if (triviaPaused || card.classList.contains('is-revealed')) return;
+                triviaRemSec = Math.max(0, triviaRemSec - 1);
+                if (triviaRemSec <= 5 && triviaRemSec > 0) playTriviaSfx(triviaRemSec % 2 === 0 ? 'tick' : 'tock');
+                updateClock();
             }, 1000);
-            triviaTimer = setTimeout(() => revealTriviaCard(true), durSec * 1000);
+            triviaTimer = setTimeout(() => { if (!triviaPaused) revealTriviaCard(true); }, durSec * 1000);
+            syncTriviaHostBarUI();
+        }
+        function startTriviaBreakCountdown(endsAt) {
+            if (triviaBreakInt) clearInterval(triviaBreakInt);
+            const tick = () => {
+                const el = $('trvBreakCd');
+                if (!el) { if (triviaBreakInt) { clearInterval(triviaBreakInt); triviaBreakInt = null; } return; }
+                const rem = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+                const m = Math.floor(rem / 60), s = rem % 60;
+                el.textContent = `${m}:${String(s).padStart(2, '0')}`;
+                if (rem <= 5 && rem > 0) playTriviaSfx(rem % 2 === 0 ? 'tick' : 'tock');
+                if (rem <= 0) {
+                    clearInterval(triviaBreakInt); triviaBreakInt = null;
+                    if (triviaNightMode && triviaNightLastKind === 'intermission') advanceTriviaNight();
+                }
+            };
+            tick();
+            triviaBreakInt = setInterval(tick, 1000);
         }
 
         function renderTourCard(slide) {
@@ -20418,7 +21071,11 @@
             const isFavTeam = slide.brand === 'favteam';
             const isTrivia = slide.brand === 'trivia';
             const isTriviaLb = slide.brand === 'trivia_lb';
-            card.className = `tour-card${isNascar ? ' is-nascar' : (isGolfTour ? ' is-pga' : (isTennisTour ? ` is-tennis${slide.brand === 'wta' ? ' is-wta' : ''}` : (isFavTeam ? ' is-favteam' : (isTrivia ? ' is-trivia' : (isTriviaLb ? ' is-trivia-lb' : '')))))}`;
+            const isTriviaBreak = slide.brand === 'trivia_break';
+            const isTriviaPodium = slide.brand === 'trivia_podium';
+            const isAnyTrivia = isTrivia || isTriviaLb || isTriviaBreak || isTriviaPodium;
+            const trvExtraCls = isTrivia ? `${slide.isDouble ? ' is-double' : ''}${slide.isFinalWager ? ' is-final-wager' : ''}` : '';
+            card.className = `tour-card${isNascar ? ' is-nascar' : (isGolfTour ? ' is-pga' : (isTennisTour ? ` is-tennis${slide.brand === 'wta' ? ' is-wta' : ''}` : (isFavTeam ? ' is-favteam' : (isTrivia ? ` is-trivia${trvExtraCls}` : (isTriviaLb ? ' is-trivia-lb' : (isTriviaBreak ? ' is-trivia-break' : (isTriviaPodium ? ' is-trivia-podium' : '')))))))}`;
             card.onclick = isTrivia ? () => revealTriviaCard(true) : null;
             if (isFavTeam) {
                 card.style.setProperty('--ft-c1', slide.color1 || '#0b1c3a');
@@ -20434,8 +21091,8 @@
                     ? `<span>${escapeHtml(slide.leagueLabel || 'PGA')}</span>`
                     : isFavTeam
                         ? `<span>★ ${escapeHtml(slide.leagueLabel || 'TEAM')}</span>`
-                        : (isTrivia || isTriviaLb)
-                            ? `<span>${isTriviaLb ? '🏆 TOP' : '? TRIVIA'}</span>`
+                        : isAnyTrivia
+                            ? `<span>${isTriviaPodium ? '👑 FINAL' : (isTriviaBreak ? '🍻 BREAK' : (isTriviaLb ? '🏆 TOP' : '? TRIVIA'))}</span>`
                             : `<img src="${PBR_LOGO_URL}" alt="PBR" decoding="sync" onerror="this.style.display='none'"><span>PBR</span>`;
             const flagEl = (u) => u ? `<img class="tr-flag" src="${escapeHtml(u)}" alt="" decoding="sync" onerror="this.style.display='none'">` : '';
             const avaEl = (src, name) => {
@@ -20451,11 +21108,11 @@
                 <div class="tr-hdr-r">
                     ${slide.seasonPill ? `<span class="tr-tour-pill">${escapeHtml(slide.seasonPill)}</span>` : ''}
                     <span class="tr-status-pill ${statusCls}">${escapeHtml(slide.status || '')}</span>
-                    ${(isTrivia || isTriviaLb) ? `<button class="tr-exit-btn" type="button" id="trExitBtn" aria-label="Exit Trivia Night Mode">✕ EXIT</button>` : ''}
+                    ${isAnyTrivia ? `<button class="tr-exit-btn" type="button" id="trExitBtn" aria-label="Exit Trivia Night Mode">✕ EXIT</button>` : ''}
                 </div>
             </div>`;
-            const footHtml = `<div class="tr-foot"><span>${escapeHtml(slide.footLeft || (isTrivia ? `MONKEY BAR TRIVIA • TAP CARD OR WAIT ${getTriviaDurSec()}S TO REVEAL` : ''))}</span><span>${escapeHtml(slide.footRight || (isTrivia ? 'CATEGORY: ' + (slide.trivia?.cat || 'SPORTS') : ''))}</span></div>`;
-            const wmHtml = (isNascar || isGolfTour || isTennisTour || isFavTeam || isTrivia || isTriviaLb) ? '' : `<img class="tr-wm" src="${PBR_LOGO_URL}" alt="" decoding="sync" onerror="this.style.display='none'">`;
+            const footHtml = `<div class="tr-foot"><span>${escapeHtml(slide.footLeft || (isTrivia ? `MONKEY BAR TRIVIA • TAP CARD OR WAIT ${slide.durSec || getTriviaDurSec()}S TO REVEAL` : ''))}</span><span>${escapeHtml(slide.footRight || (isTrivia ? 'CATEGORY: ' + (slide.trivia?.cat || 'SPORTS') : ''))}</span></div>`;
+            const wmHtml = (isNascar || isGolfTour || isTennisTour || isFavTeam || isAnyTrivia) ? '' : `<img class="tr-wm" src="${PBR_LOGO_URL}" alt="" decoding="sync" onerror="this.style.display='none'">`;
 
             let bodyHtml = '';
             if (slide.mode === 'pbr_event') {
@@ -20622,6 +21279,7 @@
                 const playUrl = showQr ? getTriviaPlayUrl() : '';
                 const qrSvg = showQr ? makeQrSvg(playUrl) : '';
                 const pCnt = triviaLiveState?.playersCount || 0;
+                const aCnt = triviaLiveState?.answeredCount || 0;
                 const medInner = tv.logo
                     ? `<img src="${escapeHtml(tv.logo)}" alt="" decoding="sync" onerror="this.outerHTML=trvSportSvg('${escapeHtml(tv.cat || '')}')">`
                     : trvSportSvg(tv.cat);
@@ -20638,11 +21296,19 @@
                     <div class="trv-qr-meta">
                         <span class="trv-qr-kicker">SCAN TO PLAY</span>
                         <span class="trv-qr-room">ROOM ${escapeHtml(getTriviaRoomCode())}</span>
-                        <span class="trv-qr-live">${pCnt > 0 ? `● ${pCnt} IN` : 'PHONE TRIVIA'}</span>
+                        <span class="trv-qr-live">${pCnt > 0 ? `● ${pCnt} IN • ${aCnt} LOCKED` : 'PHONE TRIVIA'}</span>
                     </div>
                 </div>` : '';
-                const durSec = getTriviaDurSec();
+                const durSec = slide.durSec || getTriviaDurSec();
+                const specialChip = slide.isFinalWager
+                    ? `<span class="trv-chip wager">💰 FINAL WAGER</span>`
+                    : (slide.isDouble ? `<span class="trv-chip lightning">⚡ 2× LIGHTNING</span>` : (tv.isCustom ? `<span class="trv-chip custom-q">🏠 HOUSE Q</span>` : ''));
+                const ptsLabel = slide.isFinalWager ? 'WAGER ALL' : (slide.isDouble ? `${pts * 2} PTS` : `${pts} PTS`);
+                const calloutInit = slide.isFinalWager
+                    ? 'SET YOUR WAGER & ANSWER ON YOUR PHONE!'
+                    : (showQr ? 'ANSWER ON YOUR PHONE • TAP TO REVEAL' : 'CALL IT OUT AT THE BAR • TAP TO REVEAL');
                 bodyHtml = `<div class="trv-body" style="--trv-dur:${durSec}s;">
+                    <div class="trv-pause-banner">⏸ PAUSED BY HOST — WAITING TO RESUME</div>
                     <div class="trv-spot l" aria-hidden="true"></div>
                     <div class="trv-spot r" aria-hidden="true"></div>
                     <div class="trv-wm-svg" aria-hidden="true">${trvSportSvg(tv.cat)}</div>
@@ -20654,10 +21320,12 @@
                         </div>
                         <div class="trv-stage-mid">
                             <div class="trv-meta-row">
+                                ${specialChip}
                                 <span class="trv-chip cat">${escapeHtml(tv.cat || 'SPORTS')}</span>
-                                <span class="trv-chip pts">${pts} PTS</span>
+                                <span class="trv-chip pts">${ptsLabel}</span>
                                 <span class="trv-chip ${diffCls}"><span class="trv-stars">${stars}</span> ${diffName}</span>
-                                <span class="trv-callout">${showQr ? 'ANSWER ON YOUR PHONE • TAP TO REVEAL' : 'CALL IT OUT AT THE BAR • TAP TO REVEAL'}</span>
+                                <span class="trv-chip locked" style="${pCnt > 0 ? '' : 'display:none;'}">${aCnt}/${pCnt} LOCKED IN</span>
+                                <span class="trv-callout">${calloutInit}</span>
                             </div>
                             <div class="trv-q-text">${escapeHtml(tv.q || '')}</div>
                             <div class="trv-q-bar"></div>
@@ -20674,41 +21342,45 @@
                     </div>
                     <div class="trv-progress"><div class="trv-progress-fill"></div></div>
                     <div class="trv-opts">${optsHtml}</div>
+                    <div class="trv-callouts-strip"></div>
                     <div class="trv-bottom-row${showQr ? '' : ' no-qr'}">
                         <div class="trv-fact" data-ans="${escapeHtml(keys[tv.ans] + ' — ' + (tv.opts[tv.ans] || ''))}" data-fact="${escapeHtml(tv.fact || '')}" data-hint="${escapeHtml(tv.hint || '')}">
-                            <span class="trv-fact-tag">PLAY NOW</span><span>${showQr ? 'SCAN QR TO PLAY ON YOUR PHONE • HINT AT 5S!' : 'LOCK IN YOUR ANSWER • HINT DROPS AT 5 SECONDS!'}</span>
+                            <span class="trv-fact-tag">${slide.isFinalWager ? 'FINAL ROUND' : 'PLAY NOW'}</span><span>${slide.isFinalWager ? 'WAGER 0 UP TO YOUR TOTAL SCORE • WRONG ANSWER SUBTRACTS WAGER!' : (showQr ? 'SCAN QR TO PLAY ON YOUR PHONE • 50/50 LIFELINE AVAILABLE • HINT AT 5S!' : 'LOCK IN YOUR ANSWER • HINT DROPS AT 5 SECONDS!')}</span>
                         </div>
                         ${qrDockHtml}
                     </div>
                 </div>`;
-            } else if (slide.mode === 'trivia_leaderboard') {
+            } else if (slide.mode === 'trivia_leaderboard' || slide.mode === 'trivia_podium') {
+                const isPod = slide.mode === 'trivia_podium';
                 const lb = Array.isArray(slide.leaderboard) ? slide.leaderboard : [];
+                const teams = Array.isArray(slide.teamsLeaderboard) ? slide.teamsLeaderboard : [];
+                const hof = Array.isArray(slide.hallOfFame) ? slide.hallOfFame : [];
                 const p1 = lb[0] || { rank: 1, name: 'OPEN SPOT', avatar: '👑', score: 0, streak: 0, correct: 0, answered: 0, lastDelta: 0 };
                 const p2 = lb[1] || { rank: 2, name: 'JOIN NOW', avatar: '🏈', score: 0, streak: 0, correct: 0, answered: 0, lastDelta: 0 };
                 const p3 = lb[2] || { rank: 3, name: 'SCAN QR', avatar: '🍺', score: 0, streak: 0, correct: 0, answered: 0, lastDelta: 0 };
                 const podCard = (p, rk, label) => {
-                    const stPill = (p.streak || 0) >= 2 ? `<span class="trl-mini-pill streak">🔥 ${p.streak} STREAK</span>` : '';
-                    const dPill = (p.lastDelta || 0) > 0 ? `<span class="trl-mini-pill delta">+${p.lastDelta}</span>` : '';
-                    const aPill = (p.answered || 0) > 0 ? `<span class="trl-mini-pill acc">${p.correct || 0}/${p.answered}</span>` : '';
+                    const stPill = (p.streak || 0) >= 2 ? `<span class="trl-mini-pill streak">🔥 ${p.streak}</span>` : '';
+                    const dPill = (p.lastDelta || 0) !== 0 ? `<span class="trl-mini-pill delta">${p.lastDelta > 0 ? '+' : ''}${p.lastDelta}</span>` : '';
+                    const tmPill = p.team ? `<span class="trl-mini-pill acc">${escapeHtml(p.team)}</span>` : ((p.answered || 0) > 0 ? `<span class="trl-mini-pill acc">${p.correct || 0}/${p.answered}</span>` : '');
                     return `<div class="trl-pod r${rk}">
                         <span class="trl-crown">${label}</span>
                         <div class="trl-pod-ava">${escapeHtml(p.avatar || '🏈')}</div>
                         <div class="trl-pod-name">${escapeHtml(p.name || '')}</div>
                         <div class="trl-pod-score">${Number(p.score || 0).toLocaleString()}</div>
-                        <div class="trl-pod-chips">${stPill}${dPill}${aPill}</div>
+                        <div class="trl-pod-chips">${stPill}${dPill}${tmPill}</div>
                     </div>`;
                 };
-                const rest = lb.slice(3, 8);
+                const rest = lb.slice(3, isPod ? 6 : 8);
                 const rowsHtml = rest.length
                     ? rest.map((r) => {
                         const prev = r.prevRank || r.rank;
                         const arrow = r.rank < prev ? '<span class="trl-arrow up">▲</span>' : (r.rank > prev ? '<span class="trl-arrow dn">▼</span>' : '');
                         const acc = r.answered ? `${r.correct || 0}/${r.answered}` : '—';
                         const stk = (r.streak || 0) >= 2 ? `🔥${r.streak}` : '—';
-                        const dlt = (r.lastDelta || 0) > 0 ? `+${r.lastDelta}` : '—';
+                        const dlt = (r.lastDelta || 0) !== 0 ? `${r.lastDelta > 0 ? '+' : ''}${r.lastDelta}` : '—';
                         return `<div class="trl-row">
                             <span class="trl-rk">${r.rank}${arrow}</span>
-                            <div class="trl-who"><span class="trl-ava">${escapeHtml(r.avatar || '🏈')}</span><span class="trl-name">${escapeHtml(r.name || '')}</span></div>
+                            <div class="trl-who"><span class="trl-ava">${escapeHtml(r.avatar || '🏈')}</span><span class="trl-name">${escapeHtml(r.name || '')}${r.team ? ` <small style="color:#94a3b8;font-size:0.72em;">(${escapeHtml(r.team)})</small>` : ''}</span></div>
                             <span class="trl-cell">${acc}</span>
                             <span class="trl-cell streak">${stk}</span>
                             <span class="trl-cell delta">${dlt}</span>
@@ -20717,11 +21389,27 @@
                     }).join('')
                     : `<div class="trl-row"><span class="trl-rk" style="grid-column:1/-1;justify-content:center;font-family:'Oswald',sans-serif;font-size:1rem;color:#94a3b8;">SCAN THE QR CODE WITH YOUR PHONE TO CLAIM #4–#8 ON THE BOARD!</span></div>`;
                 const qrBig = makeQrSvg(getTriviaPlayUrl());
+                const champBanner = isPod
+                    ? `<div class="trl-champ-banner">👑 ${slide.champion ? `CHAMPION: ${escapeHtml(slide.champion.avatar || '👑')} ${escapeHtml(slide.champion.name)} — ${Number(slide.champion.score || 0).toLocaleString()} PTS!` : 'THANKS FOR PLAYING TRIVIA NIGHT!'}</div>`
+                    : '';
+                const teamPlaque = teams.length
+                    ? `<div class="trl-plaque"><div class="trl-plaque-hdr"><span>🍺 TOP TABLES / TEAMS</span><span>TOTAL</span></div>${teams.slice(0, 3).map((t) => `<div class="trl-plaque-row"><span><b>#${t.rank}</b> ${escapeHtml(t.team)} <span class="dim">(${t.members})</span></span><b>${Number(t.score || 0).toLocaleString()}</b></div>`).join('')}</div>`
+                    : '';
+                const hofPlaque = hof.length
+                    ? `<div class="trl-plaque"><div class="trl-plaque-hdr"><span>🏛 HALL OF FAME</span><span>WINS • HIGH</span></div>${hof.slice(0, 3).map((h, i) => `<div class="trl-plaque-row"><span><b>#${i + 1}</b> ${escapeHtml(h.avatar || '👑')} ${escapeHtml(h.name)}</span><span><b>${h.wins}W</b> <span class="dim">• ${Number(h.bestScore || 0).toLocaleString()}</span></span></div>`).join('')}</div>`
+                    : '';
+                const extrasHtml = (teamPlaque || hofPlaque)
+                    ? `<div class="trl-extras${(teamPlaque && hofPlaque) ? '' : ' single'}">${teamPlaque}${hofPlaque}</div>`
+                    : '';
+                const podActions = isPod
+                    ? `<div class="trl-champ-actions"><button type="button" class="trl-champ-btn" id="trvPlayAgainBtn">↺ Start New Game</button><button type="button" class="trl-champ-btn alt" id="trvPodExitBtn">Exit Trivia</button></div>`
+                    : '';
                 bodyHtml = `<div class="trl-body">
                     <div class="trl-main">
+                        ${champBanner}
                         <div class="trl-podium">
                             ${podCard(p2, 2, '2ND • SILVER')}
-                            ${podCard(p1, 1, '👑 #1 LEADER')}
+                            ${podCard(p1, 1, isPod ? '🏆 CHAMPION' : '👑 #1 LEADER')}
                             ${podCard(p3, 3, '3RD • BRONZE')}
                         </div>
                         <div class="trl-table">
@@ -20730,18 +21418,42 @@
                             </div>
                             <div class="trl-rows">${rowsHtml}</div>
                         </div>
+                        ${extrasHtml}
+                        ${podActions}
                     </div>
                     <div class="trl-side">
                         <div class="trl-qr-hero">${qrBig}</div>
                         <div class="trl-side-info">
-                            <span class="trl-side-kicker">SCAN TO JOIN</span>
+                            <span class="trl-side-kicker">${isPod ? 'NEXT GAME SOON' : 'SCAN TO JOIN'}</span>
                             <span class="trl-room-badge">ROOM ${escapeHtml(getTriviaRoomCode())}</span>
                             <div class="trl-rules">
                                 <div><b>100–500</b> Base Points</div>
-                                <div><b>+100%</b> Speed Bonus</div>
-                                <div><b>+50</b> Per Streak Hit 🔥</div>
+                                <div><b>⚡ 2×</b> Every 5th Round</div>
+                                <div><b>💰 Wager</b> Final Round</div>
+                                <div><b>50/50</b> Once Per Game</div>
                             </div>
                         </div>
+                    </div>
+                </div>`;
+            } else if (slide.mode === 'trivia_intermission') {
+                const lb = Array.isArray(slide.leaderboard) ? slide.leaderboard : [];
+                const topHtml = lb.length
+                    ? lb.slice(0, 5).map((r) => `<div class="trl-plaque-row" style="font-size:1.1rem;padding:7px 4px;"><span><b>#${r.rank}</b> ${escapeHtml(r.avatar || '🏈')} ${escapeHtml(r.name)}${r.team ? ` <span class="dim">(${escapeHtml(r.team)})</span>` : ''}</span><b>${Number(r.score || 0).toLocaleString()}</b></div>`).join('')
+                    : `<div class="trl-plaque-row"><span class="dim">Scan QR on the next round to join!</span></div>`;
+                const initRem = Math.max(0, Math.ceil(((slide.breakEndsAt || (Date.now() + 30000)) - Date.now()) / 1000));
+                const bm = Math.floor(initRem / 60), bs = initRem % 60;
+                bodyHtml = `<div class="trv-break-body">
+                    <div class="trv-break-hero">
+                        <div class="trv-break-emoji">🍻</div>
+                        <div class="trv-break-title">HALFTIME DRINK BREAK</div>
+                        <div class="trv-break-sub">Grab a drink, talk trash, and get ready for the 2nd Half!</div>
+                        <div class="trv-break-cd" id="trvBreakCd">${bm}:${String(bs).padStart(2, '0')}</div>
+                        <div style="font-family:'Oswald',sans-serif;color:#fde047;letter-spacing:1.2px;font-size:0.95rem;">NEXT QUESTION STARTS AUTOMATICALLY</div>
+                        <button type="button" class="trv-break-btn" id="trvBreakResumeBtn">▶ Resume Now</button>
+                    </div>
+                    <div class="trl-plaque" style="padding:14px 18px;">
+                        <div class="trl-plaque-hdr" style="font-size:1rem;margin-bottom:8px;"><span>🏆 HALFTIME STANDINGS</span><span>ROOM ${escapeHtml(getTriviaRoomCode())}</span></div>
+                        ${topHtml}
                     </div>
                 </div>`;
             } else if (slide.mode === 'pbr_upcoming' || slide.mode === 'nascar_upcoming' || slide.mode === 'pga_upcoming' || slide.mode === 'lpga_upcoming' || slide.mode === 'atp_upcoming' || slide.mode === 'wta_upcoming') {
@@ -20774,13 +21486,23 @@
             card.innerHTML = hdrHtml + bodyHtml + footHtml + wmHtml;
             const exitBtn = card.querySelector('#trExitBtn');
             if (exitBtn) exitBtn.onclick = (e) => { e.stopPropagation(); exitTriviaNightMode(); };
+            const brkBtn = card.querySelector('#trvBreakResumeBtn');
+            if (brkBtn) brkBtn.onclick = (e) => { e.stopPropagation(); advanceTriviaNight(); };
+            const paBtn = card.querySelector('#trvPlayAgainBtn');
+            if (paBtn) paBtn.onclick = (e) => { e.stopPropagation(); playAgainTriviaNight(); };
+            const podExitBtn = card.querySelector('#trvPodExitBtn');
+            if (podExitBtn) podExitBtn.onclick = (e) => { e.stopPropagation(); exitTriviaNightMode(); };
             if (isTrivia) {
                 activeTriviaSlide = slide;
                 if (slide.forceReveal) revealTriviaCard(true);
-                else startTriviaCountdown(getTriviaDurSec(), slide);
-            } else if (isTriviaLb) {
+                else startTriviaCountdown(slide.durSec || getTriviaDurSec(), slide);
+            } else if (isTriviaLb || isTriviaPodium) {
+                startTriviaHostPoll();
+            } else if (isTriviaBreak) {
+                startTriviaBreakCountdown(slide.breakEndsAt || (Date.now() + 30000));
                 startTriviaHostPoll();
             }
+            if (isAnyTrivia) syncTriviaHostBarUI();
         }
 
         const nascarTelCache = { listByYear: {}, feedById: {} };
@@ -24762,7 +25484,7 @@
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
                 const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive();
-                if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
+                if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff || (typeof triviaNightMode !== 'undefined' && triviaNightMode && (triviaPaused || triviaNightLastKind === 'podium'))) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
                     return;
@@ -25331,6 +26053,9 @@
             if ($('setTriviaHeadsUpSec')) $('setTriviaHeadsUpSec').value = String([0, 5, 10, 15].includes(Number(src.triviaHeadsUpSec)) ? Number(src.triviaHeadsUpSec) : 15);
             if ($('setTriviaRoom')) $('setTriviaRoom').value = String(src.triviaRoom || 'MB82').toUpperCase();
             if ($('setTriviaDurSec')) $('setTriviaDurSec').value = String([10, 15, 20].includes(Number(src.triviaDurSec)) ? Number(src.triviaDurSec) : 15);
+            if ($('setTriviaTotalRounds')) $('setTriviaTotalRounds').value = String([0, 5, 10, 15].includes(Number(src.triviaTotalRounds)) ? Number(src.triviaTotalRounds) : 10);
+            if ($('setTriviaIntermissionSec')) $('setTriviaIntermissionSec').value = String([0, 30, 45, 60].includes(Number(src.triviaIntermissionSec)) ? Number(src.triviaIntermissionSec) : 30);
+            if (typeof renderCustomTriviaList === 'function') renderCustomTriviaList(src.customTriviaQuestions);
             renderTriviaCatsChips(Array.isArray(src.triviaCategories) && src.triviaCategories.length ? src.triviaCategories : ['sports']);
             if ($('setShowHighlights')) $('setShowHighlights').checked = !!src.showHighlights;
             if ($('setShowCardHighlights')) $('setShowCardHighlights').checked = src.showCardHighlights !== false;
@@ -25469,6 +26194,9 @@
                 triviaHeadsUpSec: ($('setTriviaHeadsUpSec') && [0, 5, 10, 15].includes(Number($('setTriviaHeadsUpSec').value))) ? Number($('setTriviaHeadsUpSec').value) : 15,
                 triviaRoom: ($('setTriviaRoom') && $('setTriviaRoom').value.trim()) ? $('setTriviaRoom').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) : 'MB82',
                 triviaDurSec: ($('setTriviaDurSec') && [10, 15, 20].includes(Number($('setTriviaDurSec').value))) ? Number($('setTriviaDurSec').value) : 15,
+                triviaTotalRounds: ($('setTriviaTotalRounds') && [0, 5, 10, 15].includes(Number($('setTriviaTotalRounds').value))) ? Number($('setTriviaTotalRounds').value) : 10,
+                triviaIntermissionSec: ($('setTriviaIntermissionSec') && [0, 30, 45, 60].includes(Number($('setTriviaIntermissionSec').value))) ? Number($('setTriviaIntermissionSec').value) : 30,
+                customTriviaQuestions: Array.isArray(window.__editingCustomTrivia) ? window.__editingCustomTrivia.slice(0, 50) : (Array.isArray(settings.customTriviaQuestions) ? settings.customTriviaQuestions : []),
                 triviaCategories: (() => {
                     const checked = Array.from(document.querySelectorAll('#setTriviaCatsChips input:checked')).map((i) => i.value);
                     return checked.length ? checked : ['sports'];
@@ -25672,9 +26400,75 @@
             const orig = b.textContent;
             b.textContent = 'Resetting…';
             await resetTriviaRoom();
-            b.textContent = 'Scores Cleared!';
+            b.textContent = 'Game Reset!';
             setTimeout(() => { b.textContent = orig; }, 1800);
         });
+        if ($('trvResetHofBtn')) $('trvResetHofBtn').addEventListener('click', async () => {
+            const b = $('trvResetHofBtn');
+            const orig = b.textContent;
+            b.textContent = 'Clearing…';
+            await resetTriviaHof();
+            b.textContent = 'HoF Cleared!';
+            setTimeout(() => { b.textContent = orig; }, 1800);
+        });
+        window.__editingCustomTrivia = Array.isArray(settings.customTriviaQuestions) ? settings.customTriviaQuestions.slice() : [];
+        function renderCustomTriviaList(listOverride) {
+            if (Array.isArray(listOverride)) window.__editingCustomTrivia = listOverride.slice();
+            const list = window.__editingCustomTrivia || [];
+            if ($('trvCqCount')) $('trvCqCount').textContent = String(list.length);
+            const box = $('trvCqList');
+            if (!box) return;
+            if (!list.length) {
+                box.innerHTML = `<div class="sm-hint" style="margin:2px 0;">No house questions yet — add bar specials, regulars' trivia, or Chicago deep cuts!</div>`;
+                return;
+            }
+            const L = ['A','B','C','D'];
+            box.innerHTML = list.map((item, idx) =>
+                `<div class="trv-cq-item"><span title="${escapeHtml(item.q)}"><b>Q${idx + 1}:</b> ${escapeHtml(item.q)} <em style="color:#86efac;">(${L[item.ans] || 'A'}: ${escapeHtml((item.opts || [])[item.ans] || '')})</em></span><button type="button" class="trv-cq-del" data-cq-del="${idx}">✕</button></div>`
+            ).join('');
+            box.querySelectorAll('[data-cq-del]').forEach((btn) => {
+                btn.onclick = () => {
+                    const i = Number(btn.dataset.cqDel);
+                    window.__editingCustomTrivia.splice(i, 1);
+                    settings.customTriviaQuestions = window.__editingCustomTrivia.slice();
+                    saveSettings();
+                    renderCustomTriviaList();
+                };
+            });
+        }
+        if ($('trvCqAddBtn')) $('trvCqAddBtn').addEventListener('click', () => {
+            const q = ($('trvCqQuestion')?.value || '').trim();
+            const oA = ($('trvCqOptA')?.value || '').trim();
+            const oB = ($('trvCqOptB')?.value || '').trim();
+            const oC = ($('trvCqOptC')?.value || '').trim();
+            const oD = ($('trvCqOptD')?.value || '').trim();
+            if (!q || !oA || !oB || !oC || !oD) {
+                if ($('trvCqAddBtn')) { const orig = $('trvCqAddBtn').textContent; $('trvCqAddBtn').textContent = 'Fill Q & A–D!'; setTimeout(() => { $('trvCqAddBtn').textContent = orig; }, 1400); }
+                return;
+            }
+            const ans = Math.max(0, Math.min(3, Number($('trvCqAns')?.value || 0)));
+            const hint = ($('trvCqHint')?.value || '').trim();
+            window.__editingCustomTrivia.push({ q, opts: [oA, oB, oC, oD], ans, hint, cat: 'HOUSE', diff: 'MEDIUM', pts: 250 });
+            settings.customTriviaQuestions = window.__editingCustomTrivia.slice();
+            saveSettings();
+            ['trvCqQuestion','trvCqOptA','trvCqOptB','trvCqOptC','trvCqOptD','trvCqHint'].forEach((id) => { if ($(id)) $(id).value = ''; });
+            renderCustomTriviaList();
+        });
+        if ($('trvCqSampleBtn')) $('trvCqSampleBtn').addEventListener('click', () => {
+            if ($('trvCqQuestion')) $('trvCqQuestion').value = "What is the official mascot of Monkey Bar's hometown Bears?";
+            if ($('trvCqOptA')) $('trvCqOptA').value = 'Benny the Bull';
+            if ($('trvCqOptB')) $('trvCqOptB').value = 'Staley Da Bear';
+            if ($('trvCqOptC')) $('trvCqOptC').value = 'Clark the Cub';
+            if ($('trvCqOptD')) $('trvCqOptD').value = 'Tommy Hawk';
+            if ($('trvCqAns')) $('trvCqAns').value = '1';
+            if ($('trvCqHint')) $('trvCqHint').value = 'Named after founder George Halas’s original franchise.';
+        });
+        // Floating Bartender Host Bar buttons
+        if ($('trvHbPauseBtn')) $('trvHbPauseBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleTriviaPause(); });
+        if ($('trvHbRevealBtn')) $('trvHbRevealBtn').addEventListener('click', (e) => { e.stopPropagation(); revealTriviaCard(true); });
+        if ($('trvHbSkipBtn')) $('trvHbSkipBtn').addEventListener('click', (e) => { e.stopPropagation(); skipTriviaQuestion(); });
+        if ($('trvHbSfxBtn')) $('trvHbSfxBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleSound(); syncTriviaHostBarUI(); });
+        if ($('trvHbEndBtn')) $('trvHbEndBtn').addEventListener('click', (e) => { e.stopPropagation(); endTriviaGameNow(); });
         $('smResetBtn').addEventListener('click', () => {
             populateSettingsForm({ ...DEFAULT_SETTINGS, leagues: DEFAULT_SETTINGS.leagues.slice(), alertTeams: DEFAULT_ALERT_TEAMS.map((t) => ({ ...t })) });
             $('setRotated').checked = true;
@@ -26363,6 +27157,15 @@
                 }
                 if ($('setTriviaDurSec') && [10, 15, 20].includes(Number($('setTriviaDurSec').value))) {
                     settings.triviaDurSec = Number($('setTriviaDurSec').value);
+                }
+                if ($('setTriviaTotalRounds') && [0, 5, 10, 15].includes(Number($('setTriviaTotalRounds').value))) {
+                    settings.triviaTotalRounds = Number($('setTriviaTotalRounds').value);
+                }
+                if ($('setTriviaIntermissionSec') && [0, 30, 45, 60].includes(Number($('setTriviaIntermissionSec').value))) {
+                    settings.triviaIntermissionSec = Number($('setTriviaIntermissionSec').value);
+                }
+                if (Array.isArray(window.__editingCustomTrivia)) {
+                    settings.customTriviaQuestions = window.__editingCustomTrivia.slice(0, 50);
                 }
                 saveSettings();
                 cloudTriviaPool = [];
