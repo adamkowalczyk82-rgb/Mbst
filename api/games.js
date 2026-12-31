@@ -175,14 +175,14 @@ const POLL_DECK = [
 ];
 
 const DERBY_HORSES = [
-    { id: 0, name: 'WINDY CITY', color: '#dc2626', num: 1, odds: '3-1' },
-    { id: 1, name: 'SOLDIER FIELD', color: '#ea580c', num: 2, odds: '4-1' },
-    { id: 2, name: 'GOLD COAST', color: '#eab308', num: 3, odds: '5-1' },
-    { id: 3, name: 'WRIGLEY IVY', color: '#16a34a', num: 4, odds: '6-1' },
-    { id: 4, name: 'LAKEFRONT', color: '#0284c7', num: 5, odds: '7-1' },
-    { id: 5, name: 'MADHOUSE', color: '#7c3aed', num: 6, odds: '8-1' },
-    { id: 6, name: 'SOUTH SIDE', color: '#475569', num: 7, odds: '10-1' },
-    { id: 7, name: 'MIDNIGHT BAR', color: '#db2777', num: 8, odds: '12-1' }
+    { id: 0, name: 'WINDY CITY',    color: '#dc2626', text: '#ffffff', num: 1, odds: '3-1' },  // 1 Red
+    { id: 1, name: 'SOLDIER FIELD', color: '#f8fafc', text: '#0b1220', num: 2, odds: '4-1' },  // 2 White
+    { id: 2, name: 'GOLD COAST',    color: '#1d4ed8', text: '#ffffff', num: 3, odds: '5-1' },  // 3 Blue
+    { id: 3, name: 'WRIGLEY IVY',   color: '#facc15', text: '#0b1220', num: 4, odds: '6-1' },  // 4 Yellow
+    { id: 4, name: 'LAKEFRONT',     color: '#15803d', text: '#ffffff', num: 5, odds: '7-1' },  // 5 Green
+    { id: 5, name: 'MADHOUSE',      color: '#111827', text: '#facc15', num: 6, odds: '8-1' },  // 6 Black w/ Gold
+    { id: 6, name: 'SOUTH SIDE',    color: '#ea580c', text: '#0b1220', num: 7, odds: '10-1' }, // 7 Orange
+    { id: 7, name: 'MIDNIGHT BAR',  color: '#ec4899', text: '#0b1220', num: 8, odds: '12-1' }  // 8 Pink
 ];
 
 const DEFAULT_WHEEL_SLICES = [
@@ -245,7 +245,7 @@ function emptyRoom(code) {
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, q: { ...TUNE_DECK[0], opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
-        derby: { round: 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1 },
+        derby: { round: 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
         wheel: { slices: DEFAULT_WHEEL_SLICES, lastIdx: -1, spins: 0, targetAngle: 0 }
     };
 }
@@ -420,8 +420,12 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             totalVotes: Object.keys(state.polls.votes || {}).length
         },
         derby: {
-            round: state.derby.round, phase: state.derby.phase, horses: state.derby.horses,
-            order: state.derby.order || [], winnerIdx: state.derby.winnerIdx,
+            round: state.derby.round, phase: state.derby.phase, horses: DERBY_HORSES,
+            order: (state.derby.phase === 'finished' || includeHostPlayers) ? (state.derby.order || []) : [],
+            winnerIdx: state.derby.phase === 'finished' ? state.derby.winnerIdx : -1,
+            raceStartedAt: state.derby.raceStartedAt || 0,
+            raceDurationMs: state.derby.raceDurationMs || 8500,
+            raceSeed: (state.derby.phase === 'finished' || includeHostPlayers) ? (state.derby.raceSeed || 0) : 0,
             betCounts: countVotes(state.derby.bets, DERBY_HORSES.length),
             totalBets: Object.keys(state.derby.bets || {}).length
         },
@@ -456,6 +460,23 @@ async function readBody(req) {
     });
 }
 
+function finalizeDerbyIfDue(state, force = false) {
+    const dr = state && state.derby;
+    if (!dr || dr.phase !== 'racing') return false;
+    const dur = Number(dr.raceDurationMs) || 8500;
+    const start = Number(dr.raceStartedAt) || 0;
+    if (!force && start > 0 && Date.now() < start + dur) return false;
+    const ord = Array.isArray(dr.order) && dr.order.length ? dr.order : Array.from({ length: DERBY_HORSES.length }, (_, i) => i);
+    dr.order = ord;
+    dr.phase = 'finished';
+    dr.winnerIdx = ord[0];
+    if (!dr.scored) {
+        Object.entries(dr.bets || {}).forEach(([k, h]) => bumpScore(state, k, 'derby', Number(h) === ord[0] ? 150 : 0, Number(h) !== ord[0]));
+        dr.scored = true;
+    }
+    return true;
+}
+
 module.exports = async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -468,7 +489,8 @@ module.exports = async (req, res) => {
             const room = sanitizeRoom(req.query && req.query.room);
             const pid = sanitizePid(req.query && req.query.playerId);
             const game = req.query && req.query.game ? sanitizeGame(req.query.game) : '';
-            const { state, storage } = await loadRoom(room);
+            const { state, storage: initStorage } = await loadRoom(room);
+            const storage = finalizeDerbyIfDue(state) ? await saveRoom(room, state) : initStorage;
             res.status(200).json(buildPublicPayload(state, storage, pid, game));
             return;
         }
@@ -478,6 +500,7 @@ module.exports = async (req, res) => {
             const action = String(body.action || '').toLowerCase();
             const room = sanitizeRoom(body.room);
             const { state } = await loadRoom(room);
+            finalizeDerbyIfDue(state);
 
             if (Object.keys(state.players || {}).length === 0 && Array.isArray(body.knownPlayers) && body.knownPlayers.length) {
                 body.knownPlayers.slice(0, MAX_PLAYERS).forEach((kp) => {
@@ -801,16 +824,25 @@ module.exports = async (req, res) => {
             if (action === 'derby_race') {
                 const order = Array.from({ length: DERBY_HORSES.length }, (_, i) => i);
                 for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-                state.derby.phase = 'finished';
+                state.derby.phase = 'racing';
                 state.derby.order = order;
-                state.derby.winnerIdx = order[0];
-                Object.entries(state.derby.bets || {}).forEach(([k, h]) => bumpScore(state, k, 'derby', Number(h) === order[0] ? 150 : 0, Number(h) !== order[0]));
+                state.derby.winnerIdx = -1;
+                state.derby.scored = false;
+                state.derby.raceStartedAt = Date.now();
+                state.derby.raceDurationMs = 8500;
+                state.derby.raceSeed = Math.floor(Math.random() * 1e9) + 1;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
+                return;
+            }
+            if (action === 'derby_finish') {
+                finalizeDerbyIfDue(state, true);
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
                 return;
             }
             if (action === 'derby_next') {
-                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1 };
+                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
                 return;

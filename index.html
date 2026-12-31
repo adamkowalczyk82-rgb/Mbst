@@ -4926,11 +4926,29 @@
         .tv-kn-cell.drawn { background: var(--gm-acc); color: #0b1220; border-color: #fff; transform: scale(1.03); }
 
         /* Derby 8-lane Racetrack */
-        .tv-derby { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; justify-content: space-between; position: relative; }
-        .tv-lane { position: relative; flex: 1 1 0; display: flex; align-items: center; background: repeating-linear-gradient(90deg, rgba(22,101,52,0.5) 0 40px, rgba(20,83,45,0.5) 40px 80px); border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); overflow: hidden; padding: 0 12px 0 42px; }
-        .tv-lane-num { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; border-right: 2px solid #fff; }
-        .tv-lane-finish { position: absolute; right: 18px; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(180deg, #fff 0 8px, #0b1220 8px 16px); }
-        .tv-horse { position: absolute; left: 42px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.75rem, 1.5vh, 0.96rem); color: #fff; border: 2px solid #fff; transition: left 2.4s cubic-bezier(.22,.61,.36,1); white-space: nowrap; }
+        .tv-derby-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 12px; border-radius: 10px; background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.14); }
+        .tv-derby-live { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.84rem, 1.7vh, 1.05rem); letter-spacing: 0.7px; color: #fde047; white-space: nowrap; }
+        .tv-derby-prog { flex: 1 1 120px; max-width: 240px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+        .tv-derby-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); }
+        .tv-derby { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; justify-content: space-between; position: relative; min-height: 0; }
+        .tv-lane { position: relative; flex: 1 1 0; min-height: 30px; display: flex; align-items: center; background: repeating-linear-gradient(90deg, rgba(22,101,52,0.55) 0 44px, rgba(20,83,45,0.55) 44px 88px); border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); overflow: hidden; padding: 0 36px 0 42px; }
+        .tv-lane.winner { border-color: #facc15; box-shadow: inset 0 0 0 2px rgba(250,204,21,0.65), 0 0 14px rgba(250,204,21,0.35); background: repeating-linear-gradient(90deg, rgba(202,138,4,0.36) 0 44px, rgba(161,98,7,0.36) 44px 88px); }
+        .tv-lane-num { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; border-right: 2px solid #fff; z-index: 3; }
+        .tv-lane-gate { position: absolute; left: 39px; top: 0; bottom: 0; width: 4px; background: rgba(255,255,255,0.85); z-index: 2; transition: opacity 0.25s ease; }
+        .tv-lane-finish { position: absolute; right: 32px; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(180deg, #fff 0 8px, #0b1220 8px 16px); z-index: 1; }
+        .tv-lane-rank { position: absolute; right: 0; top: 0; bottom: 0; width: 32px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; color: #e2e8f0; background: rgba(2,6,23,0.65); border-left: 1px solid rgba(255,255,255,0.12); z-index: 3; }
+        .tv-lane.winner .tv-lane-rank { background: #facc15; color: #0b1220; }
+        .tv-horse { position: absolute; left: 42px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; will-change: transform; }
+        .tv-horse-svg { width: clamp(68px, 11vh, 98px); height: clamp(36px, 6.2vh, 52px); display: block; flex-shrink: 0; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55)); }
+        .tv-horse-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 5px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.68rem, 1.35vh, 0.86rem); color: #fff; border: 1.5px solid #fff; letter-spacing: 0.35px; }
+        .tv-horse-tag small { opacity: 0.88; font-weight: 600; }
+        .tv-derby.is-racing .leg-a { transform-box: fill-box; transform-origin: 50% 0%; animation: derbyLegA 0.24s ease-in-out infinite alternate; }
+        .tv-derby.is-racing .leg-b { transform-box: fill-box; transform-origin: 50% 0%; animation: derbyLegB 0.24s ease-in-out infinite alternate; }
+        .tv-derby.is-racing .tail-w { transform-box: fill-box; transform-origin: 100% 30%; animation: derbyTail 0.28s ease-in-out infinite alternate; }
+        @keyframes derbyLegA { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+        @keyframes derbyLegB { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+        @keyframes derbyTail { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+        .qr-room-chip { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 6px; font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1rem, 2.2vh, 1.35rem); line-height: 1.05; letter-spacing: 1px; color: #fff; background: rgba(220,38,38,0.44); border: 1.5px solid rgba(252,165,165,0.8); white-space: nowrap; }
 
         /* Equalizer + Vinyl / Album Reveal for Name That Tune */
         .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: clamp(32px, 5.5vh, 52px); margin: 2px 0; }
@@ -8616,8 +8634,8 @@
                         <div class="gm-qr-svg" id="jkQrSvg"></div>
                         <div class="bingo-qr-meta">
                             <div class="t" style="color:#86efac;">REQUEST A SONG</div>
-                            <div class="u" id="jkJoinUrl">jukebox.html</div>
-                            <div style="font-size:0.64rem;color:#94a3b8;margin-top:3px;">Search, queue &amp; upvote from your phone!</div>
+                            <div class="qr-room-chip" id="jkQrRoom" style="border-color:#1db954;color:#dcfce7;background:rgba(29,185,84,0.22);">ROOM MB82</div>
+                            <div style="font-size:0.68rem;color:#cbd5e1;margin-top:4px;">Scan with your phone</div>
                         </div>
                     </div>
                     <div class="jk-q-box">
@@ -8656,8 +8674,8 @@
                         <div class="gm-qr-svg" id="gmQrSvg"></div>
                         <div class="bingo-qr-meta">
                             <div class="t">SCAN TO PLAY</div>
-                            <div class="u" id="gmJoinUrl">games.html</div>
-                            <div style="font-size:0.62rem;color:#94a3b8;margin-top:3px;">Rules auto-show on phone</div>
+                            <div class="qr-room-chip" id="gmQrRoom">ROOM MB82</div>
+                            <div style="font-size:0.68rem;color:#cbd5e1;margin-top:4px;">Scan with your phone</div>
                         </div>
                     </div>
                     <div class="gm-rail">
@@ -8743,7 +8761,8 @@
                             <div class="bingo-qr-svg" id="bingoQrSvg"></div>
                             <div class="bingo-qr-meta">
                                 <div class="t">SCAN TO PLAY</div>
-                                <div class="u" id="bingoJoinUrl">bingo.html</div>
+                                <div class="qr-room-chip" id="bingoQrRoom">ROOM MB82</div>
+                                <div style="font-size:0.66rem;color:#cbd5e1;margin-top:3px;">Scan with your phone</div>
                             </div>
                         </div>
                     </div>
@@ -10142,7 +10161,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #58</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #59</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -20613,7 +20632,6 @@
                         <div class="trl-side-info">
                             <span class="trl-side-kicker">SCAN TO JOIN</span>
                             <span class="trl-room-badge">ROOM ${escapeHtml(getTriviaRoomCode())}</span>
-                            <span class="trl-url">${escapeHtml(getTriviaShortUrl().split('?')[0])}</span>
                             <div class="trl-rules">
                                 <div><b>100–500</b> Base Points</div>
                                 <div><b>+100%</b> Speed Bonus</div>
@@ -26530,10 +26548,11 @@
                 $('bingoPauseBtn').textContent = st.autoPaused ? 'Resume' : 'Pause';
             }
 
-            // QR code
+            // QR code (cached so polling never flickers)
             const joinUrl = bingoJoinUrl();
-            if ($('bingoJoinUrl')) $('bingoJoinUrl').textContent = joinUrl.replace(/^https?:\/\//, '');
-            if ($('bingoQrSvg') && typeof makeQrSvg === 'function') {
+            if ($('bingoQrRoom')) $('bingoQrRoom').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('bingoQrSvg') && typeof makeQrSvg === 'function' && window._bingoQrLastUrl !== joinUrl) {
+                window._bingoQrLastUrl = joinUrl;
                 $('bingoQrSvg').innerHTML = makeQrSvg(joinUrl, { margin: 1 });
             }
 
@@ -26921,7 +26940,7 @@
             tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
             polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
-            derby: { round: 1, phase: 'betting', horses:[{id:0,name:'WINDY CITY',color:'#dc2626',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#ea580c',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#eab308',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#16a34a',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#0284c7',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#7c3aed',num:6,odds:'8-1'},{id:6,name:'SOUTH SIDE',color:'#475569',num:7,odds:'10-1'},{id:7,name:'MIDNIGHT BAR',color:'#db2777',num:8,odds:'12-1'}], order:[], winnerIdx:-1, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
+            derby: { round: 1, phase: 'betting', horses:[{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1'},{id:6,name:'SOUTH SIDE',color:'#ea580c',text:'#0b1220',num:7,odds:'10-1'},{id:7,name:'MIDNIGHT BAR',color:'#ec4899',text:'#0b1220',num:8,odds:'12-1'}], order:[], winnerIdx:-1, raceStartedAt:0, raceDurationMs:8500, raceSeed:0, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
             wheel: { slices:[{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'},{label:'HOUSE SHOT',color:'#ca8a04'},{label:'SPIN AGAIN',color:'#2563eb'},{label:'50% OFF TAB',color:'#7c3aed'},{label:'FREE WINGS',color:'#ea580c'},{label:'BAR MERCH',color:'#0f766e'},{label:'HIGH FIVE',color:'#475569'}], lastIdx: 0, spins: 0, targetAngle: 0 }
         };
 
@@ -27119,19 +27138,214 @@
             }).join('');
             return `<svg class="tv-wheel-svg" id="tvWheelSvg" viewBox="0 0 400 400" style="transform:rotate(${arcadeState.wheel.targetAngle || 0}deg);">${paths}<circle cx="200" cy="200" r="28" fill="#0b1220" stroke="#fbbf24" stroke-width="5"/><text x="200" y="201" fill="#fde047" font-family="Oswald,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="middle">SPIN</text></svg>`;
         }
-        function renderArcadeOverlay() {
-            if (!arcadeActive) return;
-            const g = arcadeGameId;
-            const meta = ARCADE_GAMES.find((x) => x.id === g) || ARCADE_GAMES[2];
-            applyArcadeHolidayUI();
-            if ($('gmModePill')) $('gmModePill').textContent = `${meta.icon} ${meta.name.toUpperCase()}`;
-            if ($('gmRoomPill')) $('gmRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
-            const u = arcadeJoinUrl(g);
-            if ($('gmJoinUrl')) $('gmJoinUrl').textContent = u.replace(/^https?:\/\//, '');
-            if ($('gmQrSvg') && typeof makeQrSvg === 'function') $('gmQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+        const DERBY_COATS = [
+            { body: '#5c3317', shade: '#3e210e', mane: '#111827', socks: '#f8fafc', blaze: true,  spots: false, dapple: false, star: false }, // 1 Bay
+            { body: '#a84b1e', shade: '#7c3412', mane: '#f3e2b3', socks: '#ffffff', blaze: false, spots: false, dapple: false, star: true  }, // 2 Chestnut
+            { body: '#d8a441', shade: '#b07e22', mane: '#fef3c7', socks: '#fef9c3', blaze: true,  spots: false, dapple: false, star: false }, // 3 Palomino
+            { body: '#cbd5e1', shade: '#94a3b8', mane: '#334155', socks: '#64748b', blaze: false, spots: false, dapple: true,  star: false }, // 4 Dapple Grey
+            { body: '#1e293b', shade: '#0f172a', mane: '#020617', socks: '#0f172a', blaze: false, spots: false, dapple: false, star: true  }, // 5 Midnight Black
+            { body: '#f8fafc', shade: '#e2e8f0', mane: '#5c3317', socks: '#f8fafc', blaze: false, spots: true,  dapple: false, star: false }, // 6 Pinto Paint
+            { body: '#c9975a', shade: '#9a6e38', mane: '#111827', socks: '#1e293b', blaze: false, spots: false, dapple: false, star: false }, // 7 Buckskin
+            { body: '#7c2d3a', shade: '#521b24', mane: '#1f1216', socks: '#e2e8f0', blaze: true,  spots: false, dapple: true,  star: false }  // 8 Mahogany Roan
+        ];
+        function buildDerbyHorseSvg(h) {
+            const c = DERBY_COATS[h.id % DERBY_COATS.length];
+            const silk = h.color || '#dc2626';
+            const numInk = h.text || (['#f8fafc','#facc15','#eab308','#ea580c','#ec4899'].includes(String(silk).toLowerCase()) ? '#0b1220' : (String(silk).toLowerCase() === '#111827' ? '#facc15' : '#ffffff'));
+            const extraMark = c.spots
+                ? `<ellipse cx="42" cy="30" rx="10" ry="7" fill="#6b3e26"/><ellipse cx="64" cy="25" rx="7" ry="6" fill="#6b3e26"/><circle cx="77" cy="18" r="4" fill="#6b3e26"/>`
+                : c.dapple
+                    ? `<circle cx="38" cy="28" r="3" fill="${c.shade}" opacity="0.45"/><circle cx="48" cy="32" r="2.6" fill="${c.shade}" opacity="0.42"/><circle cx="62" cy="26" r="2.4" fill="${c.shade}" opacity="0.4"/><circle cx="44" cy="24" r="2.2" fill="${c.shade}" opacity="0.38"/>`
+                    : '';
+            const faceMark = c.blaze
+                ? `<path d="M84,11 L95,18 L92,20 L82,13 Z" fill="#fff" opacity="0.92"/>`
+                : c.star
+                    ? `<circle cx="85" cy="13" r="1.9" fill="#fff" opacity="0.95"/>`
+                    : '';
+            return `<svg class="tv-horse-svg" viewBox="0 0 112 58" aria-hidden="true">
+                <g class="tail-w"><path d="M26,27 Q11,21 6,33 Q12,31 18,36 Q22,30 28,31 Z" fill="${c.mane}"/></g>
+                <g class="leg-b"><path d="M35,34 L25,49 L21,54" stroke="${c.shade}" stroke-width="5.2" stroke-linecap="round" fill="none"/><path d="M24,50 L21,54" stroke="${c.socks}" stroke-width="4.8" stroke-linecap="round"/></g>
+                <g class="leg-a"><path d="M68,35 L78,48 L84,53" stroke="${c.shade}" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M79,49 L84,53" stroke="${c.socks}" stroke-width="4.6" stroke-linecap="round"/></g>
+                <g class="leg-a"><path d="M39,34 L34,49 L30,54" stroke="${c.body}" stroke-width="5.4" stroke-linecap="round" fill="none"/><path d="M33,50 L30,54" stroke="${c.socks}" stroke-width="4.8" stroke-linecap="round"/></g>
+                <g class="leg-b"><path d="M73,35 L86,44 L95,46" stroke="${c.body}" stroke-width="5.2" stroke-linecap="round" fill="none"/><path d="M89,45 L95,46" stroke="${c.socks}" stroke-width="4.6" stroke-linecap="round"/></g>
+                <ellipse cx="52" cy="29" rx="25" ry="11.5" fill="${c.body}" stroke="#0b1220" stroke-width="1.2"/>
+                ${extraMark}
+                <path d="M68,25 L80,10 L88,15 L77,31 Z" fill="${c.body}" stroke="#0b1220" stroke-width="1.1"/>
+                <path d="M70,15 Q75,11 81,9 L76,20 Q72,19 70,15 Z" fill="${c.mane}"/>
+                <path d="M80,10 L96,17 Q98,21 94,23 L83,20 Z" fill="${c.body}" stroke="#0b1220" stroke-width="1.1"/>
+                <polygon points="81,10 83,4 86,11" fill="${c.body}" stroke="#0b1220" stroke-width="0.9"/>
+                ${faceMark}
+                <circle cx="87.5" cy="15.5" r="1.3" fill="#0b1220"/>
+                <path d="M40,21 L60,21 L59,36 L41,36 Z" fill="${silk}" stroke="#ffffff" stroke-width="1.8" rx="3"/>
+                <text x="50" y="32" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="800" font-size="12.5" fill="${numInk}">${h.num}</text>
+                <path d="M51,21 L59,9 L68,14 L63,21 Z" fill="${silk}" stroke="#ffffff" stroke-width="1.3"/>
+                <path d="M59,12 L72,15 L84,18" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+                <circle cx="66" cy="9" r="5" fill="#fde68a" stroke="#0b1220" stroke-width="0.9"/>
+                <path d="M61,9 A5.5,5.5 0 0,1 71.5,8 L75,9.5 L61,10 Z" fill="${silk}" stroke="#ffffff" stroke-width="1"/>
+                <path d="M47,21 L49,28 L55,28" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <path d="M53,27 L55,34" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>`;
+        }
+        let derbyAnimRaf = null;
+        let derbyAnimRound = -1;
+        let derbyAnimRunning = false;
+        let derbyLastFinishRound = -1;
+        function mulberry32(a) {
+            return function() { let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        }
+        function stopDerbyRaceAnim() {
+            if (derbyAnimRaf) { cancelAnimationFrame(derbyAnimRaf); derbyAnimRaf = null; }
+            derbyAnimRunning = false;
+        }
+        function playDerbyBell(isFinish) {
+            try {
+                if (!soundOn) return;
+                ensureAudio();
+                if (!audioCtx) return;
+                const notes = isFinish ? [523.25, 659.25, 783.99, 1046.5] : [880, 1046.5];
+                notes.forEach((f, i) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'triangle'; o.frequency.value = f;
+                    const t0 = audioCtx.currentTime + i * (isFinish ? 0.09 : 0.14);
+                    g.gain.setValueAtTime(0.0001, t0);
+                    g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+                    o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.3);
+                });
+            } catch (_) {}
+        }
+        function ordinalRank(r) { return r === 0 ? '1ST' : r === 1 ? '2ND' : r === 2 ? '3RD' : `${r + 1}TH`; }
+        function buildDerbyCurves(count, order, seed) {
+            const rng = mulberry32(seed || 12345);
+            const rankByHorse = {};
+            order.forEach((hId, rk) => { rankByHorse[hId] = rk; });
+            return Array.from({ length: count }, (_, hId) => {
+                const rk = rankByHorse[hId] ?? hId;
+                const target = Math.max(0.62, 1.0 - rk * 0.056);
+                const w1 = 0.05 + rng() * 0.075, f1 = 2.0 + rng() * 2.2, p1 = rng() * Math.PI * 2;
+                const w2 = 0.025 + rng() * 0.04, f2 = 4.2 + rng() * 2.4, p2 = rng() * Math.PI * 2;
+                const surgeAt = 0.35 + rng() * 0.4;
+                const surgeAmp = (rng() - 0.35) * 0.12;
+                return { target, w1, f1, p1, w2, f2, p2, surgeAt, surgeAmp };
+            });
+        }
+        function applyDerbyTransform(hId, p, bobY) {
+            const lane = document.getElementById(`drLane${hId}`);
+            const el = document.getElementById(`drHorse${hId}`);
+            if (!lane || !el) return;
+            const maxX = Math.max(24, lane.clientWidth - el.offsetWidth - 78);
+            const x = Math.max(0, Math.min(maxX, p * maxX));
+            el.style.transform = `translate3d(${x.toFixed(1)}px, ${bobY.toFixed(1)}px, 0)`;
+        }
+        function applyDerbyFinishState(dr) {
+            const track = document.getElementById('tvDerbyTrack');
+            if (track) track.classList.remove('is-racing');
+            const hud = document.getElementById('tvDerbyHudTxt');
+            const live = document.getElementById('tvDerbyLive');
+            const fill = document.getElementById('tvDerbyProgFill');
+            const ord = Array.isArray(dr.order) && dr.order.length ? dr.order : dr.horses.map((h) => h.id);
+            const winId = dr.winnerIdx >= 0 ? dr.winnerIdx : ord[0];
+            const winH = dr.horses[winId];
+            if (hud) hud.textContent = `🏆 WINNER: #${winH ? winH.num : winId + 1} ${winH ? winH.name : ''}!`;
+            if (live) live.textContent = `2ND: #${ord[1] + 1} ${dr.horses[ord[1]]?.name || ''} • 3RD: #${ord[2] + 1} ${dr.horses[ord[2]]?.name || ''}`;
+            if (fill) fill.style.width = '100%';
+            dr.horses.forEach((h) => {
+                const lane = document.getElementById(`drLane${h.id}`);
+                const rkEl = document.getElementById(`drRank${h.id}`);
+                const gt = document.getElementById(`drGate${h.id}`);
+                const rk = ord.indexOf(h.id);
+                if (lane) lane.classList.toggle('winner', h.id === winId);
+                if (rkEl) rkEl.textContent = rk >= 0 ? ordinalRank(rk) : '';
+                if (gt) gt.style.opacity = '0';
+                const target = Math.max(0.62, 1.0 - Math.max(0, rk) * 0.056);
+                applyDerbyTransform(h.id, target, 0);
+            });
+        }
+        function startDerbyRaceAnim(dr) {
+            stopDerbyRaceAnim();
+            if (!dr || !Array.isArray(dr.order) || !dr.order.length) return;
+            const track = document.getElementById('tvDerbyTrack');
+            if (!track) return;
+            track.classList.add('is-racing');
+            dr.horses.forEach((h) => {
+                const lane = document.getElementById(`drLane${h.id}`);
+                const rkEl = document.getElementById(`drRank${h.id}`);
+                const gt = document.getElementById(`drGate${h.id}`);
+                if (lane) lane.classList.remove('winner');
+                if (rkEl) rkEl.textContent = '';
+                if (gt) gt.style.opacity = '0';
+            });
+            const dur = Number(dr.raceDurationMs) || 8500;
+            const start = Number(dr.raceStartedAt) || Date.now();
+            const curves = buildDerbyCurves(dr.horses.length, dr.order, dr.raceSeed || Date.now());
+            derbyAnimRunning = true;
+            derbyAnimRound = dr.round;
+            let lastHudTs = 0;
+            playDerbyBell(false);
 
-            // Top host controls per game
+            const step = (nowTs) => {
+                if (!arcadeActive || arcadeGameId !== 'derby') { stopDerbyRaceAnim(); return; }
+                const elapsed = Date.now() - start;
+                const u = Math.max(0, Math.min(1, elapsed / dur));
+                // Smooth acceleration out of gate + tiny finish kick
+                const base = u < 0.12 ? (u / 0.12) * (u / 0.12) * 0.08 : 0.08 + ((u - 0.12) / 0.88) * 0.92;
+                const env = Math.sin(u * Math.PI); // 0 at gate & finish so horses always end in exact finish order!
+                const fill = document.getElementById('tvDerbyProgFill');
+                if (fill) fill.style.width = `${(u * 100).toFixed(1)}%`;
+
+                const stand = [];
+                dr.horses.forEach((h, idx) => {
+                    const cv = curves[idx];
+                    const wave = (Math.sin(u * Math.PI * cv.f1 + cv.p1) * cv.w1 + Math.sin(u * Math.PI * cv.f2 + cv.p2) * cv.w2) * env;
+                    const kick = cv.surgeAmp * Math.exp(-Math.pow((u - cv.surgeAt) / 0.18, 2)) * env;
+                    const p = Math.max(0, Math.min(1, base * cv.target + wave + kick));
+                    const bob = Math.sin(elapsed * 0.026 + idx * 1.1) * 2.2 * (1 - Math.max(0, u - 0.95) * 20);
+                    applyDerbyTransform(h.id, p, bob);
+                    stand.push({ id: h.id, num: h.num, name: h.name, p });
+                });
+
+                if (nowTs - lastHudTs > 140) {
+                    lastHudTs = nowTs;
+                    stand.sort((a, b) => b.p - a.p);
+                    const hud = document.getElementById('tvDerbyHudTxt');
+                    const live = document.getElementById('tvDerbyLive');
+                    if (hud) hud.textContent = u < 0.08 ? "🔔 AND THEY'RE OFF!" : `🏇 LIVE RACE • ${Math.max(0, Math.round((1 - u) * 400))}m TO GO`;
+                    if (live) live.textContent = `1ST #${stand[0].num} ${stand[0].name} • 2ND #${stand[1].num} ${stand[1].name} • 3RD #${stand[2].num} ${stand[2].name}`;
+                    stand.forEach((s, rk) => {
+                        const rkEl = document.getElementById(`drRank${s.id}`);
+                        if (rkEl && u > 0.15) rkEl.textContent = ordinalRank(rk);
+                    });
+                }
+
+                if (u >= 1) {
+                    stopDerbyRaceAnim();
+                    derbyLastFinishRound = dr.round;
+                    arcadeState.derby.phase = 'finished';
+                    arcadeState.derby.winnerIdx = dr.order[0];
+                    applyDerbyFinishState(arcadeState.derby);
+                    playDerbyBell(true);
+                    window._gmCtrlSig = '';
+                    updateArcadeControls();
+                    if (canUseBingoApi()) arcadeApiPost({ action: 'derby_finish' });
+                    return;
+                }
+                derbyAnimRaf = requestAnimationFrame(step);
+            };
+            derbyAnimRaf = requestAnimationFrame(step);
+        }
+        function updateArcadeControls() {
+            const g = arcadeGameId;
             const ctrl = $('gmTopControls');
+            if (!ctrl) return;
+            const isDerbyRacing = g === 'derby' && (derbyAnimRunning || arcadeState.derby.phase === 'racing');
+            const sig = [
+                g,
+                g === 'tune' ? `${gmTunePlaying ? 1 : 0}:${arcadeState.tune.genre || 'all'}:${(arcadeState.tune.genres || []).length}` : '',
+                g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
+                g === 'derby' ? (isDerbyRacing ? 'R' : 'I') : ''
+            ].join('|');
+            if (window._gmCtrlSig === sig) return;
+            window._gmCtrlSig = sig;
             let cHtml = '';
             if (g === 'squares') cHtml = `<button class="bingo-act-btn primary" data-act="sq_lock">Lock &amp; Digits</button><button class="bingo-act-btn" data-act="sq_reset">Clear Board</button>`;
             else if (g === 'pickem') cHtml = `<button class="bingo-act-btn primary" data-act="pickem_resolve">Reveal #1</button><button class="bingo-act-btn" data-act="pickem_next">Next Prop</button>`;
@@ -27145,15 +27359,30 @@
             }
             else if (g === 'keno') cHtml = `<button class="bingo-act-btn primary" data-act="keno_draw">Draw 20 Balls</button><button class="bingo-act-btn" data-act="keno_next">New Round</button>`;
             else if (g === 'polls') cHtml = `<button class="bingo-act-btn primary" data-act="poll_next">Next Poll</button><button class="bingo-act-btn" data-act="poll_close">${arcadeState.polls.closed ? 'Re-Open' : 'Close Poll'}</button>`;
-            else if (g === 'derby') cHtml = `<button class="bingo-act-btn primary" data-act="derby_race">🔔 Start Race!</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
+            else if (g === 'derby') cHtml = `<button class="bingo-act-btn primary" data-act="derby_race"${isDerbyRacing ? ' disabled style="opacity:0.6;"' : ''}>${isDerbyRacing ? '🏁 Racing…' : '🔔 Start Race!'}</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
             else if (g === 'wheel') cHtml = `<button class="bingo-act-btn primary" data-act="wheel_spin">🎡 Spin Wheel!</button>`;
             cHtml += `<button class="bingo-act-btn danger" id="gmExitBtn">Exit (Esc)</button>`;
-            if (ctrl) {
-                ctrl.innerHTML = cHtml;
-                ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
-                if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
-                if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
+            ctrl.innerHTML = cHtml;
+            ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
+            if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
+            if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
+        }
+        function renderArcadeOverlay() {
+            if (!arcadeActive) return;
+            const g = arcadeGameId;
+            const meta = ARCADE_GAMES.find((x) => x.id === g) || ARCADE_GAMES[2];
+            applyArcadeHolidayUI();
+            if ($('gmModePill')) $('gmModePill').textContent = `${meta.icon} ${meta.name.toUpperCase()}`;
+            if ($('gmRoomPill')) $('gmRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('gmQrRoom')) $('gmQrRoom').textContent = `ROOM ${bingoRoomCode()}`;
+            const u = arcadeJoinUrl(g);
+            if ($('gmQrSvg') && typeof makeQrSvg === 'function' && window._gmQrLastUrl !== u) {
+                window._gmQrLastUrl = u;
+                $('gmQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
             }
+
+            // Top host controls (signature-cached so polling never flickers buttons!)
+            updateArcadeControls();
 
             // Main Stage
             const st = $('gmStage');
@@ -27232,12 +27461,58 @@
                     <div class="tv-keno-grid">${Array.from({length:80}, (_,i)=>`<div class="tv-kn-cell${ds.has(i+1)?' drawn':''}">${i+1}</div>`).join('')}</div>`;
             } else if (g === 'derby') {
                 const dr = d.derby;
-                const posMap = {};
-                if (dr.phase === 'finished' && Array.isArray(dr.order)) {
-                    dr.order.forEach((hId, rank) => { posMap[hId] = Math.max(14, 78 - rank * 8); });
+                const needBuild = st.dataset.derbyRound !== String(dr.round) || !document.getElementById('tvDerbyTrack');
+                const getInk = (h) => h.text || (['#f8fafc','#facc15','#eab308','#ea580c','#ec4899'].includes(String(h.color||'').toLowerCase()) ? '#0b1220' : (String(h.color||'').toLowerCase() === '#111827' ? '#facc15' : '#ffffff'));
+                if (needBuild) {
+                    st.dataset.derbyRound = String(dr.round);
+                    st.innerHTML = `<div class="tv-derby-hud">
+                        <span class="gm-stage-kicker" id="tvDerbyHudTxt">🏇 MONKEY BAR DERBY • ROUND ${dr.round} • ${dr.totalBets || 0} BETS</span>
+                        <span class="tv-derby-live" id="tvDerbyLive">PLACE BETS ON YOUR PHONE!</span>
+                        <div class="tv-derby-prog"><div class="tv-derby-prog-fill" id="tvDerbyProgFill"></div></div>
+                    </div>
+                    <div class="tv-derby" id="tvDerbyTrack">${dr.horses.map((h) => {
+                        const ink = getInk(h);
+                        const bdr = String(h.color||'').toLowerCase() === '#111827' ? '#facc15' : '#ffffff';
+                        return `<div class="tv-lane" id="drLane${h.id}">
+                            <span class="tv-lane-num" style="background:${h.color};color:${ink};">${h.num}</span>
+                            <div class="tv-lane-gate" id="drGate${h.id}"></div>
+                            <div class="tv-lane-finish"></div>
+                            <div class="tv-horse" id="drHorse${h.id}">
+                                <span class="tv-horse-tag" style="background:${h.color};color:${ink};border-color:${bdr};">${escapeHtml(h.name)} <small id="drBet${h.id}">(${(dr.betCounts && dr.betCounts[h.id]) || 0})</small></span>
+                                ${buildDerbyHorseSvg(h)}
+                            </div>
+                            <span class="tv-lane-rank" id="drRank${h.id}"></span>
+                        </div>`;
+                    }).join('')}</div>`;
+                } else {
+                    // Zero-flicker patch of bet counts only
+                    dr.horses.forEach((h) => {
+                        const bEl = document.getElementById(`drBet${h.id}`);
+                        const txt = `(${(dr.betCounts && dr.betCounts[h.id]) || 0})`;
+                        if (bEl && bEl.textContent !== txt) bEl.textContent = txt;
+                    });
                 }
-                st.innerHTML = `<div class="gm-stage-kicker">🏇 MONKEY BAR DERBY • ROUND ${dr.round} • ${dr.totalBets || 0} BETS ${dr.winnerIdx >= 0 ? `• 🏆 WINNER: #${dr.winnerIdx+1} ${escapeHtml(dr.horses[dr.winnerIdx]?.name || '')}!` : ''}</div>
-                    <div class="tv-derby">${dr.horses.map((h) => `<div class="tv-lane"><span class="tv-lane-num" style="background:${h.color};">${h.num}</span><div class="tv-lane-finish"></div><span class="tv-horse" style="background:${h.color};left:${posMap[h.id] ? `${posMap[h.id]}%` : '42px'};">🏇 ${escapeHtml(h.name)} <small>(${(dr.betCounts && dr.betCounts[h.id]) || 0})</small></span></div>`).join('')}</div>`;
+                if (dr.phase === 'racing' && !derbyAnimRunning && derbyLastFinishRound !== dr.round && Array.isArray(dr.order) && dr.order.length) {
+                    startDerbyRaceAnim(dr);
+                } else if (dr.phase === 'finished' && !derbyAnimRunning) {
+                    applyDerbyFinishState(dr);
+                } else if (dr.phase === 'betting' && !derbyAnimRunning) {
+                    const hud = document.getElementById('tvDerbyHudTxt');
+                    const live = document.getElementById('tvDerbyLive');
+                    const fill = document.getElementById('tvDerbyProgFill');
+                    if (hud) hud.textContent = `🏇 MONKEY BAR DERBY • ROUND ${dr.round} • ${dr.totalBets || 0} BETS`;
+                    if (live) live.textContent = 'PICK YOUR HORSE ON YOUR PHONE!';
+                    if (fill) fill.style.width = '0%';
+                    dr.horses.forEach((h) => {
+                        const lane = document.getElementById(`drLane${h.id}`);
+                        const rkEl = document.getElementById(`drRank${h.id}`);
+                        const gt = document.getElementById(`drGate${h.id}`);
+                        if (lane) lane.classList.remove('winner');
+                        if (rkEl) rkEl.textContent = '';
+                        if (gt) gt.style.opacity = '1';
+                        applyDerbyTransform(h.id, 0, 0);
+                    });
+                }
             } else if (g === 'wheel') {
                 const wh = d.wheel;
                 const win = wh.lastIdx >= 0 ? wh.slices[wh.lastIdx] : null;
@@ -27308,11 +27583,33 @@
                 return;
             }
             if (act === 'derby_race') {
+                if (derbyAnimRunning) return;
+                derbyLastFinishRound = -1;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'derby_race' });
+                    if (res && res.ok) return;
+                }
                 const ord = Array.from({length: arcadeState.derby.horses.length}, (_,i)=>i);
                 for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
-                arcadeState.derby.phase = 'finished'; arcadeState.derby.order = ord; arcadeState.derby.winnerIdx = ord[0];
+                arcadeState.derby.phase = 'racing';
+                arcadeState.derby.order = ord;
+                arcadeState.derby.winnerIdx = -1;
+                arcadeState.derby.raceStartedAt = Date.now();
+                arcadeState.derby.raceDurationMs = 8500;
+                arcadeState.derby.raceSeed = Math.floor(Math.random() * 1e9) + 1;
                 renderArcadeOverlay();
-                if (canUseBingoApi()) arcadeApiPost({ action: 'derby_race' });
+                return;
+            }
+            if (act === 'derby_next') {
+                stopDerbyRaceAnim();
+                derbyLastFinishRound = -1;
+                const stEl = $('gmStage'); if (stEl) delete stEl.dataset.derbyRound;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'derby_next' });
+                    if (res && res.ok) return;
+                }
+                arcadeState.derby = { ...arcadeState.derby, round: (arcadeState.derby.round || 1) + 1, phase: 'betting', order: [], winnerIdx: -1, raceStartedAt: 0, raceSeed: 0, betCounts: Array(arcadeState.derby.horses.length).fill(0), totalBets: 0 };
+                renderArcadeOverlay();
                 return;
             }
             if (act === 'ou_over' || act === 'ou_under') {
@@ -27371,6 +27668,9 @@
             if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
             if (typeof hlOverlayOpen !== 'undefined' && hlOverlayOpen) closeHighlightReel();
             arcadeGameId = ALL_GAME_IDS.includes(id) && id !== 'trivia' && id !== 'bingo' ? id : 'squares';
+            stopDerbyRaceAnim();
+            window._gmCtrlSig = '';
+            if ($('gmStage')) delete $('gmStage').dataset.derbyRound;
             arcadeActive = true;
             document.body.classList.add('arcade-active');
             $('gamesBtn')?.classList.add('active');
@@ -27385,7 +27685,10 @@
         function exitArcadeGame() {
             if (!arcadeActive) return;
             stopTuneAudio();
+            stopDerbyRaceAnim();
             arcadeActive = false;
+            window._gmCtrlSig = '';
+            if ($('gmStage')) delete $('gmStage').dataset.derbyRound;
             if (arcadePollTimer) { clearInterval(arcadePollTimer); arcadePollTimer = null; }
             document.body.classList.remove('arcade-active');
             $('gamesBtn')?.classList.remove('active');
@@ -27439,8 +27742,11 @@
             if ($('jkAutoBtn')) $('jkAutoBtn').textContent = `Auto-Queue: ${st.autoQueue !== false ? 'ON' : 'APPROVE'}`;
             if ($('jkExplicitBtn')) $('jkExplicitBtn').textContent = `Explicit: ${st.blockExplicit ? 'BLOCKED' : 'OK'}`;
             const u = jukeJoinUrl();
-            if ($('jkJoinUrl')) $('jkJoinUrl').textContent = u.replace(/^https?:\/\//, '');
-            if ($('jkQrSvg') && typeof makeQrSvg === 'function') $('jkQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+            if ($('jkQrRoom')) $('jkQrRoom').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('jkQrSvg') && typeof makeQrSvg === 'function' && window._jkQrLastUrl !== u) {
+                window._jkQrLastUrl = u;
+                $('jkQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+            }
             const npEl = $('jkNowPlaying');
             const np = st.nowPlaying;
             if (npEl) {
