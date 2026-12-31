@@ -4930,8 +4930,16 @@
         .tv-derby-live { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.84rem, 1.7vh, 1.05rem); letter-spacing: 0.7px; color: #fde047; white-space: nowrap; }
         .tv-derby-prog { flex: 1 1 120px; max-width: 240px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
         .tv-derby-prog-fill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center; will-change: transform; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); }
-        .tv-derby { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; justify-content: space-between; position: relative; min-height: 0; contain: layout style; }
+        .tv-derby { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; justify-content: space-between; position: relative; min-height: 0; contain: layout style; overflow: hidden; border-radius: 8px; }
         .tv-lane { position: relative; flex: 1 1 0; min-height: 30px; display: flex; align-items: center; background: repeating-linear-gradient(90deg, rgba(22,101,52,0.55) 0 44px, rgba(20,83,45,0.55) 44px 88px); border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); overflow: hidden; padding: 0 36px 0 42px; contain: layout style paint; }
+        .tv-derby.theme-dirt .tv-lane { background: repeating-linear-gradient(90deg, rgba(146,64,14,0.62) 0 48px, rgba(120,53,15,0.62) 48px 96px); border-color: rgba(253,186,116,0.28); }
+        .tv-derby.theme-mud .tv-lane { background: repeating-linear-gradient(90deg, rgba(68,64,60,0.78) 0 46px, rgba(41,37,36,0.78) 46px 92px); border-color: rgba(148,163,184,0.28); }
+        .tv-derby.theme-mud::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0.28; background-image: repeating-linear-gradient(108deg, transparent 0 18px, rgba(186,230,253,0.55) 18px 19px, transparent 19px 38px); background-size: 160px 160px; animation: derbyRain 0.55s linear infinite; }
+        @keyframes derbyRain { from { background-position: 0 0; } to { background-position: -38px 76px; } }
+        .tv-derby-trifecta { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 12px; border-radius: 10px; background: linear-gradient(90deg, rgba(120,53,15,0.88), rgba(15,23,42,0.92)); border: 1.5px solid rgba(250,204,21,0.65); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.76rem, 1.48vh, 0.94rem); color: #fef3c7; letter-spacing: 0.45px; }
+        .tv-derby-trifecta.open { display: flex; }
+        .tv-derby-tri-items { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .tv-derby-tri-chip { padding: 2px 8px; border-radius: 6px; background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.45); color: #fde047; }
         .tv-lane.winner { border-color: #facc15; box-shadow: inset 0 0 0 2px rgba(250,204,21,0.65), 0 0 14px rgba(250,204,21,0.35); background: repeating-linear-gradient(90deg, rgba(202,138,4,0.36) 0 44px, rgba(161,98,7,0.36) 44px 88px); }
         .tv-lane-num { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; border-right: 2px solid #fff; z-index: 3; }
         .tv-lane-gate { position: absolute; left: 39px; top: 0; bottom: 0; width: 4px; background: rgba(255,255,255,0.85); z-index: 2; transition: opacity 0.25s ease; }
@@ -4954,16 +4962,35 @@
         .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: clamp(32px, 5.5vh, 52px); margin: 2px 0; }
         .tv-eq span { width: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--gm-acc), #ec4899); animation: gmEq 0.75s ease-in-out infinite alternate; }
         @keyframes gmEq { from { height: 22%; } to { height: 100%; } }
-        .tv-tune-hero { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(16px, 2.2vw, 26px); border-radius: 14px; background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(30,27,75,0.78)); border: 1.5px solid rgba(251,191,36,0.44); }
+        .tv-tune-hero { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(16px, 2.2vw, 26px); border-radius: 14px; background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(30,27,75,0.78)); border: 1.5px solid rgba(251,191,36,0.44); position: relative; }
         .tv-vinyl { width: clamp(160px, 29vh, 240px); height: clamp(160px, 29vh, 240px); border-radius: 50%; flex-shrink: 0; position: relative; overflow: hidden; border: 4px solid var(--gm-acc); background: radial-gradient(circle, #fbbf24 0 14%, #111827 15% 18%, #030712 19% 38%, #1f2937 40% 42%, #030712 44% 100%); box-shadow: 0 12px 32px rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; }
         .tv-vinyl.spin { animation: tvVinylSpin 3.4s linear infinite; }
         @keyframes tvVinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .tv-vinyl-art { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
         .tv-vinyl.revealed { border-radius: 12px; animation: none; background: #0f172a; box-shadow: 0 14px 36px rgba(0,0,0,0.68), 0 0 22px rgba(251,191,36,0.28); }
         .tv-tune-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .tv-tune-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .tv-tune-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.7px; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,0.24); background: rgba(15,23,42,0.8); color: #e2e8f0; }
+        .tv-tune-badge.dbl { background: rgba(250,204,21,0.22); border-color: #facc15; color: #fde047; }
+        .tv-tune-badge.art { background: rgba(236,72,153,0.22); border-color: #f472b6; color: #fbcfe8; }
+        .tv-tune-badge.hard { background: rgba(239,68,68,0.22); border-color: #f87171; color: #fecaca; }
+        .tv-tune-timer { width: clamp(54px, 8.2vh, 72px); height: clamp(54px, 8.2vh, 72px); border-radius: 50%; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3.5px solid #22c55e; background: rgba(2,6,23,0.86); font-family: 'Teko', sans-serif; font-weight: 700; line-height: 0.9; color: #fff; font-size: clamp(1.85rem, 4vh, 2.55rem); }
+        .tv-tune-timer small { font-family: 'Oswald', sans-serif; font-size: 0.56rem; letter-spacing: 0.8px; color: #94a3b8; margin-top: -2px; }
+        .tv-tune-timer.warn { border-color: #facc15; color: #fde047; }
+        .tv-tune-timer.crit { border-color: #ef4444; color: #fca5a5; }
+        .tv-tune-callouts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+        .tv-tune-winner { padding: 3px 10px; border-radius: 999px; background: rgba(34,197,94,0.2); border: 1.5px solid rgba(74,222,128,0.7); color: #bbf7d0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.76rem, 1.5vh, 0.94rem); }
+        .tv-tune-streak { padding: 3px 9px; border-radius: 999px; background: rgba(249,115,22,0.2); border: 1.5px solid rgba(251,146,60,0.7); color: #fed7aa; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.72rem, 1.4vh, 0.88rem); }
+        .tv-tune-podium { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 auto; gap: 16px; padding: 20px; border-radius: 16px; background: linear-gradient(160deg, rgba(15,23,42,0.96), rgba(49,46,129,0.85)); border: 2px solid #facc15; text-align: center; }
+        .tv-podium-row { display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: 100%; max-width: 720px; flex-wrap: wrap; }
+        .tv-pod-col { flex: 1 1 140px; max-width: 210px; padding: 14px 12px; border-radius: 14px 14px 6px 6px; background: rgba(15,23,42,0.85); border: 2px solid rgba(255,255,255,0.2); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .tv-pod-col.p1 { border-color: #facc15; background: linear-gradient(180deg, rgba(250,204,21,0.26), rgba(15,23,42,0.92)); min-height: 185px; justify-content: flex-end; order: 2; }
+        .tv-pod-col.p2 { border-color: #cbd5e1; min-height: 148px; justify-content: flex-end; order: 1; }
+        .tv-pod-col.p3 { border-color: #ea580c; min-height: 126px; justify-content: flex-end; order: 3; }
         body.rotated-90 .tv-vinyl { width: clamp(240px, 27vw, 320px); height: clamp(240px, 27vw, 320px); }
         body.rotated-90 .tv-tune-hero { flex-direction: column; text-align: center; gap: 16px; padding: 24px 18px; }
         body.rotated-90 .tv-tune-meta { align-items: center; width: 100%; }
+        body.rotated-90 .tv-tune-badges, body.rotated-90 .tv-tune-callouts { justify-content: center; }
         body.rotated-90 .tv-tune-hero .tv-eq { justify-content: center !important; }
         .tv-tune-prog { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
         .tv-tune-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gm-acc), #ec4899); transition: width 0.2s linear; }
@@ -26943,10 +26970,10 @@
             ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
             survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'},{league:'NFL',away:'PHI',home:'DAL'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS','TONY'] },
             hilow: { idx: 0, locked: false, revealed: false, cat:'MLB CAREER HR', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609 }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18, aliveCount: 14 },
-            tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', album:'', year:'', fact:'', _realAlbum:'Escape', _realYear:'1981', _realFact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', _realArt:'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, voteCounts:[3,14,2,1], totalVotes: 20 },
+            tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, openedAt: Date.now(), mode:'song', isDouble:false, promptLabel:'NAME THAT SONG!', cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', album:'', year:'', fact:'', _realAlbum:'Escape', _realYear:'1981', _realFact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', _realArt:'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, roundWinner: null, hotStreaks: [], podium: [], voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
             polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
-            derby: { round: 1, phase: 'betting', horses:[{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1'},{id:6,name:'SOUTH SIDE',color:'#ea580c',text:'#0b1220',num:7,odds:'10-1'},{id:7,name:'MIDNIGHT BAR',color:'#ec4899',text:'#0b1220',num:8,odds:'12-1'}], order:[], winnerIdx:-1, raceStartedAt:0, raceDurationMs:8500, raceSeed:0, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
+            derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses:[{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1',payouts:{win:175,place:88,show:44}},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1',payouts:{win:200,place:100,show:50}},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1',payouts:{win:225,place:113,show:56}},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1',payouts:{win:250,place:125,show:63}},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1',payouts:{win:275,place:138,show:69}},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1',payouts:{win:300,place:150,show:75}},{id:6,name:'SOUTH SIDE',color:'#ea580c',text:'#0b1220',num:7,odds:'10-1',payouts:{win:350,place:175,show:88}},{id:7,name:'MIDNIGHT BAR',color:'#ec4899',text:'#0b1220',num:8,odds:'12-1',payouts:{win:400,place:200,show:100}}], order:[], winnerIdx:-1, winners:[], raceStartedAt:0, raceDurationMs:8500, raceSeed:0, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
             wheel: { slices:[{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'},{label:'HOUSE SHOT',color:'#ca8a04'},{label:'SPIN AGAIN',color:'#2563eb'},{label:'50% OFF TAB',color:'#7c3aed'},{label:'FREE WINGS',color:'#ea580c'},{label:'BAR MERCH',color:'#0f766e'},{label:'HIGH FIVE',color:'#475569'}], lastIdx: 0, spins: 0, targetAngle: 0 }
         };
 
@@ -27064,17 +27091,35 @@
                     osc.start(t0); osc.stop(t0 + step);
                 });
                 const stEl = document.getElementById('tvTuneStatus');
-                if (stEl) stEl.textContent = '🎹 Playing synth riff preview (no clip available)';
+                if (stEl) stEl.textContent = '🎹 Synth preview';
             } catch (_) {}
         }
         let gmTuneAudioEl = null;
         let gmTunePlaying = false;
         let gmTuneProgInt = null;
+        let gmTuneCdInt = null;
         let gmTuneAuto = true;
         let gmTunePhaseTimer = null;
         let gmTuneLastPlayedKey = '';
         function clearTunePhaseTimer() {
             if (gmTunePhaseTimer) { clearTimeout(gmTunePhaseTimer); gmTunePhaseTimer = null; }
+            if (gmTuneCdInt) { clearInterval(gmTuneCdInt); gmTuneCdInt = null; }
+        }
+        function startTuneCountdown(secTotal = 20) {
+            if (gmTuneCdInt) { clearInterval(gmTuneCdInt); gmTuneCdInt = null; }
+            const endAt = Date.now() + secTotal * 1000;
+            const tick = () => {
+                const el = document.getElementById('tvTuneTimer');
+                if (!el) return;
+                const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+                const numEl = el.querySelector('span');
+                if (numEl) numEl.textContent = String(rem);
+                el.classList.toggle('warn', rem <= 10 && rem > 5);
+                el.classList.toggle('crit', rem <= 5);
+                if (rem <= 0 && gmTuneCdInt) { clearInterval(gmTuneCdInt); gmTuneCdInt = null; }
+            };
+            tick();
+            gmTuneCdInt = setInterval(tick, 250);
         }
         function stopTuneAudio() {
             gmTunePlaying = false;
@@ -27083,7 +27128,13 @@
             const v = document.getElementById('tvTuneVinyl'); if (v) v.classList.remove('spin');
             const pf = document.getElementById('tvTuneProgFill'); if (pf) pf.style.width = '0%';
             const stEl = document.getElementById('tvTuneStatus'); if (stEl && !arcadeState.tune.revealed) stEl.textContent = '';
-            const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '▶ Play Song';
+            const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '▶ Play';
+        }
+        function replayTuneClip() {
+            stopTuneAudio();
+            gmTuneLastPlayedKey = '';
+            if (arcadeState.tune && arcadeState.tune.previewUrl) toggleTuneAudio(true);
+            else playTuneRiff(arcadeState.tune?.notes, arcadeState.tune?.tempo, true);
         }
         function toggleTuneAudio(forceStart = false) {
             const tn = arcadeState.tune || {};
@@ -27103,7 +27154,7 @@
                 gmTuneAudioEl.addEventListener('error', () => {
                     stopTuneAudio();
                     const s = document.getElementById('tvTuneStatus');
-                    if (s) s.textContent = '⚠️ Clip failed to load — playing riff fallback';
+                    if (s) s.textContent = '🎹 Synth preview';
                     playTuneRiff(tn.notes, tn.tempo, true);
                 });
             }
@@ -27117,13 +27168,13 @@
             } catch (_) {}
             gmTuneAudioEl.muted = false;
             gmTuneAudioEl.volume = 1.0;
-            if (stEl) stEl.textContent = '⏳ Loading song clip…';
+            if (stEl) stEl.textContent = '⏳ Loading…';
             gmTuneAudioEl.play().then(() => {
                 gmTunePlaying = true;
                 gmTuneLastPlayedKey = `${tn.idx || 0}|${tn.previewUrl || ''}|${tn.clue || ''}`;
                 const v = document.getElementById('tvTuneVinyl'); if (v && !tn.revealed) v.classList.add('spin');
-                const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '⏸ Stop Clip';
-                const s = document.getElementById('tvTuneStatus'); if (s) s.textContent = gmTuneAuto ? '🔊 Playing 20s clip • Auto-reveal next' : '🔊 Playing 20s preview clip';
+                const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '⏸ Pause';
+                const s = document.getElementById('tvTuneStatus'); if (s) s.textContent = '';
                 if (gmTuneProgInt) clearInterval(gmTuneProgInt);
                 gmTuneProgInt = setInterval(() => {
                     const el = gmTuneAudioEl;
@@ -27138,14 +27189,16 @@
                 }, 180);
             }).catch((err) => {
                 const s = document.getElementById('tvTuneStatus');
-                if (s) s.textContent = `⚠️ Autoplay paused (${err && err.name ? err.name : 'tap ▶ Play Song'})`;
+                if (s) s.textContent = `Tap ▶ Play (${err && err.name ? err.name : 'blocked'})`;
             });
         }
         function scheduleTuneAutoLoop(stage) {
             clearTunePhaseTimer();
-            if (!gmTuneAuto || !arcadeActive || arcadeGameId !== 'tune') return;
+            if (!arcadeActive || arcadeGameId !== 'tune') return;
+            const tn = arcadeState.tune || {};
             if (stage === 'guess') {
-                const tn = arcadeState.tune || {};
+                startTuneCountdown(20);
+                if (!gmTuneAuto) return;
                 const key = `${tn.idx || 0}|${tn.previewUrl || ''}|${tn.clue || ''}`;
                 if (tn.previewUrl && key !== gmTuneLastPlayedKey) toggleTuneAudio(true);
                 else if (!tn.previewUrl && key !== gmTuneLastPlayedKey) { gmTuneLastPlayedKey = key; playTuneRiff(tn.notes, tn.tempo, true); }
@@ -27153,11 +27206,18 @@
                     if (gmTuneAuto && arcadeActive && arcadeGameId === 'tune' && !arcadeState.tune.revealed) runArcadeAction('tune_reveal');
                 }, 20500);
             } else if (stage === 'reveal') {
-                const s = document.getElementById('tvTuneStatus');
-                if (s) s.textContent = '✨ Next song starting in 6s…';
-                gmTunePhaseTimer = setTimeout(() => {
-                    if (gmTuneAuto && arcadeActive && arcadeGameId === 'tune') runArcadeAction('tune_next');
-                }, 6000);
+                if (!gmTuneAuto) return;
+                if (tn.showComplete) {
+                    gmTunePhaseTimer = setTimeout(() => {
+                        if (gmTuneAuto && arcadeActive && arcadeGameId === 'tune' && arcadeState.tune.showComplete) runArcadeAction('tune_new_show');
+                    }, 12000);
+                } else {
+                    const s = document.getElementById('tvTuneStatus');
+                    if (s) s.textContent = 'Next song in 6s…';
+                    gmTunePhaseTimer = setTimeout(() => {
+                        if (gmTuneAuto && arcadeActive && arcadeGameId === 'tune') runArcadeAction('tune_next');
+                    }, 6000);
+                }
             }
         }
         function applyArcadeHolidayUI() {
@@ -27253,29 +27313,162 @@
         let derbyAnimRound = -1;
         let derbyAnimRunning = false;
         let derbyLastFinishRound = -1;
+        let gmDerbyAuto = true;
+        let gmDerbyPhaseTimer = null;
+        let gmDerbyCdInt = null;
+        let gmDerbyHoofTimer = null;
+        let gmDerbyLastAutoKey = '';
+        function getCustomDerbyHorses() {
+            try { const raw = localStorage.getItem('mbDerbyCustomHorses') || ''; return raw.split(/[,\n]+/).map((s) => s.trim().toUpperCase().slice(0, 16)).filter(Boolean).slice(0, 16); } catch (_) { return []; }
+        }
+        function setCustomDerbyHorses(raw) {
+            const arr = String(raw || '').split(/[,\n]+/).map((s) => s.replace(/[^\w\s\-'&.!]/g, '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 16)).filter(Boolean).slice(0, 16);
+            try { localStorage.setItem('mbDerbyCustomHorses', arr.join(', ')); } catch (_) {}
+            return arr;
+        }
+        function parseDerbyOdds(oddsStr) {
+            const parts = String(oddsStr || '4-1').trim().split(/[-\/:]/);
+            if (parts.length === 2) { const a = parseFloat(parts[0]), b = parseFloat(parts[1]); if (Number.isFinite(a) && Number.isFinite(b) && b > 0 && a >= 0) return a / b; }
+            const v = parseFloat(oddsStr);
+            return Number.isFinite(v) && v >= 0 ? v : 4;
+        }
+        function calcLocalDerbyPayouts(oddsStr) {
+            const win = Math.round(100 + parseDerbyOdds(oddsStr) * 25);
+            return { win, place: Math.round(win * 0.5), show: Math.round(win * 0.25) };
+        }
+        function weightedLocalDerbyOrder(horses) {
+            const rem = (horses || []).map((h, i) => ({ idx: i, w: 1 / (parseDerbyOdds(h && h.odds) + 1.25) }));
+            const out = [];
+            while (rem.length) {
+                let tot = 0; for (let i = 0; i < rem.length; i++) tot += rem[i].w;
+                let r = Math.random() * tot, pick = rem.length - 1;
+                for (let i = 0; i < rem.length; i++) { r -= rem[i].w; if (r <= 0) { pick = i; break; } }
+                out.push(rem.splice(pick, 1)[0].idx);
+            }
+            return out;
+        }
+        function clearDerbyTimers() {
+            if (gmDerbyPhaseTimer) { clearTimeout(gmDerbyPhaseTimer); gmDerbyPhaseTimer = null; }
+            if (gmDerbyCdInt) { clearInterval(gmDerbyCdInt); gmDerbyCdInt = null; }
+        }
+        function stopDerbyHooves() {
+            if (gmDerbyHoofTimer) { clearInterval(gmDerbyHoofTimer); gmDerbyHoofTimer = null; }
+        }
         function mulberry32(a) {
             return function() { let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
         }
         function stopDerbyRaceAnim() {
             if (derbyAnimRaf) { cancelAnimationFrame(derbyAnimRaf); derbyAnimRaf = null; }
             derbyAnimRunning = false;
+            stopDerbyHooves();
         }
-        function playDerbyBell(isFinish) {
+        function startDerbyHooves(forcePlay = false) {
+            stopDerbyHooves();
+            if (!soundOn && !forcePlay) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            let step = 0;
+            const pattern = [1, 0, 1, 1, 0, 0];
+            gmDerbyHoofTimer = setInterval(() => {
+                if (!derbyAnimRunning || !audioCtx) { stopDerbyHooves(); return; }
+                if (pattern[step % pattern.length]) {
+                    try {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        const t0 = audioCtx.currentTime;
+                        o.frequency.setValueAtTime(145 + (step % 3) * 28, t0);
+                        o.frequency.exponentialRampToValueAtTime(52, t0 + 0.045);
+                        g.gain.setValueAtTime(0.0001, t0);
+                        g.gain.exponentialRampToValueAtTime(0.06, t0 + 0.006);
+                        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.055);
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.start(t0); o.stop(t0 + 0.06);
+                    } catch (_) {}
+                }
+                step++;
+            }, 90);
+        }
+        function playDerbyBugle(forcePlay = false) {
             try {
-                if (!soundOn) return;
+                if (!soundOn && !forcePlay) return;
                 ensureAudio();
                 if (!audioCtx) return;
-                const notes = isFinish ? [523.25, 659.25, 783.99, 1046.5] : [880, 1046.5];
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                const seq = [[392,0,0.11],[523.25,0.12,0.11],[659.25,0.24,0.11],[783.99,0.36,0.22],[659.25,0.6,0.11],[783.99,0.72,0.32]];
+                seq.forEach(([f, off, dur]) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'sawtooth';
+                    const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+                    const t0 = audioCtx.currentTime + off;
+                    o.frequency.value = f;
+                    g.gain.setValueAtTime(0.0001, t0);
+                    g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+                    o.connect(lp); lp.connect(g); g.connect(audioCtx.destination);
+                    o.start(t0); o.stop(t0 + dur + 0.02);
+                });
+            } catch (_) {}
+        }
+        function playDerbyBell(isFinish, forcePlay = false) {
+            try {
+                if (!soundOn && !forcePlay) return;
+                ensureAudio();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                const notes = isFinish ? [523.25, 659.25, 783.99, 1046.5] : [880, 1174.66];
                 notes.forEach((f, i) => {
                     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
                     o.type = 'triangle'; o.frequency.value = f;
-                    const t0 = audioCtx.currentTime + i * (isFinish ? 0.09 : 0.14);
+                    const t0 = audioCtx.currentTime + i * (isFinish ? 0.09 : 0.12);
                     g.gain.setValueAtTime(0.0001, t0);
                     g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.015);
                     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
                     o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.3);
                 });
+                if (isFinish) {
+                    const len = Math.floor(audioCtx.sampleRate * 0.9);
+                    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+                    const ch = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+                    const src = audioCtx.createBufferSource(); src.buffer = buf;
+                    const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 950; bp.Q.value = 0.7;
+                    const g = audioCtx.createGain();
+                    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.12);
+                    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+                    src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+                    src.start();
+                }
             } catch (_) {}
+        }
+        function scheduleDerbyAutoLoop(stage) {
+            clearDerbyTimers();
+            if (!gmDerbyAuto || !arcadeActive || arcadeGameId !== 'derby') return;
+            const dr = arcadeState.derby || {};
+            if (stage === 'betting') {
+                const key = `bet|${dr.round}`;
+                if (gmDerbyLastAutoKey === key && gmDerbyCdInt) return;
+                gmDerbyLastAutoKey = key;
+                const endAt = Date.now() + 25000;
+                const tick = () => {
+                    if (!gmDerbyAuto || !arcadeActive || arcadeGameId !== 'derby' || arcadeState.derby.phase !== 'betting') { clearDerbyTimers(); return; }
+                    const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+                    const live = document.getElementById('tvDerbyLive');
+                    if (live) live.textContent = rem > 0 ? `⏱ POST TIME: ${rem}s • PLACE BETS!` : '🔔 GATES OPENING…';
+                    if (rem <= 0) { clearDerbyTimers(); runArcadeAction('derby_race'); }
+                };
+                tick();
+                gmDerbyCdInt = setInterval(tick, 350);
+            } else if (stage === 'finished') {
+                const key = `fin|${dr.round}`;
+                if (gmDerbyLastAutoKey === key) return;
+                gmDerbyLastAutoKey = key;
+                gmDerbyPhaseTimer = setTimeout(() => {
+                    if (gmDerbyAuto && arcadeActive && arcadeGameId === 'derby' && arcadeState.derby.phase === 'finished') {
+                        runArcadeAction('derby_next');
+                    }
+                }, 8500);
+            }
         }
         function ordinalRank(r) { return r === 0 ? '1ST' : r === 1 ? '2ND' : r === 2 ? '3RD' : `${r + 1}TH`; }
         function buildDerbyCurves(count, order, seed) {
@@ -27286,7 +27479,6 @@
             return Array.from({ length: count }, (_, hId) => {
                 const rk = rankByHorse[hId] ?? hId;
                 const target = Math.max(0.64, 1.0 - rk * 0.052);
-                // Smooth low-frequency positive speeds -> monotonic forward motion (never backs up or twitches!)
                 const knots = [];
                 for (let k = 0; k < 6; k++) knots.push(0.55 + rng() * 0.9);
                 const cum = new Float32Array(STEPS + 1);
@@ -27297,7 +27489,6 @@
                     const lo = Math.floor(pos), hi = Math.min(knots.length - 1, lo + 1);
                     const f = pos - lo;
                     const s = f * f * (3 - 2 * f);
-                    // Gentle gate acceleration + strong final stretch drive
                     const pace = (u < 0.14 ? 0.35 + (u / 0.14) * 0.65 : 1.0) * (u > 0.78 ? 1.0 + (u - 0.78) * 0.9 : 1.0);
                     total += (knots[lo] * (1 - s) + knots[hi] * s) * pace;
                     cum[i] = total;
@@ -27328,12 +27519,28 @@
             const hud = document.getElementById('tvDerbyHudTxt');
             const live = document.getElementById('tvDerbyLive');
             const fill = document.getElementById('tvDerbyProgFill');
+            const tri = document.getElementById('tvDerbyTrifecta');
             const ord = Array.isArray(dr.order) && dr.order.length ? dr.order : dr.horses.map((h) => h.id);
             const winId = dr.winnerIdx >= 0 ? dr.winnerIdx : ord[0];
-            const winH = dr.horses[winId];
-            if (hud) hud.textContent = `🏆 WINNER: #${winH ? winH.num : winId + 1} ${winH ? winH.name : ''}!`;
-            if (live) live.textContent = `2ND: #${ord[1] + 1} ${dr.horses[ord[1]]?.name || ''} • 3RD: #${ord[2] + 1} ${dr.horses[ord[2]]?.name || ''}`;
+            const h1 = dr.horses[ord[0]], h2 = dr.horses[ord[1]], h3 = dr.horses[ord[2]];
+            if (hud) hud.textContent = `🏆 WINNER: #${h1 ? h1.num : winId + 1} ${h1 ? h1.name : ''} (${h1?.odds || ''})`;
+            if (live) live.textContent = `OFFICIAL: #${h1?.num || ''} • #${h2?.num || ''} • #${h3?.num || ''}`;
             if (fill) fill.style.transform = 'scaleX(1)';
+            if (tri) {
+                const p1 = h1?.payouts?.win || calcLocalDerbyPayouts(h1?.odds).win;
+                const p2 = h2?.payouts?.place || calcLocalDerbyPayouts(h2?.odds).place;
+                const p3 = h3?.payouts?.show || calcLocalDerbyPayouts(h3?.odds).show;
+                const roomWin = Array.isArray(dr.winners) && dr.winners.length
+                    ? dr.winners.slice(0, 4).map((w) => `<span class="tv-derby-tri-chip">${escapeHtml(w.avatar || '🏆')} ${escapeHtml(w.name)} +${w.pts}</span>`).join('')
+                    : `<span style="color:#cbd5e1;font-weight:600;">${gmDerbyAuto ? 'Next race in 8s…' : 'Tap Next Race for a fresh gate!'}</span>`;
+                const html = `<div class="tv-derby-tri-items">
+                    <span class="tv-derby-tri-chip">🥇 WIN #${h1?.num || 1} (+${p1})</span>
+                    <span class="tv-derby-tri-chip" style="border-color:rgba(203,213,225,0.55);color:#f8fafc;">🥈 PLC #${h2?.num || 2} (+${p2})</span>
+                    <span class="tv-derby-tri-chip" style="border-color:rgba(234,88,12,0.6);color:#fdba74;">🥉 SHW #${h3?.num || 3} (+${p3})</span>
+                </div><div class="tv-derby-tri-items">${roomWin}</div>`;
+                if (tri.dataset.triHtml !== html) { tri.dataset.triHtml = html; tri.innerHTML = html; }
+                tri.classList.add('open');
+            }
             dr.horses.forEach((h) => {
                 const lane = document.getElementById(`drLane${h.id}`);
                 const rkEl = document.getElementById(`drRank${h.id}`);
@@ -27347,13 +27554,15 @@
             });
         }
         function startDerbyRaceAnim(dr, freshStart = false) {
+            clearDerbyTimers();
             stopDerbyRaceAnim();
             if (!dr || !Array.isArray(dr.order) || !dr.order.length) return;
             const track = document.getElementById('tvDerbyTrack');
             if (!track) return;
             track.classList.add('is-racing');
+            const tri = document.getElementById('tvDerbyTrifecta');
+            if (tri) tri.classList.remove('open');
 
-            // Cache DOM references and pixel track widths ONCE before the loop -> ZERO layout reflows per frame!
             const hudEl = document.getElementById('tvDerbyHudTxt');
             const liveEl = document.getElementById('tvDerbyLive');
             const fillEl = document.getElementById('tvDerbyProgFill');
@@ -27371,7 +27580,7 @@
 
             const dur = Number(dr.raceDurationMs) || 8500;
             const serverElapsed = freshStart ? 0 : Math.max(0, Math.min(dur - 200, Date.now() - (Number(dr.raceStartedAt) || Date.now())));
-            const initElapsed = serverElapsed < 1400 ? 0 : serverElapsed; // Ignore minor TV/server clock skew!
+            const initElapsed = serverElapsed < 1400 ? 0 : serverElapsed;
             const curves = buildDerbyCurves(dr.horses.length, dr.order, dr.raceSeed || Date.now());
             const standBuf = items.map((it) => ({ it, p: 0 }));
             derbyAnimRunning = true;
@@ -27380,7 +27589,8 @@
             let lastHudTs = -999;
             let lastHudTxt = '';
             let lastLiveTxt = '';
-            playDerbyBell(false);
+            playDerbyBugle(freshStart);
+            setTimeout(() => { if (derbyAnimRunning) { playDerbyBell(false, freshStart); startDerbyHooves(freshStart); } }, 450);
 
             const step = (nowTs) => {
                 if (!arcadeActive || arcadeGameId !== 'derby') { stopDerbyRaceAnim(); return; }
@@ -27402,8 +27612,12 @@
                 if (nowTs - lastHudTs > 220) {
                     lastHudTs = nowTs;
                     standBuf.sort((a, b) => b.p - a.p);
-                    const nextHud = u < 0.08 ? "🔔 AND THEY'RE OFF!" : `🏇 LIVE RACE • ${Math.max(0, Math.round((1 - u) * 400))}m TO GO`;
-                    const nextLive = `1ST #${standBuf[0].it.num} ${standBuf[0].it.name} • 2ND #${standBuf[1].it.num} ${standBuf[1].it.name} • 3RD #${standBuf[2].it.num} ${standBuf[2].it.name}`;
+                    const gap = standBuf[0].p - standBuf[1].p;
+                    const isPhoto = u > 0.76 && gap < 0.045;
+                    const nextHud = u < 0.1 ? "🚦 AND THEY'RE OFF!" : (isPhoto ? '🔥 PHOTO FINISH!' : `🏇 ${standBuf[0].it.name} LEADS • ${Math.max(0, Math.round((1 - u) * 400))}m`);
+                    const nextLive = isPhoto
+                        ? `NECK & NECK: #${standBuf[0].it.num} vs #${standBuf[1].it.num}!`
+                        : `1ST #${standBuf[0].it.num} ${standBuf[0].it.name} • 2ND #${standBuf[1].it.num} • 3RD #${standBuf[2].it.num}`;
                     if (hudEl && nextHud !== lastHudTxt) { hudEl.textContent = nextHud; lastHudTxt = nextHud; }
                     if (liveEl && nextLive !== lastLiveTxt) { liveEl.textContent = nextLive; lastLiveTxt = nextLive; }
                     if (u > 0.14) {
@@ -27421,10 +27635,11 @@
                     arcadeState.derby.phase = 'finished';
                     arcadeState.derby.winnerIdx = dr.order[0];
                     applyDerbyFinishState(arcadeState.derby);
-                    playDerbyBell(true);
+                    playDerbyBell(true, freshStart);
                     window._gmCtrlSig = '';
                     updateArcadeControls();
                     if (canUseBingoApi()) arcadeApiPost({ action: 'derby_finish' });
+                    scheduleDerbyAutoLoop('finished');
                     return;
                 }
                 derbyAnimRaf = requestAnimationFrame(step);
@@ -27436,11 +27651,13 @@
             const ctrl = $('gmTopControls');
             if (!ctrl) return;
             const isDerbyRacing = g === 'derby' && (derbyAnimRunning || arcadeState.derby.phase === 'racing');
+            const tn = arcadeState.tune || {};
+            const dr = arcadeState.derby || {};
             const sig = [
                 g,
-                g === 'tune' ? `${gmTunePlaying ? 1 : 0}:${gmTuneAuto ? 1 : 0}:${arcadeState.tune.genre || 'all'}:${(arcadeState.tune.genres || []).length}` : '',
+                g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
-                g === 'derby' ? (isDerbyRacing ? 'R' : 'I') : ''
+                g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : ''
             ].join('|');
             if (window._gmCtrlSig === sig) return;
             window._gmCtrlSig = sig;
@@ -27451,13 +27668,16 @@
             else if (g === 'survivor') cHtml = `<button class="bingo-act-btn primary" data-act="surv_next">Next Round</button>`;
             else if (g === 'hilow') cHtml = `<button class="bingo-act-btn primary" data-act="hilow_reveal">Reveal Stat</button><button class="bingo-act-btn" data-act="hilow_next">Next Duel</button>`;
             else if (g === 'tune') {
-                const genres = (arcadeState.tune.genres && arcadeState.tune.genres.length) ? arcadeState.tune.genres : [{id:'all',label:'All Genres'}];
-                const curG = arcadeState.tune.genre || 'all';
-                cHtml = `<select class="tv-tune-sel" id="gmTuneGenreSel" aria-label="Song Genre">${genres.map((gn) => `<option value="${escapeHtml(gn.id)}"${gn.id === curG ? ' selected' : ''}>${escapeHtml(gn.label)}</option>`).join('')}</select><button class="bingo-act-btn" data-act="tune_auto">${gmTuneAuto ? 'Auto: ON' : 'Auto: OFF'}</button><button class="bingo-act-btn" data-act="tune_play">${gmTunePlaying ? '⏸ Stop Clip' : '▶ Play Song'}</button><button class="bingo-act-btn primary" data-act="tune_reveal">Reveal Answer</button><button class="bingo-act-btn" data-act="tune_next">Next Song</button>`;
+                const genres = (tn.genres && tn.genres.length) ? tn.genres : [{id:'all',label:'All Genres'}];
+                const curG = tn.genre || 'all';
+                cHtml = `<select class="tv-tune-sel" id="gmTuneGenreSel" aria-label="Song Genre">${genres.map((gn) => `<option value="${escapeHtml(gn.id)}"${gn.id === curG ? ' selected' : ''}>${escapeHtml(gn.label)}</option>`).join('')}</select><button class="bingo-act-btn" data-act="tune_auto">${gmTuneAuto ? 'Auto: ON' : 'Auto: OFF'}</button><button class="bingo-act-btn" data-act="tune_hard">${tn.hardMode ? 'Hard: ON' : 'Hard: OFF'}</button><button class="bingo-act-btn" data-act="tune_show_mode">${tn.showMode !== false ? '10-Rd' : 'Endless'}</button><button class="bingo-act-btn" data-act="tune_play">${gmTunePlaying ? '⏸ Pause' : '▶ Play'}</button><button class="bingo-act-btn" data-act="tune_replay" title="Replay Clip">↺ Replay</button>${tn.showComplete ? `<button class="bingo-act-btn primary" data-act="tune_new_show">🏆 New Show</button>` : `<button class="bingo-act-btn primary" data-act="tune_reveal">Reveal</button><button class="bingo-act-btn" data-act="tune_next">Skip</button>`}`;
             }
             else if (g === 'keno') cHtml = `<button class="bingo-act-btn primary" data-act="keno_draw">Draw 20 Balls</button><button class="bingo-act-btn" data-act="keno_next">New Round</button>`;
             else if (g === 'polls') cHtml = `<button class="bingo-act-btn primary" data-act="poll_next">Next Poll</button><button class="bingo-act-btn" data-act="poll_close">${arcadeState.polls.closed ? 'Re-Open' : 'Close Poll'}</button>`;
-            else if (g === 'derby') cHtml = `<button class="bingo-act-btn primary" data-act="derby_race"${isDerbyRacing ? ' disabled style="opacity:0.6;"' : ''}>${isDerbyRacing ? '🏁 Racing…' : '🔔 Start Race!'}</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
+            else if (g === 'derby') {
+                const thLbl = dr.trackTheme === 'dirt' ? '🏜 Dirt' : (dr.trackTheme === 'mud' ? '🌧 Mud' : '🌿 Turf');
+                cHtml = `<button class="bingo-act-btn" data-act="derby_auto">${gmDerbyAuto ? 'Auto: ON' : 'Auto: OFF'}</button><button class="bingo-act-btn" data-act="derby_theme">${thLbl}</button><button class="bingo-act-btn" data-act="derby_custom">✏️ Horses</button><button class="bingo-act-btn primary" data-act="derby_race"${isDerbyRacing ? ' disabled style="opacity:0.6;"' : ''}>${isDerbyRacing ? '🏁 Racing…' : '🔔 Start Race!'}</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
+            }
             else if (g === 'wheel') cHtml = `<button class="bingo-act-btn primary" data-act="wheel_spin">🎡 Spin Wheel!</button>`;
             cHtml += `<button class="bingo-act-btn danger" id="gmExitBtn">Exit (Esc)</button>`;
             ctrl.innerHTML = cHtml;
@@ -27511,45 +27731,82 @@
                 setStageHtmlIfChanged('squares', h);
             } else if (g === 'tune') {
                 const obj = d.tune;
-                const opts = obj.opts || [];
-                const title = (obj.revealed && obj.title) ? `${obj.title} — ${obj.artist || ''}` : obj.clue;
-                const kicker = `🎵 ${obj.cat}${obj.previewUrl ? ' • REAL 30S CLIP' : ' • RIFF MODE'} • ${obj.totalVotes || 0} ANSWERS`;
-                const tot = Math.max(1, obj.totalVotes || 0);
-                const ans = obj.ans;
-                const tuneSig = `tune|${obj.cat}|${title}|${opts.join('\x1f')}|${obj.revealed ? 1 : 0}|${ans}|${obj.revealed ? (obj.artwork || '') : ''}|${obj.revealed ? (obj.album || '') : ''}|${obj.revealed ? (obj.fact || '') : ''}`;
-                if (st.dataset.stageKey !== tuneSig || !document.getElementById('tvTuneVinyl')) {
-                    st.dataset.stageKey = tuneSig;
-                    window._gmLastStageHtml = '';
-                    const albumHtml = (obj.revealed && obj.album) ? `<div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(0.86rem,1.8vh,1.1rem);color:#cbd5e1;letter-spacing:0.6px;">💿 ${escapeHtml(obj.album)}${obj.year ? ` • ${escapeHtml(obj.year)}` : ''}</div>` : '';
-                    const revealOrEq = (obj.revealed && obj.fact)
-                        ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(250,204,21,0.14);border:1.5px solid rgba(250,204,21,0.5);font-size:clamp(0.84rem,1.7vh,1.06rem);line-height:1.3;color:#fef3c7;margin-top:2px;"><b style="color:#facc15;letter-spacing:0.6px;">💡 DID YOU KNOW:</b> ${escapeHtml(obj.fact)}</div>`
-                        : `<div class="tv-eq" style="justify-content:flex-start;height:clamp(34px,5.8vh,48px);">${Array.from({length:16}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div><div class="tv-tune-prog"><div class="tv-tune-prog-fill" id="tvTuneProgFill"></div></div>`;
-                    st.innerHTML = `<div class="tv-tune-hero">
-                        <div class="tv-vinyl${obj.revealed ? ' revealed' : (gmTunePlaying ? ' spin' : '')}" id="tvTuneVinyl">${obj.revealed && obj.artwork ? `<img class="tv-vinyl-art" src="${escapeHtml(obj.artwork)}" alt="Album art">` : '<span style="font-size:clamp(2.2rem,5vh,3.4rem);z-index:2;">🎵</span>'}</div>
-                        <div class="tv-tune-meta">
-                            <div class="gm-stage-kicker" id="gmTuneKicker">${escapeHtml(kicker)}</div>
-                            <div class="gm-stage-title" style="font-size:clamp(1.35rem,3.4vh,2.3rem);">${escapeHtml(title)}</div>
-                            ${albumHtml}
-                            ${revealOrEq}
-                            <div id="tvTuneStatus" style="min-height:18px;font-size:0.8rem;font-weight:700;color:#fde047;margin-top:4px;">${obj.revealed ? (gmTuneAuto ? '✨ Next song starting shortly…' : '') : (gmTunePlaying ? (gmTuneAuto ? '🔊 Playing 20s clip • Auto-reveal next' : '🔊 Playing 20s preview clip') : '')}</div>
-                        </div>
-                    </div>
-                    <div class="gm-bars" id="gmTuneBars">${opts.map((o, i) => {
-                        const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
-                        const pct = Math.round((cnt / tot) * 100);
-                        return `<div class="gm-bar-row${i === ans ? ' win' : ''}"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
-                    }).join('')}</div>`;
+                if (obj.showComplete) {
+                    const pod = Array.isArray(obj.podium) && obj.podium.length ? obj.podium : (d.leaderboard || []).slice(0, 3);
+                    const podSig = `tune-pod|${pod.map((p) => p.name + p.score).join(',')}`;
+                    if (st.dataset.stageKey !== podSig) {
+                        st.dataset.stageKey = podSig;
+                        window._gmLastStageHtml = '';
+                        const medal = ['🥇 CHAMPION', '🥈 2ND PLACE', '🥉 3RD PLACE'];
+                        const cols = pod.slice(0, 3).map((p, i) => `<div class="tv-pod-col p${i+1}">
+                            <div style="font-size:${i===0?'2.6rem':'2rem'};">${escapeHtml(p.avatar || '🏆')}</div>
+                            <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:0.78rem;color:#fde047;letter-spacing:0.8px;">${medal[i] || `#${i+1}`}</div>
+                            <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:${i===0?'1.45rem':'1.15rem'};color:#fff;">${escapeHtml(p.name || 'PLAYER')}</div>
+                            <div style="font-family:'Teko',sans-serif;font-weight:700;font-size:${i===0?'2.3rem':'1.8rem'};color:#facc15;line-height:1;">${Number(p.score || 0)} PTS</div>
+                        </div>`).join('');
+                        st.innerHTML = `<div class="tv-tune-podium">
+                            <div class="gm-stage-kicker" style="font-size:1rem;color:#fde047;">🏆 10-ROUND SHOW COMPLETE!</div>
+                            <div class="gm-stage-title" style="font-size:clamp(1.8rem,4.5vh,3rem);">NAME THAT TUNE CHAMPIONS</div>
+                            <div class="tv-podium-row">${cols || '<div style="color:#cbd5e1;">No scores recorded yet — tap New Show!</div>'}</div>
+                            <div style="font-size:0.9rem;color:#cbd5e1;">${gmTuneAuto ? 'Starting a fresh 10-round show in 12s…' : 'Tap <b>🏆 New Show</b> above to play again!'}</div>
+                        </div>`;
+                    }
                 } else {
-                    const tk = document.getElementById('gmTuneKicker');
-                    if (tk && tk.textContent !== kicker) tk.textContent = kicker;
-                    const rows = document.querySelectorAll('#gmTuneBars .gm-bar-row');
-                    opts.forEach((o, i) => {
-                        const row = rows[i]; if (!row) return;
-                        const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
-                        const pct = Math.round((cnt / tot) * 100);
-                        const f = row.querySelector('.gm-bar-fill'); if (f && f.style.width !== `${pct}%`) f.style.width = `${pct}%`;
-                        const p = row.querySelector('.gm-bar-pct'); const txt = `${pct}% (${cnt})`; if (p && p.textContent !== txt) p.textContent = txt;
-                    });
+                    const opts = obj.opts || [];
+                    const isArtist = obj.mode === 'artist';
+                    const promptHdr = obj.promptLabel || (isArtist ? 'WHO SINGS THIS SONG?' : 'NAME THAT SONG!');
+                    const clueTxt = obj.revealed ? `${obj.title || ''} — ${obj.artist || ''}` : (obj.hardMode ? '🎧 LISTEN CLOSELY — NO CLUES!' : (obj.clue || promptHdr));
+                    const kicker = `🎵 ${obj.cat}${obj.previewUrl ? ' • REAL CLIP' : ''} • ${obj.totalVotes || 0} ANSWERS`;
+                    const tot = Math.max(1, obj.totalVotes || 0);
+                    const ans = obj.ans;
+                    const winKey = obj.roundWinner ? `${obj.roundWinner.name}:${obj.roundWinner.pts}` : '';
+                    const strKey = Array.isArray(obj.hotStreaks) ? obj.hotStreaks.map((s) => s.name + s.streak).join(',') : '';
+                    const tuneSig = `tune|${obj.cat}|${clueTxt}|${opts.join('\x1f')}|${obj.revealed ? 1 : 0}|${ans}|${obj.mode || 'song'}|${obj.isDouble ? 1 : 0}|${obj.hardMode ? 1 : 0}|${obj.showMode !== false ? obj.showRound || 1 : 'end'}|${obj.revealed ? (obj.artwork || '') : ''}|${obj.revealed ? (obj.album || '') : ''}|${obj.revealed ? (obj.fact || '') : ''}|${winKey}|${strKey}`;
+                    if (st.dataset.stageKey !== tuneSig || !document.getElementById('tvTuneVinyl')) {
+                        st.dataset.stageKey = tuneSig;
+                        window._gmLastStageHtml = '';
+                        const badges = `<div class="tv-tune-badges">
+                            <span class="tv-tune-badge">${obj.showMode !== false ? `RD ${obj.showRound || 1}/10` : `RD ${obj.idx + 1}`}</span>
+                            ${isArtist ? '<span class="tv-tune-badge art">🎤 WHO SINGS IT?</span>' : '<span class="tv-tune-badge">🎵 NAME THE SONG</span>'}
+                            ${obj.isDouble ? '<span class="tv-tune-badge dbl">⚡ 2× LIGHTNING</span>' : ''}
+                            ${obj.hardMode ? '<span class="tv-tune-badge hard">🔒 HARD MODE</span>' : ''}
+                        </div>`;
+                        const albumHtml = (obj.revealed && obj.album) ? `<div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(0.86rem,1.8vh,1.1rem);color:#cbd5e1;letter-spacing:0.6px;">💿 ${escapeHtml(obj.album)}${obj.year ? ` • ${escapeHtml(obj.year)}` : ''}</div>` : '';
+                        const calloutsHtml = obj.revealed ? `<div class="tv-tune-callouts">
+                            ${obj.roundWinner ? `<span class="tv-tune-winner">⚡ Fastest: ${escapeHtml(obj.roundWinner.avatar || '🏆')} ${escapeHtml(obj.roundWinner.name)} (+${obj.roundWinner.pts} • ${obj.roundWinner.sec}s)</span>` : ''}
+                            ${(obj.hotStreaks || []).slice(0, 3).map((s) => `<span class="tv-tune-streak">🔥 ${escapeHtml(s.name)} • ${s.streak} in a row</span>`).join('')}
+                        </div>` : '';
+                        const revealOrEq = obj.revealed
+                            ? ((obj.fact ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(250,204,21,0.14);border:1.5px solid rgba(250,204,21,0.5);font-size:clamp(0.84rem,1.7vh,1.06rem);line-height:1.3;color:#fef3c7;margin-top:2px;"><b style="color:#facc15;letter-spacing:0.6px;">💡 DID YOU KNOW:</b> ${escapeHtml(obj.fact)}</div>` : '') + calloutsHtml)
+                            : `<div style="display:flex;align-items:center;gap:14px;"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;"><div class="tv-eq" style="justify-content:flex-start;height:clamp(34px,5.8vh,48px);">${Array.from({length:16}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div><div class="tv-tune-prog"><div class="tv-tune-prog-fill" id="tvTuneProgFill"></div></div></div><div class="tv-tune-timer" id="tvTuneTimer"><span>20</span><small>SEC</small></div></div>`;
+                        st.innerHTML = `<div class="tv-tune-hero">
+                            <div class="tv-vinyl${obj.revealed ? ' revealed' : (gmTunePlaying ? ' spin' : '')}" id="tvTuneVinyl">${obj.revealed && obj.artwork ? `<img class="tv-vinyl-art" src="${escapeHtml(obj.artwork)}" alt="Album art">` : '<span style="font-size:clamp(2.2rem,5vh,3.4rem);z-index:2;">🎵</span>'}</div>
+                            <div class="tv-tune-meta">
+                                ${badges}
+                                <div class="gm-stage-kicker" id="gmTuneKicker">${escapeHtml(kicker)}</div>
+                                <div class="gm-stage-title" style="font-size:clamp(1.3rem,3.3vh,2.2rem);">${escapeHtml(clueTxt)}</div>
+                                ${albumHtml}
+                                ${revealOrEq}
+                                <div id="tvTuneStatus" style="min-height:16px;font-size:0.78rem;font-weight:700;color:#fde047;"></div>
+                            </div>
+                        </div>
+                        <div class="gm-bars" id="gmTuneBars">${opts.map((o, i) => {
+                            const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
+                            const pct = Math.round((cnt / tot) * 100);
+                            return `<div class="gm-bar-row${i === ans ? ' win' : ''}"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
+                        }).join('')}</div>`;
+                    } else {
+                        const tk = document.getElementById('gmTuneKicker');
+                        if (tk && tk.textContent !== kicker) tk.textContent = kicker;
+                        const rows = document.querySelectorAll('#gmTuneBars .gm-bar-row');
+                        opts.forEach((o, i) => {
+                            const row = rows[i]; if (!row) return;
+                            const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
+                            const pct = Math.round((cnt / tot) * 100);
+                            const f = row.querySelector('.gm-bar-fill'); if (f && f.style.width !== `${pct}%`) f.style.width = `${pct}%`;
+                            const p = row.querySelector('.gm-bar-pct'); const txt = `${pct}% (${cnt})`; if (p && p.textContent !== txt) p.textContent = txt;
+                        });
+                    }
                 }
             } else if (g === 'pickem' || g === 'polls') {
                 const obj = g === 'pickem' ? d.pickem : d.polls;
@@ -27603,7 +27860,8 @@
                 setStageHtmlIfChanged('keno', html);
             } else if (g === 'derby') {
                 const dr = d.derby;
-                const derbySig = `${dr.round}:${(dr.horses || []).map((h) => h.name).join(',')}`;
+                const theme = ['turf', 'dirt', 'mud'].includes(dr.trackTheme) ? dr.trackTheme : 'turf';
+                const derbySig = `${dr.round}:${(dr.horses || []).map((h) => h.name + h.odds).join(',')}`;
                 const needBuild = st.dataset.derbyRound !== derbySig || !document.getElementById('tvDerbyTrack');
                 const getInk = (h) => h.text || (['#f8fafc','#facc15','#eab308','#ea580c','#ec4899'].includes(String(h.color||'').toLowerCase()) ? '#0b1220' : (String(h.color||'').toLowerCase() === '#111827' ? '#facc15' : '#ffffff'));
                 if (needBuild) {
@@ -27615,7 +27873,7 @@
                         <span class="tv-derby-live" id="tvDerbyLive">PLACE BETS ON YOUR PHONE!</span>
                         <div class="tv-derby-prog"><div class="tv-derby-prog-fill" id="tvDerbyProgFill"></div></div>
                     </div>
-                    <div class="tv-derby" id="tvDerbyTrack">${dr.horses.map((h) => {
+                    <div class="tv-derby theme-${theme}" id="tvDerbyTrack">${dr.horses.map((h) => {
                         const ink = getInk(h);
                         const bdr = String(h.color||'').toLowerCase() === '#111827' ? '#facc15' : '#ffffff';
                         return `<div class="tv-lane" id="drLane${h.id}">
@@ -27623,13 +27881,22 @@
                             <div class="tv-lane-gate" id="drGate${h.id}"></div>
                             <div class="tv-lane-finish"></div>
                             <div class="tv-horse" id="drHorse${h.id}">
-                                <span class="tv-horse-tag" style="background:${h.color};color:${ink};border-color:${bdr};">${escapeHtml(h.name)} <small id="drBet${h.id}">(${(dr.betCounts && dr.betCounts[h.id]) || 0})</small></span>
+                                <span class="tv-horse-tag" style="background:${h.color};color:${ink};border-color:${bdr};">${escapeHtml(h.name)} <small>${escapeHtml(h.odds || '')}</small> <small id="drBet${h.id}">(${(dr.betCounts && dr.betCounts[h.id]) || 0})</small></span>
                                 ${buildDerbyHorseSvg(h)}
                             </div>
                             <span class="tv-lane-rank" id="drRank${h.id}"></span>
                         </div>`;
-                    }).join('')}</div>`;
+                    }).join('')}</div>
+                    <div class="tv-derby-trifecta" id="tvDerbyTrifecta"></div>`;
                 } else {
+                    const trk = document.getElementById('tvDerbyTrack');
+                    if (trk) {
+                        const want = `theme-${theme}`;
+                        if (!trk.classList.contains(want)) {
+                            trk.classList.remove('theme-turf', 'theme-dirt', 'theme-mud');
+                            trk.classList.add(want);
+                        }
+                    }
                     dr.horses.forEach((h) => {
                         const bEl = document.getElementById(`drBet${h.id}`);
                         const txt = `(${(dr.betCounts && dr.betCounts[h.id]) || 0})`;
@@ -27640,13 +27907,14 @@
                     startDerbyRaceAnim(dr, false);
                 } else if (dr.phase === 'finished' && !derbyAnimRunning) {
                     applyDerbyFinishState(dr);
+                    scheduleDerbyAutoLoop('finished');
                 } else if (dr.phase === 'betting' && !derbyAnimRunning) {
                     const hud = document.getElementById('tvDerbyHudTxt');
-                    const live = document.getElementById('tvDerbyLive');
+                    const tri = document.getElementById('tvDerbyTrifecta');
                     const fill = document.getElementById('tvDerbyProgFill');
                     const hudTxt = `🏇 MONKEY BAR DERBY • ROUND ${dr.round} • ${dr.totalBets || 0} BETS`;
                     if (hud && hud.textContent !== hudTxt) hud.textContent = hudTxt;
-                    if (live && live.textContent !== 'PICK YOUR HORSE ON YOUR PHONE!') live.textContent = 'PICK YOUR HORSE ON YOUR PHONE!';
+                    if (tri) tri.classList.remove('open');
                     if (fill) fill.style.transform = 'scaleX(0)';
                     dr.horses.forEach((h) => {
                         const lane = document.getElementById(`drLane${h.id}`);
@@ -27657,6 +27925,11 @@
                         if (gt && gt.style.opacity !== '1') gt.style.opacity = '1';
                         applyDerbyTransform(h.id, 0, 0);
                     });
+                    if (gmDerbyAuto) scheduleDerbyAutoLoop('betting');
+                    else {
+                        const live = document.getElementById('tvDerbyLive');
+                        if (live && live.textContent !== 'PICK YOUR HORSE ON YOUR PHONE!') live.textContent = 'PICK YOUR HORSE ON YOUR PHONE!';
+                    }
                 }
             } else if (g === 'wheel') {
                 const wh = d.wheel;
@@ -27705,6 +27978,32 @@
                 else clearTunePhaseTimer();
                 return;
             }
+            if (act === 'tune_hard') {
+                arcadeState.tune.hardMode = !arcadeState.tune.hardMode;
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'tune_hard', hardMode: arcadeState.tune.hardMode });
+                renderArcadeOverlay();
+                return;
+            }
+            if (act === 'tune_show_mode') {
+                arcadeState.tune.showMode = !(arcadeState.tune.showMode !== false);
+                if (!arcadeState.tune.showMode) arcadeState.tune.showComplete = false;
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'tune_show_mode', showMode: arcadeState.tune.showMode });
+                renderArcadeOverlay();
+                return;
+            }
+            if (act === 'tune_new_show') {
+                clearTunePhaseTimer();
+                stopTuneAudio();
+                gmTuneLastPlayedKey = '';
+                arcadeState.tune.showComplete = false;
+                arcadeState.tune.showRound = 1;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'tune_new_show', genre: arcadeState.tune.genre || 'all' });
+                    if (res && res.ok) { scheduleTuneAutoLoop('guess'); return; }
+                }
+                return runArcadeAction('tune_next');
+            }
+            if (act === 'tune_replay') { replayTuneClip(); return; }
             if (act === 'tune_play') { toggleTuneAudio(); return; }
             if (act === 'tune_next' || act === 'tune_genre') {
                 clearTunePhaseTimer();
@@ -27716,7 +28015,6 @@
                     const res = await arcadeApiPost({ action: act, genre });
                     if (res && res.ok) { scheduleTuneAutoLoop('guess'); return; }
                 }
-                // Offline/local fallback: query iTunes directly for real song preview!
                 try {
                     const list = [
                         { id:'rk1', genre:'rock', cat:'CLASSIC ROCK', q:"Don't Stop Believin' Journey", title:"Don't Stop Believin'", artist:'Journey', clue:'1981 arena power ballad • "Just a small-town girl..."', fact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', decoys:['Faithfully','Separate Ways','Any Way You Want It'] },
@@ -27727,7 +28025,13 @@
                     ];
                     const pool = genre === 'all' ? list : list.filter((x) => x.genre === genre);
                     const song = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
-                    const opts = [song.title, ...song.decoys].sort(() => Math.random() - 0.5);
+                    const nextRd = (arcadeState.tune.showRound || 1) + (act === 'tune_genre' ? 0 : 1);
+                    const showRound = arcadeState.tune.showMode !== false ? (nextRd > 10 ? 1 : nextRd) : nextRd;
+                    const mode = showRound % 3 === 0 ? 'artist' : 'song';
+                    const isDouble = showRound % 5 === 0;
+                    const opts = mode === 'artist'
+                        ? [song.artist, ...list.filter((x) => x.artist !== song.artist).slice(0, 3).map((x) => x.artist)].sort(() => Math.random() - 0.5)
+                        : [song.title, ...song.decoys].sort(() => Math.random() - 0.5);
                     let previewUrl = '', artwork = '', album = '', year = '';
                     try {
                         const ir = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(song.q)}&entity=song&limit=1`);
@@ -27735,7 +28039,7 @@
                         const hit = ij?.results?.[0];
                         if (hit) { previewUrl = hit.previewUrl || ''; artwork = String(hit.artworkUrl100 || '').replace('100x100bb', '600x600bb'); album = String(hit.collectionName || '').replace(/\s*\((Deluxe|Remaster|Expanded|Single)[^)]*\)/gi, '').trim(); year = String(hit.releaseDate || '').slice(0, 4); }
                     } catch (_) {}
-                    arcadeState.tune = { ...arcadeState.tune, idx: (arcadeState.tune.idx || 0) + 1, cat: song.cat, clue: song.clue, title: song.title, artist: song.artist, album: '', year: '', fact: '', _realAlbum: album, _realYear: year, _realFact: song.fact, opts, ans: -1, _realAns: opts.indexOf(song.title), previewUrl, artwork: '', _realArt: artwork, revealed: false, locked: false, voteCounts: [0,0,0,0], totalVotes: 0 };
+                    arcadeState.tune = { ...arcadeState.tune, idx: (arcadeState.tune.idx || 0) + 1, showRound, showComplete: false, mode, isDouble, promptLabel: mode === 'artist' ? 'WHO SINGS THIS SONG?' : 'NAME THAT SONG!', cat: song.cat, clue: song.clue, title: song.title, artist: song.artist, album: '', year: '', fact: '', _realAlbum: album, _realYear: year, _realFact: song.fact, opts, ans: -1, _realAns: opts.indexOf(mode === 'artist' ? song.artist : song.title), previewUrl, artwork: '', _realArt: artwork, revealed: false, locked: false, roundWinner: null, hotStreaks: [], voteCounts: [0,0,0,0], totalVotes: 0 };
                 } catch (_) {}
                 renderArcadeOverlay();
                 scheduleTuneAutoLoop('guess');
@@ -27752,8 +28056,44 @@
                 if (canUseBingoApi()) arcadeApiPost({ action: 'wheel_spin' });
                 return;
             }
+            if (act === 'derby_auto') {
+                gmDerbyAuto = !gmDerbyAuto;
+                gmDerbyLastAutoKey = '';
+                clearDerbyTimers();
+                updateArcadeControls();
+                if (gmDerbyAuto && arcadeState.derby.phase === 'betting') scheduleDerbyAutoLoop('betting');
+                else if (gmDerbyAuto && arcadeState.derby.phase === 'finished') scheduleDerbyAutoLoop('finished');
+                else if (!gmDerbyAuto && arcadeState.derby.phase === 'betting') {
+                    const live = document.getElementById('tvDerbyLive');
+                    if (live) live.textContent = 'PICK YOUR HORSE ON YOUR PHONE!';
+                }
+                return;
+            }
+            if (act === 'derby_theme') {
+                const themes = ['turf', 'dirt', 'mud'];
+                const cur = themes.includes(arcadeState.derby.trackTheme) ? arcadeState.derby.trackTheme : 'turf';
+                const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+                arcadeState.derby.trackTheme = next;
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'derby_theme', trackTheme: next });
+                renderArcadeOverlay();
+                return;
+            }
+            if (act === 'derby_custom') {
+                const cur = (arcadeState.derby.customNames && arcadeState.derby.customNames.length) ? arcadeState.derby.customNames : getCustomDerbyHorses();
+                const input = window.prompt('Enter custom horse names separated by commas (bar regulars, bartenders, sponsors — leave blank for default pool):', cur.join(', '));
+                if (input === null) return;
+                const cleaned = setCustomDerbyHorses(input);
+                arcadeState.derby.customNames = cleaned;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'derby_custom', customNames: cleaned });
+                    if (res && res.ok) return;
+                }
+                runArcadeAction('derby_next');
+                return;
+            }
             if (act === 'derby_race') {
                 if (derbyAnimRunning) return;
+                clearDerbyTimers();
                 derbyLastFinishRound = -1;
                 if (canUseBingoApi()) {
                     const res = await arcadeApiPost({ action: 'derby_race' });
@@ -27762,23 +28102,27 @@
                         return;
                     }
                 }
-                const ord = Array.from({length: arcadeState.derby.horses.length}, (_,i)=>i);
-                for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+                const ord = weightedLocalDerbyOrder(arcadeState.derby.horses);
                 arcadeState.derby.phase = 'racing';
                 arcadeState.derby.order = ord;
                 arcadeState.derby.winnerIdx = -1;
+                arcadeState.derby.winners = [];
                 arcadeState.derby.raceStartedAt = Date.now();
                 arcadeState.derby.raceDurationMs = 8500;
                 arcadeState.derby.raceSeed = Math.floor(Math.random() * 1e9) + 1;
                 renderArcadeOverlay();
+                startDerbyRaceAnim(arcadeState.derby, true);
                 return;
             }
             if (act === 'derby_next') {
+                clearDerbyTimers();
                 stopDerbyRaceAnim();
+                gmDerbyLastAutoKey = '';
                 derbyLastFinishRound = -1;
                 const stEl = $('gmStage'); if (stEl) delete stEl.dataset.derbyRound;
+                const customNames = getCustomDerbyHorses();
                 if (canUseBingoApi()) {
-                    const res = await arcadeApiPost({ action: 'derby_next' });
+                    const res = await arcadeApiPost({ action: 'derby_next', customNames });
                     if (res && res.ok) return;
                 }
                 const localNames = [
@@ -27790,12 +28134,14 @@
                     'LIGHTNING ROD','STEEL CURTAIN','FULL THROTTLE','FIREBALL FLY','SILVER STREAK','HOME STRETCH','VICTORY LAP','NIGHTCAP'
                 ];
                 const prev = new Set((arcadeState.derby.horses || []).map((h) => String(h.name || '').toUpperCase()));
-                let pool = localNames.filter((n) => !prev.has(n));
-                if (pool.length < 8) pool = localNames.slice();
-                for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+                const pickedCustom = customNames.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+                let pool = localNames.filter((n) => !prev.has(n) && !pickedCustom.includes(n));
+                if (pool.length < 8) pool = localNames.filter((n) => !pickedCustom.includes(n));
+                pool = pool.sort(() => Math.random() - 0.5);
+                const finalNames = [...pickedCustom, ...pool.slice(0, Math.max(0, 8 - pickedCustom.length))].sort(() => Math.random() - 0.5);
                 const odds = ['2-1','3-1','7-2','4-1','5-1','6-1','7-1','8-1','9-1','10-1','12-1','15-1'].sort(() => Math.random() - 0.5);
-                const nextHorses = arcadeState.derby.horses.map((h, i) => ({ ...h, name: pool[i], odds: odds[i] || h.odds }));
-                arcadeState.derby = { ...arcadeState.derby, round: (arcadeState.derby.round || 1) + 1, phase: 'betting', horses: nextHorses, order: [], winnerIdx: -1, raceStartedAt: 0, raceSeed: 0, betCounts: Array(nextHorses.length).fill(0), totalBets: 0 };
+                const nextHorses = arcadeState.derby.horses.map((h, i) => ({ ...h, name: finalNames[i] || h.name, odds: odds[i] || h.odds, payouts: calcLocalDerbyPayouts(odds[i] || h.odds) }));
+                arcadeState.derby = { ...arcadeState.derby, round: (arcadeState.derby.round || 1) + 1, phase: 'betting', customNames, horses: nextHorses, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceSeed: 0, betCounts: Array(nextHorses.length).fill(0), totalBets: 0 };
                 renderArcadeOverlay();
                 return;
             }
@@ -27862,6 +28208,8 @@
             if (typeof hlOverlayOpen !== 'undefined' && hlOverlayOpen) closeHighlightReel();
             arcadeGameId = ALL_GAME_IDS.includes(id) && id !== 'trivia' && id !== 'bingo' ? id : 'squares';
             stopDerbyRaceAnim();
+            clearDerbyTimers();
+            gmDerbyLastAutoKey = '';
             clearTunePhaseTimer();
             stopTuneAudio();
             gmTuneLastPlayedKey = '';
@@ -27875,7 +28223,6 @@
             $('gamesOverlay')?.classList.add('open');
             renderArcadeOverlay();
             if (arcadeGameId === 'tune') {
-                // Launch fresh real song clip & Trivia-style auto round immediately on user's menu click!
                 if (canUseBingoApi()) {
                     arcadeApiPost({ action: 'host_sync', activeGame: 'tune', enabledGames: getEnabledGamesList(), holidayTheme: resolveBingoHolidayKey() })
                         .then(() => { if (arcadeActive && arcadeGameId === 'tune') scheduleTuneAutoLoop(arcadeState.tune.revealed ? 'reveal' : 'guess'); });
@@ -27887,7 +28234,8 @@
                 return;
             }
             if (canUseBingoApi()) {
-                arcadeApiPost({ action: 'host_sync', activeGame: arcadeGameId, enabledGames: getEnabledGamesList(), holidayTheme: resolveBingoHolidayKey() });
+                const syncExtra = arcadeGameId === 'derby' ? { customNames: getCustomDerbyHorses() } : {};
+                arcadeApiPost({ action: 'host_sync', activeGame: arcadeGameId, enabledGames: getEnabledGamesList(), holidayTheme: resolveBingoHolidayKey(), ...syncExtra });
                 if (arcadePollTimer) clearInterval(arcadePollTimer);
                 arcadePollTimer = setInterval(() => { if (arcadeActive && canUseBingoApi()) arcadeApiPost({ action: 'host_sync', activeGame: arcadeGameId }); }, 3500);
             }
@@ -27896,7 +28244,9 @@
             if (!arcadeActive) return;
             clearTunePhaseTimer();
             stopTuneAudio();
+            clearDerbyTimers();
             stopDerbyRaceAnim();
+            gmDerbyLastAutoKey = '';
             arcadeActive = false;
             gmTuneLastPlayedKey = '';
             window._gmCtrlSig = '';

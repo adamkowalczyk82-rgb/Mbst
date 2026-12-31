@@ -400,34 +400,53 @@
       mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
     } else if (curGame === 'tune') {
       const tn = st.tune;
-      const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:164px;height:164px;border-radius:12px;border:3px solid var(--acc);box-shadow:0 8px 22px rgba(0,0,0,0.55);object-fit:cover;margin:4px auto;display:block;">` : '';
-      const playBtn = tn.previewUrl ? `<button type="button" class="pill-btn" id="btnPhoneClip" style="align-self:flex-start;">🔊 Hear Clip on Phone</button>` : '';
-      const subTitle = (tn.revealed && tn.title) ? `${esc(tn.title)} — ${esc(tn.artist || '')}` : esc(tn.clue);
-      const albumTxt = (tn.revealed && tn.album) ? `<div style="text-align:center;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-top:2px;">💿 ${esc(tn.album)}${tn.year ? ` (${esc(tn.year)})` : ''}</div>` : '';
-      const factHtml = (tn.revealed && tn.fact) ? `<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.45);font-size:0.84rem;line-height:1.35;color:#fef3c7;"><b>💡 FUN FACT:</b> ${esc(tn.fact)}</div>` : '';
-      mt.innerHTML = `<div class="card">
-        <div class="kicker">🎵 ${esc(tn.cat)}${tn.previewUrl ? ' • REAL SONG CLIP' : ''} • SPEED BONUS!</div>
-        ${artHtml}
-        <div class="title" style="font-size:1.12rem;${tn.revealed ? 'text-align:center;' : ''}">${subTitle}</div>
-        ${albumTxt}
-        ${factHtml}
-        ${playBtn}
-        ${tn.opts.map((o, i) => {
-          const cls = tn.revealed ? (i === tn.ans ? 'win' : (me.myTune === i ? 'lose' : '')) : (me.myTune === i ? 'sel' : '');
-          return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${tn.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${tn.revealed ? (tn.voteCounts[i] || 0) : ''}</span></button>`;
-        }).join('')}
-      </div>`;
-      if ($('btnPhoneClip') && tn.previewUrl) {
-        $('btnPhoneClip').onclick = () => {
-          try {
-            if (window.__phAudio) { window.__phAudio.pause(); }
-            window.__phAudio = new Audio(tn.previewUrl);
-            window.__phAudio.play().catch(() => toast('Tap again to allow audio'));
-            toast('Playing clip on phone…');
-          } catch (_) {}
-        };
+      if (tn.showComplete) {
+        const pod = Array.isArray(tn.podium) && tn.podium.length ? tn.podium : (st.leaderboard || []).slice(0, 3);
+        mt.innerHTML = `<div class="card" style="text-align:center;">
+          <div class="kicker">🏆 10-ROUND SHOW COMPLETE!</div>
+          <div class="title" style="font-size:1.65rem;color:var(--acc);margin:6px 0;">CHAMPIONS PODIUM</div>
+          ${pod.map((p, i) => `<div class="stat-row" style="border-color:${i===0?'#facc15':'rgba(255,255,255,0.18)'};"><span>${i===0?'🥇':i===1?'🥈':'🥉'} ${esc(p.avatar || '🏆')} <b>${esc(p.name)}</b></span><b style="color:var(--acc);">${Number(p.score||0)} PTS</b></div>`).join('')}
+          <div style="font-size:0.84rem;color:#cbd5e1;margin-top:8px;">Watch the TV for the next 10-round show!</div>
+        </div>`;
+      } else {
+        const isArt = tn.mode === 'artist';
+        const badges = [
+          tn.showMode !== false ? `RD ${tn.showRound || 1}/10` : `RD ${(tn.idx || 0) + 1}`,
+          isArt ? '🎤 ARTIST' : '🎵 SONG',
+          tn.isDouble ? '⚡ 2× PTS' : '',
+          tn.hardMode ? '🔒 HARD' : ''
+        ].filter(Boolean).join(' • ');
+        const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:164px;height:164px;border-radius:12px;border:3px solid var(--acc);box-shadow:0 8px 22px rgba(0,0,0,0.55);object-fit:cover;margin:4px auto;display:block;">` : '';
+        const playBtn = tn.previewUrl ? `<button type="button" class="pill-btn" id="btnPhoneClip" style="align-self:flex-start;">🔊 Hear Clip on Phone</button>` : '';
+        const subTitle = (tn.revealed && tn.title) ? `${esc(tn.title)} — ${esc(tn.artist || '')}` : (tn.hardMode ? '🎧 Listen closely — no clues!' : esc(tn.clue || tn.promptLabel || 'Guess the song!'));
+        const albumTxt = (tn.revealed && tn.album) ? `<div style="text-align:center;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-top:2px;">💿 ${esc(tn.album)}${tn.year ? ` (${esc(tn.year)})` : ''}</div>` : '';
+        const winTxt = (tn.revealed && tn.roundWinner) ? `<div style="text-align:center;font-size:0.82rem;font-weight:700;color:#86efac;margin-top:4px;">⚡ Fastest: ${esc(tn.roundWinner.name)} (+${tn.roundWinner.pts} • ${tn.roundWinner.sec}s)</div>` : '';
+        const factHtml = (tn.revealed && tn.fact) ? `<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.45);font-size:0.84rem;line-height:1.35;color:#fef3c7;"><b>💡 FUN FACT:</b> ${esc(tn.fact)}</div>` : '';
+        mt.innerHTML = `<div class="card">
+          <div class="kicker">${esc(badges)}</div>
+          ${artHtml}
+          <div class="title" style="font-size:1.12rem;${tn.revealed ? 'text-align:center;' : ''}">${subTitle}</div>
+          ${albumTxt}
+          ${winTxt}
+          ${factHtml}
+          ${playBtn}
+          ${tn.opts.map((o, i) => {
+            const cls = tn.revealed ? (i === tn.ans ? 'win' : (me.myTune === i ? 'lose' : '')) : (me.myTune === i ? 'sel' : '');
+            return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${tn.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${tn.revealed ? (tn.voteCounts[i] || 0) : ''}</span></button>`;
+          }).join('')}
+        </div>`;
+        if ($('btnPhoneClip') && tn.previewUrl) {
+          $('btnPhoneClip').onclick = () => {
+            try {
+              if (window.__phAudio) { window.__phAudio.pause(); }
+              window.__phAudio = new Audio(tn.previewUrl);
+              window.__phAudio.play().catch(() => toast('Tap again to allow audio'));
+              toast('Playing clip on phone…');
+            } catch (_) {}
+          };
+        }
+        mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'tune_vote', idx: Number(b.dataset.i) }); });
       }
-      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'tune_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'keno') {
       const kn = st.keno;
       if (kenoDraftRound !== kn.round) { kenoDraftRound = kn.round; kenoDraft = (me.myKeno || []).slice(); }
@@ -464,14 +483,31 @@
       mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'poll_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'derby') {
       const dr = st.derby;
-      const phaseTxt = dr.phase === 'betting' ? 'PICK YOUR HORSE' : (dr.phase === 'racing' ? '🏇 RACING — WATCH THE TV!' : '🏁 FINISH!');
+      const thTxt = dr.trackTheme === 'dirt' ? '🏜 DIRT' : (dr.trackTheme === 'mud' ? '🌧 MUDDY' : '🌿 TURF');
+      const phaseTxt = dr.phase === 'betting' ? 'PICK YOUR HORSE' : (dr.phase === 'racing' ? '🏇 RACING — WATCH TV!' : '🏁 OFFICIAL!');
+      const ord = Array.isArray(dr.order) ? dr.order : [];
+      const triHtml = (dr.phase === 'finished' && ord.length >= 3) ? `<div style="margin-bottom:8px;padding:7px 9px;border-radius:10px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.55);font-size:0.78rem;color:#fef3c7;text-align:center;">
+        <b>🥇 #${dr.horses[ord[0]]?.num} ${esc(dr.horses[ord[0]]?.name||'')}</b> &bull; 🥈 #${dr.horses[ord[1]]?.num} &bull; 🥉 #${dr.horses[ord[2]]?.num}
+        ${Array.isArray(dr.winners) && dr.winners.length ? `<div style="margin-top:3px;color:#86efac;font-weight:700;">${dr.winners.slice(0,3).map((w)=>`${esc(w.name)} +${w.pts}`).join(' • ')}</div>` : ''}
+      </div>` : '';
       mt.innerHTML = `<div class="card">
-        <div class="kicker">DERBY RACE • ROUND ${dr.round} • ${phaseTxt}</div>
+        <div class="kicker">DERBY RD ${dr.round} • ${thTxt} • ${phaseTxt}</div>
         ${dr.phase === 'racing' ? `<div style="margin-bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.5);font-family:'Oswald',sans-serif;font-weight:700;text-align:center;color:var(--acc-txt);letter-spacing:0.6px;">🔔 AND THEY'RE OFF! EYES ON THE BIG SCREEN!</div>` : ''}
-        ${dr.horses.map((h) => `<button type="button" class="horse-btn${me.myDerby === h.id ? ' sel' : ''}" data-h="${h.id}" ${dr.phase !== 'betting' ? 'disabled' : ''}>
-          <span><span class="horse-num" style="background:${h.color};color:${h.text || (['#f8fafc','#facc15','#eab308','#ea580c','#ec4899'].includes(String(h.color||'').toLowerCase()) ? '#0b1220' : '#fff')};border:1px solid rgba(255,255,255,0.45);">${h.num}</span>${esc(h.name)}</span>
-          <span style="color:var(--acc-txt);">${dr.phase === 'finished' && dr.winnerIdx === h.id ? '🏆 WINNER!' : (dr.phase === 'racing' && me.myDerby === h.id ? '🏇 YOUR PICK' : h.odds)}</span>
-        </button>`).join('')}
+        ${triHtml}
+        ${dr.horses.map((h) => {
+          const p = h.payouts || {};
+          const rk = dr.phase === 'finished' ? ord.indexOf(h.id) : -1;
+          const rightTxt = dr.phase === 'finished' && rk === 0 ? `🏆 WIN +${p.win || 150}`
+            : (dr.phase === 'finished' && rk === 1 ? `🥈 PLC +${p.place || 75}`
+            : (dr.phase === 'finished' && rk === 2 ? `🥉 SHW +${p.show || 38}`
+            : (dr.phase === 'racing' && me.myDerby === h.id ? '🏇 YOUR PICK'
+            : `${h.odds}${p.win ? ` • +${p.win}` : ''}`)));
+          return `<button type="button" class="horse-btn${me.myDerby === h.id ? ' sel' : ''}" data-h="${h.id}" ${dr.phase !== 'betting' ? 'disabled' : ''}>
+            <span><span class="horse-num" style="background:${h.color};color:${h.text || (['#f8fafc','#facc15','#eab308','#ea580c','#ec4899'].includes(String(h.color||'').toLowerCase()) ? '#0b1220' : '#fff')};border:1px solid rgba(255,255,255,0.45);">${h.num}</span>${esc(h.name)}</span>
+            <span style="color:var(--acc-txt);font-size:0.8rem;">${rightTxt}</span>
+          </button>`;
+        }).join('')}
+        ${dr.phase === 'betting' ? '<div style="margin-top:6px;text-align:center;font-size:0.72rem;color:#94a3b8;">WIN = full pts • PLACE (2nd) = 50% • SHOW (3rd) = 25%</div>' : ''}
       </div>`;
       mt.querySelectorAll('.horse-btn').forEach((b) => { b.onclick = () => { apiPost({ action: 'derby_bet', horseIdx: Number(b.dataset.h) }); toast('Bet placed — watch the TV!'); }; });
     } else if (curGame === 'wheel') {

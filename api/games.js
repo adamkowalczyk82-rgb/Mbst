@@ -216,7 +216,7 @@ async function resolveTuneAudio(song) {
     }
 }
 
-async function buildTuneQuestion(genreRaw, prevId, recentIds = []) {
+async function buildTuneQuestion(genreRaw, prevId, recentIds = [], optsCfg = {}) {
     const genre = TUNE_GENRES.some((g) => g.id === genreRaw) ? genreRaw : 'all';
     let pool = genre === 'all' ? TUNE_DECK : TUNE_DECK.filter((s) => s.genre === genre);
     if (!pool.length) pool = TUNE_DECK;
@@ -225,12 +225,27 @@ async function buildTuneQuestion(genreRaw, prevId, recentIds = []) {
     let avail = pool.filter((s) => !recentSet.has(s.id));
     if (!avail.length) avail = pool.length > 1 ? pool.filter((s) => s.id !== prevId) : pool;
     const song = avail[Math.floor(Math.random() * avail.length)];
-    const opts = shuffleArr([song.title, ...song.decoys.slice(0, 3)]);
-    const ans = opts.indexOf(song.title);
+    const roundNum = Math.max(1, Number(optsCfg.roundNum) || 1);
+    const mode = optsCfg.forceMode || (roundNum % 3 === 0 ? 'artist' : 'song');
+    const isDouble = roundNum % 5 === 0;
+    let opts, ans, promptLabel;
+    if (mode === 'artist') {
+        const sameGenreArtists = Array.from(new Set(pool.filter((s) => s.artist !== song.artist).map((s) => s.artist)));
+        const allOtherArtists = Array.from(new Set(TUNE_DECK.filter((s) => s.artist !== song.artist).map((s) => s.artist)));
+        const artistPool = sameGenreArtists.length >= 3 ? shuffleArr(sameGenreArtists) : shuffleArr(allOtherArtists);
+        opts = shuffleArr([song.artist, ...artistPool.slice(0, 3)]);
+        ans = opts.indexOf(song.artist);
+        promptLabel = 'WHO SINGS THIS SONG?';
+    } else {
+        opts = shuffleArr([song.title, ...song.decoys.slice(0, 3)]);
+        ans = opts.indexOf(song.title);
+        promptLabel = 'NAME THAT SONG!';
+    }
     const media = await resolveTuneAudio(song);
     return {
         id: song.id, genre: song.genre, cat: song.cat, clue: song.clue,
         title: song.title, artist: song.artist, fact: song.fact || '',
+        mode, isDouble, promptLabel,
         opts, ans: ans >= 0 ? ans : 0,
         notes: song.notes, tempo: song.tempo,
         previewUrl: media.previewUrl, artwork: media.artwork,
@@ -265,14 +280,67 @@ const DERBY_NAME_POOL = [
     'LIGHTNING ROD','STEEL CURTAIN','FULL THROTTLE','FIREBALL FLY','SILVER STREAK','HOME STRETCH','VICTORY LAP','NIGHTCAP'
 ];
 const DERBY_ODDS_POOL = ['2-1','3-1','7-2','4-1','5-1','6-1','7-1','8-1','9-1','10-1','12-1','15-1'];
-function rollDerbyHorses(prevHorses) {
+const DERBY_TRACK_THEMES = ['turf', 'dirt', 'mud'];
+function sanitizeTrackTheme(raw) {
+    const t = String(raw || 'turf').toLowerCase().trim();
+    return DERBY_TRACK_THEMES.includes(t) ? t : 'turf';
+}
+function sanitizeCustomHorses(raw) {
+    const arr = Array.isArray(raw) ? raw : (typeof raw === 'string' ? raw.split(/[,\n]+/) : []);
+    const out = [];
+    const seen = new Set();
+    for (const item of arr) {
+        const clean = String(item || '').replace(/[^\w\s\-'&.!]/g, '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 16);
+        if (clean && !seen.has(clean)) { seen.add(clean); out.push(clean); }
+        if (out.length >= 16) break;
+    }
+    return out;
+}
+function parseHorseOdds(oddsStr) {
+    const s = String(oddsStr || '4-1').trim();
+    const parts = s.split(/[-\/:]/);
+    if (parts.length === 2) {
+        const a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+        if (Number.isFinite(a) && Number.isFinite(b) && b > 0 && a >= 0) return a / b;
+    }
+    const v = parseFloat(s);
+    return Number.isFinite(v) && v >= 0 ? v : 4;
+}
+function calcDerbyPayouts(oddsStr) {
+    const mult = parseHorseOdds(oddsStr);
+    const win = Math.round(100 + mult * 25);
+    return { win, place: Math.round(win * 0.5), show: Math.round(win * 0.25) };
+}
+function weightedDerbyOrder(horses) {
+    const rem = (horses || DERBY_HORSES).map((h, i) => ({
+        idx: i,
+        w: 1 / (parseHorseOdds(h && h.odds) + 1.25)
+    }));
+    const out = [];
+    while (rem.length) {
+        let tot = 0;
+        for (let i = 0; i < rem.length; i++) tot += rem[i].w;
+        let r = Math.random() * tot;
+        let pick = rem.length - 1;
+        for (let i = 0; i < rem.length; i++) {
+            r -= rem[i].w;
+            if (r <= 0) { pick = i; break; }
+        }
+        out.push(rem.splice(pick, 1)[0].idx);
+    }
+    return out;
+}
+function rollDerbyHorses(prevHorses, customNames = []) {
     const prevSet = new Set((prevHorses || []).map((h) => String(h.name || '').toUpperCase()));
-    let pool = DERBY_NAME_POOL.filter((n) => !prevSet.has(n));
-    if (pool.length < DERBY_HORSES.length) pool = DERBY_NAME_POOL.slice();
-    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    const odds = DERBY_ODDS_POOL.slice().sort(() => Math.random() - 0.5).slice(0, DERBY_HORSES.length).sort((a, b) => parseFloat(a) - parseFloat(b));
-    const oddsShuf = odds.slice().sort(() => Math.random() - 0.5);
-    return DERBY_HORSES.map((slot, i) => ({ ...slot, name: pool[i], odds: oddsShuf[i] }));
+    const cleanCustom = sanitizeCustomHorses(customNames);
+    const customPicked = shuffleArr(cleanCustom).slice(0, DERBY_HORSES.length);
+    let basePool = DERBY_NAME_POOL.filter((n) => !prevSet.has(n) && !customPicked.includes(n));
+    if (basePool.length < DERBY_HORSES.length) basePool = DERBY_NAME_POOL.filter((n) => !customPicked.includes(n));
+    basePool = shuffleArr(basePool);
+    const names = shuffleArr([...customPicked, ...basePool.slice(0, Math.max(0, DERBY_HORSES.length - customPicked.length))]).slice(0, DERBY_HORSES.length);
+    const odds = DERBY_ODDS_POOL.slice().sort(() => Math.random() - 0.5).slice(0, DERBY_HORSES.length).sort((a, b) => parseHorseOdds(a) - parseHorseOdds(b));
+    const oddsShuf = shuffleArr(odds);
+    return DERBY_HORSES.map((slot, i) => ({ ...slot, name: names[i] || slot.name, odds: oddsShuf[i] }));
 }
 
 const DEFAULT_WHEEL_SLICES = [
@@ -332,10 +400,10 @@ function emptyRoom(code) {
         ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
         survivor: { round: 1, locked: false, revealed: false, matchups: SURVIVOR_MATCHUPS, picks: {}, eliminated: [], results: {} },
         hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
-        tune: { idx: 0, genre: 'all', locked: false, revealed: false, recentIds: [], q: { ...TUNE_DECK[0], opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
+        tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
-        derby: { round: 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
+        derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
         wheel: { slices: DEFAULT_WHEEL_SLICES, lastIdx: -1, spins: 0, targetAngle: 0 }
     };
 }
@@ -491,7 +559,17 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
         tune: {
             idx: state.tune.idx, genre: state.tune.genre || 'all', genres: TUNE_GENRES,
             locked: state.tune.locked, revealed: state.tune.revealed,
-            cat: tnQ.cat, clue: tnQ.clue, opts: tnQ.opts, notes: tnQ.notes, tempo: tnQ.tempo,
+            hardMode: Boolean(state.tune.hardMode),
+            showMode: state.tune.showMode !== false,
+            showRound: Number(state.tune.showRound || 1),
+            showComplete: Boolean(state.tune.showComplete),
+            openedAt: Number(state.tune.openedAt || 0),
+            mode: tnQ.mode || 'song',
+            isDouble: Boolean(tnQ.isDouble),
+            promptLabel: tnQ.promptLabel || 'NAME THAT SONG!',
+            cat: tnQ.cat,
+            clue: (state.tune.hardMode && !state.tune.revealed) ? '' : (tnQ.clue || ''),
+            opts: tnQ.opts, notes: tnQ.notes, tempo: tnQ.tempo,
             previewUrl: tnQ.previewUrl || '',
             artwork: state.tune.revealed ? (tnQ.artwork || '') : '',
             artist: state.tune.revealed ? (tnQ.artist || '') : '',
@@ -500,6 +578,9 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             year: state.tune.revealed ? (tnQ.year || '') : '',
             fact: state.tune.revealed ? (tnQ.fact || '') : '',
             ans: state.tune.revealed ? tnQ.ans : -1,
+            roundWinner: state.tune.revealed ? (state.tune.roundWinner || null) : null,
+            hotStreaks: state.tune.revealed ? (state.tune.hotStreaks || []) : [],
+            podium: state.tune.showComplete ? (state.tune.podium || []) : [],
             voteCounts: countVotes(state.tune.votes, (tnQ.opts || []).length),
             totalVotes: Object.keys(state.tune.votes || {}).length
         },
@@ -514,12 +595,16 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
         },
         derby: {
             round: state.derby.round, phase: state.derby.phase,
+            trackTheme: sanitizeTrackTheme(state.derby.trackTheme),
+            customNames: sanitizeCustomHorses(state.derby.customNames),
             horses: DERBY_HORSES.map((slot, i) => {
                 const cur = Array.isArray(state.derby.horses) ? state.derby.horses[i] : null;
-                return cur ? { ...slot, name: cur.name || slot.name, odds: cur.odds || slot.odds } : slot;
+                const odds = (cur && cur.odds) ? cur.odds : slot.odds;
+                return { ...slot, name: (cur && cur.name) ? cur.name : slot.name, odds, payouts: calcDerbyPayouts(odds) };
             }),
             order: (state.derby.phase === 'finished' || includeHostPlayers) ? (state.derby.order || []) : [],
             winnerIdx: state.derby.phase === 'finished' ? state.derby.winnerIdx : -1,
+            winners: state.derby.phase === 'finished' ? (state.derby.winners || []) : [],
             raceStartedAt: state.derby.raceStartedAt || 0,
             raceDurationMs: state.derby.raceDurationMs || 8500,
             raceSeed: (state.derby.phase === 'finished' || includeHostPlayers) ? (state.derby.raceSeed || 0) : 0,
@@ -568,7 +653,30 @@ function finalizeDerbyIfDue(state, force = false) {
     dr.phase = 'finished';
     dr.winnerIdx = ord[0];
     if (!dr.scored) {
-        Object.entries(dr.bets || {}).forEach(([k, h]) => bumpScore(state, k, 'derby', Number(h) === ord[0] ? 150 : 0, Number(h) !== ord[0]));
+        const winList = [];
+        Object.entries(dr.bets || {}).forEach(([k, h]) => {
+            const hIdx = Number(h);
+            const rk = ord.indexOf(hIdx);
+            const horse = (dr.horses && dr.horses[hIdx]) || DERBY_HORSES[hIdx] || { num: hIdx + 1, name: `HORSE #${hIdx + 1}`, odds: '4-1' };
+            const pay = calcDerbyPayouts(horse.odds);
+            let pts = 0;
+            if (rk === 0) pts = pay.win;
+            else if (rk === 1) pts = pay.place;
+            else if (rk === 2) pts = pay.show;
+            bumpScore(state, k, 'derby', pts, pts === 0);
+            if (pts > 0 && state.players && state.players[k]) {
+                winList.push({
+                    name: state.players[k].name,
+                    avatar: state.players[k].avatar || '🏇',
+                    rank: rk + 1,
+                    horseNum: horse.num || hIdx + 1,
+                    horseName: horse.name || '',
+                    pts
+                });
+            }
+        });
+        winList.sort((a, b) => a.rank - b.rank || b.pts - a.pts);
+        dr.winners = winList.slice(0, 8);
         dr.scored = true;
     }
     return true;
@@ -610,11 +718,16 @@ module.exports = async (req, res) => {
                 if (body.activeGame) state.activeGame = sanitizeGame(body.activeGame);
                 if (state.activeGame === 'tune' && state.tune && state.tune.q && !state.tune.q.previewUrl) {
                     const prevRecent = Array.isArray(state.tune.recentIds) ? state.tune.recentIds : [];
-                    const nextQ = await buildTuneQuestion(state.tune.genre || 'all', '', prevRecent);
+                    const roundNum = Math.max(1, Number(state.tune.showRound || 1));
+                    const nextQ = await buildTuneQuestion(state.tune.genre || 'all', '', prevRecent, { roundNum });
                     state.tune.q = nextQ;
                     state.tune.recentIds = [...prevRecent.filter((id) => id !== nextQ.id), nextQ.id].slice(-40);
                     state.tune.openedAt = Date.now();
                 }
+                if (typeof body.hardMode === 'boolean' && state.tune) state.tune.hardMode = body.hardMode;
+                if (typeof body.showMode === 'boolean' && state.tune) state.tune.showMode = body.showMode;
+                if (typeof body.trackTheme === 'string' && state.derby) state.derby.trackTheme = sanitizeTrackTheme(body.trackTheme);
+                if (body.customNames !== undefined && state.derby) state.derby.customNames = sanitizeCustomHorses(body.customNames);
                 if (Array.isArray(body.enabledGames)) state.enabledGames = body.enabledGames.map((x) => String(x || '').toLowerCase()).slice(0, 16);
                 if (typeof body.holidayTheme === 'string') state.holidayTheme = sanitizeHol(body.holidayTheme);
                 if (body.awayLabel) state.squares.awayLabel = String(body.awayLabel).slice(0, 10).toUpperCase();
@@ -815,15 +928,87 @@ module.exports = async (req, res) => {
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'tune'));
                 return;
             }
+            if (action === 'tune_hard') {
+                state.tune.hardMode = typeof body.hardMode === 'boolean' ? body.hardMode : !state.tune.hardMode;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
+                return;
+            }
+            if (action === 'tune_show_mode') {
+                state.tune.showMode = typeof body.showMode === 'boolean' ? body.showMode : !(state.tune.showMode !== false);
+                if (!state.tune.showMode) state.tune.showComplete = false;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
+                return;
+            }
+            if (action === 'tune_new_show') {
+                Object.values(state.players || {}).forEach((p) => {
+                    if (p && p.scores) p.scores.tune = 0;
+                    if (p && p.streaks) p.streaks.tune = 0;
+                });
+                const validGenre = TUNE_GENRES.some((g) => g.id === (body.genre || state.tune.genre)) ? (body.genre || state.tune.genre || 'all') : 'all';
+                const prevId = state.tune.q ? state.tune.q.id : '';
+                const prevRecent = Array.isArray(state.tune.recentIds) ? state.tune.recentIds : [];
+                const nextQ = await buildTuneQuestion(validGenre, prevId, prevRecent, { roundNum: 1 });
+                const nextRecent = [...prevRecent.filter((id) => id !== nextQ.id), nextQ.id].slice(-40);
+                state.tune = {
+                    idx: (state.tune.idx || 0) + 1,
+                    genre: validGenre,
+                    locked: false,
+                    revealed: false,
+                    hardMode: Boolean(state.tune.hardMode),
+                    showMode: true,
+                    showRound: 1,
+                    showComplete: false,
+                    roundWinner: null,
+                    hotStreaks: [],
+                    podium: [],
+                    recentIds: nextRecent,
+                    q: nextQ,
+                    votes: {},
+                    openedAt: Date.now()
+                };
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
+                return;
+            }
             if (action === 'tune_reveal') {
                 const q = state.tune.q || TUNE_DECK[0];
-                state.tune.locked = true; state.tune.revealed = true;
-                Object.entries(state.tune.votes || {}).forEach(([k, v]) => {
-                    const ok = Number(v.idx) === q.ans;
-                    const sec = Math.max(0, (Number(v.at || 0) - Number(state.tune.openedAt || 0)) / 1000);
-                    const speedBonus = Math.max(0, Math.round(50 - sec * 3));
-                    bumpScore(state, k, 'tune', ok ? (100 + speedBonus) : 0, !ok);
-                });
+                const wasRevealed = Boolean(state.tune.revealed);
+                state.tune.locked = true;
+                state.tune.revealed = true;
+                if (!wasRevealed) {
+                    const mult = q.isDouble ? 2 : 1;
+                    let bestWinner = null;
+                    Object.entries(state.tune.votes || {}).forEach(([k, v]) => {
+                        const ok = Number(v.idx) === q.ans;
+                        const sec = Math.max(0, (Number(v.at || 0) - Number(state.tune.openedAt || 0)) / 1000);
+                        const speedBonus = Math.max(0, Math.round(50 - sec * 2.5));
+                        const pts = ok ? (100 + speedBonus) * mult : 0;
+                        bumpScore(state, k, 'tune', pts, !ok);
+                        if (ok && state.players && state.players[k]) {
+                            const cand = { name: state.players[k].name, avatar: state.players[k].avatar || '🎵', pts, sec: Number(sec.toFixed(1)), at: Number(v.at || 0) };
+                            if (!bestWinner || cand.pts > bestWinner.pts || (cand.pts === bestWinner.pts && cand.at < bestWinner.at)) {
+                                bestWinner = cand;
+                            }
+                        }
+                    });
+                    if (bestWinner) delete bestWinner.at;
+                    state.tune.roundWinner = bestWinner;
+                    state.tune.hotStreaks = Object.values(state.players || {})
+                        .filter((p) => Number((p.streaks && p.streaks.tune) || 0) >= 2)
+                        .map((p) => ({ name: p.name, avatar: p.avatar || '🎵', streak: Number(p.streaks.tune) }))
+                        .sort((a, b) => b.streak - a.streak)
+                        .slice(0, 4);
+                    if (state.tune.showMode !== false && Number(state.tune.showRound || 1) >= 10) {
+                        const top = getLeaderboard(state, 'tune').slice(0, 3);
+                        state.tune.podium = top.map(({ name, avatar, score, streak }) => ({ name, avatar, score, streak }));
+                        state.tune.showComplete = true;
+                        if (top[0] && top[0].score > 0 && state.players[top[0].id]) {
+                            state.players[top[0].id].wins = Number(state.players[top[0].id].wins || 0) + 1;
+                        }
+                    }
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
                 return;
@@ -833,13 +1018,25 @@ module.exports = async (req, res) => {
                 const validGenre = TUNE_GENRES.some((g) => g.id === nextGenre) ? nextGenre : 'all';
                 const prevId = state.tune.q ? state.tune.q.id : '';
                 const prevRecent = Array.isArray(state.tune.recentIds) ? state.tune.recentIds : [];
-                const nextQ = await buildTuneQuestion(validGenre, prevId, prevRecent);
+                const showMode = state.tune.showMode !== false;
+                let nextShowRound = Number(state.tune.showRound || 1) + (action === 'tune_genre' ? 0 : 1);
+                if (nextShowRound < 1) nextShowRound = 1;
+                if (showMode && state.tune.showComplete) nextShowRound = 1;
+                else if (showMode && nextShowRound > 10) nextShowRound = 1;
+                const nextQ = await buildTuneQuestion(validGenre, prevId, prevRecent, { roundNum: showMode ? nextShowRound : (Number(state.tune.idx || 0) + 2) });
                 const nextRecent = [...prevRecent.filter((id) => id !== nextQ.id), nextQ.id].slice(-40);
                 state.tune = {
                     idx: (state.tune.idx || 0) + 1,
                     genre: validGenre,
                     locked: false,
                     revealed: false,
+                    hardMode: Boolean(state.tune.hardMode),
+                    showMode,
+                    showRound: nextShowRound,
+                    showComplete: false,
+                    roundWinner: null,
+                    hotStreaks: [],
+                    podium: [],
                     recentIds: nextRecent,
                     q: nextQ,
                     votes: {},
@@ -923,12 +1120,32 @@ module.exports = async (req, res) => {
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'derby'));
                 return;
             }
+            if (action === 'derby_theme') {
+                const cur = sanitizeTrackTheme(state.derby.trackTheme);
+                const next = typeof body.trackTheme === 'string'
+                    ? sanitizeTrackTheme(body.trackTheme)
+                    : DERBY_TRACK_THEMES[(DERBY_TRACK_THEMES.indexOf(cur) + 1) % DERBY_TRACK_THEMES.length];
+                state.derby.trackTheme = next;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
+                return;
+            }
+            if (action === 'derby_custom') {
+                state.derby.customNames = sanitizeCustomHorses(body.customNames);
+                if (state.derby.phase === 'betting') {
+                    state.derby.horses = rollDerbyHorses(state.derby.horses, state.derby.customNames);
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
+                return;
+            }
             if (action === 'derby_race') {
-                const order = Array.from({ length: DERBY_HORSES.length }, (_, i) => i);
-                for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+                const horses = Array.isArray(state.derby.horses) && state.derby.horses.length ? state.derby.horses : DERBY_HORSES;
+                const order = weightedDerbyOrder(horses);
                 state.derby.phase = 'racing';
                 state.derby.order = order;
                 state.derby.winnerIdx = -1;
+                state.derby.winners = [];
                 state.derby.scored = false;
                 state.derby.raceStartedAt = Date.now();
                 state.derby.raceDurationMs = 8500;
@@ -944,7 +1161,9 @@ module.exports = async (req, res) => {
                 return;
             }
             if (action === 'derby_next') {
-                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', horses: rollDerbyHorses(state.derby.horses), bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false };
+                const trackTheme = sanitizeTrackTheme(state.derby.trackTheme);
+                const customNames = sanitizeCustomHorses(body.customNames !== undefined ? body.customNames : state.derby.customNames);
+                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', trackTheme, customNames, horses: rollDerbyHorses(state.derby.horses, customNames), bets: {}, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
                 return;
