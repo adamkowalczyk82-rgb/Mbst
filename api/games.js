@@ -68,48 +68,48 @@ const TUNE_GENRES = [
 ];
 const TUNE_DECK = [
     // Classic Rock
-    { id: 'rk1', genre: 'rock', cat: 'CLASSIC ROCK', query: "Don't Stop Believin' Journey", title: "Don't Stop Believin'", artist: 'Journey', clue: '1981 arena power ballad • "Just a small-town girl..."', decoys: ['Faithfully', 'Separate Ways', 'Any Way You Want It'], notes: [330,370,415,494,415,370,330,370], tempo: 118 },
-    { id: 'rk2', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Bohemian Rhapsody Queen', title: 'Bohemian Rhapsody', artist: 'Queen', clue: '1975 six-minute operatic rock epic', decoys: ['Somebody to Love', 'Under Pressure', 'Killer Queen'], notes: [392,440,466,523,466,440,392,349], tempo: 110 },
-    { id: 'rk3', genre: 'rock', cat: 'CLASSIC ROCK', query: "Livin' on a Prayer Bon Jovi", title: "Livin' on a Prayer", artist: 'Bon Jovi', clue: '1986 talk-box anthem about Tommy & Gina', decoys: ['You Give Love a Bad Name', 'Wanted Dead or Alive', 'It’s My Life'], notes: [330,330,330,392,440,392,330,294], tempo: 122 },
-    { id: 'rk4', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Sweet Home Alabama Lynyrd Skynyrd', title: 'Sweet Home Alabama', artist: 'Lynyrd Skynyrd', clue: '1974 Southern rock guitar riff classic', decoys: ['Free Bird', 'Simple Man', 'Gimme Three Steps'], notes: [294,294,262,262,196,196,247,294], tempo: 108 },
-    { id: 'rk5', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Back in Black AC/DC', title: 'Back in Black', artist: 'AC/DC', clue: '1980 crunchy hard-rock chord anthem', decoys: ['Highway to Hell', 'You Shook Me All Night Long', 'T.N.T.'], notes: [330,294,220,247,262,294,330,220], tempo: 96 },
-    { id: 'rk6', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Hotel California Eagles', title: 'Hotel California', artist: 'Eagles', clue: '1977 iconic twin-guitar desert classic', decoys: ['Take It Easy', 'Desperado', 'Life in the Fast Lane'], notes: [247,294,370,494,370,294,330,370], tempo: 90 },
+    { id: 'rk1', genre: 'rock', cat: 'CLASSIC ROCK', query: "Don't Stop Believin' Journey", title: "Don't Stop Believin'", artist: 'Journey', clue: '1981 arena power ballad • "Just a small-town girl..."', fact: 'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', decoys: ['Faithfully', 'Separate Ways', 'Any Way You Want It'], notes: [330,370,415,494,415,370,330,370], tempo: 118 },
+    { id: 'rk2', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Bohemian Rhapsody Queen', title: 'Bohemian Rhapsody', artist: 'Queen', clue: '1975 six-minute operatic rock epic', fact: 'Queen layered roughly 180 vocal overdubs for the operatic section on a 24-track tape.', decoys: ['Somebody to Love', 'Under Pressure', 'Killer Queen'], notes: [392,440,466,523,466,440,392,349], tempo: 110 },
+    { id: 'rk3', genre: 'rock', cat: 'CLASSIC ROCK', query: "Livin' on a Prayer Bon Jovi", title: "Livin' on a Prayer", artist: 'Bon Jovi', clue: '1986 talk-box anthem about Tommy & Gina', fact: 'Jon Bon Jovi almost left this song off Slippery When Wet until Richie Sambora pushed to rework it with the talk box.', decoys: ['You Give Love a Bad Name', 'Wanted Dead or Alive', 'It’s My Life'], notes: [330,330,330,392,440,392,330,294], tempo: 122 },
+    { id: 'rk4', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Sweet Home Alabama Lynyrd Skynyrd', title: 'Sweet Home Alabama', artist: 'Lynyrd Skynyrd', clue: '1974 Southern rock guitar riff classic', fact: 'Written partly as a playful musical reply to Neil Young’s songs "Southern Man" and "Alabama."', decoys: ['Free Bird', 'Simple Man', 'Gimme Three Steps'], notes: [294,294,262,262,196,196,247,294], tempo: 108 },
+    { id: 'rk5', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Back in Black AC/DC', title: 'Back in Black', artist: 'AC/DC', clue: '1980 crunchy hard-rock chord anthem', fact: 'Recorded as a tribute to original frontman Bon Scott — it became one of the best-selling albums in history.', decoys: ['Highway to Hell', 'You Shook Me All Night Long', 'T.N.T.'], notes: [330,294,220,247,262,294,330,220], tempo: 96 },
+    { id: 'rk6', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Hotel California Eagles', title: 'Hotel California', artist: 'Eagles', clue: '1977 iconic twin-guitar desert classic', fact: 'Don Felder sent a rough instrumental demo originally titled "Mexican Reggae" before the band transformed it.', decoys: ['Take It Easy', 'Desperado', 'Life in the Fast Lane'], notes: [247,294,370,494,370,294,330,370], tempo: 90 },
     // 80s & 90s Throwbacks
-    { id: 'er1', genre: '80s90s', cat: '80S CLASSIC', query: 'Africa Toto', title: 'Africa', artist: 'Toto', clue: '1982 synth-and-percussion singalong', decoys: ['Rosanna', 'Hold the Line', 'Everybody Wants to Rule the World'], notes: [440,494,554,494,440,370,440,494], tempo: 96 },
-    { id: 'er2', genre: '80s90s', cat: '80S POP', query: 'I Wanna Dance with Somebody Whitney Houston', title: 'I Wanna Dance with Somebody', artist: 'Whitney Houston', clue: '1987 dancefloor powerhouse anthem', decoys: ['How Will I Know', 'Girls Just Want to Have Fun', 'Take On Me'], notes: [370,440,494,554,494,440,370,440], tempo: 118 },
-    { id: 'er3', genre: '80s90s', cat: '80S SYNTH-POP', query: 'Take On Me a-ha', title: 'Take On Me', artist: 'a-ha', clue: '1985 high-note synth hook classic', decoys: ['Blinding Lights', 'Blue Monday', 'Tainted Love'], notes: [370,370,294,247,247,330,330,330], tempo: 168 },
-    { id: 'er4', genre: '80s90s', cat: '90S POP', query: 'I Want It That Way Backstreet Boys', title: 'I Want It That Way', artist: 'Backstreet Boys', clue: '1999 boy-band karaoke staple', decoys: ['Bye Bye Bye', 'Everybody', 'Tearin’ Up My Heart'], notes: [370,440,494,440,370,330,370,440], tempo: 100 },
-    { id: 'er5', genre: '80s90s', cat: '90S GRUNGE', query: 'Smells Like Teen Spirit Nirvana', title: 'Smells Like Teen Spirit', artist: 'Nirvana', clue: '1991 Seattle alt-rock explosion', decoys: ['Come as You Are', 'Black Hole Sun', 'Alive'], notes: [175,175,233,208,208,277,175,233], tempo: 116 },
-    { id: 'er6', genre: '80s90s', cat: '80S ANTHEM', query: 'Eye of the Tiger Survivor', title: 'Eye of the Tiger', artist: 'Survivor', clue: '1982 boxing movie training classic', decoys: ['The Final Countdown', 'Jump', 'We Are the Champions'], notes: [262,262,233,262,262,208,262,196], tempo: 108 },
+    { id: 'er1', genre: '80s90s', cat: '80S CLASSIC', query: 'Africa Toto', title: 'Africa', artist: 'Toto', clue: '1982 synth-and-percussion singalong', fact: 'Co-writer David Paich had never visited Africa when he wrote the lyrics in his living room.', decoys: ['Rosanna', 'Hold the Line', 'Everybody Wants to Rule the World'], notes: [440,494,554,494,440,370,440,494], tempo: 96 },
+    { id: 'er2', genre: '80s90s', cat: '80S POP', query: 'I Wanna Dance with Somebody Whitney Houston', title: 'I Wanna Dance with Somebody', artist: 'Whitney Houston', clue: '1987 dancefloor powerhouse anthem', fact: 'It debuted at No. 38 and became Whitney’s fourth consecutive Billboard Hot 100 No. 1 single.', decoys: ['How Will I Know', 'Girls Just Want to Have Fun', 'Take On Me'], notes: [370,440,494,554,494,440,370,440], tempo: 118 },
+    { id: 'er3', genre: '80s90s', cat: '80S SYNTH-POP', query: 'Take On Me a-ha', title: 'Take On Me', artist: 'a-ha', clue: '1985 high-note synth hook classic', fact: 'The iconic rotoscoped pencil-sketch music video took roughly 16 weeks and 3,000 hand-drawn frames to finish.', decoys: ['Blinding Lights', 'Blue Monday', 'Tainted Love'], notes: [370,370,294,247,247,330,330,330], tempo: 168 },
+    { id: 'er4', genre: '80s90s', cat: '90S POP', query: 'I Want It That Way Backstreet Boys', title: 'I Want It That Way', artist: 'Backstreet Boys', clue: '1999 boy-band karaoke staple', fact: 'Even the band has joked that the chorus lyrics are famously vague — a label rewrite was tried, then dropped.', decoys: ['Bye Bye Bye', 'Everybody', 'Tearin’ Up My Heart'], notes: [370,440,494,440,370,330,370,440], tempo: 100 },
+    { id: 'er5', genre: '80s90s', cat: '90S GRUNGE', query: 'Smells Like Teen Spirit Nirvana', title: 'Smells Like Teen Spirit', artist: 'Nirvana', clue: '1991 Seattle alt-rock explosion', fact: 'The title came from graffiti reading "Kurt smells like Teen Spirit," referring to a deodorant brand.', decoys: ['Come as You Are', 'Black Hole Sun', 'Alive'], notes: [175,175,233,208,208,277,175,233], tempo: 116 },
+    { id: 'er6', genre: '80s90s', cat: '80S ANTHEM', query: 'Eye of the Tiger Survivor', title: 'Eye of the Tiger', artist: 'Survivor', clue: '1982 boxing movie training classic', fact: 'Sylvester Stallone commissioned it for Rocky III after failing to get licensing rights to Queen’s "Another One Bites the Dust."', decoys: ['The Final Countdown', 'Jump', 'We Are the Champions'], notes: [262,262,233,262,262,208,262,196], tempo: 108 },
     // Pop / 2000s
-    { id: 'pp1', genre: 'pop', cat: '2000S ANTHEM', query: 'Mr. Brightside The Killers', title: 'Mr. Brightside', artist: 'The Killers', clue: '2003 crowd-screaming guitar classic', decoys: ['Somebody Told Me', 'Seven Nation Army', 'Take Me Out'], notes: [554,554,494,494,440,440,494,554], tempo: 148 },
-    { id: 'pp2', genre: 'pop', cat: '2000S POP', query: 'Hey Ya! OutKast', title: 'Hey Ya!', artist: 'OutKast', clue: '2003 upbeat party classic • "Shake it like a Polaroid..."', decoys: ['Crazy', 'Ms. Jackson', 'Happy'], notes: [392,392,330,392,440,392,330,294], tempo: 158 },
-    { id: 'pp3', genre: 'pop', cat: '2000S R&B', query: 'Yeah! Usher Lil Jon', title: 'Yeah!', artist: 'Usher ft. Lil Jon', clue: '2004 club synth riff classic', decoys: ['Low', 'In Da Club', 'DJ Got Us Fallin’ in Love'], notes: [330,330,330,370,392,330,294,330], tempo: 105 },
-    { id: 'pp4', genre: 'pop', cat: 'POP HIT', query: 'Uptown Funk Mark Ronson Bruno Mars', title: 'Uptown Funk', artist: 'Mark Ronson ft. Bruno Mars', clue: '2014 brassy funk smash hit', decoys: ['24K Magic', 'Can’t Stop the Feeling!', 'Treasure'], notes: [294,294,262,294,349,330,294,262], tempo: 115 },
-    { id: 'pp5', genre: 'pop', cat: 'POP HIT', query: 'Shake It Off Taylor Swift', title: 'Shake It Off', artist: 'Taylor Swift', clue: '2014 horn-driven pop earworm', decoys: ['Blank Space', 'Call Me Maybe', 'Roar'], notes: [392,392,440,392,330,294,392,440], tempo: 160 },
-    { id: 'pp6', genre: 'pop', cat: '2000S POP', query: 'Party in the U.S.A. Miley Cyrus', title: 'Party in the U.S.A.', artist: 'Miley Cyrus', clue: '2009 singalong pop anthem', decoys: ['Since U Been Gone', 'Firework', 'Teenage Dream'], notes: [370,370,440,370,330,370,440,494], tempo: 96 },
+    { id: 'pp1', genre: 'pop', cat: '2000S ANTHEM', query: 'Mr. Brightside The Killers', title: 'Mr. Brightside', artist: 'The Killers', clue: '2003 crowd-screaming guitar classic', fact: 'It was the very first song Brandon Flowers and Dave Keuning ever wrote together in Las Vegas.', decoys: ['Somebody Told Me', 'Seven Nation Army', 'Take Me Out'], notes: [554,554,494,494,440,440,494,554], tempo: 148 },
+    { id: 'pp2', genre: 'pop', cat: '2000S POP', query: 'Hey Ya! OutKast', title: 'Hey Ya!', artist: 'OutKast', clue: '2003 upbeat party classic • "Shake it like a Polaroid..."', fact: 'The song is secretly in an unusual 22-beat pattern — almost every measure is 4/4 except one sneaky 2/4 bar.', decoys: ['Crazy', 'Ms. Jackson', 'Happy'], notes: [392,392,330,392,440,392,330,294], tempo: 158 },
+    { id: 'pp3', genre: 'pop', cat: '2000S R&B', query: 'Yeah! Usher Lil Jon', title: 'Yeah!', artist: 'Usher ft. Lil Jon', clue: '2004 club synth riff classic', fact: 'Producer Lil Jon built the unforgettable crunk synth riff in under an hour and spent 12 weeks atop the Hot 100.', decoys: ['Low', 'In Da Club', 'DJ Got Us Fallin’ in Love'], notes: [330,330,330,370,392,330,294,330], tempo: 105 },
+    { id: 'pp4', genre: 'pop', cat: 'POP HIT', query: 'Uptown Funk Mark Ronson Bruno Mars', title: 'Uptown Funk', artist: 'Mark Ronson ft. Bruno Mars', clue: '2014 brassy funk smash hit', fact: 'It took over six months and dozens of recording sessions across Memphis, Toronto, and LA to nail the groove.', decoys: ['24K Magic', 'Can’t Stop the Feeling!', 'Treasure'], notes: [294,294,262,294,349,330,294,262], tempo: 115 },
+    { id: 'pp5', genre: 'pop', cat: 'POP HIT', query: 'Shake It Off Taylor Swift', title: 'Shake It Off', artist: 'Taylor Swift', clue: '2014 horn-driven pop earworm', fact: 'Taylor Swift’s 1989 era lead single stayed on the Billboard Hot 100 for 50 consecutive weeks.', decoys: ['Blank Space', 'Call Me Maybe', 'Roar'], notes: [392,392,440,392,330,294,392,440], tempo: 160 },
+    { id: 'pp6', genre: 'pop', cat: '2000S POP', query: 'Party in the U.S.A. Miley Cyrus', title: 'Party in the U.S.A.', artist: 'Miley Cyrus', clue: '2009 singalong pop anthem', fact: 'Originally co-written by Jessie J for herself, it was given to Miley Cyrus and became a multi-platinum smash.', decoys: ['Since U Been Gone', 'Firework', 'Teenage Dream'], notes: [370,370,440,370,330,370,440,494], tempo: 96 },
     // Country
-    { id: 'ct1', genre: 'country', cat: 'COUNTRY CLASSIC', query: 'Friends in Low Places Garth Brooks', title: 'Friends in Low Places', artist: 'Garth Brooks', clue: '1990 barroom chorus staple', decoys: ['Boot Scootin’ Boogie', 'The Dance', 'Chattahoochee'], notes: [440,440,494,440,370,330,370,440], tempo: 108 },
-    { id: 'ct2', genre: 'country', cat: 'COUNTRY HIT', query: 'Wagon Wheel Darius Rucker', title: 'Wagon Wheel', artist: 'Darius Rucker', clue: '2013 fiddle-led singalong classic', decoys: ['Chicken Fried', 'Take Me Home, Country Roads', 'Tennessee Whiskey'], notes: [440,494,554,494,440,370,330,440], tempo: 148 },
-    { id: 'ct3', genre: 'country', cat: '90S COUNTRY', query: "Man! I Feel Like a Woman! Shania Twain", title: "Man! I Feel Like a Woman!", artist: 'Shania Twain', clue: '1999 high-energy country-pop opener', decoys: ['Before He Cheats', 'Jolene', 'Redneck Woman'], notes: [466,466,523,466,392,466,523,587], tempo: 126 },
-    { id: 'ct4', genre: 'country', cat: 'MODERN COUNTRY', query: 'Tennessee Whiskey Chris Stapleton', title: 'Tennessee Whiskey', artist: 'Chris Stapleton', clue: '2015 soulful slow-burn country hit', decoys: ['Fire Away', 'Fast Car', 'Die a Happy Man'], notes: [440,494,554,440,370,440,494,440], tempo: 84 },
+    { id: 'ct1', genre: 'country', cat: 'COUNTRY CLASSIC', query: 'Friends in Low Places Garth Brooks', title: 'Friends in Low Places', artist: 'Garth Brooks', clue: '1990 barroom chorus staple', fact: 'Garth Brooks sang the scratch demo to pitch it to other artists — then his producer insisted he keep it himself.', decoys: ['Boot Scootin’ Boogie', 'The Dance', 'Chattahoochee'], notes: [440,440,494,440,370,330,370,440], tempo: 108 },
+    { id: 'ct2', genre: 'country', cat: 'COUNTRY HIT', query: 'Wagon Wheel Darius Rucker', title: 'Wagon Wheel', artist: 'Darius Rucker', clue: '2013 fiddle-led singalong classic', fact: 'The chorus traces back to a 1973 Bob Dylan studio outtake, later finished by Old Crow Medicine Show.', decoys: ['Chicken Fried', 'Take Me Home, Country Roads', 'Tennessee Whiskey'], notes: [440,494,554,494,440,370,330,440], tempo: 148 },
+    { id: 'ct3', genre: 'country', cat: '90S COUNTRY', query: "Man! I Feel Like a Woman! Shania Twain", title: "Man! I Feel Like a Woman!", artist: 'Shania Twain', clue: '1999 high-energy country-pop opener', fact: 'The iconic "Let’s go, girls" opener was an off-the-cuff line that producer Mutt Lange insisted stayed on the track.', decoys: ['Before He Cheats', 'Jolene', 'Redneck Woman'], notes: [466,466,523,466,392,466,523,587], tempo: 126 },
+    { id: 'ct4', genre: 'country', cat: 'MODERN COUNTRY', query: 'Tennessee Whiskey Chris Stapleton', title: 'Tennessee Whiskey', artist: 'Chris Stapleton', clue: '2015 soulful slow-burn country hit', fact: 'Stapleton rearranged the country standard into an Etta James–inspired soul groove during a live soundcheck.', decoys: ['Fire Away', 'Fast Car', 'Die a Happy Man'], notes: [440,494,554,440,370,440,494,440], tempo: 84 },
     // Hip-Hop & R&B
-    { id: 'hh1', genre: 'hiphop', cat: '90S HIP-HOP', query: 'Jump Around House of Pain', title: 'Jump Around', artist: 'House of Pain', clue: '1992 iconic horn-blast party track', decoys: ['Hip Hop Hooray', 'Insane in the Brain', 'Bust a Move'], notes: [494,494,392,494,440,392,330,392], tempo: 106 },
-    { id: 'hh2', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'In Da Club 50 Cent', title: 'In Da Club', artist: '50 Cent', clue: '2003 birthday-shoutout club anthem', decoys: ['Still D.R.E.', 'Lose Yourself', 'Gold Digger'], notes: [370,370,330,294,330,370,294,330], tempo: 90 },
-    { id: 'hh3', genre: 'hiphop', cat: '90S R&B', query: 'This Is How We Do It Montell Jordan', title: 'This Is How We Do It', artist: 'Montell Jordan', clue: '1995 Friday-night classic groove', decoys: ['Return of the Mack', 'No Diggity', 'Poison'], notes: [392,440,494,392,330,392,440,494], tempo: 104 },
-    { id: 'hh4', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'Lose Yourself Eminem', title: 'Lose Yourself', artist: 'Eminem', clue: '2002 Oscar-winning hype anthem', decoys: ['Till I Collapse', 'Power', 'Stronger'], notes: [294,294,294,311,294,294,294,262], tempo: 170 },
+    { id: 'hh1', genre: 'hiphop', cat: '90S HIP-HOP', query: 'Jump Around House of Pain', title: 'Jump Around', artist: 'House of Pain', clue: '1992 iconic horn-blast party track', fact: 'The unmistakable opening squeal samples Bob & Earl’s 1963 soul track "Harlem Shuffle."', decoys: ['Hip Hop Hooray', 'Insane in the Brain', 'Bust a Move'], notes: [494,494,392,494,440,392,330,392], tempo: 106 },
+    { id: 'hh2', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'In Da Club 50 Cent', title: 'In Da Club', artist: '50 Cent', clue: '2003 birthday-shoutout club anthem', fact: 'Dr. Dre originally produced the beat intending it for the group D12 before 50 Cent jumped on it.', decoys: ['Still D.R.E.', 'Lose Yourself', 'Gold Digger'], notes: [370,370,330,294,330,370,294,330], tempo: 90 },
+    { id: 'hh3', genre: 'hiphop', cat: '90S R&B', query: 'This Is How We Do It Montell Jordan', title: 'This Is How We Do It', artist: 'Montell Jordan', clue: '1995 Friday-night classic groove', fact: 'It was Def Jam’s very first R&B signing to hit No. 1 on the Billboard Hot 100, staying there seven weeks.', decoys: ['Return of the Mack', 'No Diggity', 'Poison'], notes: [392,440,494,392,330,392,440,494], tempo: 104 },
+    { id: 'hh4', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'Lose Yourself Eminem', title: 'Lose Yourself', artist: 'Eminem', clue: '2002 Oscar-winning hype anthem', fact: 'The first hip-hop song ever to win the Academy Award for Best Original Song (8 Mile, 2002).', decoys: ['Till I Collapse', 'Power', 'Stronger'], notes: [294,294,294,311,294,294,294,262], tempo: 170 },
     // Bar Singalongs
-    { id: 'br1', genre: 'bar', cat: 'BAR SINGALONG', query: 'Sweet Caroline Neil Diamond', title: 'Sweet Caroline', artist: 'Neil Diamond', clue: '1969 "So good! So good! So good!" classic', decoys: ['Brown Eyed Girl', 'Piano Man', 'Margaritaville'], notes: [392,440,494,523,494,440,392,392], tempo: 126 },
-    { id: 'br2', genre: 'bar', cat: 'BAR SINGALONG', query: 'Piano Man Billy Joel', title: 'Piano Man', artist: 'Billy Joel', clue: '1973 harmonica closing-time staple', decoys: ['Uptown Girl', 'Tiny Dancer', 'American Pie'], notes: [392,392,349,330,294,262,294,330], tempo: 112 },
-    { id: 'br3', genre: 'bar', cat: 'DISCO / BAR', query: 'September Earth Wind & Fire', title: 'September', artist: 'Earth, Wind & Fire', clue: '1978 brass-funk dance classic', decoys: ['I Will Survive', 'Superstition', 'Dancing Queen'], notes: [440,494,554,494,440,370,330,370], tempo: 126 },
+    { id: 'br1', genre: 'bar', cat: 'BAR SINGALONG', query: 'Sweet Caroline Neil Diamond', title: 'Sweet Caroline', artist: 'Neil Diamond', clue: '1969 "So good! So good! So good!" classic', fact: 'Inspired by a childhood photo of Caroline Kennedy — it has been a Fenway Park 8th-inning tradition since 2002.', decoys: ['Brown Eyed Girl', 'Piano Man', 'Margaritaville'], notes: [392,440,494,523,494,440,392,392], tempo: 126 },
+    { id: 'br2', genre: 'bar', cat: 'BAR SINGALONG', query: 'Piano Man Billy Joel', title: 'Piano Man', artist: 'Billy Joel', clue: '1973 harmonica closing-time staple', fact: 'Every character in the song is loosely based on real regulars from the Executive Room bar in Los Angeles.', decoys: ['Uptown Girl', 'Tiny Dancer', 'American Pie'], notes: [392,392,349,330,294,262,294,330], tempo: 112 },
+    { id: 'br3', genre: 'bar', cat: 'DISCO / BAR', query: 'September Earth Wind & Fire', title: 'September', artist: 'Earth, Wind & Fire', clue: '1978 brass-funk dance classic', fact: 'Co-writer Allee Willis asked why the lyrics said "ba-de-ya" — Maurice White told her never let a lyric get in the way of a groove.', decoys: ['I Will Survive', 'Superstition', 'Dancing Queen'], notes: [440,494,554,494,440,370,330,370], tempo: 126 },
     // Sports & Stadium Anthems
-    { id: 'sp1', genre: 'sports', cat: 'HOCKEY GOAL SONG', query: 'Chelsea Dagger The Fratellis', title: 'Chelsea Dagger', artist: 'The Fratellis', clue: 'Chicago hockey goal-horn crowd chant', decoys: ['Zombie Nation', 'Brass Bonanza', 'Hey Baby'], notes: [392,392,440,392,523,494,392,440], tempo: 150 },
-    { id: 'sp2', genre: 'sports', cat: 'STADIUM ANTHEM', query: 'Seven Nation Army The White Stripes', title: 'Seven Nation Army', artist: 'The White Stripes', clue: '2003 bass-line chant heard in every stadium', decoys: ['We Will Rock You', 'Crazy Train', 'Thunderstruck'], notes: [330,330,392,330,294,262,247,262], tempo: 120 },
-    { id: 'sp3', genre: 'sports', cat: 'STADIUM HYPE', query: 'Thunderstruck AC/DC', title: 'Thunderstruck', artist: 'AC/DC', clue: '1990 rapid-fire electric guitar intro', decoys: ['Welcome to the Jungle', 'Enter Sandman', 'Iron Man'], notes: [494,330,440,330,494,330,440,330], tempo: 138 },
+    { id: 'sp1', genre: 'sports', cat: 'HOCKEY GOAL SONG', query: 'Chelsea Dagger The Fratellis', title: 'Chelsea Dagger', artist: 'The Fratellis', clue: 'Chicago hockey goal-horn crowd chant', fact: 'Adopted by the Chicago Blackhawks in 2008, turning the United Center into one of the loudest goal celebrations in sports.', decoys: ['Zombie Nation', 'Brass Bonanza', 'Hey Baby'], notes: [392,392,440,392,523,494,392,440], tempo: 150 },
+    { id: 'sp2', genre: 'sports', cat: 'STADIUM ANTHEM', query: 'Seven Nation Army The White Stripes', title: 'Seven Nation Army', artist: 'The White Stripes', clue: '2003 bass-line chant heard in every stadium', fact: 'There’s no bass guitar on the track — Jack White played a semi-acoustic guitar through a pitch-shifter down one octave.', decoys: ['We Will Rock You', 'Crazy Train', 'Thunderstruck'], notes: [330,330,392,330,294,262,247,262], tempo: 120 },
+    { id: 'sp3', genre: 'sports', cat: 'STADIUM HYPE', query: 'Thunderstruck AC/DC', title: 'Thunderstruck', artist: 'AC/DC', clue: '1990 rapid-fire electric guitar intro', fact: 'Angus Young recorded the famous intro by actually picking every note (not just tapping) with tape wrapped over the open strings.', decoys: ['Welcome to the Jungle', 'Enter Sandman', 'Iron Man'], notes: [494,330,440,330,494,330,440,330], tempo: 138 },
     // Holiday
-    { id: 'hl1', genre: 'holiday', cat: 'HOLIDAY HIT', query: 'All I Want for Christmas Is You Mariah Carey', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', clue: '1994 modern December chart-topper', decoys: ['Last Christmas', 'Santa Tell Me', 'Rockin’ Around the Christmas Tree'], notes: [392,494,587,659,587,494,440,392], tempo: 150 },
-    { id: 'hl2', genre: 'holiday', cat: 'HOLIDAY CLASSIC', query: 'Jingle Bell Rock Bobby Helms', title: 'Jingle Bell Rock', artist: 'Bobby Helms', clue: '1957 upbeat swing holiday favorite', decoys: ['Jingle Bells', 'Sleigh Ride', 'Feliz Navidad'], notes: [523,523,523,494,494,494,440,494], tempo: 120 },
-    { id: 'hl3', genre: 'holiday', cat: '80S HOLIDAY', query: 'Last Christmas Wham!', title: 'Last Christmas', artist: 'Wham!', clue: '1984 synth-pop winter classic', decoys: ['Wonderful Christmastime', 'Blue Christmas', 'White Christmas'], notes: [554,554,494,370,440,554,554,494], tempo: 108 }
+    { id: 'hl1', genre: 'holiday', cat: 'HOLIDAY HIT', query: 'All I Want for Christmas Is You Mariah Carey', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', clue: '1994 modern December chart-topper', fact: 'Written and composed in about 15 minutes — it hit No. 1 on the Hot 100 25 years after release in 2019.', decoys: ['Last Christmas', 'Santa Tell Me', 'Rockin’ Around the Christmas Tree'], notes: [392,494,587,659,587,494,440,392], tempo: 150 },
+    { id: 'hl2', genre: 'holiday', cat: 'HOLIDAY CLASSIC', query: 'Jingle Bell Rock Bobby Helms', title: 'Jingle Bell Rock', artist: 'Bobby Helms', clue: '1957 upbeat swing holiday favorite', fact: 'Originally released two days before Thanksgiving 1957, it re-enters the US charts almost every December.', decoys: ['Jingle Bells', 'Sleigh Ride', 'Feliz Navidad'], notes: [523,523,523,494,494,494,440,494], tempo: 120 },
+    { id: 'hl3', genre: 'holiday', cat: '80S HOLIDAY', query: 'Last Christmas Wham!', title: 'Last Christmas', artist: 'Wham!', clue: '1984 synth-pop winter classic', fact: 'George Michael wrote and recorded it in his childhood bedroom and donated early royalties to Ethiopian famine relief.', decoys: ['Wonderful Christmastime', 'Blue Christmas', 'White Christmas'], notes: [554,554,494,370,440,554,554,494], tempo: 108 }
 ];
 
 if (!globalThis.__mbTuneCache) globalThis.__mbTuneCache = new Map();
@@ -124,7 +124,7 @@ function shuffleArr(arr) {
 }
 
 async function resolveTuneAudio(song) {
-    if (!song || !song.query) return { previewUrl: '', artwork: '' };
+    if (!song || !song.query) return { previewUrl: '', artwork: '', album: '', year: '' };
     const cached = globalThis.__mbTuneCache.get(song.id);
     if (cached && cached.previewUrl) return cached;
     try {
@@ -133,18 +133,20 @@ async function resolveTuneAudio(song) {
         const url = `https://itunes.apple.com/search?term=${encodeURIComponent(song.query)}&entity=song&limit=3`;
         const resp = await fetch(url, { signal: ctrl.signal });
         clearTimeout(tid);
-        if (!resp.ok) return { previewUrl: '', artwork: '' };
+        if (!resp.ok) return { previewUrl: '', artwork: '', album: '', year: '' };
         const data = await resp.json();
         const hit = (data.results || []).find((r) => r && r.previewUrl);
-        if (!hit) return { previewUrl: '', artwork: '' };
+        if (!hit) return { previewUrl: '', artwork: '', album: '', year: '' };
         const out = {
             previewUrl: String(hit.previewUrl || ''),
-            artwork: String(hit.artworkUrl100 || '').replace('100x100bb', '600x600bb')
+            artwork: String(hit.artworkUrl100 || '').replace('100x100bb', '600x600bb'),
+            album: String(hit.collectionName || '').replace(/\s*\((Deluxe|Remaster|Expanded|Single)[^)]*\)/gi, '').trim(),
+            year: String(hit.releaseDate || '').slice(0, 4)
         };
         globalThis.__mbTuneCache.set(song.id, out);
         return out;
     } catch (_) {
-        return { previewUrl: '', artwork: '' };
+        return { previewUrl: '', artwork: '', album: '', year: '' };
     }
 }
 
@@ -159,10 +161,11 @@ async function buildTuneQuestion(genreRaw, prevId) {
     const media = await resolveTuneAudio(song);
     return {
         id: song.id, genre: song.genre, cat: song.cat, clue: song.clue,
-        title: song.title, artist: song.artist,
+        title: song.title, artist: song.artist, fact: song.fact || '',
         opts, ans: ans >= 0 ? ans : 0,
         notes: song.notes, tempo: song.tempo,
-        previewUrl: media.previewUrl, artwork: media.artwork
+        previewUrl: media.previewUrl, artwork: media.artwork,
+        album: media.album || '', year: media.year || ''
     };
 }
 
@@ -184,6 +187,24 @@ const DERBY_HORSES = [
     { id: 6, name: 'SOUTH SIDE',    color: '#ea580c', text: '#0b1220', num: 7, odds: '10-1' }, // 7 Orange
     { id: 7, name: 'MIDNIGHT BAR',  color: '#ec4899', text: '#0b1220', num: 8, odds: '12-1' }  // 8 Pink
 ];
+const DERBY_NAME_POOL = [
+    'WINDY CITY','SOLDIER FIELD','GOLD COAST','WRIGLEY IVY','LAKEFRONT','MADHOUSE','SOUTH SIDE','MIDNIGHT BAR',
+    'COLD DRAFT','LAST CALL','BLUE RIBBON','BOURBON TRAIL','GREEN LIGHT','IRON BRIDGE','LONGSHOT LOU','VELVET ROPES',
+    'NEON NIGHTS','SHOT CLOCK','BUZZER BEATER','OVERTIME KID','7TH INNING','RED LINE','OLD STYLE','SECOND CITY',
+    'NORTH SHORE','HARBOR LIGHT','CHECKERED FLAG','WILD CARD','LUCKY SEVEN','HIGH ROLLER','FAST TRACK','PHOTO FINISH',
+    'DARK HORSE','CROWN ROYALTY','HAPPY HOUR','TAP ROOM','BAR STOOL BOB','TRIPLE CROWN','GOLD RUSH','THUNDERSTRUCK',
+    'LIGHTNING ROD','STEEL CURTAIN','FULL THROTTLE','FIREBALL FLY','SILVER STREAK','HOME STRETCH','VICTORY LAP','NIGHTCAP'
+];
+const DERBY_ODDS_POOL = ['2-1','3-1','7-2','4-1','5-1','6-1','7-1','8-1','9-1','10-1','12-1','15-1'];
+function rollDerbyHorses(prevHorses) {
+    const prevSet = new Set((prevHorses || []).map((h) => String(h.name || '').toUpperCase()));
+    let pool = DERBY_NAME_POOL.filter((n) => !prevSet.has(n));
+    if (pool.length < DERBY_HORSES.length) pool = DERBY_NAME_POOL.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const odds = DERBY_ODDS_POOL.slice().sort(() => Math.random() - 0.5).slice(0, DERBY_HORSES.length).sort((a, b) => parseFloat(a) - parseFloat(b));
+    const oddsShuf = odds.slice().sort(() => Math.random() - 0.5);
+    return DERBY_HORSES.map((slot, i) => ({ ...slot, name: pool[i], odds: oddsShuf[i] }));
+}
 
 const DEFAULT_WHEEL_SLICES = [
     { label: 'FREE APP', color: '#dc2626' },
@@ -406,6 +427,9 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             artwork: state.tune.revealed ? (tnQ.artwork || '') : '',
             artist: state.tune.revealed ? (tnQ.artist || '') : '',
             title: state.tune.revealed ? (tnQ.title || '') : '',
+            album: state.tune.revealed ? (tnQ.album || '') : '',
+            year: state.tune.revealed ? (tnQ.year || '') : '',
+            fact: state.tune.revealed ? (tnQ.fact || '') : '',
             ans: state.tune.revealed ? tnQ.ans : -1,
             voteCounts: countVotes(state.tune.votes, (tnQ.opts || []).length),
             totalVotes: Object.keys(state.tune.votes || {}).length
@@ -420,7 +444,11 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             totalVotes: Object.keys(state.polls.votes || {}).length
         },
         derby: {
-            round: state.derby.round, phase: state.derby.phase, horses: DERBY_HORSES,
+            round: state.derby.round, phase: state.derby.phase,
+            horses: DERBY_HORSES.map((slot, i) => {
+                const cur = Array.isArray(state.derby.horses) ? state.derby.horses[i] : null;
+                return cur ? { ...slot, name: cur.name || slot.name, odds: cur.odds || slot.odds } : slot;
+            }),
             order: (state.derby.phase === 'finished' || includeHostPlayers) ? (state.derby.order || []) : [],
             winnerIdx: state.derby.phase === 'finished' ? state.derby.winnerIdx : -1,
             raceStartedAt: state.derby.raceStartedAt || 0,
@@ -842,7 +870,7 @@ module.exports = async (req, res) => {
                 return;
             }
             if (action === 'derby_next') {
-                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false };
+                state.derby = { round: (state.derby.round || 1) + 1, phase: 'betting', horses: rollDerbyHorses(state.derby.horses), bets: {}, order: [], winnerIdx: -1, raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'derby', true));
                 return;

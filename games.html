@@ -403,10 +403,14 @@
       const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:164px;height:164px;border-radius:12px;border:3px solid var(--acc);box-shadow:0 8px 22px rgba(0,0,0,0.55);object-fit:cover;margin:4px auto;display:block;">` : '';
       const playBtn = tn.previewUrl ? `<button type="button" class="pill-btn" id="btnPhoneClip" style="align-self:flex-start;">🔊 Hear Clip on Phone</button>` : '';
       const subTitle = (tn.revealed && tn.title) ? `${esc(tn.title)} — ${esc(tn.artist || '')}` : esc(tn.clue);
+      const albumTxt = (tn.revealed && tn.album) ? `<div style="text-align:center;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-top:2px;">💿 ${esc(tn.album)}${tn.year ? ` (${esc(tn.year)})` : ''}</div>` : '';
+      const factHtml = (tn.revealed && tn.fact) ? `<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.45);font-size:0.84rem;line-height:1.35;color:#fef3c7;"><b>💡 FUN FACT:</b> ${esc(tn.fact)}</div>` : '';
       mt.innerHTML = `<div class="card">
         <div class="kicker">🎵 ${esc(tn.cat)}${tn.previewUrl ? ' • REAL SONG CLIP' : ''} • SPEED BONUS!</div>
         ${artHtml}
         <div class="title" style="font-size:1.12rem;${tn.revealed ? 'text-align:center;' : ''}">${subTitle}</div>
+        ${albumTxt}
+        ${factHtml}
         ${playBtn}
         ${tn.opts.map((o, i) => {
           const cls = tn.revealed ? (i === tn.ans ? 'win' : (me.myTune === i ? 'lose' : '')) : (me.myTune === i ? 'sel' : '');
