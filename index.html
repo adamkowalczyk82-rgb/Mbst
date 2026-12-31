@@ -4801,6 +4801,155 @@
         .betting-btn.active { background: rgba(255, 215, 0, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
         .rotate-btn-icon.trivia-btn.active { background: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(220, 38, 38, 0.34)); border-color: #facc15; color: #fef08a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
         .rotate-btn-icon.bingo-btn.active { background: linear-gradient(135deg, rgba(22, 163, 74, 0.35), rgba(250, 204, 21, 0.32)); border-color: #4ade80; color: #dcfce7; box-shadow: 0 0 14px rgba(74, 222, 128, 0.42); }
+        .rotate-btn-icon.games-btn.active { background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(250, 204, 21, 0.32)); border-color: #c084fc; color: #f3e8ff; box-shadow: 0 0 14px rgba(192, 132, 252, 0.42); }
+        /* Settings -> Games toggle card grid */
+        .gm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
+        .gm-card {
+            display: flex; flex-direction: column; gap: 5px;
+            padding: 8px 10px; border-radius: 8px;
+            background: #0b1426; border: 1px solid rgba(255,255,255,0.14);
+        }
+        .gm-card.off { opacity: 0.56; }
+        .gm-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .gm-card-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; color: #f8fafc; letter-spacing: 0.4px; display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gm-tag { font-family: 'Oswald', sans-serif; font-size: 0.56rem; letter-spacing: 0.7px; padding: 1px 5px; border-radius: 4px; background: #1e293b; color: #fde047; text-transform: uppercase; flex-shrink: 0; }
+        .gm-desc { font-size: 0.68rem; color: #94a3b8; line-height: 1.25; }
+        .gm-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+        .gm-launch-btn {
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.66rem; letter-spacing: 0.8px;
+            padding: 3px 9px; border-radius: 5px; cursor: pointer; text-transform: uppercase;
+            background: #fbbf24; border: 1px solid #fff; color: #0b1220;
+        }
+        .gm-launch-btn:disabled { background: #1e293b; border-color: #475569; color: #64748b; cursor: not-allowed; }
+        .gm-mini-chk { display: inline-flex; align-items: center; gap: 5px; font-size: 0.66rem; color: #cbd5e1; font-weight: 700; cursor: pointer; }
+
+        /* Header Games Picker Popover */
+        .games-picker {
+            position: absolute; top: clamp(50px, 6.2vh, 68px); right: clamp(8px, 1.5vw, 22px);
+            width: min(95%, 640px); max-height: 82%; z-index: 1063;
+            display: none; flex-direction: column; gap: 8px;
+            padding: 12px 14px; border-radius: 11px;
+            background: #060b16; border: 2px solid #c084fc;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+            overflow-y: auto; contain: layout style paint; transform: translateZ(0);
+        }
+        .games-picker.open { display: flex; }
+        .gp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+        .gp-item {
+            display: flex; align-items: flex-start; gap: 8px; text-align: left;
+            padding: 8px 9px; border-radius: 7px; cursor: pointer;
+            background: #0c1424; border: 1.5px solid rgba(255,255,255,0.14); color: #f1f5f9;
+        }
+        .gp-item:hover, .gp-item:focus { background: #192240; border-color: #fbbf24; outline: 2px solid #fbbf24; outline-offset: 1px; }
+        .gp-ico { font-size: 1.35rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+        .gp-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+        .gp-nm { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; color: #fde047; letter-spacing: 0.5px; text-transform: uppercase; }
+        .gp-ds { font-size: 0.68rem; color: #cbd5e1; line-height: 1.22; }
+
+        /* Unified TV Arcade Overlay (Zero blur, Holiday-themeable) */
+        .games-overlay {
+            --gm-acc: #fbbf24; --gm-acc-txt: #fde047; --gm-c1: #172554; --gm-c2: #7f1d1d; --gm-base: #040812;
+            --bg-acc: var(--gm-acc); --bg-acc-txt: var(--gm-acc-txt); --bg-c1: var(--gm-c1); --bg-c2: var(--gm-c2);
+            position: absolute; inset: 0; z-index: 1056;
+            display: none; flex-direction: column; overflow: hidden;
+            background: radial-gradient(ellipse 90% 50% at 50% 0%, var(--gm-c1) 0%, var(--gm-base) 70%);
+            color: #f8fafc; contain: layout style paint; transform: translateZ(0);
+        }
+        .games-overlay.open { display: flex; }
+        .games-hol-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 0; }
+        .games-overlay.has-holiday .games-hol-bg { opacity: 0.3; }
+        .games-overlay.has-holiday::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+            background: linear-gradient(180deg, rgba(4,8,18,0.52) 0%, rgba(4,8,18,0.72) 55%, rgba(4,8,18,0.84) 100%);
+        }
+        .gm-top {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+            padding: clamp(8px, 1.2vh, 13px) clamp(12px, 1.8vw, 22px);
+            background: linear-gradient(90deg, var(--gm-c1) 0%, #091122 54%, var(--gm-c2) 100%);
+            border-bottom: 3px solid var(--gm-acc);
+        }
+        .gm-top-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+        .gm-top-r { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .gm-body {
+            position: relative; z-index: 2; flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 23%);
+            gap: clamp(8px, 1.2vw, 15px);
+            padding: clamp(8px, 1.3vh, 14px) clamp(12px, 1.8vw, 22px);
+        }
+        .gm-stage {
+            background: rgba(8, 15, 30, 0.92); border: 1.5px solid var(--gm-acc); border-radius: 12px;
+            padding: clamp(10px, 1.6vh, 18px); display: flex; flex-direction: column; min-height: 0; overflow: hidden; gap: 10px;
+        }
+        .gm-side {
+            display: flex; flex-direction: column; gap: 10px; min-height: 0;
+        }
+        .gm-rail {
+            background: rgba(8, 15, 30, 0.92); border: 1.5px solid rgba(255,255,255,0.16);
+            border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 0; flex: 1 1 auto; overflow-y: auto;
+        }
+        .gm-qr-card {
+            background: rgba(8, 15, 30, 0.94); border: 1.5px solid var(--gm-acc); border-radius: 12px;
+            padding: 9px; display: flex; align-items: center; gap: 9px;
+        }
+        .gm-qr-svg { width: clamp(66px, 11vh, 92px); height: clamp(66px, 11vh, 92px); background: #fff; padding: 3px; border-radius: 6px; flex-shrink: 0; }
+        .gm-qr-svg svg { width: 100%; height: 100%; display: block; }
+        .gm-stage-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.2vh, 2.25rem); color: #fff; line-height: 1.08; letter-spacing: 0.6px; }
+        .gm-stage-kicker { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.4vh, 0.88rem); color: var(--gm-acc-txt); letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* 10x10 Squares TV Grid */
+        .tv-sq-grid { display: grid; grid-template-columns: 32px repeat(10, minmax(0, 1fr)); grid-template-rows: 26px repeat(10, minmax(0, 1fr)); gap: 3px; flex: 1 1 auto; min-height: 0; }
+        .tv-sq-hd { display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.5vh, 0.95rem); background: #172554; color: var(--gm-acc-txt); border-radius: 4px; }
+        .tv-sq-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 4px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); font-size: clamp(0.54rem, 1.05vh, 0.72rem); font-family: 'Oswald', sans-serif; overflow: hidden; padding: 1px; line-height: 1; }
+        .tv-sq-cell.taken { background: #1e293b; border-color: rgba(251,191,36,0.45); color: #fff; }
+        .tv-sq-cell.win { background: #16a34a; border: 2px solid #fde047; color: #fff; box-shadow: 0 0 12px rgba(250,204,21,0.5); }
+
+        /* Vote bar charts (Pickem / Polls / Tune) */
+        .gm-bars { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; justify-content: center; }
+        .gm-bar-row { position: relative; padding: clamp(9px, 1.5vh, 15px) 14px; border-radius: 10px; background: #0f172a; border: 1.5px solid rgba(255,255,255,0.16); overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .gm-bar-row.win { border-color: #4ade80; box-shadow: 0 0 14px rgba(74,222,128,0.35); }
+        .gm-bar-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--gm-c1), var(--gm-acc)); opacity: 0.42; transition: width 0.35s ease; pointer-events: none; }
+        .gm-bar-row.win .gm-bar-fill { background: linear-gradient(90deg, #065f46, #22c55e); opacity: 0.58; }
+        .gm-bar-lbl { position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.3vh, 1.55rem); color: #fff; }
+        .gm-bar-pct { position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.3vh, 1.5rem); color: var(--gm-acc-txt); }
+
+        /* Duel cards (Over/Under + Higher/Lower) */
+        .gm-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1 1 auto; align-items: stretch; }
+        .gm-duel-box { border-radius: 14px; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; border: 2px solid rgba(255,255,255,0.22); background: #0f172a; }
+        .gm-duel-box.hi { background: linear-gradient(145deg, #064e3b, #059669); border-color: #4ade80; }
+        .gm-duel-box.lo { background: linear-gradient(145deg, #7f1d1d, #dc2626); border-color: #fca5a5; }
+        .gm-big-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 7vh, 4.8rem); line-height: 0.95; color: var(--gm-acc); }
+
+        /* Keno 1-80 TV Grid */
+        .tv-keno-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-height: 0; }
+        .tv-kn-cell { display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.1); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.85rem, 2.2vh, 1.4rem); color: rgba(203,213,225,0.45); }
+        .tv-kn-cell.drawn { background: var(--gm-acc); color: #0b1220; border-color: #fff; transform: scale(1.03); }
+
+        /* Derby 8-lane Racetrack */
+        .tv-derby { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; justify-content: space-between; position: relative; }
+        .tv-lane { position: relative; flex: 1 1 0; display: flex; align-items: center; background: repeating-linear-gradient(90deg, rgba(22,101,52,0.5) 0 40px, rgba(20,83,45,0.5) 40px 80px); border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); overflow: hidden; padding: 0 12px 0 42px; }
+        .tv-lane-num { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; border-right: 2px solid #fff; }
+        .tv-lane-finish { position: absolute; right: 18px; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(180deg, #fff 0 8px, #0b1220 8px 16px); }
+        .tv-horse { position: absolute; left: 42px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.75rem, 1.5vh, 0.96rem); color: #fff; border: 2px solid #fff; transition: left 2.4s cubic-bezier(.22,.61,.36,1); white-space: nowrap; }
+
+        /* Equalizer for Name That Tune */
+        .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: clamp(38px, 7vh, 66px); margin: 4px 0; }
+        .tv-eq span { width: 10px; border-radius: 4px; background: linear-gradient(180deg, var(--gm-acc), #ec4899); animation: gmEq 0.75s ease-in-out infinite alternate; }
+        @keyframes gmEq { from { height: 22%; } to { height: 100%; } }
+
+        /* Prize Wheel */
+        .tv-wheel-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; gap: 22px; flex-wrap: wrap; }
+        .tv-wheel-box { position: relative; width: min(390px, 60vh); height: min(390px, 60vh); flex-shrink: 0; }
+        .tv-wheel-svg { width: 100%; height: 100%; transition: transform 4.2s cubic-bezier(.15,.82,.22,1); }
+        .tv-wheel-ptr { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 28px solid #fff; z-index: 4; }
+
+        body.rotated-90 .gm-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+        body.rotated-90 .gm-side { flex-direction: row; align-items: stretch; max-height: 120px; }
+        body.rotated-90 .gm-qr-card { flex: 0 0 230px; }
+        body.rotated-90 .gp-grid { grid-template-columns: 1fr; }
+        body.rotated-90 .gm-grid { grid-template-columns: 1fr; }
+        body.arcade-active #triviaNextPill, body.arcade-active #triviaHeadsUp { display: none !important; }
+
         /* Bar Bingo Picker Popover (opaque, TV-remote ready, zero blur) */
         .bingo-picker {
             position: absolute; top: clamp(50px, 6.2vh, 68px); right: clamp(8px, 1.5vw, 22px);
@@ -8339,6 +8488,11 @@
                             <path d="M3 3h18v18H3V3zm2 2v4h4V5H5zm6 0v4h4V5h-4zm6 0v4h2V5h-2zM5 11v4h4v-4H5zm6 0v4h4v-4h-4zm6 0v4h2v-4h-2zM5 17v2h4v-2H5zm6 0v2h4v-2h-4zm6 0v2h2v-2h-2z"/>
                         </svg>
                     </button>
+                    <button class="rotate-btn-icon games-btn" id="gamesBtn" data-testid="games-toggle-button" title="Bar Games Arcade (G)" aria-label="Bar Games Arcade" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 6h10a5 5 0 0 1 4.9 6l-1.1 5.2A2.5 2.5 0 0 1 18.4 19a2.4 2.4 0 0 1-1.9-.9L14.8 16H9.2l-1.7 2.1a2.4 2.4 0 0 1-1.9.9 2.5 2.5 0 0 1-2.4-1.8L2.1 12A5 5 0 0 1 7 6zm0 3v2H5v2h2v2h2v-2h2v-2H9V9H7zm9.5 1a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm2 3a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>
+                        </svg>
+                    </button>
                     <button class="rotate-btn-icon settings-btn" id="settingsBtn" data-testid="settings-toggle-button" title="Settings (S)" aria-label="Settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 13.9 2h-3.8a.49.49 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.8c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
@@ -8374,6 +8528,46 @@
                     <span class="thu-big-num" id="thuBigNum">5</span>
                 </div>
                 <div class="thu-big-sub">GRAB YOUR PHONE • ROOM <b id="thuBigRoom">MB82</b></div>
+            </div>
+        </div>
+        <div class="games-picker" id="gamesPicker" data-testid="games-picker" role="dialog" aria-label="Choose Bar Game">
+            <div class="bgp-hdr">
+                <span class="bgp-title" style="color:#c084fc;">Bar Games Arcade • Enabled Games</span>
+                <button type="button" class="bp-close" id="gpCloseBtn" aria-label="Close Games menu">✕</button>
+            </div>
+            <div class="gp-grid" id="gpGrid"></div>
+            <div class="bgp-row" style="border-top:1px solid rgba(255,255,255,0.12);padding-top:6px;">
+                <span class="bp-hint" style="flex:1;">Toggle games on/off in Settings → Games • Phones show How-to-Play rules on load</span>
+                <button type="button" class="bp-foot-btn" id="gpOpenSettingsBtn">Manage Games</button>
+            </div>
+        </div>
+        <div class="games-overlay" id="gamesOverlay" data-testid="games-overlay" role="dialog" aria-label="Bar Game">
+            <img class="games-hol-bg" id="gmHolBg" alt="" aria-hidden="true">
+            <div class="gm-top">
+                <div class="gm-top-l">
+                    <div class="bingo-logo" id="gmLogo">MONKEY BAR <span>GAMES</span></div>
+                    <span class="bingo-pill" id="gmModePill">SQUARES</span>
+                    <span class="bingo-pill hol" id="gmHolPill" style="display:none;"></span>
+                    <span class="bingo-pill" id="gmRoomPill">ROOM MB82</span>
+                </div>
+                <div class="gm-top-r" id="gmTopControls"></div>
+            </div>
+            <div class="gm-body">
+                <div class="gm-stage" id="gmStage"></div>
+                <div class="gm-side">
+                    <div class="gm-qr-card">
+                        <div class="gm-qr-svg" id="gmQrSvg"></div>
+                        <div class="bingo-qr-meta">
+                            <div class="t">SCAN TO PLAY</div>
+                            <div class="u" id="gmJoinUrl">games.html</div>
+                            <div style="font-size:0.62rem;color:#94a3b8;margin-top:3px;">Rules auto-show on phone</div>
+                        </div>
+                    </div>
+                    <div class="gm-rail">
+                        <div class="bingo-sec-lbl" style="margin-bottom:4px;"><span id="gmRailTitle">LEADERBOARD</span><span id="gmPlayersMeta">0 PLAYING</span></div>
+                        <div class="bingo-closest-list" id="gmRailList"></div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="bingo-picker" id="bingoPicker" data-testid="bingo-picker" role="dialog" aria-label="Launch Bar Bingo">
@@ -9146,7 +9340,7 @@
                 <button class="sm-tab active" type="button" role="tab" aria-selected="true" data-sm-tab="display" id="smTabDisplay">Display</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="leagues" id="smTabLeagues">Leagues</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="rotation" id="smTabRotation">Rotation</button>
-                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="trivia" id="smTabTrivia">Trivia</button>
+                <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="trivia" id="smTabTrivia">Games</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="alerts" id="smTabAlerts" aria-label="Alerts and Ticker">Alerts</button>
                 <button class="sm-tab" type="button" role="tab" aria-selected="false" data-sm-tab="betting" id="smTabBetting">Betting</button>
             </div>
@@ -9460,6 +9654,18 @@
                 </div>
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="trivia">
+                    <div class="sm-section">
+                        <div class="sm-sec-head">
+                            <div class="sm-sec-title" style="margin:0;">Bar Games Hub — Toggle &amp; Launch</div>
+                            <div class="sm-sec-actions">
+                                <button type="button" class="sm-mini-btn" id="smGamesAllOnBtn">All On</button>
+                                <button type="button" class="sm-mini-btn" id="smGamesLaunchBtn" data-testid="open-games-arcade-btn">Open Picker (G)</button>
+                            </div>
+                        </div>
+                        <span class="sm-hint" style="display:block;margin-bottom:4px;">Toggle which games appear in the TV Games Menu (G) and on guests' phones (<b>/games.html</b>). Each game includes a quick description here and step-by-step How-to-Play instructions when loaded on a phone.</span>
+                        <div class="gm-grid" id="setGamesCatalog" data-testid="settings-games-catalog"></div>
+                    </div>
+
                     <div class="sm-section">
                         <div class="sm-sec-title">Live Sports Trivia &amp; Phone Play</div>
                         <div class="sm-toggles">
@@ -9812,7 +10018,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #54</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #55</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -9980,6 +10186,7 @@
             bingoPattern: 'line',
             bingoAutoSec: 10,
             bingoHoliday: 'auto',
+            enabledGames: ['trivia', 'bingo', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'],
             showHighlights: false,
             showCardHighlights: true,
             highlightMaxSec: 30,
@@ -13235,6 +13442,12 @@
         function isHighlightsOpen() {
             return !!(hlOverlayOpen || document.body.classList.contains('highlights-open') || document.querySelector('main')?.classList.contains('showing-highlights'));
         }
+        function isArcadeGameActive() {
+            return typeof arcadeActive !== 'undefined' && !!arcadeActive;
+        }
+        function isGamesPickerOpen() {
+            return !!$('gamesPicker')?.classList.contains('open');
+        }
         function isBingoActive() {
             return typeof bingoModeActive !== 'undefined' && !!bingoModeActive;
         }
@@ -13274,7 +13487,7 @@
             return false;
         }
         function shiftNextPlayableAlert() {
-            if (!alertQueue.length || isTriviaActive() || isBingoActive()) return null;
+            if (!alertQueue.length || isTriviaActive() || isBingoActive() || isArcadeGameActive()) return null;
             return alertQueue.shift();
         }
         function queueAlert(a) {
@@ -13282,7 +13495,7 @@
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
-                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive()) playNextAlert();
+                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive()) playNextAlert();
             };
             if (delayMs > 0) {
                 const tid = setTimeout(() => {
@@ -19634,6 +19847,8 @@
                 || !!isBracketPickerOpen()
                 || isBingoActive()
                 || isBingoPickerOpen()
+                || isArcadeGameActive()
+                || isGamesPickerOpen()
                 || !!alertPlaying
                 || !!$('celebrationOverlay')?.classList.contains('active')
                 || !!$('scoreAlertOverlay')?.classList.contains('active');
@@ -24293,7 +24508,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen();
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen();
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
@@ -24896,6 +25111,7 @@
             if ($('setBingoHoliday')) $('setBingoHoliday').value = VALID_BINGO_HOLIDAYS.includes(src.bingoHoliday) ? src.bingoHoliday : 'auto';
             if ($('setBingoPattern')) $('setBingoPattern').value = ['line', 'corners', 'blackout'].includes(src.bingoPattern) ? src.bingoPattern : 'line';
             if ($('setBingoAutoSec')) $('setBingoAutoSec').value = String([0, 6, 10, 15].includes(Number(src.bingoAutoSec)) ? Number(src.bingoAutoSec) : 10);
+            if (typeof renderSettingsGamesCatalog === 'function') renderSettingsGamesCatalog();
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
             if ($('setQuietHoursOn')) $('setQuietHoursOn').checked = !!src.quietHoursOn;
@@ -25741,6 +25957,15 @@
             } else if (k === 'n' || k === 'N') {
                 e.preventDefault();
                 toggleBingoPicker();
+            } else if (k === 'g' || k === 'G') {
+                e.preventDefault();
+                toggleGamesPicker();
+            } else if (k === 'Escape' && isGamesPickerOpen()) {
+                e.preventDefault();
+                closeGamesPicker();
+            } else if (k === 'Escape' && isArcadeGameActive()) {
+                e.preventDefault();
+                exitArcadeGame();
             } else if (k === ' ' && isBingoActive() && bingoStateObj.mode === 'classic') {
                 e.preventDefault();
                 drawBingoBall();
@@ -26521,6 +26746,428 @@
             setTimeout(() => { if ($('bingoResetBtn')) $('bingoResetBtn').textContent = 'Reset Bingo Room'; }, 1800);
         });
 
+
+        /* ================= BAR GAMES ARCADE HUB (10 NEW GAMES + UNIFIED SETTINGS) ================= */
+        const ALL_GAME_IDS = ['trivia', 'bingo', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'];
+        const ARCADE_GAMES = [
+            { id: 'trivia',   icon: '❓', name: 'Trivia Night',    tag: 'CROWD',     desc: 'BWW-style timed quiz with hints, categories & speed scoring.' },
+            { id: 'bingo',    icon: '🎱', name: 'Bar Bingo',       tag: 'CLASSIC',   desc: 'Classic 1–75 caller board & Live Sports Bingo with Holiday Themes.' },
+            { id: 'squares',  icon: '🟩', name: 'Game Squares',    tag: 'LIVE ESPN', desc: '10×10 score grid — auto-scrambles digits & awards every quarter.' },
+            { id: 'pickem',   icon: '⚡', name: "Pick'em Live",    tag: 'LIVE PROP', desc: 'Quick next-play & prop predictions with live vote % bars.' },
+            { id: 'ou',       icon: '📈', name: 'Over / Under',    tag: 'RAPID',     desc: 'Rapid-fire stat lines — crowd votes Over or Under for hot streaks.' },
+            { id: 'survivor', icon: '🛡️', name: 'Last Standing',   tag: 'ELIM',      desc: 'Pick 1 team to win each round (no repeats) — wrong pick is out!' },
+            { id: 'hilow',    icon: '🔼', name: 'Higher / Lower',  tag: 'DUEL',      desc: 'Compare legends & career stats side-by-side in 10 seconds.' },
+            { id: 'tune',     icon: '🎵', name: 'Name That Tune',  tag: 'AUDIO',     desc: 'Stadium anthems, goal songs & walk-outs with synth riff clues.' },
+            { id: 'keno',     icon: '🔢', name: 'Lucky Keno',      tag: 'AMBIENT',   desc: 'Pick 4–10 numbers from 1–80 while TV draws 20 winning balls.' },
+            { id: 'polls',    icon: '📊', name: 'Bar Polls',       tag: 'CROWD',     desc: 'Live hot-take voting with animated horizontal bar charts.' },
+            { id: 'derby',    icon: '🏇', name: 'Derby Race',      tag: 'RACE',      desc: 'Pick horse #1–8 before the bell — animated dash to the finish!' },
+            { id: 'wheel',    icon: '🎡', name: 'Prize Wheel',     tag: 'RAFFLE',    desc: 'Customizable spinning wheel for raffles, drafts & free apps.' }
+        ];
+        let arcadeActive = false;
+        let arcadeGameId = 'squares';
+        let arcadePollTimer = null;
+        let arcadeHostPlayers = [];
+        let arcadeState = {
+            room: 'MB82', activeGame: 'squares', playersCount: 16, leaderboard: [],
+            squares: { awayLabel: 'CHI', homeLabel: 'GB', awayScore: 17, homeScore: 14, locked: true, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'} }, winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'MIKE', avatar:'🔥' }], claimedCount: 68 },
+            pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] }, voteCounts: [11,4,2,1], totalVotes: 18 },
+            ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
+            survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'},{league:'NFL',away:'PHI',home:'DAL'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS','TONY'] },
+            hilow: { idx: 0, locked: false, revealed: false, cat:'MLB CAREER HR', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609 }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18, aliveCount: 14 },
+            tune: { idx: 0, locked: false, revealed: false, cat:'HOCKEY GOAL SONG', clue:'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts:['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], notes:[392,392,440,392,523,494,392,440], tempo: 150, ans: -1, voteCounts:[14,2,1,1], totalVotes: 18 },
+            keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
+            polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
+            derby: { round: 1, phase: 'betting', horses:[{id:0,name:'WINDY CITY',color:'#dc2626',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#ea580c',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#eab308',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#16a34a',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#0284c7',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#7c3aed',num:6,odds:'8-1'},{id:6,name:'SOUTH SIDE',color:'#475569',num:7,odds:'10-1'},{id:7,name:'MIDNIGHT BAR',color:'#db2777',num:8,odds:'12-1'}], order:[], winnerIdx:-1, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
+            wheel: { slices:[{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'},{label:'HOUSE SHOT',color:'#ca8a04'},{label:'SPIN AGAIN',color:'#2563eb'},{label:'50% OFF TAB',color:'#7c3aed'},{label:'FREE WINGS',color:'#ea580c'},{label:'BAR MERCH',color:'#0f766e'},{label:'HIGH FIVE',color:'#475569'}], lastIdx: 0, spins: 0, targetAngle: 0 }
+        };
+
+        function getEnabledGamesList() {
+            return Array.isArray(settings.enabledGames) ? settings.enabledGames.filter((x) => ALL_GAME_IDS.includes(x)) : ALL_GAME_IDS.slice();
+        }
+        function isGameEnabled(id) { return getEnabledGamesList().includes(id); }
+        function setGameEnabled(id, on) {
+            const set = new Set(getEnabledGamesList());
+            if (on) set.add(id); else set.delete(id);
+            settings.enabledGames = Array.from(set);
+            saveSettings();
+            syncHeaderGameButtons();
+            renderSettingsGamesCatalog();
+            if ($('gamesPicker')?.classList.contains('open')) renderGamesPickerGrid();
+            if (canUseBingoApi()) arcadeApiPost({ action: 'host_sync', enabledGames: settings.enabledGames });
+        }
+        function syncHeaderGameButtons() {
+            if ($('triviaBtn')) $('triviaBtn').style.display = isGameEnabled('trivia') ? '' : 'none';
+            if ($('bingoBtn')) $('bingoBtn').style.display = isGameEnabled('bingo') ? '' : 'none';
+        }
+        function renderSettingsGamesCatalog() {
+            const el = $('setGamesCatalog');
+            if (!el) return;
+            const en = new Set(getEnabledGamesList());
+            el.innerHTML = ARCADE_GAMES.map((g) => `<div class="gm-card${en.has(g.id) ? '' : ' off'}">
+                <div class="gm-card-top">
+                    <span class="gm-card-name">${g.icon} ${escapeHtml(g.name)}</span>
+                    <span class="gm-tag">${escapeHtml(g.tag)}</span>
+                </div>
+                <div class="gm-desc">${escapeHtml(g.desc)}</div>
+                <div class="gm-card-foot">
+                    <label class="gm-mini-chk"><input type="checkbox" data-gm-tog="${g.id}" ${en.has(g.id) ? 'checked' : ''}> ${en.has(g.id) ? 'Enabled' : 'Hidden'}</label>
+                    <button type="button" class="gm-launch-btn" data-gm-run="${g.id}" ${en.has(g.id) ? '' : 'disabled'}>Launch</button>
+                </div>
+            </div>`).join('');
+            el.querySelectorAll('[data-gm-tog]').forEach((chk) => {
+                chk.addEventListener('change', () => setGameEnabled(chk.dataset.gmTog, chk.checked));
+            });
+            el.querySelectorAll('[data-gm-run]').forEach((b) => {
+                b.addEventListener('click', () => { closeSettings(); launchAnyGame(b.dataset.gmRun); });
+            });
+        }
+        function renderGamesPickerGrid() {
+            const grid = $('gpGrid');
+            if (!grid) return;
+            const list = ARCADE_GAMES.filter((g) => isGameEnabled(g.id));
+            if (!list.length) {
+                grid.innerHTML = '<div class="bingo-empty" style="grid-column:1/-1;">All games are turned off. Click <b>Manage Games</b> to toggle them back on.</div>';
+                return;
+            }
+            grid.innerHTML = list.map((g) => `<button type="button" class="gp-item" data-gp="${g.id}">
+                <span class="gp-ico">${g.icon}</span>
+                <span class="gp-meta"><span class="gp-nm">${escapeHtml(g.name)}</span><span class="gp-ds">${escapeHtml(g.desc)}</span></span>
+            </button>`).join('');
+            grid.querySelectorAll('[data-gp]').forEach((b) => {
+                b.addEventListener('click', () => { closeGamesPicker(); launchAnyGame(b.dataset.gp); });
+            });
+        }
+        function openGamesPicker() {
+            closeBracketPicker(); closeBingoPicker();
+            renderGamesPickerGrid();
+            $('gamesPicker')?.classList.add('open');
+            $('gamesBtn')?.setAttribute('aria-expanded', 'true');
+        }
+        function closeGamesPicker() {
+            $('gamesPicker')?.classList.remove('open');
+            $('gamesBtn')?.setAttribute('aria-expanded', 'false');
+        }
+        function toggleGamesPicker() {
+            if (isGamesPickerOpen()) closeGamesPicker(); else openGamesPicker();
+        }
+        function launchAnyGame(id) {
+            if (id === 'trivia') { enterTriviaNightMode(); return; }
+            if (id === 'bingo') { openBingoPicker(); return; }
+            enterArcadeGame(id);
+        }
+        function arcadeJoinUrl(gameId) {
+            const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
+                ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
+            return `${base}/games.html?room=${encodeURIComponent(bingoRoomCode())}&game=${encodeURIComponent(gameId)}`;
+        }
+        async function arcadeApiPost(payload) {
+            if (!canUseBingoApi()) return null;
+            try {
+                const res = await fetch('/api/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, room: bingoRoomCode(), knownPlayers: arcadeHostPlayers }) });
+                const data = await res.json();
+                if (data && data.ok) {
+                    if (Array.isArray(data.hostPlayers)) arcadeHostPlayers = data.hostPlayers;
+                    arcadeState = { ...arcadeState, ...data };
+                    if (arcadeActive) renderArcadeOverlay();
+                    return data;
+                }
+            } catch (_) {}
+            return null;
+        }
+        function playTuneRiff(notes, tempo) {
+            try {
+                if (!soundOn || !Array.isArray(notes) || !notes.length) return;
+                ensureAudio();
+                if (!audioCtx) return;
+                const step = Math.max(0.14, 60 / (Number(tempo) || 140) * 0.55);
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.value = Number(freq) || 330;
+                    const t0 = audioCtx.currentTime + i * step;
+                    gain.gain.setValueAtTime(0.0001, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + step * 0.92);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(t0); osc.stop(t0 + step);
+                });
+            } catch (_) {}
+        }
+        function applyArcadeHolidayUI() {
+            const ov = $('gamesOverlay');
+            const bg = $('gmHolBg');
+            const pill = $('gmHolPill');
+            if (!ov) return null;
+            const k = resolveBingoHolidayKey();
+            const th = k ? BINGO_HOLIDAY_MAP[k] : null;
+            if (!th) {
+                ov.classList.remove('has-holiday');
+                ['--gm-acc','--gm-acc-txt','--gm-c1','--gm-c2','--gm-base'].forEach((v) => ov.style.removeProperty(v));
+                if (bg) bg.removeAttribute('src');
+                if (pill) pill.style.display = 'none';
+                return null;
+            }
+            ov.classList.add('has-holiday');
+            ov.style.setProperty('--gm-acc', th.acc);
+            ov.style.setProperty('--gm-acc-txt', th.accTxt);
+            ov.style.setProperty('--gm-c1', th.c1);
+            ov.style.setProperty('--gm-c2', th.c2);
+            ov.style.setProperty('--gm-base', th.base);
+            if (bg && bg.getAttribute('src') !== th.asset) bg.setAttribute('src', th.asset);
+            if (pill) { pill.textContent = `${th.icon} ${th.badge.replace('BINGO', 'GAMES')}`; pill.style.display = ''; }
+            return th;
+        }
+        function buildWheelSvg(slices) {
+            const n = Math.max(2, slices.length);
+            const seg = 360 / n;
+            const cx = 200, cy = 200, r = 188;
+            const paths = slices.map((s, i) => {
+                const a0 = (i * seg - 90) * Math.PI / 180;
+                const a1 = ((i + 1) * seg - 90) * Math.PI / 180;
+                const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+                const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+                const ma = ((i + 0.5) * seg - 90) * Math.PI / 180;
+                const tx = cx + 116 * Math.cos(ma), ty = cy + 116 * Math.sin(ma);
+                const rot = (i + 0.5) * seg;
+                return `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${s.color}" stroke="#fff" stroke-width="3"/>
+                <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-family="Oswald,sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot > 180 ? rot + 90 : rot - 90} ${tx.toFixed(1)} ${ty.toFixed(1)})">${escapeHtml(s.label)}</text>`;
+            }).join('');
+            return `<svg class="tv-wheel-svg" id="tvWheelSvg" viewBox="0 0 400 400" style="transform:rotate(${arcadeState.wheel.targetAngle || 0}deg);">${paths}<circle cx="200" cy="200" r="28" fill="#0b1220" stroke="#fbbf24" stroke-width="5"/><text x="200" y="201" fill="#fde047" font-family="Oswald,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="middle">SPIN</text></svg>`;
+        }
+        function renderArcadeOverlay() {
+            if (!arcadeActive) return;
+            const g = arcadeGameId;
+            const meta = ARCADE_GAMES.find((x) => x.id === g) || ARCADE_GAMES[2];
+            applyArcadeHolidayUI();
+            if ($('gmModePill')) $('gmModePill').textContent = `${meta.icon} ${meta.name.toUpperCase()}`;
+            if ($('gmRoomPill')) $('gmRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
+            const u = arcadeJoinUrl(g);
+            if ($('gmJoinUrl')) $('gmJoinUrl').textContent = u.replace(/^https?:\/\//, '');
+            if ($('gmQrSvg') && typeof makeQrSvg === 'function') $('gmQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+
+            // Top host controls per game
+            const ctrl = $('gmTopControls');
+            let cHtml = '';
+            if (g === 'squares') cHtml = `<button class="bingo-act-btn primary" data-act="sq_lock">Lock &amp; Digits</button><button class="bingo-act-btn" data-act="sq_reset">Clear Board</button>`;
+            else if (g === 'pickem') cHtml = `<button class="bingo-act-btn primary" data-act="pickem_resolve">Reveal #1</button><button class="bingo-act-btn" data-act="pickem_next">Next Prop</button>`;
+            else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
+            else if (g === 'survivor') cHtml = `<button class="bingo-act-btn primary" data-act="surv_next">Next Round</button>`;
+            else if (g === 'hilow') cHtml = `<button class="bingo-act-btn primary" data-act="hilow_reveal">Reveal Stat</button><button class="bingo-act-btn" data-act="hilow_next">Next Duel</button>`;
+            else if (g === 'tune') cHtml = `<button class="bingo-act-btn" data-act="tune_play">🔊 Play Riff</button><button class="bingo-act-btn primary" data-act="tune_reveal">Reveal Answer</button><button class="bingo-act-btn" data-act="tune_next">Next Song</button>`;
+            else if (g === 'keno') cHtml = `<button class="bingo-act-btn primary" data-act="keno_draw">Draw 20 Balls</button><button class="bingo-act-btn" data-act="keno_next">New Round</button>`;
+            else if (g === 'polls') cHtml = `<button class="bingo-act-btn primary" data-act="poll_next">Next Poll</button><button class="bingo-act-btn" data-act="poll_close">${arcadeState.polls.closed ? 'Re-Open' : 'Close Poll'}</button>`;
+            else if (g === 'derby') cHtml = `<button class="bingo-act-btn primary" data-act="derby_race">🔔 Start Race!</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
+            else if (g === 'wheel') cHtml = `<button class="bingo-act-btn primary" data-act="wheel_spin">🎡 Spin Wheel!</button>`;
+            cHtml += `<button class="bingo-act-btn danger" id="gmExitBtn">Exit (Esc)</button>`;
+            if (ctrl) {
+                ctrl.innerHTML = cHtml;
+                ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
+                if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
+            }
+
+            // Main Stage
+            const st = $('gmStage');
+            const d = arcadeState;
+            if (g === 'squares') {
+                const sq = d.squares;
+                const winKeySet = new Set((sq.winners || []).map((w) => `${w.r},${w.c}`));
+                let h = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="gm-stage-kicker">🏈 ${escapeHtml(sq.awayLabel)} ${sq.awayScore} – ${escapeHtml(sq.homeLabel)} ${sq.homeScore} • ${sq.claimedCount || 0}/100 CLAIMED</span>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">${(sq.winners || []).map((w) => `<span class="bingo-pill">${escapeHtml(w.label)}: ${escapeHtml(w.avatar)} ${escapeHtml(w.name)}</span>`).join('')}</div>
+                </div><div class="tv-sq-grid"><div class="tv-sq-hd"></div>`;
+                for (let c = 0; c < 10; c++) h += `<div class="tv-sq-hd">${sq.cols ? sq.cols[c] : '?'}</div>`;
+                for (let r = 0; r < 10; r++) {
+                    h += `<div class="tv-sq-hd">${sq.rows ? sq.rows[r] : '?'}</div>`;
+                    for (let c = 0; c < 10; c++) {
+                        const cell = sq.cells && sq.cells[`${r},${c}`];
+                        const isWin = winKeySet.has(`${r},${c}`);
+                        h += `<div class="tv-sq-cell${cell ? ' taken' : ''}${isWin ? ' win' : ''}">${cell ? `<span>${escapeHtml(cell.avatar || '')}</span><span>${escapeHtml((cell.name || '').slice(0,5))}</span>` : ''}</div>`;
+                    }
+                }
+                h += '</div>';
+                st.innerHTML = h;
+            } else if (g === 'pickem' || g === 'polls' || g === 'tune') {
+                const obj = g === 'pickem' ? d.pickem : (g === 'polls' ? d.polls : d.tune);
+                const opts = g === 'tune' ? obj.opts : obj.q.opts;
+                const title = g === 'tune' ? obj.clue : obj.q.q;
+                const kicker = g === 'tune' ? `🎵 ${obj.cat} • ${obj.totalVotes || 0} ANSWERS` : (g === 'polls' ? `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES` : `⚡ ${obj.q.cat} • ${obj.totalVotes || 0} PICKS`);
+                const tot = Math.max(1, obj.totalVotes || 0);
+                const ans = g === 'tune' ? obj.ans : (g === 'pickem' ? obj.answerIdx : -1);
+                st.innerHTML = `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div>
+                    <div class="gm-stage-title">${escapeHtml(title)}</div>
+                    ${g === 'tune' ? `<div class="tv-eq">${Array.from({length:14}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div>` : ''}
+                    <div class="gm-bars">${opts.map((o, i) => {
+                        const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
+                        const pct = Math.round((cnt / tot) * 100);
+                        return `<div class="gm-bar-row${i === ans ? ' win' : ''}"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
+                    }).join('')}</div>`;
+            } else if (g === 'ou') {
+                const ou = d.ou;
+                const tot = Math.max(1, ou.totalVotes || 0);
+                st.innerHTML = `<div class="gm-stage-kicker">${escapeHtml(ou.item.cat)} • ${ou.totalVotes || 0} VOTES</div>
+                    <div class="gm-stage-title">${escapeHtml(ou.item.label)}</div>
+                    <div style="text-align:center;margin:4px 0;"><div class="gm-big-num">O/U ${ou.item.line}</div><div style="color:#94a3b8;font-weight:700;">${escapeHtml(ou.item.note)}</div></div>
+                    <div class="gm-duel">
+                        <div class="gm-duel-box hi"><div class="gm-stage-kicker" style="color:#dcfce7;">▲ OVER</div><div class="gm-big-num" style="color:#fff;">${Math.round(((ou.overCount||0)/tot)*100)}%</div><div style="font-weight:700;">${ou.overCount||0} votes</div></div>
+                        <div class="gm-duel-box lo"><div class="gm-stage-kicker" style="color:#fecaca;">▼ UNDER</div><div class="gm-big-num" style="color:#fff;">${Math.round(((ou.underCount||0)/tot)*100)}%</div><div style="font-weight:700;">${ou.underCount||0} votes</div></div>
+                    </div>`;
+            } else if (g === 'survivor') {
+                const sv = d.survivor;
+                st.innerHTML = `<div class="gm-stage-kicker">🛡️ LAST FAN STANDING • ROUND ${sv.round} • ${sv.aliveCount} ALIVE</div>
+                    <div class="gm-stage-title">Pick 1 Winner — No Repeats Allowed!</div>
+                    <div class="gm-duel" style="grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;">${(sv.matchups || []).map((m) => `<div class="gm-duel-box" style="padding:14px;"><span class="gm-stage-kicker">${escapeHtml(m.league)}</span><div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:1.85rem;color:#fff;">${escapeHtml(m.away)} <span style="color:#94a3b8;font-size:1.2rem;">VS</span> ${escapeHtml(m.home)}</div></div>`).join('')}</div>
+                    <div style="font-size:0.85rem;color:#fca5a5;font-weight:700;border-top:1px solid rgba(255,255,255,0.12);padding-top:6px;">💀 GRAVEYARD: ${(sv.eliminatedNames || []).length ? escapeHtml(sv.eliminatedNames.join(' • ')) : 'Nobody eliminated yet!'}</div>`;
+            } else if (g === 'hilow') {
+                const hl = d.hilow;
+                st.innerHTML = `<div class="gm-stage-kicker">🔼 ${escapeHtml(hl.cat)} • ${hl.totalVotes || 0} VOTES</div>
+                    <div class="gm-stage-title">Who has MORE?</div>
+                    <div class="gm-duel">
+                        <div class="gm-duel-box"><span class="gm-stage-kicker">${escapeHtml(hl.left.sub)}</span><div class="gm-stage-title">${escapeHtml(hl.left.name)}</div><div class="gm-big-num">${Number(hl.left.val).toLocaleString()}</div></div>
+                        <div class="gm-duel-box" style="border-color:var(--gm-acc);"><span class="gm-stage-kicker">${escapeHtml(hl.right.sub)}</span><div class="gm-stage-title">${escapeHtml(hl.right.name)}</div><div class="gm-big-num" style="color:#fff;">${hl.revealed ? Number(hl.right.val).toLocaleString() : '???'}</div><div style="font-size:0.85rem;font-weight:700;color:var(--gm-acc-txt);">▲ ${hl.higherCount || 0} HIGHER • ▼ ${hl.lowerCount || 0} LOWER</div></div>
+                    </div>`;
+            } else if (g === 'keno') {
+                const kn = d.keno;
+                const ds = new Set(kn.drawn || []);
+                st.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="gm-stage-kicker">🔢 LUCKY KENO • ROUND ${kn.round} • ${ds.size}/20 DRAWN</span>
+                        <span style="font-family:'Oswald',sans-serif;font-weight:700;color:var(--gm-acc-txt);">${(kn.drawn || []).slice(-6).join(' • ') || 'PICK 4–10 ON PHONE'}</span>
+                    </div>
+                    <div class="tv-keno-grid">${Array.from({length:80}, (_,i)=>`<div class="tv-kn-cell${ds.has(i+1)?' drawn':''}">${i+1}</div>`).join('')}</div>`;
+            } else if (g === 'derby') {
+                const dr = d.derby;
+                const posMap = {};
+                if (dr.phase === 'finished' && Array.isArray(dr.order)) {
+                    dr.order.forEach((hId, rank) => { posMap[hId] = Math.max(14, 78 - rank * 8); });
+                }
+                st.innerHTML = `<div class="gm-stage-kicker">🏇 MONKEY BAR DERBY • ROUND ${dr.round} • ${dr.totalBets || 0} BETS ${dr.winnerIdx >= 0 ? `• 🏆 WINNER: #${dr.winnerIdx+1} ${escapeHtml(dr.horses[dr.winnerIdx]?.name || '')}!` : ''}</div>
+                    <div class="tv-derby">${dr.horses.map((h) => `<div class="tv-lane"><span class="tv-lane-num" style="background:${h.color};">${h.num}</span><div class="tv-lane-finish"></div><span class="tv-horse" style="background:${h.color};left:${posMap[h.id] ? `${posMap[h.id]}%` : '42px'};">🏇 ${escapeHtml(h.name)} <small>(${(dr.betCounts && dr.betCounts[h.id]) || 0})</small></span></div>`).join('')}</div>`;
+            } else if (g === 'wheel') {
+                const wh = d.wheel;
+                const win = wh.lastIdx >= 0 ? wh.slices[wh.lastIdx] : null;
+                st.innerHTML = `<div class="gm-stage-kicker">🎡 PRIZE WHEEL • ${wh.slices.length} SLICES</div>
+                    <div class="tv-wheel-wrap">
+                        <div class="tv-wheel-box"><div class="tv-wheel-ptr"></div>${buildWheelSvg(wh.slices)}</div>
+                        <div style="text-align:center;max-width:260px;">
+                            <div class="gm-stage-kicker">CURRENT WINNER</div>
+                            <div class="gm-stage-title" style="color:var(--gm-acc);font-size:2.3rem;margin-top:4px;">${win ? escapeHtml(win.label) : 'SPIN TO WIN!'}</div>
+                            <div style="color:#94a3b8;font-size:0.86rem;margin-top:6px;">Tap <b>Spin Wheel!</b> above for happy hour raffles &amp; giveaways.</div>
+                        </div>
+                    </div>`;
+            }
+
+            // Right rail leaderboard
+            const rl = $('gmRailList');
+            const playersMeta = $('gmPlayersMeta');
+            if (playersMeta) playersMeta.textContent = `${d.playersCount || 0} PLAYING`;
+            if (rl) {
+                const items = g === 'keno' ? (d.keno.top || []) : (d.leaderboard || []);
+                if (!items.length) rl.innerHTML = '<div class="bingo-empty">Scan the QR code to join Room <b>' + escapeHtml(bingoRoomCode()) + '</b>!</div>';
+                else rl.innerHTML = items.map((p, i) => `<div class="bingo-cl-row${i === 0 ? ' one' : ''}"><span class="bingo-cl-name">${escapeHtml(p.avatar || '🏈')} ${escapeHtml(p.name || 'PLAYER')}</span><span class="bingo-cl-badge">${g === 'keno' ? `${p.hits} HITS` : `${p.score || 0} PTS`}</span></div>`).join('');
+            }
+        }
+        async function runArcadeAction(act) {
+            if (act === 'tune_play') { playTuneRiff(arcadeState.tune.notes, arcadeState.tune.tempo); return; }
+            if (act === 'wheel_spin') {
+                const n = arcadeState.wheel.slices.length;
+                const pick = Math.floor(Math.random() * n);
+                const seg = 360 / n;
+                arcadeState.wheel.spins = (arcadeState.wheel.spins || 0) + 1;
+                arcadeState.wheel.lastIdx = pick;
+                arcadeState.wheel.targetAngle = arcadeState.wheel.spins * 1800 + (360 - (pick * seg + seg / 2));
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'wheel_spin' });
+                return;
+            }
+            if (act === 'derby_race') {
+                const ord = Array.from({length: arcadeState.derby.horses.length}, (_,i)=>i);
+                for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+                arcadeState.derby.phase = 'finished'; arcadeState.derby.order = ord; arcadeState.derby.winnerIdx = ord[0];
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'derby_race' });
+                return;
+            }
+            if (act === 'ou_over' || act === 'ou_under') {
+                const out = act === 'ou_over' ? 'over' : 'under';
+                arcadeState.ou.outcome = out; arcadeState.ou.locked = true; arcadeState.ou.revealed = true;
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'ou_resolve', outcome: out });
+                return;
+            }
+            if (act === 'pickem_resolve') {
+                arcadeState.pickem.locked = true; arcadeState.pickem.revealed = true; arcadeState.pickem.answerIdx = 0;
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'pickem_resolve', answerIdx: 0 });
+                return;
+            }
+            if (act === 'hilow_reveal') {
+                arcadeState.hilow.revealed = true; arcadeState.hilow.locked = true; arcadeState.hilow.right.val = 630;
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'hilow_reveal' });
+                return;
+            }
+            if (act === 'tune_reveal') {
+                arcadeState.tune.revealed = true; arcadeState.tune.locked = true; arcadeState.tune.ans = 0;
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'tune_reveal' });
+                return;
+            }
+            if (act === 'sq_lock') {
+                arcadeState.squares.locked = true;
+                if (!arcadeState.squares.cols) arcadeState.squares.cols = [4,7,1,9,0,5,2,8,3,6];
+                if (!arcadeState.squares.rows) arcadeState.squares.rows = [2,8,4,0,6,3,9,1,5,7];
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'sq_lock' });
+                return;
+            }
+            if (act === 'keno_draw') {
+                const used = new Set(arcadeState.keno.drawn || []);
+                const avail = []; for (let n=1; n<=80; n++) if (!used.has(n)) avail.push(n);
+                while (arcadeState.keno.drawn.length < 20 && avail.length) {
+                    const j = Math.floor(Math.random()*avail.length);
+                    arcadeState.keno.drawn.push(avail.splice(j,1)[0]);
+                }
+                arcadeState.keno.phase = 'done';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'keno_draw' });
+                return;
+            }
+            if (canUseBingoApi()) await arcadeApiPost({ action: act });
+            else renderArcadeOverlay();
+        }
+        function enterArcadeGame(id) {
+            closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
+            if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
+            if (typeof hlOverlayOpen !== 'undefined' && hlOverlayOpen) closeHighlightReel();
+            arcadeGameId = ALL_GAME_IDS.includes(id) && id !== 'trivia' && id !== 'bingo' ? id : 'squares';
+            arcadeActive = true;
+            document.body.classList.add('arcade-active');
+            $('gamesBtn')?.classList.add('active');
+            $('gamesOverlay')?.classList.add('open');
+            renderArcadeOverlay();
+            if (canUseBingoApi()) {
+                arcadeApiPost({ action: 'host_sync', activeGame: arcadeGameId, enabledGames: getEnabledGamesList(), holidayTheme: resolveBingoHolidayKey() });
+                if (arcadePollTimer) clearInterval(arcadePollTimer);
+                arcadePollTimer = setInterval(() => { if (arcadeActive && canUseBingoApi()) arcadeApiPost({ action: 'host_sync', activeGame: arcadeGameId }); }, 3500);
+            }
+        }
+        function exitArcadeGame() {
+            if (!arcadeActive) return;
+            arcadeActive = false;
+            if (arcadePollTimer) { clearInterval(arcadePollTimer); arcadePollTimer = null; }
+            document.body.classList.remove('arcade-active');
+            $('gamesBtn')?.classList.remove('active');
+            $('gamesOverlay')?.classList.remove('open');
+            if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && alertQueue.length) playNextAlert();
+        }
+        if ($('gamesBtn')) $('gamesBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleGamesPicker(); });
+        if ($('gpCloseBtn')) $('gpCloseBtn').addEventListener('click', () => closeGamesPicker());
+        if ($('gpOpenSettingsBtn')) $('gpOpenSettingsBtn').addEventListener('click', () => { closeGamesPicker(); openSettings('trivia'); });
+        if ($('smGamesLaunchBtn')) $('smGamesLaunchBtn').addEventListener('click', () => { closeSettings(); openGamesPicker(); });
+        if ($('smGamesAllOnBtn')) $('smGamesAllOnBtn').addEventListener('click', () => { settings.enabledGames = ALL_GAME_IDS.slice(); saveSettings(); syncHeaderGameButtons(); renderSettingsGamesCatalog(); });
+        setTimeout(() => { syncHeaderGameButtons(); renderSettingsGamesCatalog(); }, 100);
+
         // Inspection hook (used for verification): jump to a game without waiting for rotation.
         window.__monkeyBar = {
             games: () => liveMatchups.map((g, i) => ({
@@ -26627,6 +27274,14 @@
             isChicagoAlert,
             isTriviaActive,
             isBingoActive,
+            isArcadeGameActive,
+            openGamesPicker,
+            closeGamesPicker,
+            enterArcadeGame,
+            exitArcadeGame,
+            setGameEnabled,
+            runArcadeAction,
+            arcadeState: () => ({ active: arcadeActive, game: arcadeGameId, enabled: getEnabledGamesList() }),
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MONKEY BAR — Bar Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acc: #ffd700; --acc-txt: #fde047; --c1: #0f2544; --c2: #7f1d1d;
+    --bg1: #16101e; --bg2: #060b16; --hdr: #0c1426; --txt: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100dvh;
+    background: radial-gradient(ellipse 90% 45% at 50% 0%, var(--bg1) 0%, var(--bg2) 60%, #02040a 100%);
+    color: var(--txt); font-family: 'Roboto Condensed', Arial, sans-serif;
+  }
+  .wrap { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+  .top {
+    position: sticky; top: 0; z-index: 25;
+    padding: 11px 13px; background: var(--hdr); border-bottom: 2px solid var(--acc);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.08rem; letter-spacing: 1px; line-height: 1; }
+  .brand span { color: var(--acc); }
+  .sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; margin-top: 2px; text-transform: uppercase; }
+  .top-btns { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.7px;
+    padding: 4px 9px; border-radius: 999px; cursor: pointer; text-transform: uppercase; white-space: nowrap;
+    border: 1.5px solid var(--acc); background: #0b1326; color: var(--acc-txt);
+  }
+  .pill-btn.ghost { border-color: rgba(255,255,255,0.28); color: #e2e8f0; }
+  .hol-bar {
+    display: none; text-align: center; padding: 4px 8px;
+    font-family: 'Oswald', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 1.4px;
+    background: linear-gradient(90deg, var(--c1), var(--c2), var(--c1)); color: var(--acc-txt);
+    border-bottom: 1.5px solid var(--acc);
+  }
+  .hol-bar.show { display: block; }
+  .scr { display: none; flex-direction: column; flex: 1; padding: 13px; gap: 11px; }
+  .scr.active { display: flex; }
+
+  .card {
+    background: linear-gradient(180deg, #101930 0%, #091020 100%);
+    border: 1.5px solid rgba(255,215,0,0.34); border-radius: 13px; padding: 15px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff; letter-spacing: 0.8px; line-height: 1.1; }
+  .title span { color: var(--acc); }
+  .kicker { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 1.2px; color: var(--acc-txt); font-weight: 700; text-transform: uppercase; }
+  label { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; }
+  input.inp {
+    width: 100%; padding: 11px 13px; border-radius: 9px; background: #040914;
+    border: 1.5px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 700;
+  }
+  .ava-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .ava-btn { aspect-ratio: 1; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.16); background: #081020; font-size: 1.3rem; cursor: pointer; }
+  .ava-btn.sel { border-color: var(--acc); background: rgba(255,215,0,0.2); transform: scale(1.06); }
+  .btn-main {
+    width: 100%; padding: 13px; border-radius: 11px; cursor: pointer;
+    border: 2px solid #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.18rem; letter-spacing: 1.3px;
+    text-transform: uppercase; background: linear-gradient(90deg, #b45309 0%, var(--acc) 100%); color: #0b1220;
+  }
+  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-opt {
+    width: 100%; padding: 12px 13px; border-radius: 10px; cursor: pointer; text-align: left;
+    border: 1.5px solid rgba(255,255,255,0.2); background: #0d1629; color: #f8fafc;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.6px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .btn-opt.sel { border-color: var(--acc); background: rgba(255,215,0,0.18); color: var(--acc-txt); }
+  .btn-opt.win { border-color: #4ade80; background: #14532d; color: #dcfce7; }
+  .btn-opt.lose { border-color: #f87171; background: #7f1d1d; color: #fecaca; }
+  .btn-opt:disabled { opacity: 0.6; cursor: not-allowed; }
+  .big-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .big-pick {
+    padding: 20px 10px; border-radius: 12px; cursor: pointer; text-align: center;
+    border: 2px solid rgba(255,255,255,0.25); font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: 1.25rem; letter-spacing: 1px; color: #fff; background: #1e293b;
+  }
+  .big-pick.hi { background: linear-gradient(135deg, #065f46, #059669); border-color: #4ade80; }
+  .big-pick.lo { background: linear-gradient(135deg, #7f1d1d, #dc2626); border-color: #fca5a5; }
+  .big-pick.sel { box-shadow: 0 0 0 3px var(--acc); }
+
+  /* How To Play Instructions Card */
+  .rules-box {
+    display: none; border-radius: 12px; padding: 13px 14px;
+    background: linear-gradient(135deg, #172554 0%, #0b1326 100%);
+    border: 2px solid var(--acc); gap: 7px; flex-direction: column;
+  }
+  .rules-box.show { display: flex; }
+  .rules-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rules-box ul { margin: 0; padding-left: 18px; font-size: 0.88rem; color: #e2e8f0; line-height: 1.38; }
+  .rules-box li { margin-bottom: 3px; }
+  .rules-ok {
+    align-self: flex-end; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+    border: 1px solid #fff; background: var(--acc); color: #0b1220;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.8px;
+  }
+
+  /* Hub grid */
+  .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hub-tile {
+    padding: 12px 10px; border-radius: 11px; cursor: pointer; text-align: left;
+    background: linear-gradient(160deg, #111c36, #091020); border: 1.5px solid rgba(255,255,255,0.18);
+    color: #fff; display: flex; flex-direction: column; gap: 3px;
+  }
+  .hub-tile.active-now { border-color: var(--acc); background: linear-gradient(160deg, var(--c1), var(--c2)); }
+  .hub-tile .em { font-size: 1.45rem; line-height: 1; }
+  .hub-tile .nm { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.5px; color: var(--acc-txt); }
+  .hub-tile .ds { font-size: 0.72rem; color: #cbd5e1; line-height: 1.22; }
+
+  /* 10x10 Squares Mini Grid */
+  .sq-scroll { overflow-x: auto; padding-bottom: 4px; }
+  .sq-grid { display: grid; grid-template-columns: 18px repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; }
+  .sq-hd { display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--acc-txt); background: #0f172a; border-radius: 3px; aspect-ratio: 1; }
+  .sq-c {
+    width: 100%; aspect-ratio: 1; border-radius: 4px; padding: 0; border: 1px solid rgba(255,255,255,0.18);
+    background: #0b1326; color: #94a3b8; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sq-c.taken { background: #1e293b; color: #fff; font-size: 0.9rem; }
+  .sq-c.mine { background: #15803d; border-color: #fde047; color: #fff; font-size: 0.9rem; }
+
+  /* Keno 1-80 Grid */
+  .keno-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .kn-b {
+    aspect-ratio: 1; border-radius: 6px; padding: 0; border: 1px solid rgba(255,255,255,0.16);
+    background: #0c1426; color: #e2e8f0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  }
+  .kn-b.sel { background: #2563eb; border-color: #93c5fd; color: #fff; }
+  .kn-b.drawn { background: #b45309; border-color: #fde047; color: #fff; }
+  .kn-b.hit { background: #16a34a; border-color: #fff; color: #fff; }
+
+  /* Derby horse picker */
+  .horse-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 9px; cursor: pointer;
+    background: #0c1426; border: 1.5px solid rgba(255,255,255,0.18); color: #fff;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.95rem;
+  }
+  .horse-btn.sel { border-color: var(--acc); background: rgba(255,215,0,0.18); }
+  .horse-num { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; border: 1.5px solid #fff; margin-right: 6px; }
+
+  .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; background: #0c1426; border: 1px solid rgba(255,255,255,0.1); }
+  .toast { text-align: center; font-size: 0.82rem; font-weight: 700; color: #fde047; min-height: 1.1em; }
+  .err { color: #fca5a5; font-size: 0.85rem; text-align: center; font-weight: 700; min-height: 1em; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); padding: 4px 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">MONKEY BAR <span id="hdrGameTag">GAMES</span></div>
+      <div class="sub" id="hdrSub">ROOM MB82 • JOIN &amp; PLAY</div>
+    </div>
+    <div class="top-btns">
+      <button type="button" class="pill-btn ghost" id="btnRules" style="display:none;">? Rules</button>
+      <button type="button" class="pill-btn" id="btnHub" style="display:none;">All Games</button>
+    </div>
+  </div>
+  <div class="hol-bar" id="holBar"></div>
+
+  <!-- Join Screen -->
+  <div class="scr active" id="scrJoin">
+    <div class="card">
+      <div class="title" style="text-align:center;">PLAY <span>BAR GAMES</span></div>
+      <div><label for="inpName">Your Name</label><input class="inp" id="inpName" maxlength="14" placeholder="e.g. COACH MIKE" autocomplete="off"></div>
+      <div><label for="inpRoom">Room Code (Shown on TV)</label><input class="inp" id="inpRoom" maxlength="6" placeholder="MB82" style="text-transform:uppercase;"></div>
+      <div><label>Pick Avatar</label><div class="ava-grid" id="avaGrid"></div></div>
+      <div class="err" id="joinErr"></div>
+      <button type="button" class="btn-main" id="btnJoin">JOIN ROOM</button>
+    </div>
+  </div>
+
+  <!-- Game Picker Hub -->
+  <div class="scr" id="scrHub">
+    <div class="kicker">PICK A GAME TO PLAY</div>
+    <div class="hub-grid" id="hubGrid"></div>
+  </div>
+
+  <!-- Active Game Screen -->
+  <div class="scr" id="scrPlay">
+    <div class="rules-box" id="rulesBox">
+      <div class="rules-hdr">
+        <span class="kicker" id="rulesTitle">HOW TO PLAY</span>
+        <button type="button" class="rules-ok" id="btnRulesOk">GOT IT — PLAY!</button>
+      </div>
+      <ul id="rulesList"></ul>
+    </div>
+    <div id="gameMount" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <div class="toast" id="gameToast"></div>
+    <div class="foot"><span id="meFoot">PLAYER</span><span id="scoreFoot">0 PTS</span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const AVATARS = ['🏈','🏀','⚾','🏒','🍺','🔥','👑','🐂','🎯','⚡','🏆','🦅'];
+  const GAME_META = {
+    trivia:   { icon: '❓', name: 'Trivia Night',   desc: 'Fast sports & pop-culture quiz.', ext: '/play.html' },
+    bingo:    { icon: '🎱', name: 'Bar Bingo',      desc: 'Classic 1–75 & Live Sports Bingo.', ext: '/bingo.html' },
+    squares:  { icon: '🟩', name: 'Game Squares',   desc: '10×10 score grid — auto winners!', rules: ['Tap up to 5 open squares on the 10×10 grid before kickoff/lock.','Once locked, the TV scrambles random 0–9 digits on both axes.','Last digit of each team’s score wins every quarter & final automatically!'] },
+    pickem:   { icon: '⚡', name: "Pick'em Live",   desc: 'Quick next-play & prop picks.', rules: ['Read the live prop question shown on the TV & your phone.','Tap your prediction before the bartender locks the round.','Correct calls earn +100 pts and build your hot streak!'] },
+    ou:       { icon: '📈', name: 'Over / Under',   desc: 'Rapid-fire stat lines.', rules: ['Check the live stat line (points, yards, goals, or Ks).','Tap OVER or UNDER before voting locks.','Nailed it? +100 pts and keep your streak alive!'] },
+    survivor: { icon: '🛡️', name: 'Last Standing',  desc: 'Pick a winner — no repeats!', rules: ['Pick 1 team to win each round — you cannot reuse a team you already picked.','If your team loses, you’re eliminated to the TV graveyard.','Last fan standing wins the room!'] },
+    hilow:    { icon: '🔼', name: 'Higher / Lower', desc: 'Compare stars & career stats.', rules: ['Compare the revealed left stat against the hidden right player/team.','Tap HIGHER or LOWER before the reveal.','Call it right to score +100 pts and extend your streak!'] },
+    tune:     { icon: '🎵', name: 'Name That Tune', desc: 'Stadium anthems & fight songs.', rules: ['Listen to the stadium riff on the TV and read the clue.','Tap the matching song title as fast as you can.','Faster correct answers earn a bigger speed bonus (up to +150 pts)!'] },
+    keno:     { icon: '🔢', name: 'Lucky Keno',     desc: 'Pick 4–10 numbers from 1–80.', rules: ['Tap 4 to 10 lucky numbers on the 1–80 grid while picking is open.','Hit Save Picks — then watch the TV draw 20 winning balls!','Every match earns +25 pts. Most hits tops the board!'] },
+    polls:    { icon: '📊', name: 'Bar Polls',      desc: 'Vote live on crowd hot takes.', rules: ['Tap your favorite option to cast your live vote.','You can switch your vote until the poll closes.','Watch the crowd bar chart animate on the big TV!'] },
+    derby:    { icon: '🏇', name: 'Derby Race',     desc: 'Pick your horse before the bell!', rules: ['Choose 1 of the 8 horses before the starting bell rings.','Watch all 8 lanes race across the TV screen to the finish line!','If your horse crosses first, you earn +150 pts!'] },
+    wheel:    { icon: '🎡', name: 'Prize Wheel',    desc: 'Bar raffle & giveaway wheel.', rules: ['Watch the big TV spin the customizable prize wheel!','Your phone displays the latest winning slice live.','Show the winning screen to your bartender to claim prizes!'] }
+  };
+  const HOL_THEMES = {
+    xmas: { icon: '🎄', label: 'CHRISTMAS DAY GAMES', acc: '#fbbf24', accTxt: '#fef3c7', c1: '#15803d', c2: '#991b1b', bg1: '#241215', bg2: '#07140d', hdr: '#122117' },
+    tgiv: { icon: '🦃', label: 'THANKSGIVING GAMES', acc: '#f59e0b', accTxt: '#fef3c7', c1: '#b45309', c2: '#7c2d12', bg1: '#2c180a', bg2: '#120a05', hdr: '#1f1007' },
+    nye: { icon: '🥂', label: "NEW YEAR'S GAMES", acc: '#eab308', accTxt: '#fef08a', c1: '#1e1b4b', c2: '#854d0e', bg1: '#1f1a0a', bg2: '#050814', hdr: '#0b0e1f' },
+    stpat: { icon: '☘️', label: "ST. PATRICK'S GAMES", acc: '#d4af37', accTxt: '#ecfdf5', c1: '#059669', c2: '#065f46', bg1: '#0a2a1e', bg2: '#04120c', hdr: '#071c14' },
+    halloween: { icon: '🎃', label: 'HALLOWEEN GAMES', acc: '#f97316', accTxt: '#f3e8ff', c1: '#6b21a8', c2: '#c2410c', bg1: '#241033', bg2: '#0b0610', hdr: '#160921' },
+    july4: { icon: '🎆', label: 'JULY 4TH GAMES', acc: '#e2e8f0', accTxt: '#fff', c1: '#dc2626', c2: '#1d4ed8', bg1: '#241118', bg2: '#071024', hdr: '#0d1530' },
+    sb: { icon: '🏆', label: 'SUPER BOWL GAMES', acc: '#fde047', accTxt: '#fffbeb', c1: '#b45309', c2: '#334155', bg1: '#241c0a', bg2: '#06090f', hdr: '#121210' }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const demo = (params.get('demo') || '').toLowerCase();
+  const holOverride = (params.get('holiday') || '').toLowerCase();
+  let room = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) || 'MB82';
+  let curGame = (params.get('game') || '').toLowerCase();
+  let pid = localStorage.getItem('mb-trv-pid') || '';
+  if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('mb-trv-pid', pid); }
+  let myName = localStorage.getItem('mb-trv-name') || '';
+  let myAva = localStorage.getItem('mb-trv-ava') || '🏈';
+  let joined = false;
+  let lastState = null;
+  let pollInt = null;
+  let kenoDraft = [];
+  let kenoDraftRound = 0;
+
+  // Avatar picker
+  const ag = $('avaGrid');
+  AVATARS.forEach((em) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ava-btn' + (em === myAva ? ' sel' : ''); b.textContent = em;
+    b.onclick = () => { myAva = em; ag.querySelectorAll('.ava-btn').forEach((x) => x.classList.toggle('sel', x === b)); };
+    ag.appendChild(b);
+  });
+  $('inpName').value = myName;
+  $('inpRoom').value = room;
+
+  function applyHol(raw) {
+    const k = holOverride || raw || '';
+    const th = HOL_THEMES[k];
+    const bar = $('holBar');
+    if (!th) { bar.classList.remove('show'); return; }
+    const s = document.documentElement.style;
+    s.setProperty('--acc', th.acc); s.setProperty('--acc-txt', th.accTxt);
+    s.setProperty('--c1', th.c1); s.setProperty('--c2', th.c2);
+    s.setProperty('--bg1', th.bg1); s.setProperty('--bg2', th.bg2); s.setProperty('--hdr', th.hdr);
+    bar.textContent = `${th.icon} ${th.label} ${th.icon}`; bar.classList.add('show');
+  }
+  function show(id) {
+    ['scrJoin', 'scrHub', 'scrPlay'].forEach((s) => $(s).classList.toggle('active', s === id));
+    $('btnRules').style.display = id === 'scrPlay' ? '' : 'none';
+    $('btnHub').style.display = (id === 'scrPlay' || id === 'scrHub') ? '' : 'none';
+  }
+  function maybeShowRules(g, force = false) {
+    const m = GAME_META[g];
+    if (!m || !m.rules) { $('rulesBox').classList.remove('show'); return; }
+    const key = 'mb-rules-seen-' + g;
+    if (!force && localStorage.getItem(key) === '1') { $('rulesBox').classList.remove('show'); return; }
+    $('rulesTitle').textContent = `${m.icon} HOW TO PLAY — ${m.name.toUpperCase()}`;
+    $('rulesList').innerHTML = m.rules.map((r) => `<li>${esc(r)}</li>`).join('');
+    $('rulesBox').classList.add('show');
+    $('btnRulesOk').onclick = () => { localStorage.setItem(key, '1'); $('rulesBox').classList.remove('show'); };
+  }
+  $('btnRules').onclick = () => maybeShowRules(curGame, true);
+  $('btnHub').onclick = () => { renderHub(lastState); show('scrHub'); };
+
+  function toast(msg) { $('gameToast').textContent = msg || ''; if (msg) setTimeout(() => { if ($('gameToast').textContent === msg) $('gameToast').textContent = ''; }, 2400); }
+
+  function renderHub(st) {
+    const enabled = (st && Array.isArray(st.enabledGames)) ? st.enabledGames : Object.keys(GAME_META);
+    const active = st ? st.activeGame : '';
+    $('hdrGameTag').textContent = 'GAMES';
+    $('hdrSub').textContent = `ROOM ${room} • PICK A GAME`;
+    const grid = $('hubGrid');
+    grid.innerHTML = '';
+    Object.entries(GAME_META).forEach(([id, m]) => {
+      if (!enabled.includes(id)) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hub-tile' + (id === active ? ' active-now' : '');
+      b.innerHTML = `<span class="em">${m.icon}</span><span class="nm">${esc(m.name)}${id === active ? ' • LIVE' : ''}</span><span class="ds">${esc(m.desc)}</span>`;
+      b.onclick = () => {
+        if (m.ext) { location.href = `${m.ext}?room=${encodeURIComponent(room)}`; return; }
+        curGame = id; maybeShowRules(id, false); show('scrPlay');
+        if (lastState) renderGame(lastState);
+      };
+      grid.appendChild(b);
+    });
+  }
+
+  async function apiPost(payload) {
+    if (demo) return null;
+    const res = await fetch('/api/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, room, playerId: pid, game: curGame }) });
+    const data = await res.json();
+    if (data && data.ok) { lastState = data; renderGame(data); }
+    else if (data && data.error) toast(data.error);
+    return data;
+  }
+
+  function renderGame(st) {
+    if (!st) return;
+    lastState = st;
+    applyHol(st.holidayTheme);
+    if (!curGame || !GAME_META[curGame] || GAME_META[curGame].ext) curGame = st.activeGame || 'squares';
+    const meta = GAME_META[curGame] || GAME_META.squares;
+    $('hdrGameTag').textContent = meta.name.toUpperCase();
+    $('hdrSub').textContent = `ROOM ${st.room} • ${st.playersCount || 1} PLAYING`;
+    const me = st.me || { name: myName || 'PLAYER', avatar: myAva, score: 0, streak: 0, mySquares: [], usedTeams: [] };
+    $('meFoot').textContent = `${me.avatar} ${me.name}${me.streak >= 2 ? ` • 🔥${me.streak}` : ''}`;
+    $('scoreFoot').textContent = `${me.score || 0} PTS`;
+
+    const mt = $('gameMount');
+    if (curGame === 'squares') {
+      const sq = st.squares;
+      let html = `<div class="card">
+        <div class="kicker">🏈 GAME-DAY SQUARES • ${sq.claimedCount}/100 CLAIMED</div>
+        <div class="title">${esc(sq.awayLabel)} <span>${sq.awayScore}</span> – ${esc(sq.homeLabel)} <span>${sq.homeScore}</span></div>
+        <div class="stat-row"><span>Your Squares: <b>${(me.mySquares || []).length}/5</b></span><span>${sq.locked ? '🔒 LOCKED' : 'TAP OPEN SQUARE'}</span></div>
+        <div class="sq-scroll"><div class="sq-grid"><div class="sq-hd"></div>`;
+      for (let c = 0; c < 10; c++) html += `<div class="sq-hd">${sq.cols ? sq.cols[c] : '?'}</div>`;
+      for (let r = 0; r < 10; r++) {
+        html += `<div class="sq-hd">${sq.rows ? sq.rows[r] : '?'}</div>`;
+        for (let c = 0; c < 10; c++) {
+          const cell = sq.cells[`${r},${c}`];
+          const cls = cell ? (cell.mine ? 'mine' : 'taken') : '';
+          html += `<button type="button" class="sq-c ${cls}" data-r="${r}" data-c="${c}">${cell ? esc(cell.avatar) : '+'}</button>`;
+        }
+      }
+      html += `</div></div></div>`;
+      mt.innerHTML = html;
+      mt.querySelectorAll('.sq-c').forEach((b) => { b.onclick = () => apiPost({ action: 'sq_claim', r: Number(b.dataset.r), c: Number(b.dataset.c) }); });
+    } else if (curGame === 'pickem') {
+      const pk = st.pickem;
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">${esc(pk.q.cat)} • ${pk.totalVotes} VOTES</div>
+        <div class="title">${esc(pk.q.q)}</div>
+        ${pk.q.opts.map((o, i) => {
+          const cls = pk.revealed ? (i === pk.answerIdx ? 'win' : (me.myPickem === i ? 'lose' : '')) : (me.myPickem === i ? 'sel' : '');
+          return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${pk.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${pk.voteCounts[i] || 0}</span></button>`;
+        }).join('')}
+      </div>`;
+      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'pickem_vote', idx: Number(b.dataset.i) }); });
+    } else if (curGame === 'ou') {
+      const ou = st.ou;
+      mt.innerHTML = `<div class="card" style="text-align:center;">
+        <div class="kicker">${esc(ou.item.cat)}</div>
+        <div class="title">${esc(ou.item.label)}</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:2.6rem;font-weight:700;color:var(--acc);line-height:1;">O/U ${ou.item.line}</div>
+        <div style="font-size:0.8rem;color:#94a3b8;">${esc(ou.item.note)}</div>
+        <div class="big-duel">
+          <button type="button" class="big-pick hi${me.myOu === 'over' ? ' sel' : ''}" data-p="over" ${ou.locked ? 'disabled' : ''}>▲ OVER<br><small style="font-size:0.75rem;">${ou.overCount} votes</small></button>
+          <button type="button" class="big-pick lo${me.myOu === 'under' ? ' sel' : ''}" data-p="under" ${ou.locked ? 'disabled' : ''}>▼ UNDER<br><small style="font-size:0.75rem;">${ou.underCount} votes</small></button>
+        </div>
+        ${ou.revealed ? `<div class="kicker" style="font-size:1rem;">RESULT: ${ou.outcome.toUpperCase()}!</div>` : ''}
+      </div>`;
+      mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'ou_vote', pick: b.dataset.p }); });
+    } else if (curGame === 'survivor') {
+      const sv = st.survivor;
+      const used = new Set(me.usedTeams || []);
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">ROUND ${sv.round} • ${sv.aliveCount} ALIVE</div>
+        <div class="title">${me.eliminated ? '💀 ELIMINATED — WATCH MODE' : 'PICK 1 WINNER (NO REPEATS)'}</div>
+        ${sv.matchups.map((m) => `<div class="big-duel" style="gap:6px;">
+          <button type="button" class="btn-opt${me.mySurvivor === m.away ? ' sel' : ''}" data-t="${m.away}" ${(sv.locked || me.eliminated || used.has(m.away)) ? 'disabled' : ''}><span>${m.league} • ${m.away}</span><span>${used.has(m.away) ? 'USED' : 'PICK'}</span></button>
+          <button type="button" class="btn-opt${me.mySurvivor === m.home ? ' sel' : ''}" data-t="${m.home}" ${(sv.locked || me.eliminated || used.has(m.home)) ? 'disabled' : ''}><span>${m.league} • ${m.home}</span><span>${used.has(m.home) ? 'USED' : 'PICK'}</span></button>
+        </div>`).join('')}
+      </div>`;
+      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'surv_pick', team: b.dataset.t }); });
+    } else if (curGame === 'hilow') {
+      const hl = st.hilow;
+      mt.innerHTML = `<div class="card" style="text-align:center;">
+        <div class="kicker">${esc(hl.cat)}</div>
+        <div class="stat-row"><span><b>${esc(hl.left.name)}</b><br><small>${esc(hl.left.sub)}</small></span><b style="font-size:1.3rem;color:var(--acc);">${Number(hl.left.val).toLocaleString()}</b></div>
+        <div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#94a3b8;">IS ${esc(hl.right.name.toUpperCase())} HIGHER OR LOWER?</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:2rem;color:#fff;font-weight:700;">${hl.revealed ? Number(hl.right.val).toLocaleString() : '???'}</div>
+        <div class="big-duel">
+          <button type="button" class="big-pick hi${me.myHilow === 'higher' ? ' sel' : ''}" data-p="higher" ${hl.locked ? 'disabled' : ''}>▲ HIGHER<br><small>${hl.higherCount}</small></button>
+          <button type="button" class="big-pick lo${me.myHilow === 'lower' ? ' sel' : ''}" data-p="lower" ${hl.locked ? 'disabled' : ''}>▼ LOWER<br><small>${hl.lowerCount}</small></button>
+        </div>
+      </div>`;
+      mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
+    } else if (curGame === 'tune') {
+      const tn = st.tune;
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">🎵 ${esc(tn.cat)} • SPEED BONUS!</div>
+        <div class="title" style="font-size:1.12rem;">${esc(tn.clue)}</div>
+        ${tn.opts.map((o, i) => {
+          const cls = tn.revealed ? (i === tn.ans ? 'win' : (me.myTune === i ? 'lose' : '')) : (me.myTune === i ? 'sel' : '');
+          return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${tn.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${tn.revealed ? (tn.voteCounts[i] || 0) : ''}</span></button>`;
+        }).join('')}
+      </div>`;
+      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'tune_vote', idx: Number(b.dataset.i) }); });
+    } else if (curGame === 'keno') {
+      const kn = st.keno;
+      if (kenoDraftRound !== kn.round) { kenoDraftRound = kn.round; kenoDraft = (me.myKeno || []).slice(); }
+      const drawnSet = new Set(kn.drawn || []);
+      const selSet = new Set(kn.phase === 'picking' ? kenoDraft : (me.myKeno || []));
+      let html = `<div class="card">
+        <div class="kicker">LUCKY KENO • ROUND ${kn.round} • ${selSet.size}/10 PICKED</div>
+        <div class="keno-grid">`;
+      for (let n = 1; n <= 80; n++) {
+        const isSel = selSet.has(n), isDr = drawnSet.has(n);
+        html += `<button type="button" class="kn-b${isSel && isDr ? ' hit' : (isDr ? ' drawn' : (isSel ? ' sel' : ''))}" data-n="${n}">${n}</button>`;
+      }
+      html += `</div><button type="button" class="btn-main" id="btnKenoSave" ${kn.phase !== 'picking' || selSet.size < 4 ? 'disabled' : ''}>${kn.phase === 'picking' ? `LOCK IN ${selSet.size} NUMBERS` : `${(kn.drawn || []).length}/20 DRAWN`}</button></div>`;
+      mt.innerHTML = html;
+      mt.querySelectorAll('.kn-b').forEach((b) => {
+        b.onclick = () => {
+          if (kn.phase !== 'picking') return;
+          const n = Number(b.dataset.n);
+          const idx = kenoDraft.indexOf(n);
+          if (idx >= 0) kenoDraft.splice(idx, 1);
+          else if (kenoDraft.length < 10) kenoDraft.push(n);
+          renderGame(lastState);
+        };
+      });
+      if ($('btnKenoSave')) $('btnKenoSave').onclick = () => { apiPost({ action: 'keno_pick', nums: kenoDraft }); toast('Numbers locked in — watch the TV!'); };
+    } else if (curGame === 'polls') {
+      const pl = st.polls;
+      const tot = Math.max(1, pl.totalVotes || 0);
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">LIVE BAR POLL • ${pl.totalVotes} VOTES</div>
+        <div class="title">${esc(pl.q.q)}</div>
+        ${pl.q.opts.map((o, i) => `<button type="button" class="btn-opt${me.myPoll === i ? ' sel' : ''}" data-i="${i}" ${pl.closed ? 'disabled' : ''}><span>${esc(o)}</span><span>${Math.round(((pl.voteCounts[i] || 0) / tot) * 100)}%</span></button>`).join('')}
+      </div>`;
+      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'poll_vote', idx: Number(b.dataset.i) }); });
+    } else if (curGame === 'derby') {
+      const dr = st.derby;
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">DERBY RACE • ROUND ${dr.round} • ${dr.phase === 'betting' ? 'PICK YOUR HORSE' : 'FINISH!'}</div>
+        ${dr.horses.map((h) => `<button type="button" class="horse-btn${me.myDerby === h.id ? ' sel' : ''}" data-h="${h.id}" ${dr.phase !== 'betting' ? 'disabled' : ''}>
+          <span><span class="horse-num" style="background:${h.color};">${h.num}</span>${esc(h.name)}</span>
+          <span style="color:var(--acc-txt);">${dr.winnerIdx === h.id ? '🏆 WINNER!' : h.odds}</span>
+        </button>`).join('')}
+      </div>`;
+      mt.querySelectorAll('.horse-btn').forEach((b) => { b.onclick = () => { apiPost({ action: 'derby_bet', horseIdx: Number(b.dataset.h) }); toast('Bet placed — watch the TV!'); }; });
+    } else if (curGame === 'wheel') {
+      const wh = st.wheel;
+      const win = wh.lastIdx >= 0 ? wh.slices[wh.lastIdx] : null;
+      mt.innerHTML = `<div class="card" style="text-align:center;">
+        <div class="kicker">BAR PRIZE WHEEL</div>
+        <div class="title" style="font-size:2rem;margin:14px 0;">${win ? `🎉 ${esc(win.label)}` : 'WATCH THE TV SPIN!'}</div>
+        <div style="font-size:0.86rem;color:#cbd5e1;">Show this screen to your bartender if your name is called!</div>
+      </div>`;
+    }
+  }
+
+  async function poll() {
+    if (!joined || demo) return;
+    try {
+      const r = await fetch(`/api/games?room=${encodeURIComponent(room)}&playerId=${encodeURIComponent(pid)}&game=${encodeURIComponent(curGame || '')}`, { cache: 'no-store' });
+      const st = await r.json();
+      if (st && st.ok) {
+        if (!st.me && myName) { await apiPost({ action: 'join', name: myName, avatar: myAva }); return; }
+        lastState = st;
+        if ($('scrPlay').classList.contains('active')) renderGame(st);
+        else if ($('scrHub').classList.contains('active')) renderHub(st);
+      }
+    } catch (_) {}
+  }
+
+  async function doJoin() {
+    const nm = $('inpName').value.trim(), rm = $('inpRoom').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+    if (!nm || !rm) { $('joinErr').textContent = 'Enter your name and TV room code!'; return; }
+    myName = nm; room = rm;
+    localStorage.setItem('mb-trv-name', myName); localStorage.setItem('mb-trv-room', room); localStorage.setItem('mb-trv-ava', myAva);
+    const st = await apiPost({ action: 'join', name: myName, avatar: myAva });
+    if (st && st.ok) {
+      joined = true;
+      if (curGame && GAME_META[curGame] && !GAME_META[curGame].ext) { maybeShowRules(curGame, false); show('scrPlay'); renderGame(st); }
+      else { renderHub(st); show('scrHub'); }
+      if (pollInt) clearInterval(pollInt);
+      pollInt = setInterval(poll, 2200);
+    } else $('joinErr').textContent = (st && st.error) || 'Could not join room.';
+  }
+  $('btnJoin').onclick = doJoin;
+  if (!demo && myName && localStorage.getItem('mb-trv-room')) doJoin();
+
+  // Demo mode previews for EVERY game
+  if (demo) {
+    joined = true;
+    const base = {
+      ok: true, room: 'MB82', activeGame: demo === 'hub' ? 'squares' : demo,
+      enabledGames: Object.keys(GAME_META), holidayTheme: holOverride, playersCount: 18,
+      me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
+      squares: { awayLabel: 'CHI', homeLabel: 'GB', awayScore: 17, homeScore: 14, locked: true, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
+      pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [11, 4, 2, 1], totalVotes: 18 },
+      ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
+      survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS'] },
+      hilow: { idx: 0, locked: false, revealed: false, cat: 'MLB CAREER HR', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609 }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
+      tune: { idx: 0, locked: false, revealed: false, cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], ans: -1, voteCounts: [14,2,1,1], totalVotes: 18 },
+      keno: { round: 1, phase: 'picking', drawn: [4,12,22,33,48,60,72], playersPicked: 14, top: [] },
+      polls: { idx: 0, closed: false, q: { q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },
+      derby: { round: 1, phase: 'betting', horses: [{id:0,name:'WINDY CITY',color:'#dc2626',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#ea580c',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#eab308',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#16a34a',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#0284c7',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#7c3aed',num:6,odds:'8-1'}], winnerIdx: -1 },
+      wheel: { slices: [{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'}], lastIdx: 0 }
+    };
+    if (demo === 'hub') { lastState = base; renderHub(base); show('scrHub'); }
+    else { curGame = demo; maybeShowRules(demo, true); show('scrPlay'); renderGame(base); }
+  }
+})();
+</script>
+</body>
+</html>
