@@ -4936,13 +4936,17 @@
         .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: clamp(32px, 5.5vh, 52px); margin: 2px 0; }
         .tv-eq span { width: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--gm-acc), #ec4899); animation: gmEq 0.75s ease-in-out infinite alternate; }
         @keyframes gmEq { from { height: 22%; } to { height: 100%; } }
-        .tv-tune-hero { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); padding: 10px 14px; border-radius: 12px; background: linear-gradient(90deg, rgba(15,23,42,0.95), rgba(30,27,75,0.72)); border: 1.5px solid rgba(251,191,36,0.38); }
-        .tv-vinyl { width: clamp(84px, 14vh, 128px); height: clamp(84px, 14vh, 128px); border-radius: 50%; flex-shrink: 0; position: relative; overflow: hidden; border: 3px solid var(--gm-acc); background: radial-gradient(circle, #fbbf24 0 14%, #111827 15% 18%, #030712 19% 38%, #1f2937 40% 42%, #030712 44% 100%); box-shadow: 0 8px 22px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; }
+        .tv-tune-hero { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(16px, 2.2vw, 26px); border-radius: 14px; background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(30,27,75,0.78)); border: 1.5px solid rgba(251,191,36,0.44); }
+        .tv-vinyl { width: clamp(160px, 29vh, 240px); height: clamp(160px, 29vh, 240px); border-radius: 50%; flex-shrink: 0; position: relative; overflow: hidden; border: 4px solid var(--gm-acc); background: radial-gradient(circle, #fbbf24 0 14%, #111827 15% 18%, #030712 19% 38%, #1f2937 40% 42%, #030712 44% 100%); box-shadow: 0 12px 32px rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; }
         .tv-vinyl.spin { animation: tvVinylSpin 3.4s linear infinite; }
         @keyframes tvVinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .tv-vinyl-art { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
-        .tv-vinyl.revealed { border-radius: 10px; animation: none; background: #0f172a; }
-        .tv-tune-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .tv-vinyl.revealed { border-radius: 12px; animation: none; background: #0f172a; box-shadow: 0 14px 36px rgba(0,0,0,0.68), 0 0 22px rgba(251,191,36,0.28); }
+        .tv-tune-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        body.rotated-90 .tv-vinyl { width: clamp(240px, 27vw, 320px); height: clamp(240px, 27vw, 320px); }
+        body.rotated-90 .tv-tune-hero { flex-direction: column; text-align: center; gap: 16px; padding: 24px 18px; }
+        body.rotated-90 .tv-tune-meta { align-items: center; width: 100%; }
+        body.rotated-90 .tv-tune-hero .tv-eq { justify-content: center !important; }
         .tv-tune-prog { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
         .tv-tune-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gm-acc), #ec4899); transition: width 0.2s linear; }
         .tv-tune-sel { padding: 5px 9px; border-radius: 6px; background: #0d1629; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.26); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -10028,7 +10032,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #56</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #57</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -27049,11 +27053,11 @@
                 const tot = Math.max(1, obj.totalVotes || 0);
                 const ans = g === 'tune' ? obj.ans : (g === 'pickem' ? obj.answerIdx : -1);
                 const tuneHero = g === 'tune' ? `<div class="tv-tune-hero">
-                    <div class="tv-vinyl${obj.revealed ? ' revealed' : (gmTunePlaying ? ' spin' : '')}" id="tvTuneVinyl">${obj.revealed && obj.artwork ? `<img class="tv-vinyl-art" src="${escapeHtml(obj.artwork)}" alt="Album art">` : '<span style="font-size:1.5rem;z-index:2;">🎵</span>'}</div>
+                    <div class="tv-vinyl${obj.revealed ? ' revealed' : (gmTunePlaying ? ' spin' : '')}" id="tvTuneVinyl">${obj.revealed && obj.artwork ? `<img class="tv-vinyl-art" src="${escapeHtml(obj.artwork)}" alt="Album art">` : '<span style="font-size:clamp(2.2rem,5vh,3.4rem);z-index:2;">🎵</span>'}</div>
                     <div class="tv-tune-meta">
                         <div class="gm-stage-kicker">${escapeHtml(kicker)}</div>
-                        <div class="gm-stage-title" style="font-size:clamp(1.1rem,2.7vh,1.9rem);">${escapeHtml(title)}</div>
-                        <div class="tv-eq" style="justify-content:flex-start;height:28px;">${Array.from({length:16}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div>
+                        <div class="gm-stage-title" style="font-size:clamp(1.35rem,3.4vh,2.3rem);">${escapeHtml(title)}</div>
+                        <div class="tv-eq" style="justify-content:flex-start;height:clamp(34px,5.8vh,48px);">${Array.from({length:16}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div>
                         <div class="tv-tune-prog"><div class="tv-tune-prog-fill" id="tvTuneProgFill"></div></div>
                     </div>
                 </div>` : `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div><div class="gm-stage-title">${escapeHtml(title)}</div>`;
@@ -27154,7 +27158,7 @@
                         const ir = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(song.q)}&entity=song&limit=1`);
                         const ij = await ir.json();
                         const hit = ij?.results?.[0];
-                        if (hit) { previewUrl = hit.previewUrl || ''; artwork = String(hit.artworkUrl100 || '').replace('100x100bb', '400x400bb'); }
+                        if (hit) { previewUrl = hit.previewUrl || ''; artwork = String(hit.artworkUrl100 || '').replace('100x100bb', '600x600bb'); }
                     } catch (_) {}
                     arcadeState.tune = { ...arcadeState.tune, cat: song.cat, clue: song.clue, title: song.title, artist: song.artist, opts, ans: -1, _realAns: opts.indexOf(song.title), previewUrl, artwork, _realArt: artwork, revealed: false, locked: false, voteCounts: [0,0,0,0], totalVotes: 0 };
                 } catch (_) {}

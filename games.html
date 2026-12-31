@@ -400,7 +400,7 @@
       mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
     } else if (curGame === 'tune') {
       const tn = st.tune;
-      const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:92px;height:92px;border-radius:10px;border:2px solid var(--acc);object-fit:cover;margin:0 auto;display:block;">` : '';
+      const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:164px;height:164px;border-radius:12px;border:3px solid var(--acc);box-shadow:0 8px 22px rgba(0,0,0,0.55);object-fit:cover;margin:4px auto;display:block;">` : '';
       const playBtn = tn.previewUrl ? `<button type="button" class="pill-btn" id="btnPhoneClip" style="align-self:flex-start;">🔊 Hear Clip on Phone</button>` : '';
       const subTitle = (tn.revealed && tn.title) ? `${esc(tn.title)} — ${esc(tn.artist || '')}` : esc(tn.clue);
       mt.innerHTML = `<div class="card">

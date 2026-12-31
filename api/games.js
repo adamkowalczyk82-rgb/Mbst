@@ -139,7 +139,7 @@ async function resolveTuneAudio(song) {
         if (!hit) return { previewUrl: '', artwork: '' };
         const out = {
             previewUrl: String(hit.previewUrl || ''),
-            artwork: String(hit.artworkUrl100 || '').replace('100x100bb', '400x400bb')
+            artwork: String(hit.artworkUrl100 || '').replace('100x100bb', '600x600bb')
         };
         globalThis.__mbTuneCache.set(song.id, out);
         return out;
