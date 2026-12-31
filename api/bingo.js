@@ -6,7 +6,7 @@
 const ROOM_TTL_SEC = 86400; // 24 hours
 const MAX_PLAYERS = 80;
 const ALLOWED_AVATARS = ['🏈', '🏀', '⚾', '🏒', '🍺', '🔥', '👑', '🐂', '🎯', '⚡', '🏆', '🦅', '🐺', '🎲', '⭐', '🥊'];
-const ALLOWED_PATTERNS = ['line', 'corners', 'blackout'];
+const ALLOWED_PATTERNS = ['line', 'corners', 'x', 'plus', 't', 'frame', 'blackout', 'stage'];
 const ALLOWED_HOLIDAY_THEMES = ['', 'xmas', 'tgiv', 'nye', 'stpat', 'halloween', 'july4', 'patriotic', 'sb', 'worldseries', 'nbafinals', 'stanleycup', 'marchmadness', 'opening'];
 
 const SPORTS_DECKS = {
@@ -223,19 +223,48 @@ function buildClassicCard(seedStr) {
     return cells;
 }
 
-function buildSportsCard(seedStr, sportKey) {
-    const deck = SPORTS_DECKS[sanitizeSport(sportKey)];
+function sanitizeCustomSquares(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+        const lbl = String(typeof item === 'string' ? item : (item?.label || item?.short || '')).trim().toUpperCase().slice(0, 22);
+        if (!lbl) continue;
+        const id = 'cust_' + lbl.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 18);
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        out.push({ id, label: lbl, short: lbl.slice(0, 10), auto: false, custom: true });
+        if (out.length >= 12) break;
+    }
+    return out;
+}
+
+function getEffectiveDeck(state) {
+    const base = SPORTS_DECKS[sanitizeSport(state.sport)];
+    const custom = sanitizeCustomSquares(state.customSquares);
+    if (!custom.length) return base;
+    return { ...base, squares: [...base.squares, ...custom] };
+}
+
+function buildSportsCard(seedStr, sportKey, customSquares = []) {
+    const base = SPORTS_DECKS[sanitizeSport(sportKey)];
+    const custom = sanitizeCustomSquares(customSquares);
+    const allSquares = custom.length ? [...base.squares, ...custom] : base.squares;
     const rng = mulberry32(hashSeed(seedStr));
-    const autoPool = shuffleSeeded(deck.squares.filter((x) => x.auto), rng);
-    const manPool = shuffleSeeded(deck.squares.filter((x) => !x.auto), rng);
-    // Guarantee strong mix: ~17 auto-verified squares + ~7 fun manual bar squares + FREE center
+    const autoPool = shuffleSeeded(base.squares.filter((x) => x.auto), rng);
+    const manPool = shuffleSeeded(base.squares.filter((x) => !x.auto), rng);
+    const custPool = shuffleSeeded(custom, rng);
+    // Guarantee strong mix: custom squares prioritized + ~16 auto-verified + manual bar squares
+    const custPick = custPool.slice(0, Math.min(4, custPool.length));
+    const manNeed = Math.max(3, 7 - custPick.length);
+    const autoNeed = 24 - custPick.length - manNeed;
     const pick = shuffleSeeded([
-        ...autoPool.slice(0, 17),
-        ...manPool.slice(0, 7)
+        ...custPick,
+        ...autoPool.slice(0, autoNeed),
+        ...manPool.slice(0, manNeed)
     ], rng);
-    // If a deck had fewer than 24 picked, top up from remaining
     const usedIds = new Set(pick.map((x) => x.id));
-    for (const sq of shuffleSeeded(deck.squares, rng)) {
+    for (const sq of shuffleSeeded(allSquares, rng)) {
         if (pick.length >= 24) break;
         if (!usedIds.has(sq.id)) { pick.push(sq); usedIds.add(sq.id); }
     }
@@ -257,17 +286,23 @@ function emptyRoom(code) {
         gameId: '',
         gameLabel: '',
         gameHeader: 'BEARS',
-        pattern: 'line',       // 'line' | 'corners' | 'blackout'
-        holidayTheme: '',      // '' | 'xmas' | 'tgiv' | 'nye' | ...
+        pattern: 'line',       // 'line' | 'corners' | 'x' | 'plus' | 't' | 'frame' | 'blackout' | 'stage'
+        stagePhase: 1,         // for 'stage' mode: 1 = 5-in-a-row, 2 = blackout
+        holidayTheme: '',
+        prizeText: '',
+        customSquares: [],
+        voiceCaller: false,
         round: 1,
-        autoDrawSec: 10,       // 0 = manual
+        autoDrawSec: 10,
         autoPaused: false,
         nextDrawAt: 0,
-        called: [],            // classic: [1..75]
-        calledEvents: [],      // sports: ['td', 'int', ...]
-        latestEvent: null,     // { id, label, detail, at }
-        winner: null,          // { playerId, name, avatar, cardNum, lineIndices, pattern, labels, at }
-        players: {}            // { [id]: { id, name, avatar, cardNum, wins, joinedAt, cardRound, cardMode, cardSport, card, daubs } }
+        called: [],
+        calledEvents: [],
+        latestEvent: null,     // { id, label, detail, auto, hitsCount, at }
+        winner: null,          // { playerId, name, avatar, cardNum, cardSlot, card, lineIndices, pattern, labels, at }
+        stageWinners: [],      // winners log within multi-stage round
+        players: {},           // { [id]: { id, name, avatar, cardNum, wins, joinedAt, cardRound, cardMode, cardSport, card, daubs, card2, daubs2, dualCards } }
+        hallOfFame: []         // [{ name, avatar, wins, lastWinAt }]
     };
 }
 
@@ -277,18 +312,35 @@ function ensurePlayerCard(state, p) {
         || p.cardMode !== state.mode
         || (state.mode === 'sports' && p.cardSport !== state.sport);
     if (needNew) {
-        const seed = `${state.room}:${state.round}:${state.mode}:${state.sport}:${p.id}`;
-        p.card = state.mode === 'sports' ? buildSportsCard(seed, state.sport) : buildClassicCard(seed);
+        const seed = `${state.room}:${state.round}:${state.mode}:${state.sport}:${p.id}:1`;
+        const seed2 = `${state.room}:${state.round}:${state.mode}:${state.sport}:${p.id}:2`;
+        p.card = state.mode === 'sports' ? buildSportsCard(seed, state.sport, state.customSquares) : buildClassicCard(seed);
+        p.card2 = state.mode === 'sports' ? buildSportsCard(seed2, state.sport, state.customSquares) : buildClassicCard(seed2);
         p.cardRound = state.round;
         p.cardMode = state.mode;
         p.cardSport = state.sport;
         p.daubs = [];
+        p.daubs2 = [];
+    } else if (!Array.isArray(p.card2) || p.card2.length !== 25) {
+        const seed2 = `${state.room}:${state.round}:${state.mode}:${state.sport}:${p.id}:2`;
+        p.card2 = state.mode === 'sports' ? buildSportsCard(seed2, state.sport, state.customSquares) : buildClassicCard(seed2);
+        p.daubs2 = [];
     }
     if (!Array.isArray(p.daubs)) p.daubs = [];
+    if (!Array.isArray(p.daubs2)) p.daubs2 = [];
+}
+
+function getEffectivePattern(state) {
+    if (state.pattern === 'stage') return (Number(state.stagePhase || 1) === 2) ? 'blackout' : 'line';
+    return sanitizePattern(state.pattern);
 }
 
 function getWinningLines(pattern) {
     if (pattern === 'corners') return [[0, 4, 20, 24]];
+    if (pattern === 'x') return [[0, 4, 6, 8, 12, 16, 18, 20, 24]];
+    if (pattern === 'plus') return [[2, 7, 10, 11, 12, 13, 14, 17, 22]];
+    if (pattern === 't') return [[0, 1, 2, 3, 4, 7, 12, 17, 22]];
+    if (pattern === 'frame') return [[0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24]];
     if (pattern === 'blackout') return [Array.from({ length: 25 }, (_, i) => i)];
     // Classic 5-in-a-row: 5 rows, 5 cols, 2 diagonals
     const lines = [];
@@ -298,21 +350,20 @@ function getWinningLines(pattern) {
     return lines;
 }
 
-function evaluateCard(state, p, includePlayerManual = true) {
-    ensurePlayerCard(state, p);
-    const lines = getWinningLines(state.pattern);
+function evaluateSingleCard(state, cardArr, daubArr, includePlayerManual = true) {
+    const effPat = getEffectivePattern(state);
+    const lines = getWinningLines(effPat);
     const calledNumSet = new Set(state.called || []);
     const calledEvtSet = new Set(state.calledEvents || []);
-    const daubSet = new Set(p.daubs || []);
-    const deck = state.mode === 'sports' ? SPORTS_DECKS[sanitizeSport(state.sport)] : null;
+    const daubSet = new Set(daubArr || []);
+    const deck = state.mode === 'sports' ? getEffectiveDeck(state) : null;
     const sqMap = {};
     if (deck) deck.squares.forEach((sq) => { sqMap[sq.id] = sq; });
 
     const isCellMarked = (idx) => {
-        const val = p.card[idx];
+        const val = cardArr[idx];
         if (idx === 12 || val === 0 || val === 'FREE') return true;
         if (state.mode === 'classic') return calledNumSet.has(Number(val));
-        // Sports mode: auto squares must be verified in calledEvents; manual bar squares count when player tapped them (or host toggled them)
         const meta = sqMap[val];
         if (calledEvtSet.has(val)) return true;
         if (includePlayerManual && meta && !meta.auto && daubSet.has(val)) return true;
@@ -324,6 +375,7 @@ function evaluateCard(state, p, includePlayerManual = true) {
     let bestLine = null;
     let winLine = null;
     const neededLabels = new Set();
+    const neededIndices = new Set();
 
     for (const ln of lines) {
         const missing = ln.filter((i) => !marked[i]);
@@ -337,20 +389,29 @@ function evaluateCard(state, p, includePlayerManual = true) {
         }
         if (missing.length === 1) {
             const idx = missing[0];
-            const val = p.card[idx];
+            neededIndices.add(idx);
+            const val = cardArr[idx];
             if (state.mode === 'classic') neededLabels.add(ballLabel(val));
             else neededLabels.add(sqMap[val]?.short || String(val).toUpperCase());
         }
     }
 
+    const totalMarked = marked.filter(Boolean).length;
     return {
         marked,
+        totalMarked,
         need: bestNeed,
         hasBingo: !!winLine,
         winLine,
         bestLine,
-        neededLabels: Array.from(neededLabels).slice(0, 3)
+        neededIndices: Array.from(neededIndices).slice(0, 6),
+        neededLabels: Array.from(neededLabels).slice(0, 4)
     };
+}
+
+function evaluateCard(state, p, includePlayerManual = true) {
+    ensurePlayerCard(state, p);
+    return evaluateSingleCard(state, p.card, p.daubs, includePlayerManual);
 }
 
 function ballLabel(n) {
@@ -373,19 +434,74 @@ async function kvFetch(cfg, args) {
     return res.json();
 }
 
+async function loadHof(code, fallbackArr) {
+    const cfg = getKvConfig();
+    if (cfg) {
+        try {
+            const j = await kvFetch(cfg, ['GET', `mbbingo:hof:${code}`]);
+            if (j && typeof j.result === 'string' && j.result) {
+                const arr = JSON.parse(j.result);
+                if (Array.isArray(arr)) return arr;
+            }
+        } catch (_) {}
+    }
+    if (!globalThis.__mbBingoHof) globalThis.__mbBingoHof = new Map();
+    return globalThis.__mbBingoHof.get(code) || (Array.isArray(fallbackArr) ? fallbackArr : []);
+}
+
+async function saveHof(code, list) {
+    const clean = Array.isArray(list) ? list.slice(0, 12) : [];
+    if (!globalThis.__mbBingoHof) globalThis.__mbBingoHof = new Map();
+    globalThis.__mbBingoHof.set(code, clean);
+    const cfg = getKvConfig();
+    if (cfg) {
+        try { await kvFetch(cfg, ['SET', `mbbingo:hof:${code}`, JSON.stringify(clean)]); } catch (_) {}
+    }
+    return clean;
+}
+
+async function recordBingoWinnerHof(code, state, p) {
+    const hof = Array.isArray(state.hallOfFame) ? state.hallOfFame.slice() : [];
+    const key = String(p.name || '').toUpperCase();
+    const ex = hof.find((x) => String(x.name || '').toUpperCase() === key);
+    if (ex) {
+        ex.wins = Number(ex.wins || 0) + 1;
+        ex.avatar = p.avatar || ex.avatar;
+        ex.lastWinAt = Date.now();
+    } else {
+        hof.push({ name: p.name, avatar: p.avatar || '🏆', wins: 1, lastWinAt: Date.now() });
+    }
+    hof.sort((a, b) => (b.wins || 0) - (a.wins || 0) || (b.lastWinAt || 0) - (a.lastWinAt || 0));
+    state.hallOfFame = await saveHof(code, hof);
+}
+
 async function loadRoom(code) {
     const cfg = getKvConfig();
     if (cfg) {
         try {
             const j = await kvFetch(cfg, ['GET', `mbbingo:${code}`]);
             if (j && typeof j.result === 'string' && j.result) {
-                return { state: JSON.parse(j.result), storage: 'redis' };
+                const st = JSON.parse(j.result);
+                if (!Array.isArray(st.hallOfFame)) st.hallOfFame = await loadHof(code, []);
+                if (!Array.isArray(st.customSquares)) st.customSquares = [];
+                if (!Array.isArray(st.stageWinners)) st.stageWinners = [];
+                return { state: st, storage: 'redis' };
             }
-            return { state: emptyRoom(code), storage: 'redis' };
+            const empty = emptyRoom(code);
+            empty.hallOfFame = await loadHof(code, []);
+            return { state: empty, storage: 'redis' };
         } catch (_) {}
     }
     const existing = globalThis.__mbBingoRooms.get(code);
-    return { state: existing || emptyRoom(code), storage: 'memory' };
+    if (existing) {
+        if (!Array.isArray(existing.hallOfFame)) existing.hallOfFame = await loadHof(code, []);
+        if (!Array.isArray(existing.customSquares)) existing.customSquares = [];
+        if (!Array.isArray(existing.stageWinners)) existing.stageWinners = [];
+        return { state: existing, storage: 'memory' };
+    }
+    const empty = emptyRoom(code);
+    empty.hallOfFame = await loadHof(code, []);
+    return { state: empty, storage: 'memory' };
 }
 
 async function saveRoom(code, state) {
@@ -410,45 +526,66 @@ async function saveRoom(code, state) {
 function buildPublicPayload(state, storage, playerId, includeHostPlayers = false) {
     const list = Object.values(state.players || {});
     const closestFull = list.map((p) => {
-        const ev = evaluateCard(state, p, true);
+        ensurePlayerCard(state, p);
+        const ev1 = evaluateSingleCard(state, p.card, p.daubs, true);
+        const ev2 = p.dualCards ? evaluateSingleCard(state, p.card2, p.daubs2, true) : null;
+        const bestEv = (ev2 && (ev2.need < ev1.need || (ev2.need === ev1.need && ev2.totalMarked > ev1.totalMarked))) ? ev2 : ev1;
         return {
             id: p.id,
             name: p.name,
             avatar: p.avatar || '🏈',
             cardNum: p.cardNum || 1,
+            dualCards: !!p.dualCards,
             wins: p.wins || 0,
-            need: ev.need,
-            hasBingo: ev.hasBingo,
+            need: bestEv.need,
+            hasBingo: bestEv.hasBingo,
+            totalMarked: bestEv.totalMarked,
             joinedAt: p.joinedAt || 0,
             cardRound: p.cardRound,
             cardMode: p.cardMode,
             cardSport: p.cardSport,
             card: p.card,
-            daubs: p.daubs
+            daubs: p.daubs,
+            card2: p.card2,
+            daubs2: p.daubs2
         };
     });
-    closestFull.sort((a, b) => a.need - b.need || b.wins - a.wins || a.joinedAt - b.joinedAt);
+    closestFull.sort((a, b) => a.need - b.need || b.totalMarked - a.totalMarked || b.wins - a.wins || a.joinedAt - b.joinedAt);
 
     let me = null;
     if (playerId && state.players && state.players[playerId]) {
         const p = state.players[playerId];
-        const ev = evaluateCard(state, p, true);
+        ensurePlayerCard(state, p);
+        const ev1 = evaluateSingleCard(state, p.card, p.daubs, true);
+        const ev2 = evaluateSingleCard(state, p.card2, p.daubs2, true);
         me = {
             name: p.name,
             avatar: p.avatar || '🏈',
             cardNum: p.cardNum || 1,
+            dualCards: !!p.dualCards,
             wins: p.wins || 0,
             card: p.card,
             daubs: p.daubs || [],
-            marked: ev.marked,
-            need: ev.need,
-            hasBingo: ev.hasBingo,
-            winLine: ev.winLine,
-            neededLabels: ev.neededLabels
+            marked: ev1.marked,
+            totalMarked: ev1.totalMarked,
+            need: ev1.need,
+            hasBingo: ev1.hasBingo,
+            winLine: ev1.winLine,
+            neededIndices: ev1.neededIndices,
+            neededLabels: ev1.neededLabels,
+            card2: p.card2,
+            daubs2: p.daubs2 || [],
+            marked2: ev2.marked,
+            totalMarked2: ev2.totalMarked,
+            need2: ev2.need,
+            hasBingo2: ev2.hasBingo,
+            winLine2: ev2.winLine,
+            neededIndices2: ev2.neededIndices,
+            neededLabels2: ev2.neededLabels
         };
     }
 
-    const deck = state.mode === 'sports' ? SPORTS_DECKS[sanitizeSport(state.sport)] : null;
+    const deck = state.mode === 'sports' ? getEffectiveDeck(state) : null;
     return {
         ok: true,
         room: state.room,
@@ -460,7 +597,12 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
         gameLabel: state.gameLabel || (deck ? `${deck.label} BINGO` : 'CLASSIC 1-75'),
         gameHeader: state.gameHeader || (deck ? deck.header : 'BINGO'),
         pattern: state.pattern,
+        effectivePattern: getEffectivePattern(state),
+        stagePhase: Number(state.stagePhase || 1),
         holidayTheme: sanitizeHolidayTheme(state.holidayTheme),
+        prizeText: String(state.prizeText || '').slice(0, 60),
+        customSquares: sanitizeCustomSquares(state.customSquares),
+        voiceCaller: !!state.voiceCaller,
         round: state.round || 1,
         autoDrawSec: state.autoDrawSec || 0,
         autoPaused: !!state.autoPaused,
@@ -470,9 +612,11 @@ function buildPublicPayload(state, storage, playerId, includeHostPlayers = false
         latestEvent: state.latestEvent || null,
         deck: deck ? deck.squares : null,
         winner: state.winner || null,
+        stageWinners: Array.isArray(state.stageWinners) ? state.stageWinners : [],
+        hallOfFame: Array.isArray(state.hallOfFame) ? state.hallOfFame.slice(0, 10) : [],
         playersCount: closestFull.length,
         oneAwayCount: closestFull.filter((x) => x.need === 1).length,
-        closest: closestFull.slice(0, 8).map(({ id, card, daubs, cardRound, cardMode, cardSport, ...rest }) => rest),
+        closest: closestFull.slice(0, 8).map(({ id, card, daubs, card2, daubs2, cardRound, cardMode, cardSport, ...rest }) => rest),
         ...(includeHostPlayers ? { hostPlayers: closestFull.slice(0, MAX_PLAYERS) } : {}),
         me
     };
@@ -506,13 +650,16 @@ function restoreHostPlayers(state, list) {
             name: sanitizeName(kp.name),
             avatar: sanitizeAvatar(kp.avatar),
             cardNum: Number(kp.cardNum || (idx + 1)),
+            dualCards: !!kp.dualCards,
             wins: Math.max(0, Number(kp.wins || 0)),
             joinedAt: Number(kp.joinedAt || Date.now()),
             cardRound: kp.cardRound || state.round,
             cardMode: kp.cardMode || state.mode,
             cardSport: kp.cardSport || state.sport,
             card: Array.isArray(kp.card) && kp.card.length === 25 ? kp.card : null,
-            daubs: Array.isArray(kp.daubs) ? kp.daubs : []
+            daubs: Array.isArray(kp.daubs) ? kp.daubs : [],
+            card2: Array.isArray(kp.card2) && kp.card2.length === 25 ? kp.card2 : null,
+            daubs2: Array.isArray(kp.daubs2) ? kp.daubs2 : []
         };
         ensurePlayerCard(state, state.players[pid]);
     });
@@ -549,6 +696,9 @@ module.exports = async (req, res) => {
                 if (body.sport) state.sport = sanitizeSport(body.sport);
                 if (body.pattern) state.pattern = sanitizePattern(body.pattern);
                 if (typeof body.holidayTheme === 'string') state.holidayTheme = sanitizeHolidayTheme(body.holidayTheme);
+                if (typeof body.prizeText === 'string') state.prizeText = body.prizeText.trim().slice(0, 60);
+                if (typeof body.voiceCaller === 'boolean') state.voiceCaller = body.voiceCaller;
+                if (Array.isArray(body.customSquares)) state.customSquares = sanitizeCustomSquares(body.customSquares);
                 if (typeof body.gameId === 'string') state.gameId = body.gameId.slice(0, 64);
                 if (typeof body.gameLabel === 'string') state.gameLabel = body.gameLabel.slice(0, 48);
                 if (typeof body.gameHeader === 'string') state.gameHeader = body.gameHeader.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'BINGO';
@@ -556,7 +706,7 @@ module.exports = async (req, res) => {
                 if (typeof body.autoPaused === 'boolean') state.autoPaused = body.autoPaused;
                 if (Number.isFinite(Number(body.nextDrawAt))) state.nextDrawAt = Number(body.nextDrawAt);
                 if (Array.isArray(body.calledEvents) && state.mode === 'sports') {
-                    const deck = SPORTS_DECKS[sanitizeSport(state.sport)];
+                    const deck = getEffectiveDeck(state);
                     const validIds = new Set(deck.squares.map((sq) => sq.id));
                     const curSet = new Set(state.calledEvents || []);
                     for (const evId of body.calledEvents) {
@@ -564,7 +714,8 @@ module.exports = async (req, res) => {
                         if (validIds.has(clean) && !curSet.has(clean)) {
                             curSet.add(clean);
                             const sq = deck.squares.find((x) => x.id === clean);
-                            state.latestEvent = { id: clean, label: sq?.label || clean.toUpperCase(), detail: String(body.eventDetail || 'AUTO-DETECTED • ESPN'), at: Date.now() };
+                            const hitsCount = Object.values(state.players || {}).filter((p) => (p.card || []).includes(clean) || (p.dualCards && (p.card2 || []).includes(clean))).length;
+                            state.latestEvent = { id: clean, label: sq?.label || clean.toUpperCase(), detail: String(body.eventDetail || 'AUTO-DETECTED • ESPN'), auto: true, hitsCount, at: Date.now() };
                         }
                     }
                     state.calledEvents = Array.from(curSet);
@@ -576,11 +727,7 @@ module.exports = async (req, res) => {
             }
 
             if (action === 'draw') {
-                if (state.mode !== 'classic') {
-                    res.status(200).json(buildPublicPayload(state, 'memory', '', true));
-                    return;
-                }
-                if (state.winner) {
+                if (state.mode !== 'classic' || state.winner) {
                     res.status(200).json(buildPublicPayload(state, 'memory', '', true));
                     return;
                 }
@@ -590,7 +737,8 @@ module.exports = async (req, res) => {
                 if (avail.length) {
                     const pick = avail[Math.floor(Math.random() * avail.length)];
                     state.called = [...(state.called || []), pick];
-                    state.latestEvent = { id: String(pick), label: ballLabel(pick), detail: `CALL #${state.called.length} OF 75`, at: Date.now() };
+                    const hitsCount = Object.values(state.players || {}).filter((p) => (p.card || []).includes(pick) || (p.dualCards && (p.card2 || []).includes(pick))).length;
+                    state.latestEvent = { id: String(pick), label: ballLabel(pick), detail: `CALL #${state.called.length} OF 75`, hitsCount, at: Date.now() };
                     state.nextDrawAt = (state.autoDrawSec > 0 && !state.autoPaused) ? (Date.now() + state.autoDrawSec * 1000) : 0;
                 }
                 const storage = await saveRoom(roomCode, state);
@@ -601,7 +749,7 @@ module.exports = async (req, res) => {
             if (action === 'toggle_event') {
                 if (state.mode === 'sports') {
                     const evId = String(body.eventId || '').trim();
-                    const deck = SPORTS_DECKS[sanitizeSport(state.sport)];
+                    const deck = getEffectiveDeck(state);
                     const sq = deck.squares.find((x) => x.id === evId);
                     if (sq) {
                         const set = new Set(state.calledEvents || []);
@@ -609,10 +757,26 @@ module.exports = async (req, res) => {
                             set.delete(evId);
                         } else {
                             set.add(evId);
-                            state.latestEvent = { id: evId, label: sq.label, detail: body.auto ? 'AUTO-DETECTED • ESPN' : 'CALLED BY HOUSE', at: Date.now() };
+                            const hitsCount = Object.values(state.players || {}).filter((p) => (p.card || []).includes(evId) || (p.dualCards && (p.card2 || []).includes(evId))).length;
+                            state.latestEvent = { id: evId, label: sq.label, detail: body.auto ? 'AUTO-DETECTED • ESPN' : 'CALLED BY HOUSE', auto: !!body.auto, hitsCount, at: Date.now() };
                         }
                         state.calledEvents = Array.from(set);
                     }
+                }
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
+                return;
+            }
+
+            if (action === 'continue_stage') {
+                if (state.pattern === 'stage' && Number(state.stagePhase || 1) === 1) {
+                    if (state.winner) {
+                        state.stageWinners = [...(state.stageWinners || []), { stage: 1, name: state.winner.name, avatar: state.winner.avatar, labels: state.winner.labels }];
+                    }
+                    state.stagePhase = 2;
+                    state.winner = null;
+                    state.autoPaused = false;
+                    state.nextDrawAt = (state.mode === 'classic' && state.autoDrawSec > 0) ? (Date.now() + state.autoDrawSec * 1000) : 0;
                 }
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', true));
@@ -624,10 +788,15 @@ module.exports = async (req, res) => {
                 if (body.sport) state.sport = sanitizeSport(body.sport);
                 if (body.pattern) state.pattern = sanitizePattern(body.pattern);
                 if (typeof body.holidayTheme === 'string') state.holidayTheme = sanitizeHolidayTheme(body.holidayTheme);
+                if (typeof body.prizeText === 'string') state.prizeText = body.prizeText.trim().slice(0, 60);
+                if (typeof body.voiceCaller === 'boolean') state.voiceCaller = body.voiceCaller;
+                if (Array.isArray(body.customSquares)) state.customSquares = sanitizeCustomSquares(body.customSquares);
                 if (typeof body.gameId === 'string') state.gameId = body.gameId.slice(0, 64);
                 if (typeof body.gameLabel === 'string') state.gameLabel = body.gameLabel.slice(0, 48);
                 if (typeof body.gameHeader === 'string') state.gameHeader = body.gameHeader.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'BINGO';
                 state.round = (state.round || 1) + 1;
+                state.stagePhase = 1;
+                state.stageWinners = [];
                 state.called = [];
                 state.calledEvents = [];
                 state.latestEvent = null;
@@ -653,14 +822,27 @@ module.exports = async (req, res) => {
                     state.players[pid] = {
                         id: pid, name, avatar,
                         cardNum: Object.keys(state.players).length + 1,
+                        dualCards: !!body.dualCards,
                         wins: 0, joinedAt: Date.now(),
-                        cardRound: 0, cardMode: '', cardSport: '', card: null, daubs: []
+                        cardRound: 0, cardMode: '', cardSport: '', card: null, daubs: [], card2: null, daubs2: []
                     };
                 } else {
                     state.players[pid].name = name;
                     state.players[pid].avatar = avatar;
+                    if (typeof body.dualCards === 'boolean') state.players[pid].dualCards = body.dualCards;
                 }
                 ensurePlayerCard(state, state.players[pid]);
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, pid));
+                return;
+            }
+
+            if (action === 'set_dual') {
+                const pid = sanitizePlayerId(body.playerId);
+                const p = state.players && state.players[pid];
+                if (!p) { res.status(400).json({ ok: false, error: 'Join the room first' }); return; }
+                p.dualCards = !!body.dualCards;
+                ensurePlayerCard(state, p);
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid));
                 return;
@@ -671,11 +853,14 @@ module.exports = async (req, res) => {
                 const p = state.players && state.players[pid];
                 if (!p) { res.status(400).json({ ok: false, error: 'Join the room first' }); return; }
                 ensurePlayerCard(state, p);
+                const slot = Number(body.cardSlot) === 2 ? 2 : 1;
                 const val = state.mode === 'classic' ? Number(body.value) : String(body.value || '').trim();
-                if (!p.daubs) p.daubs = [];
-                const idx = p.daubs.indexOf(val);
-                if (idx >= 0) p.daubs.splice(idx, 1);
-                else if (p.card.includes(val)) p.daubs.push(val);
+                const cardArr = slot === 2 ? p.card2 : p.card;
+                const daubKey = slot === 2 ? 'daubs2' : 'daubs';
+                if (!p[daubKey]) p[daubKey] = [];
+                const idx = p[daubKey].indexOf(val);
+                if (idx >= 0) p[daubKey].splice(idx, 1);
+                else if (cardArr.includes(val)) p[daubKey].push(val);
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid));
                 return;
@@ -689,27 +874,45 @@ module.exports = async (req, res) => {
                     res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: `${state.winner.name} already won this round!` });
                     return;
                 }
-                const ev = evaluateCard(state, p, true);
-                if (!ev.hasBingo || !ev.winLine) {
-                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: `Not a valid Bingo yet (${ev.need} away).` });
+                ensurePlayerCard(state, p);
+                const ev1 = evaluateSingleCard(state, p.card, p.daubs, true);
+                const ev2 = p.dualCards ? evaluateSingleCard(state, p.card2, p.daubs2, true) : null;
+                let winSlot = 0, winEv = null, winCard = null;
+                const pref = Number(body.cardSlot) === 2 ? 2 : 1;
+                if (pref === 2 && ev2 && ev2.hasBingo) { winSlot = 2; winEv = ev2; winCard = p.card2; }
+                else if (ev1.hasBingo) { winSlot = 1; winEv = ev1; winCard = p.card; }
+                else if (ev2 && ev2.hasBingo) { winSlot = 2; winEv = ev2; winCard = p.card2; }
+                if (!winEv || !winEv.winLine) {
+                    const bestNeed = ev2 ? Math.min(ev1.need, ev2.need) : ev1.need;
+                    res.status(200).json({ ...buildPublicPayload(state, 'memory', pid), ok: false, error: `Not a valid Bingo yet (${bestNeed} away).` });
                     return;
                 }
-                const deck = state.mode === 'sports' ? SPORTS_DECKS[sanitizeSport(state.sport)] : null;
+                const deck = state.mode === 'sports' ? getEffectiveDeck(state) : null;
                 const sqMap = {};
                 if (deck) deck.squares.forEach((sq) => { sqMap[sq.id] = sq; });
-                const labels = ev.winLine.map((i) => {
-                    const v = p.card[i];
+                const labels = winEv.winLine.map((i) => {
+                    const v = winCard[i];
                     if (state.mode === 'classic') return ballLabel(v);
                     return v === 'FREE' ? 'FREE' : (sqMap[v]?.short || String(v).toUpperCase());
                 });
+                const cardDisplay = winCard.map((v, i) => {
+                    if (i === 12 || v === 0 || v === 'FREE') return 'FREE';
+                    if (state.mode === 'classic') return String(v);
+                    return sqMap[v]?.short || String(v).toUpperCase();
+                });
                 p.wins = (p.wins || 0) + 1;
+                await recordBingoWinnerHof(roomCode, state, p);
                 state.winner = {
                     playerId: pid,
                     name: p.name,
                     avatar: p.avatar || '🏈',
                     cardNum: p.cardNum || 1,
-                    pattern: state.pattern,
-                    lineIndices: ev.winLine,
+                    cardSlot: winSlot,
+                    pattern: getEffectivePattern(state),
+                    stagePhase: Number(state.stagePhase || 1),
+                    isStageFirst: state.pattern === 'stage' && Number(state.stagePhase || 1) === 1,
+                    lineIndices: winEv.winLine,
+                    cardDisplay,
                     labels,
                     callsCount: state.mode === 'classic' ? (state.called || []).length : (state.calledEvents || []).length,
                     at: Date.now()
@@ -721,14 +924,26 @@ module.exports = async (req, res) => {
             }
 
             if (action === 'reset') {
+                const keptHof = Array.isArray(state.hallOfFame) ? state.hallOfFame : [];
                 const fresh = emptyRoom(roomCode);
                 fresh.mode = state.mode;
                 fresh.sport = state.sport;
                 fresh.pattern = state.pattern;
                 fresh.holidayTheme = sanitizeHolidayTheme(state.holidayTheme);
+                fresh.prizeText = state.prizeText || '';
+                fresh.voiceCaller = !!state.voiceCaller;
+                fresh.customSquares = sanitizeCustomSquares(state.customSquares);
                 fresh.autoDrawSec = state.autoDrawSec;
+                fresh.hallOfFame = keptHof;
                 const storage = await saveRoom(roomCode, fresh);
                 res.status(200).json(buildPublicPayload(fresh, storage, '', true));
+                return;
+            }
+
+            if (action === 'reset_hof') {
+                state.hallOfFame = await saveHof(roomCode, []);
+                const storage = await saveRoom(roomCode, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', true));
                 return;
             }
 
