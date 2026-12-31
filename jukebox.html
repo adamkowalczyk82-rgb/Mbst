@@ -121,29 +121,48 @@
 
     <!-- Now Playing -->
     <div class="card np" id="npCard">
-      <div class="kicker" id="npKicker">NOW PLAYING</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div class="kicker" id="npKicker">NOW PLAYING</div>
+        <button type="button" class="act-btn" id="btnVeto" style="display:none;background:#3f1d2e;border-color:#f87171;color:#fecaca;font-size:0.7rem;padding:4px 9px;">👎 Skip 0/5</button>
+      </div>
       <div class="np-row" id="npBody"><div class="empty">Queue the first song below!</div></div>
       <div class="prog"><div class="prog-fill" id="npProg"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#94a3b8;font-weight:700;margin-top:-3px;">
+        <span id="npElapsed" style="color:#fde047;">0:00</span>
+        <span id="npTotal">--:--</span>
+      </div>
     </div>
 
     <!-- Search -->
     <div class="card">
-      <div class="kicker">SEARCH &amp; REQUEST A SONG</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="kicker">SEARCH &amp; REQUEST A SONG</span>
+        <a id="plLink" href="#" target="_blank" rel="noopener" style="display:none;font-size:0.7rem;color:#86efac;text-decoration:none;font-weight:700;">♫ Open Playlist ↗</a>
+      </div>
       <form class="search-row" id="searchForm">
         <input class="inp" id="inpSearch" placeholder="Song or artist (e.g. Mr. Brightside)" autocomplete="off">
         <button type="submit" class="btn-go">Search</button>
       </form>
+      <input class="inp" id="inpNote" maxlength="48" placeholder="Optional shout-out (e.g. Happy Birthday Sarah!)" autocomplete="off" style="font-size:0.84rem;padding:8px 11px;">
       <div class="toast" id="toastMsg"></div>
       <div class="list" id="searchResults"></div>
     </div>
 
     <!-- Up Next Queue -->
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <span class="kicker">UP NEXT QUEUE</span>
+        <span id="topDjBadge" style="display:none;font-size:0.68rem;padding:2px 8px;border-radius:999px;background:rgba(250,204,21,0.18);border:1px solid rgba(250,204,21,0.5);color:#fde047;font-weight:700;"></span>
         <span id="qMeta" style="font-size:0.72rem;color:#94a3b8;font-weight:700;">0 SONGS</span>
       </div>
       <div class="list" id="queueList"><div class="empty">No songs queued yet — be the first DJ!</div></div>
+      <div id="vibeBar" style="display:none;flex-wrap:wrap;gap:6px;margin-top:4px;justify-content:center;"></div>
+    </div>
+
+    <!-- Recently Played -->
+    <div class="card" id="histCard" style="display:none;">
+      <div class="kicker">JUST PLAYED</div>
+      <div class="list" id="histList" style="gap:4px;"></div>
     </div>
 
     <div style="text-align:center;font-size:0.72rem;color:#64748b;padding:4px 0 10px;">
@@ -156,6 +175,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtT = (ms) => { const s = Math.max(0, Math.floor(Number(ms || 0) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const params = new URLSearchParams(location.search);
   const demo = params.get('demo') === '1';
   const room = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) || 'MB82';
@@ -176,7 +196,14 @@
     toast(`Welcome, ${nm}! Search any song.`);
   };
 
-  function toast(msg) { $('toastMsg').textContent = msg || ''; if (msg) setTimeout(() => { if ($('toastMsg').textContent === msg) $('toastMsg').textContent = ''; }, 2600); }
+  function toast(msg) { $('toastMsg').textContent = msg || ''; if (msg) setTimeout(() => { if ($('toastMsg').textContent === msg) $('toastMsg').textContent = ''; }, 3000); }
+
+  $('btnVeto').onclick = async () => {
+    if (demo) return;
+    const r = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'veto', room, playerId: pid }) });
+    const j = await r.json();
+    if (j && j.ok) { renderState(j); if (j.message) toast(j.message); }
+  };
 
   function renderState(st) {
     if (!st) return;
@@ -185,7 +212,20 @@
     if (st.spotifyConnected) { sp.className = 'pill'; sp.textContent = 'SPOTIFY LIVE'; }
     else { sp.className = 'pill warn'; sp.textContent = 'QUEUE MODE'; }
 
+    const pl = $('plLink');
+    if (pl) {
+      if (st.playlistUrl) { pl.href = st.playlistUrl; pl.style.display = ''; }
+      else pl.style.display = 'none';
+    }
+
+    const td = $('topDjBadge');
+    if (td) {
+      if (st.topDj && st.topDj.name) { td.textContent = `🎧 TOP DJ: ${st.topDj.name} (${st.topDj.count})`; td.style.display = ''; }
+      else td.style.display = 'none';
+    }
+
     const np = st.nowPlaying;
+    const vetoBtn = $('btnVeto');
     if (np && np.title) {
       $('npKicker').textContent = np.isPlaying ? '▶ NOW PLAYING' : '⏸ PAUSED';
       $('npBody').innerHTML = `${np.artwork ? `<img class="np-art" src="${esc(np.artwork)}" alt="">` : '<div class="np-art" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">🎵</div>'}
@@ -193,26 +233,56 @@
           <div class="np-title">${esc(np.title)}</div>
           <div class="np-artist">${esc(np.artist || '')}</div>
           ${np.reqBy ? `<div class="np-req">Requested by ${esc(np.reqAva || '🎵')} ${esc(np.reqBy)}</div>` : ''}
+          ${np.note ? `<div style="margin-top:3px;font-size:0.74rem;color:#fef3c7;font-weight:700;">💬 “${esc(np.note)}”</div>` : ''}
         </div>`;
-      const pct = np.durationMs ? Math.min(100, Math.round(((np.progressMs || 0) / np.durationMs) * 100)) : 40;
+      const dur = Number(np.durationMs || 0), prog = Number(np.progressMs || 0);
+      const pct = dur ? Math.min(100, Math.round((prog / dur) * 100)) : 40;
       $('npProg').style.width = `${pct}%`;
+      $('npElapsed').textContent = fmtT(prog);
+      $('npTotal').textContent = dur ? fmtT(dur) : '--:--';
+      if (vetoBtn) {
+        const vt = Number(st.vetoThreshold || 5), vc = Number(np.vetoCount || 0);
+        vetoBtn.style.display = '';
+        vetoBtn.textContent = `👎 Skip ${vc}/${vt}`;
+        vetoBtn.style.background = np.vetoedByMe ? '#991b1b' : '#3f1d2e';
+      }
     } else {
       $('npKicker').textContent = 'NOW PLAYING';
       $('npBody').innerHTML = '<div class="empty">Queue the first song below!</div>';
       $('npProg').style.width = '0%';
+      $('npElapsed').textContent = '0:00';
+      $('npTotal').textContent = '--:--';
+      if (vetoBtn) vetoBtn.style.display = 'none';
     }
 
     const q = Array.isArray(st.queue) ? st.queue : [];
-    $('qMeta').textContent = `${q.length} SONG${q.length === 1 ? '' : 'S'}${st.maxPerGuest ? ` • MAX ${st.maxPerGuest}/GUEST` : ''}`;
+    const mx = Number(st.maxPerGuest);
+    $('qMeta').textContent = `${q.length} SONG${q.length === 1 ? '' : 'S'} • MAX ${mx === 0 ? '∞' : mx}/GUEST`;
     const ql = $('queueList');
+    const vb = $('vibeBar');
     if (!q.length) {
-      ql.innerHTML = '<div class="empty">No songs queued yet — be the first DJ!</div>';
+      ql.innerHTML = '<div class="empty">No songs queued yet — pick a vibe or search above!</div>';
+      const presets = Array.isArray(st.vibePresets) ? st.vibePresets : [];
+      if (vb && presets.length) {
+        vb.style.display = 'flex';
+        vb.innerHTML = presets.map((v) => `<button type="button" class="act-btn" data-vibe="${esc(v.id)}" style="background:#0f2418;border-color:#1db954;color:#dcfce7;">${esc(v.icon)} ${esc(v.label)}</button>`).join('');
+        vb.querySelectorAll('[data-vibe]').forEach((b) => {
+          b.onclick = async () => {
+            if (demo) return;
+            b.disabled = true;
+            const r = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'seed_vibe', room, playerId: pid, vibeId: b.dataset.vibe }) });
+            const j = await r.json(); if (j && j.ok) { renderState(j); toast(j.message || 'Vibe queued!'); }
+          };
+        });
+      }
     } else {
-      ql.innerHTML = q.map((tr) => `<div class="tr-row${tr.status === 'pending' ? ' pending' : ''}">
+      if (vb) vb.style.display = 'none';
+      ql.innerHTML = q.map((tr, i) => `<div class="tr-row${tr.status === 'pending' ? ' pending' : ''}" style="${i === 0 && tr.status !== 'pending' ? 'border-color:rgba(29,185,84,0.7);' : ''}">
         ${tr.artwork ? `<img class="tr-art" src="${esc(tr.artwork)}" alt="">` : '<div class="tr-art" style="display:flex;align-items:center;justify-content:center;font-size:1.35rem;">🎵</div>'}
         <div class="tr-meta">
-          <div class="tr-t">${esc(tr.title)}${tr.status === 'pending' ? '<span class="tr-badge" style="background:#78350f;color:#fde68a;">PENDING</span>' : ''}</div>
+          <div class="tr-t">${i === 0 && tr.status !== 'pending' ? 'NEXT • ' : ''}${esc(tr.title)}${tr.status === 'pending' ? '<span class="tr-badge" style="background:#78350f;color:#fde68a;">PENDING</span>' : ''}</div>
           <div class="tr-a">${esc(tr.artist || '')} • ${esc(tr.reqAva || '🎵')} ${esc(tr.reqBy || 'Guest')}</div>
+          ${tr.note ? `<div style="font-size:0.68rem;color:#fde047;margin-top:1px;">💬 ${esc(tr.note)}</div>` : ''}
         </div>
         <button type="button" class="act-btn${tr.votedByMe ? ' voted' : ''}" data-up="${esc(tr.id)}">▲ ${tr.voteCount || 0}</button>
       </div>`).join('');
@@ -223,6 +293,15 @@
           const j = await r.json(); if (j && j.ok) renderState(j);
         };
       });
+    }
+
+    const hist = Array.isArray(st.history) ? st.history.slice(0, 3) : [];
+    const hc = $('histCard'), hl = $('histList');
+    if (hc && hl) {
+      if (hist.length) {
+        hc.style.display = '';
+        hl.innerHTML = hist.map((h) => `<div style="font-size:0.76rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><b style="color:#fff;">${esc(h.title || '')}</b> — ${esc(h.artist || '')}${h.reqBy ? ` <span style="color:#64748b;">(${esc(h.reqBy)})</span>` : ''}</div>`).join('');
+      } else hc.style.display = 'none';
     }
   }
 
@@ -249,10 +328,12 @@
         b.onclick = async () => {
           if (!myName) { $('joinCard').classList.add('show'); toast('Enter your name first!'); return; }
           const track = items[Number(b.dataset.add)];
+          const note = ($('inpNote') ? $('inpNote').value.trim() : '').slice(0, 48);
           b.disabled = true; b.textContent = 'ADDING…';
-          const rr = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'request', room, playerId: pid, name: myName, avatar: myAva, track }) });
+          const rr = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'request', room, playerId: pid, name: myName, avatar: myAva, note, track }) });
           const rj = await rr.json();
           if (rj && rj.ok) {
+            if ($('inpNote')) $('inpNote').value = '';
             renderState(rj);
             toast(rj.message || `Added "${track.title}"!`);
             b.textContent = 'ADDED ✓';
@@ -278,13 +359,16 @@
 
   if (demo) {
     renderState({
-      ok: true, room: 'MB82', spotifyConnected: true, maxPerGuest: 2,
-      nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥' },
+      ok: true, room: 'MB82', spotifyConnected: true, maxPerGuest: 2, vetoThreshold: 5,
+      topDj: { name: 'COACH MIKE', avatar: '🔥', count: 3, votes: 9 },
+      playlistUrl: 'https://open.spotify.com',
+      nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥', note: 'Happy Friday everyone!', vetoCount: 1, vetoedByMe: false },
       queue: [
-        { id: 'q1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', voteCount: 5, votedByMe: true, status: 'synced' },
+        { id: 'q1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', note: 'Shots for Table 4!', voteCount: 5, votedByMe: true, status: 'synced' },
         { id: 'q2', title: 'Sweet Caroline', artist: 'Neil Diamond', artwork: '', reqBy: 'DANNY', reqAva: '🍺', voteCount: 3, votedByMe: false, status: 'queued' },
         { id: 'q3', title: 'Wagon Wheel', artist: 'Darius Rucker', artwork: '', reqBy: 'BIG AL', reqAva: '👑', voteCount: 1, votedByMe: false, status: 'pending' }
-      ]
+      ],
+      history: [{ title: 'Back in Black', artist: 'AC/DC', reqBy: 'MIKE' }]
     });
   } else {
     poll();

@@ -5011,51 +5011,110 @@
         /* Full-Screen TouchTunes Spotify Jukebox Overlay */
         .juke-overlay {
             --jk-acc: #1db954; --jk-acc-txt: #86efac;
+            --jk-g1: 168, 85, 247; --jk-g2: 245, 158, 11;
             position: absolute; inset: 0; z-index: 1057;
             display: none; flex-direction: column; overflow: hidden;
-            background: radial-gradient(ellipse 90% 55% at 25% 10%, #0d331d 0%, #060b16 62%, #02040a 100%);
+            background:
+                radial-gradient(ellipse 68% 65% at 28% 46%, rgba(var(--jk-g1), 0.34) 0%, rgba(var(--jk-g2), 0.14) 38%, rgba(6,11,22,0.94) 72%),
+                radial-gradient(ellipse 58% 46% at 88% 12%, rgba(29,185,84,0.2) 0%, transparent 65%),
+                #04070f;
             color: #f8fafc; contain: layout style paint; transform: translateZ(0);
         }
         .juke-overlay.open { display: flex; }
         .jk-top {
-            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-            padding: clamp(8px, 1.2vh, 13px) clamp(12px, 1.8vw, 22px);
-            background: linear-gradient(90deg, #0b2617 0%, #091122 58%, #101828 100%);
-            border-bottom: 3px solid var(--jk-acc);
+            display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+            padding: clamp(7px, 1.1vh, 11px) clamp(12px, 1.6vw, 20px);
+            background: linear-gradient(90deg, #0b2617 0%, #091122 55%, #101828 100%);
+            border-bottom: 3px solid var(--jk-acc); flex-shrink: 0;
         }
         .jk-body {
             flex: 1 1 auto; min-height: 0;
-            display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+            display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(290px, 0.84fr);
             gap: clamp(10px, 1.4vw, 18px);
-            padding: clamp(10px, 1.5vh, 18px) clamp(12px, 1.8vw, 24px);
+            padding: clamp(10px, 1.4vh, 16px) clamp(12px, 1.6vw, 22px) clamp(8px, 1.1vh, 12px);
         }
         .jk-np {
-            background: rgba(8, 18, 24, 0.92); border: 2px solid var(--jk-acc); border-radius: 14px;
-            padding: clamp(14px, 2.2vh, 26px); display: flex; flex-direction: column; align-items: center;
-            justify-content: center; text-align: center; gap: 12px; min-height: 0;
+            position: relative; overflow: hidden;
+            background: radial-gradient(circle at 46% 42%, rgba(var(--jk-g1), 0.22) 0%, rgba(10,16,30,0.92) 68%);
+            border: 2px solid rgba(var(--jk-g1), 0.56); border-radius: 16px;
+            box-shadow: 0 0 32px rgba(var(--jk-g1), 0.16);
+            padding: clamp(12px, 1.9vh, 22px) clamp(14px, 2vw, 24px);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center; gap: clamp(6px, 1.1vh, 10px); min-height: 0;
         }
+        .jk-np-badge { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .jk-np-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; background: rgba(29,185,84,0.18); border: 1px solid rgba(29,185,84,0.55); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.35vh, 0.82rem); letter-spacing: 1px; color: #86efac; }
+        .jk-veto-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: rgba(239,68,68,0.22); border: 1px solid rgba(248,113,113,0.7); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; color: #fecaca; }
+        .jk-art-stage { position: relative; display: flex; align-items: center; justify-content: center; width: clamp(230px, 44vh, 360px); height: clamp(178px, 34vh, 280px); flex-shrink: 0; }
+        .jk-vinyl {
+            position: absolute; right: 2%; width: clamp(162px, 31vh, 256px); height: clamp(162px, 31vh, 256px); border-radius: 50%;
+            background: radial-gradient(circle, #facc15 0 11%, #111827 12% 14%, #06090f 15% 27%, #1e293b 28% 29%, #06090f 30% 42%, #1e293b 43% 44%, #06090f 45% 58%, #334155 59% 60%, #05080d 61% 100%);
+            border: 2px solid rgba(255,255,255,0.22); box-shadow: 0 12px 32px rgba(0,0,0,0.72);
+            animation: jkVinylSpin 5.5s linear infinite; will-change: transform;
+        }
+        .jk-vinyl.paused { animation-play-state: paused; }
+        @keyframes jkVinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .jk-vinyl-gloss { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 35deg, transparent 0 42deg, rgba(255,255,255,0.13) 60deg, transparent 90deg, transparent 210deg, rgba(255,255,255,0.1) 232deg, transparent 265deg); }
+        .jk-vinyl-lbl { position: absolute; left: 50%; top: 50%; width: 32%; height: 32%; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #0b1220 0 14%, #facc15 15% 18%, rgb(var(--jk-g2)) 19% 100%); border: 2px solid rgba(255,255,255,0.45); }
         .jk-art {
-            width: clamp(190px, 38vh, 330px); height: clamp(190px, 38vh, 330px);
-            border-radius: 14px; object-fit: cover; border: 4px solid var(--jk-acc);
-            background: #0f172a; box-shadow: 0 16px 40px rgba(0,0,0,0.68);
+            position: relative; z-index: 2; left: -10%;
+            width: clamp(174px, 33vh, 272px); height: clamp(174px, 33vh, 272px);
+            border-radius: 14px; object-fit: cover; border: 3.5px solid rgba(255,255,255,0.88);
+            background: #0f172a; box-shadow: 0 16px 40px rgba(0,0,0,0.78), 0 0 24px rgba(var(--jk-g1), 0.36);
         }
-        .jk-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3.8vh, 2.7rem); color: #fff; line-height: 1.05; }
-        .jk-artist { font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.2vh, 1.55rem); color: #cbd5e1; }
-        .jk-req { font-family: 'Oswald', sans-serif; font-size: clamp(0.8rem, 1.6vh, 1.05rem); color: #fde047; letter-spacing: 0.8px; }
-        .jk-prog { width: min(92%, 440px); height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
-        .jk-prog-fill { height: 100%; background: var(--jk-acc); width: 0%; transition: width 0.4s linear; }
-        .jk-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-        .jk-q-box { flex: 1 1 auto; min-height: 0; background: rgba(8,15,30,0.92); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
-        .jk-q-row { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 8px; background: #0d1629; border: 1px solid rgba(255,255,255,0.12); }
+        .jk-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 3.6vh, 2.5rem); color: #fff; line-height: 1.04; max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .jk-artist { font-family: 'Oswald', sans-serif; font-size: clamp(0.95rem, 2.1vh, 1.4rem); color: #e2e8f0; }
+        .jk-req { font-family: 'Oswald', sans-serif; font-size: clamp(0.78rem, 1.5vh, 0.96rem); color: #fde047; letter-spacing: 0.8px; }
+        .jk-note { display: inline-block; max-width: 92%; padding: 3px 12px; border-radius: 999px; background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.52); font-size: clamp(0.74rem, 1.45vh, 0.9rem); color: #fef3c7; font-weight: 700; }
+        .jk-eq { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: clamp(22px, 3.6vh, 32px); }
+        .jk-eq span { width: 6px; border-radius: 3px; background: linear-gradient(180deg, #fde047 0%, #1db954 55%, rgb(var(--jk-g1)) 100%); animation: jkEq 0.72s ease-in-out infinite alternate; }
+        .jk-eq.paused span { animation-play-state: paused; height: 22% !important; }
+        @keyframes jkEq { from { height: 20%; } to { height: 100%; } }
+        .jk-prog-wrap { width: min(92%, 500px); display: flex; flex-direction: column; gap: 4px; }
+        .jk-prog { position: relative; width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.16); }
+        .jk-prog-fill { position: relative; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1db954, #86efac, #fde047); width: 0%; transition: width 0.35s linear; }
+        .jk-prog-knob { position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translateY(-50%); background: #fff; border: 2.5px solid #1db954; box-shadow: 0 0 8px rgba(250,204,21,0.85); }
+        .jk-prog-times { display: flex; justify-content: space-between; font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1rem, 2vh, 1.3rem); line-height: 1; color: #cbd5e1; letter-spacing: 0.7px; }
+        .jk-prog-times b { color: #fde047; }
+        .jk-toast { position: absolute; top: 10px; right: 12px; padding: 3px 10px; border-radius: 8px; background: rgba(20,83,45,0.92); border: 1px solid #4ade80; font-family: 'Oswald', sans-serif; font-size: 0.74rem; color: #dcfce7; letter-spacing: 0.5px; display: none; z-index: 5; }
+        .jk-toast.show { display: inline-block; }
+        .jk-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+        .jk-top-dj { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.55); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.68rem; color: #fde047; letter-spacing: 0.5px; }
+        .jk-pl-badge { font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: #86efac; letter-spacing: 0.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+        .jk-q-box { flex: 1 1 auto; min-height: 0; background: rgba(8,15,30,0.92); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+        .jk-q-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: #0d1629; border: 1px solid rgba(255,255,255,0.12); }
+        .jk-q-row.next { border-color: rgba(29,185,84,0.7); background: linear-gradient(90deg, rgba(29,185,84,0.16), #0d1629); }
         .jk-q-row.pending { border-style: dashed; border-color: rgba(251,191,36,0.6); }
-        .jk-q-art { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
+        .jk-q-art { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
         .jk-q-meta { min-width: 0; flex: 1; }
-        .jk-q-t { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .jk-q-a { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .jk-q-votes { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: #14532d; color: #dcfce7; }
-        .jk-mini-btn { padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.28); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.66rem; cursor: pointer; }
+        .jk-q-t { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.9rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-q-a { font-size: 0.7rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-q-note { font-size: 0.66rem; color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-q-votes { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.74rem; padding: 2px 7px; border-radius: 999px; background: #14532d; color: #dcfce7; flex-shrink: 0; }
+        .jk-mini-btn { padding: 3px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.28); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.66rem; cursor: pointer; flex-shrink: 0; }
+        .jk-vibes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+        .jk-vibe-btn { padding: 5px 10px; border-radius: 999px; border: 1.5px solid rgba(29,185,84,0.55); background: rgba(29,185,84,0.14); color: #dcfce7; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; cursor: pointer; }
+        .jk-hist-box { background: rgba(8,15,30,0.86); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 6px 10px; flex-shrink: 0; }
+        .jk-hist-list { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+        .jk-hist-item { font-size: 0.7rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-hist-item b { color: #e2e8f0; }
+        .jk-vol-pill { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; color: #e2e8f0; padding: 0 4px; }
+        .jk-sports-rib {
+            flex-shrink: 0; display: flex; align-items: center; gap: 12px; overflow: hidden;
+            padding: 6px 16px; background: linear-gradient(90deg, #0b1220 0%, #172033 50%, #0b1220 100%);
+            border-top: 2px solid #facc15;
+        }
+        .jk-rib-lbl { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 5px; background: #dc2626; color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.7px; flex-shrink: 0; }
+        .jk-rib-games { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; overflow: hidden; }
+        .jk-g-pill { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 7px; background: rgba(15,23,42,0.92); border: 1.5px solid rgba(255,255,255,0.18); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; color: #fff; white-space: nowrap; flex-shrink: 0; }
+        .jk-g-pill.chi { border-color: #facc15; background: rgba(202,138,4,0.18); }
+        .jk-g-pill .lg { font-size: 0.65rem; color: #94a3b8; }
+        .jk-g-pill .sc { color: #fde047; }
+        .jk-g-pill .clk { font-size: 0.7rem; color: #86efac; }
         body.rotated-90 .jk-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-        body.rotated-90 .jk-art { width: 210px; height: 210px; }
+        body.rotated-90 .jk-art-stage { width: 270px; height: 210px; }
+        body.rotated-90 .jk-art { width: 196px; height: 196px; }
+        body.rotated-90 .jk-vinyl { width: 188px; height: 188px; }
         body.juke-active #triviaNextPill, body.juke-active #triviaHeadsUp { display: none !important; }
 
 
@@ -8640,6 +8699,7 @@
             </div>
         </div>
         <div class="juke-overlay" id="jukeboxOverlay" data-testid="jukebox-overlay" role="dialog" aria-label="TouchTunes Spotify Jukebox">
+            <div class="jk-toast" id="jkToast"></div>
             <div class="jk-top">
                 <div class="gm-top-l">
                     <div class="bingo-logo">MONKEY BAR <span style="color:#1db954;">JUKEBOX</span></div>
@@ -8647,9 +8707,14 @@
                     <span class="bingo-pill" id="jkRoomPill" style="border-color:#1db954;color:#86efac;">ROOM MB82</span>
                 </div>
                 <div class="gm-top-r">
+                    <button type="button" class="bingo-act-btn" id="jkLimitBtn">Max: 2</button>
                     <button type="button" class="bingo-act-btn" id="jkAutoBtn">Auto-Queue: ON</button>
                     <button type="button" class="bingo-act-btn" id="jkExplicitBtn">Explicit: OK</button>
-                    <button type="button" class="bingo-act-btn" id="jkPlayBtn">⏯ Pause / Play</button>
+                    <button type="button" class="bingo-act-btn" id="jkVolDnBtn" aria-label="Volume down">🔉 −</button>
+                    <span class="jk-vol-pill" id="jkVolLbl">75%</span>
+                    <button type="button" class="bingo-act-btn" id="jkVolUpBtn" aria-label="Volume up">🔊 +</button>
+                    <button type="button" class="bingo-act-btn" id="jkClearBtn">Clear</button>
+                    <button type="button" class="bingo-act-btn" id="jkPlayBtn">⏯ Pause</button>
                     <button type="button" class="bingo-act-btn primary" id="jkSkipBtn" style="background:#1db954;color:#05150c;border-color:#fff;">⏭ Skip</button>
                     <button type="button" class="bingo-act-btn danger" id="jkExitBtn">Exit (Esc)</button>
                 </div>
@@ -8662,14 +8727,26 @@
                         <div class="bingo-qr-meta">
                             <div class="t" style="color:#86efac;">REQUEST A SONG</div>
                             <div class="qr-room-chip" id="jkQrRoom" style="border-color:#1db954;color:#dcfce7;background:rgba(29,185,84,0.22);">ROOM MB82</div>
-                            <div style="font-size:0.68rem;color:#cbd5e1;margin-top:4px;">Scan with your phone</div>
+                            <div class="jk-pl-badge" id="jkPlBadge">♫ MONKEY BAR — Queue</div>
                         </div>
                     </div>
                     <div class="jk-q-box">
-                        <div class="bingo-sec-lbl" style="margin-bottom:2px;"><span style="color:#86efac;">UP NEXT QUEUE</span><span id="jkQueueMeta">0 SONGS</span></div>
+                        <div class="bingo-sec-lbl" style="margin-bottom:2px;gap:6px;flex-wrap:wrap;">
+                            <span style="color:#86efac;">UP NEXT QUEUE</span>
+                            <span class="jk-top-dj" id="jkTopDj" style="display:none;"></span>
+                            <span id="jkQueueMeta">0 SONGS</span>
+                        </div>
                         <div id="jkQueueList" style="display:flex;flex-direction:column;gap:6px;"></div>
                     </div>
+                    <div class="jk-hist-box" id="jkHistBox" style="display:none;">
+                        <div class="bingo-sec-lbl" style="margin-bottom:0;font-size:0.7rem;"><span style="color:#94a3b8;">JUST PLAYED</span></div>
+                        <div class="jk-hist-list" id="jkHistList"></div>
+                    </div>
                 </div>
+            </div>
+            <div class="jk-sports-rib" id="jkSportsRib" style="display:none;">
+                <span class="jk-rib-lbl">● LIVE SCORES</span>
+                <div class="jk-rib-games" id="jkRibGames"></div>
             </div>
         </div>
         <div class="games-picker" id="gamesPicker" data-testid="games-picker" role="dialog" aria-label="Choose Bar Game">
@@ -28270,15 +28347,115 @@
         /* ================= TOUCHTUNES SPOTIFY JUKEBOX ================= */
         let jukeActive = false;
         let jukePollTimer = null;
+        let jukeTickTimer = null;
+        let jukeToastTimer = null;
+        let jukeLastProgTs = 0;
         let jukeState = {
-            room: 'MB82', spotifyConnected: false, autoQueue: true, blockExplicit: false, maxPerGuest: 2,
-            nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', album: 'Greatest Hits', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥' },
+            room: 'MB82', spotifyConnected: false, autoQueue: true, blockExplicit: false, maxPerGuest: 2, volumePct: 75, vetoThreshold: 5,
+            topDj: { name: 'COACH MIKE', avatar: '🔥', count: 3, votes: 9 },
+            vibePresets: [
+                { id: 'rock', label: 'Classic Rock', icon: '🎸' },
+                { id: '90s', label: '90s Hits', icon: '📼' },
+                { id: 'country', label: 'Country', icon: '🤠' },
+                { id: 'party', label: 'Party Bar', icon: '🎉' },
+                { id: 'hiphop', label: 'Hip-Hop', icon: '🎤' },
+                { id: 'chicago', label: 'Chicago Classics', icon: '🐻' }
+            ],
+            playlistName: 'MONKEY BAR — Queue',
+            nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', album: 'Greatest Hits', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥', note: 'Happy Friday everyone!', vetoCount: 0 },
             queue: [
-                { id: 'jk1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', voteCount: 5, status: 'synced' },
-                { id: 'jk2', title: 'Sweet Caroline', artist: 'Neil Diamond', artwork: '', reqBy: 'DANNY', reqAva: '🍺', voteCount: 3, status: 'queued' },
-                { id: 'jk3', title: 'Wagon Wheel', artist: 'Darius Rucker', artwork: '', reqBy: 'BIG AL', reqAva: '👑', voteCount: 1, status: 'pending' }
+                { id: 'jk1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', note: 'Shots for Table 4!', voteCount: 5, status: 'synced' },
+                { id: 'jk2', title: 'Sweet Caroline', artist: 'Neil Diamond', artwork: '', reqBy: 'DANNY', reqAva: '🍺', note: '', voteCount: 3, status: 'queued' },
+                { id: 'jk3', title: 'Wagon Wheel', artist: 'Darius Rucker', artwork: '', reqBy: 'BIG AL', reqAva: '👑', note: '', voteCount: 1, status: 'pending' }
+            ],
+            history: [
+                { title: 'Back in Black', artist: 'AC/DC', reqBy: 'MIKE' },
+                { title: 'Tennessee Whiskey', artist: 'Chris Stapleton', reqBy: 'TONY' }
             ]
         };
+        function fmtJukeTime(ms) {
+            const s = Math.max(0, Math.floor(Number(ms || 0) / 1000));
+            return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        }
+        function showJukeToast(msg) {
+            const el = $('jkToast'); if (!el || !msg) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            if (jukeToastTimer) clearTimeout(jukeToastTimer);
+            jukeToastTimer = setTimeout(() => { if (el) el.classList.remove('show'); }, 2600);
+        }
+        function applyJukeGlowFromArt(title, artwork) {
+            const ov = $('jukeboxOverlay'); if (!ov) return;
+            const palettes = [
+                ['168, 85, 247', '245, 158, 11'],
+                ['59, 130, 246', '236, 72, 153'],
+                ['239, 68, 68', '250, 204, 21'],
+                ['16, 185, 129', '56, 189, 248'],
+                ['249, 115, 22', '168, 85, 247'],
+                ['236, 72, 153', '99, 102, 241']
+            ];
+            let hash = 0; const str = String(title || artwork || '');
+            for (let i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i);
+            const [g1, g2] = palettes[Math.abs(hash) % palettes.length];
+            ov.style.setProperty('--jk-g1', g1);
+            ov.style.setProperty('--jk-g2', g2);
+            if (!artwork) return;
+            try {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
+                        const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, 8, 8);
+                        const d = ctx.getImageData(0, 0, 8, 8).data;
+                        let r = 0, g = 0, b = 0, n = 0;
+                        for (let i = 0; i < d.length; i += 4) {
+                            const lum = (d[i] + d[i+1] + d[i+2]) / 3;
+                            if (lum > 35 && lum < 230) { r += d[i]; g += d[i+1]; b += d[i+2]; n++; }
+                        }
+                        if (n > 0) {
+                            const mr = Math.min(255, Math.round((r / n) * 1.15));
+                            const mg = Math.min(255, Math.round((g / n) * 1.15));
+                            const mb = Math.min(255, Math.round((b / n) * 1.15));
+                            ov.style.setProperty('--jk-g1', `${mr}, ${mg}, ${mb}`);
+                        }
+                    } catch (_) {}
+                };
+                img.src = artwork;
+            } catch (_) {}
+        }
+        function updateJukeProgressUI() {
+            if (!jukeActive) return;
+            const np = jukeState.nowPlaying;
+            if (!np || !np.title) return;
+            const dur = Number(np.durationMs || 0);
+            let prog = Number(np.progressMs || 0);
+            if (np.isPlaying && jukeLastProgTs > 0) prog += Math.max(0, Date.now() - jukeLastProgTs);
+            if (dur > 0) prog = Math.min(dur, prog);
+            const pct = dur > 0 ? Math.min(100, (prog / dur) * 100) : 0;
+            const pf = document.getElementById('jkProgFill');
+            if (pf) pf.style.width = `${pct.toFixed(1)}%`;
+            const pe = document.getElementById('jkProgElapsed');
+            const pt = document.getElementById('jkProgTotal');
+            if (pe) pe.textContent = fmtJukeTime(prog);
+            if (pt) pt.textContent = dur > 0 ? fmtJukeTime(dur) : '--:--';
+        }
+        function renderJukeSportsRibbon() {
+            const rib = $('jkSportsRib'), box = $('jkRibGames');
+            if (!rib || !box) return;
+            const all = (typeof lastGamesSnapshot !== 'undefined' && Array.isArray(lastGamesSnapshot)) ? lastGamesSnapshot : [];
+            const active = all.filter((g) => g.isFavorite || g.isLive);
+            const pool = (active.length ? active : all).slice().sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0) || (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0)).slice(0, 5);
+            if (!pool.length) { rib.style.display = 'none'; return; }
+            const html = pool.map((g) => {
+                const scHtml = g.isPregame
+                    ? `${escapeHtml(g.away?.abbr || '')} @ ${escapeHtml(g.home?.abbr || '')}`
+                    : `${escapeHtml(g.away?.abbr || '')} <b class="sc">${escapeHtml(String(g.away?.score ?? 0))}</b> – ${escapeHtml(g.home?.abbr || '')} <b class="sc">${escapeHtml(String(g.home?.score ?? 0))}</b>`;
+                return `<span class="jk-g-pill${g.isFavorite ? ' chi' : ''}"><span class="lg">${escapeHtml(g.leagueLabel || '')}</span><span>${scHtml}</span><span class="clk">${escapeHtml(g.status || '')}</span></span>`;
+            }).join('');
+            if (window._jkLastRibHtml !== html) { window._jkLastRibHtml = html; box.innerHTML = html; }
+            rib.style.display = 'flex';
+        }
         function jukeJoinUrl() {
             const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
                 ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
@@ -28289,7 +28466,13 @@
             try {
                 const r = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, room: bingoRoomCode() }) });
                 const j = await r.json();
-                if (j && j.ok) { jukeState = { ...jukeState, ...j }; renderJukeboxOverlay(); return j; }
+                if (j && j.ok) {
+                    jukeState = { ...jukeState, ...j };
+                    jukeLastProgTs = Date.now();
+                    if (j.message) showJukeToast(j.message);
+                    renderJukeboxOverlay();
+                    return j;
+                } else if (j && j.error) showJukeToast(j.error);
             } catch (_) {}
             return null;
         }
@@ -28303,35 +28486,72 @@
                 sp.style.color = st.spotifyConnected ? '#86efac' : '#fde047';
             }
             if ($('jkRoomPill')) $('jkRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
-            if ($('jkAutoBtn')) $('jkAutoBtn').textContent = `Auto-Queue: ${st.autoQueue !== false ? 'ON' : 'APPROVE'}`;
-            if ($('jkExplicitBtn')) $('jkExplicitBtn').textContent = `Explicit: ${st.blockExplicit ? 'BLOCKED' : 'OK'}`;
+            if ($('jkAutoBtn')) $('jkAutoBtn').textContent = `Auto: ${st.autoQueue !== false ? 'ON' : 'HOLD'}`;
+            if ($('jkExplicitBtn')) $('jkExplicitBtn').textContent = `Explicit: ${st.blockExplicit ? 'OFF' : 'OK'}`;
+            if ($('jkLimitBtn')) { const mx = Number(st.maxPerGuest); $('jkLimitBtn').textContent = `Max: ${mx === 0 ? '∞' : mx}`; }
+            if ($('jkVolLbl')) $('jkVolLbl').textContent = `${Number.isFinite(Number(st.volumePct)) ? Number(st.volumePct) : 75}%`;
+            if ($('jkPlayBtn')) $('jkPlayBtn').textContent = (st.nowPlaying && st.nowPlaying.isPlaying === false) ? '▶ Play' : '⏯ Pause';
             const u = jukeJoinUrl();
             if ($('jkQrRoom')) $('jkQrRoom').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('jkPlBadge')) {
+                const plTxt = `♫ ${st.playlistName || 'MONKEY BAR — Queue'}`;
+                if ($('jkPlBadge').textContent !== plTxt) $('jkPlBadge').textContent = plTxt;
+            }
             if ($('jkQrSvg') && typeof makeQrSvg === 'function' && window._jkQrLastUrl !== u) {
                 window._jkQrLastUrl = u;
                 $('jkQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+            }
+            const td = $('jkTopDj');
+            if (td) {
+                if (st.topDj && st.topDj.name) {
+                    const txt = `🎧 TOP DJ: ${st.topDj.avatar || '🎵'} ${st.topDj.name} • ${st.topDj.count}`;
+                    if (td.textContent !== txt) td.textContent = txt;
+                    td.style.display = 'inline-flex';
+                } else td.style.display = 'none';
             }
             const npEl = $('jkNowPlaying');
             const np = st.nowPlaying;
             if (npEl) {
                 if (np && np.title) {
-                    const pct = np.durationMs ? Math.min(100, Math.round(((np.progressMs || 0) / np.durationMs) * 100)) : 40;
-                    const npSig = `${np.title}|${np.artist || ''}|${np.album || ''}|${np.artwork || ''}|${np.isPlaying ? 1 : 0}|${np.reqBy || ''}`;
+                    const vc = Number(np.vetoCount || 0);
+                    const vt = Number(st.vetoThreshold || 5);
+                    const npSig = `${np.title}|${np.artist||''}|${np.album||''}|${np.artwork||''}|${np.isPlaying?1:0}|${np.reqBy||''}|${np.note||''}|${vc}`;
                     if (npEl.dataset.npSig !== npSig) {
+                        const prevKey = npEl.dataset.npArtKey || '';
+                        const artKey = `${np.title}|${np.artwork || ''}`;
+                        if (prevKey !== artKey) { npEl.dataset.npArtKey = artKey; applyJukeGlowFromArt(np.title, np.artwork || ''); }
                         npEl.dataset.npSig = npSig;
-                        npEl.innerHTML = `<div class="gm-stage-kicker" style="color:#86efac;">${np.isPlaying ? '▶ NOW PLAYING' : '⏸ PAUSED'}</div>
-                            ${np.artwork ? `<img class="jk-art" src="${escapeHtml(np.artwork)}" alt="">` : '<div class="jk-art" style="display:flex;align-items:center;justify-content:center;font-size:4.5rem;">🎵</div>'}
+                        const eqBars = Array.from({ length: 18 }, (_, i) => `<span style="animation-delay:${(i % 6) * 0.1}s;height:${30 + ((i * 19) % 68)}%;"></span>`).join('');
+                        const vetoHtml = vc > 0 ? `<span class="jk-veto-pill">👎 SKIP ${vc}/${vt}</span>` : '';
+                        const albumTxt = np.album ? ` • ${escapeHtml(np.album)}` : '';
+                        npEl.innerHTML = `<div class="jk-np-badge">
+                                <span class="jk-np-pill">${np.isPlaying ? '▶ NOW PLAYING' : '⏸ PAUSED'}${albumTxt}</span>
+                                ${vetoHtml}
+                            </div>
+                            <div class="jk-art-stage">
+                                <div class="jk-vinyl${np.isPlaying ? '' : ' paused'}"><div class="jk-vinyl-gloss"></div><div class="jk-vinyl-lbl"></div></div>
+                                ${np.artwork ? `<img class="jk-art" src="${escapeHtml(np.artwork)}" alt="">` : '<div class="jk-art" style="display:flex;align-items:center;justify-content:center;font-size:4.5rem;">🎵</div>'}
+                            </div>
                             <div class="jk-title">${escapeHtml(np.title)}</div>
-                            <div class="jk-artist">${escapeHtml(np.artist || '')}${np.album ? ` • ${escapeHtml(np.album)}` : ''}</div>
+                            <div class="jk-artist">${escapeHtml(np.artist || '')}</div>
                             ${np.reqBy ? `<div class="jk-req">REQUESTED BY ${escapeHtml(np.reqAva || '🎵')} ${escapeHtml(np.reqBy)}</div>` : ''}
-                            <div class="jk-prog"><div class="jk-prog-fill" id="jkProgFill" style="width:${pct}%;"></div></div>`;
-                    } else {
-                        const pf = document.getElementById('jkProgFill');
-                        if (pf && pf.style.width !== `${pct}%`) pf.style.width = `${pct}%`;
+                            ${np.note ? `<div class="jk-note">💬 “${escapeHtml(np.note)}”</div>` : ''}
+                            <div class="jk-eq${np.isPlaying ? '' : ' paused'}">${eqBars}</div>
+                            <div class="jk-prog-wrap">
+                                <div class="jk-prog"><div class="jk-prog-fill" id="jkProgFill"><div class="jk-prog-knob"></div></div></div>
+                                <div class="jk-prog-times"><b id="jkProgElapsed">0:00</b><span id="jkProgTotal">--:--</span></div>
+                            </div>`;
                     }
+                    updateJukeProgressUI();
                 } else if (npEl.dataset.npSig !== '__empty__') {
                     npEl.dataset.npSig = '__empty__';
-                    npEl.innerHTML = '<div class="gm-stage-kicker" style="color:#86efac;">NOW PLAYING</div><div class="jk-title">Ready for Requests!</div><div class="jk-artist">Scan the QR code to add the first song to the bar playlist.</div>';
+                    npEl.innerHTML = '<div class="jk-np-pill">READY FOR REQUESTS</div><div class="jk-title">Start the Bar Playlist!</div><div class="jk-artist">Scan the QR code — or tap a vibe below to seed the queue:</div><div class="jk-vibes" id="jkEmptyVibes"></div>';
+                    const vb = $('jkEmptyVibes');
+                    const presets = Array.isArray(st.vibePresets) && st.vibePresets.length ? st.vibePresets : [{id:'rock',label:'Classic Rock',icon:'🎸'},{id:'party',label:'Party Bar',icon:'🎉'},{id:'country',label:'Country',icon:'🤠'}];
+                    if (vb) {
+                        vb.innerHTML = presets.map((v) => `<button type="button" class="jk-vibe-btn" data-jk-vibe="${escapeHtml(v.id)}">${escapeHtml(v.icon)} ${escapeHtml(v.label)}</button>`).join('');
+                        vb.querySelectorAll('[data-jk-vibe]').forEach((b) => b.addEventListener('click', () => { showJukeToast(`Loading ${b.textContent}…`); jukeApiPost({ action: 'seed_vibe', vibeId: b.dataset.jkVibe }); }));
+                    }
                 }
             }
             const q = Array.isArray(st.queue) ? st.queue : [];
@@ -28339,25 +28559,40 @@
             if ($('jkQueueMeta') && $('jkQueueMeta').textContent !== qMetaTxt) $('jkQueueMeta').textContent = qMetaTxt;
             const ql = $('jkQueueList');
             if (ql) {
+                const presets = Array.isArray(st.vibePresets) && st.vibePresets.length ? st.vibePresets : [{id:'rock',label:'Rock',icon:'🎸'},{id:'party',label:'Party',icon:'🎉'},{id:'country',label:'Country',icon:'🤠'}];
                 const qHtml = !q.length
-                    ? '<div class="bingo-empty">Queue is empty — scan the QR code to become the DJ!</div>'
-                    : q.map((tr) => `<div class="jk-q-row${tr.status === 'pending' ? ' pending' : ''}">
+                    ? `<div class="bingo-empty">Queue is empty — seed a quick vibe:<div class="jk-vibes">${presets.slice(0,4).map((v)=>`<button type="button" class="jk-vibe-btn" data-jk-vibe="${escapeHtml(v.id)}">${escapeHtml(v.icon)} ${escapeHtml(v.label)}</button>`).join('')}</div></div>`
+                    : q.map((tr, i) => `<div class="jk-q-row${i === 0 && tr.status !== 'pending' ? ' next' : ''}${tr.status === 'pending' ? ' pending' : ''}">
                         ${tr.artwork ? `<img class="jk-q-art" src="${escapeHtml(tr.artwork)}" alt="">` : '<div class="jk-q-art" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🎵</div>'}
                         <div class="jk-q-meta">
-                            <div class="jk-q-t">${escapeHtml(tr.title)}</div>
+                            <div class="jk-q-t">${i === 0 && tr.status !== 'pending' ? 'NEXT • ' : `${i + 1}. `}${escapeHtml(tr.title)}</div>
                             <div class="jk-q-a">${escapeHtml(tr.artist || '')} • ${escapeHtml(tr.reqAva || '🎵')} ${escapeHtml(tr.reqBy || 'Guest')}</div>
+                            ${tr.note ? `<div class="jk-q-note">💬 ${escapeHtml(tr.note)}</div>` : ''}
                         </div>
                         <span class="jk-q-votes">▲ ${tr.voteCount || 0}</span>
+                        ${i > 0 ? `<button type="button" class="jk-mini-btn" title="Move to top" data-jk-top="${escapeHtml(tr.id)}">↑</button>` : ''}
                         ${tr.status === 'pending' ? `<button type="button" class="jk-mini-btn" style="background:#15803d;" data-jk-app="${escapeHtml(tr.id)}">✓</button>` : ''}
                         <button type="button" class="jk-mini-btn" data-jk-rm="${escapeHtml(tr.id)}">✕</button>
                     </div>`).join('');
                 if (window._jkLastQueueHtml !== qHtml) {
                     window._jkLastQueueHtml = qHtml;
                     ql.innerHTML = qHtml;
+                    ql.querySelectorAll('[data-jk-top]').forEach((b) => b.addEventListener('click', () => jukeApiPost({ action: 'move_top', id: b.dataset.jkTop })));
                     ql.querySelectorAll('[data-jk-app]').forEach((b) => b.addEventListener('click', () => jukeApiPost({ action: 'approve', id: b.dataset.jkApp })));
                     ql.querySelectorAll('[data-jk-rm]').forEach((b) => b.addEventListener('click', () => jukeApiPost({ action: 'remove', id: b.dataset.jkRm })));
+                    ql.querySelectorAll('[data-jk-vibe]').forEach((b) => b.addEventListener('click', () => { showJukeToast(`Loading ${b.textContent}…`); jukeApiPost({ action: 'seed_vibe', vibeId: b.dataset.jkVibe }); }));
                 }
             }
+            const hb = $('jkHistBox'), hl = $('jkHistList');
+            const hist = Array.isArray(st.history) ? st.history.slice(0, 3) : [];
+            if (hb && hl) {
+                if (hist.length) {
+                    const hHtml = hist.map((h) => `<div class="jk-hist-item"><b>${escapeHtml(h.title || '')}</b> — ${escapeHtml(h.artist || '')}${h.reqBy ? ` <span style="color:#64748b;">(${escapeHtml(h.reqBy)})</span>` : ''}</div>`).join('');
+                    if (window._jkLastHistHtml !== hHtml) { window._jkLastHistHtml = hHtml; hl.innerHTML = hHtml; }
+                    hb.style.display = '';
+                } else hb.style.display = 'none';
+            }
+            renderJukeSportsRibbon();
         }
         function enterJukeboxMode() {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
@@ -28365,18 +28600,21 @@
             if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
             if (typeof arcadeActive !== 'undefined' && arcadeActive) exitArcadeGame();
             jukeActive = true;
+            jukeLastProgTs = Date.now();
             document.body.classList.add('juke-active');
             $('jukeboxOverlay')?.classList.add('open');
             jukeState.autoQueue = settings.jukeAutoQueue !== false;
             jukeState.blockExplicit = !!settings.jukeBlockExplicit;
             jukeState.maxPerGuest = Number.isFinite(Number(settings.jukeMaxGuest)) ? Number(settings.jukeMaxGuest) : 2;
             renderJukeboxOverlay();
+            if (jukeTickTimer) clearInterval(jukeTickTimer);
+            jukeTickTimer = setInterval(() => { updateJukeProgressUI(); renderJukeSportsRibbon(); }, 1000);
             if (canUseBingoApi()) {
                 jukeApiPost({ action: 'host_sync', autoQueue: jukeState.autoQueue, blockExplicit: jukeState.blockExplicit, maxPerGuest: jukeState.maxPerGuest, holidayTheme: resolveBingoHolidayKey() });
                 if (jukePollTimer) clearInterval(jukePollTimer);
                 jukePollTimer = setInterval(async () => {
                     if (!jukeActive || !canUseBingoApi()) return;
-                    try { const r = await fetch(`/api/jukebox?room=${encodeURIComponent(bingoRoomCode())}`); const j = await r.json(); if (j && j.ok) { jukeState = { ...jukeState, ...j }; renderJukeboxOverlay(); } } catch (_) {}
+                    try { const r = await fetch(`/api/jukebox?room=${encodeURIComponent(bingoRoomCode())}`); const j = await r.json(); if (j && j.ok) { jukeState = { ...jukeState, ...j }; jukeLastProgTs = Date.now(); renderJukeboxOverlay(); } } catch (_) {}
                 }, 4000);
             }
         }
@@ -28384,6 +28622,7 @@
             if (!jukeActive) return;
             jukeActive = false;
             if (jukePollTimer) { clearInterval(jukePollTimer); jukePollTimer = null; }
+            if (jukeTickTimer) { clearInterval(jukeTickTimer); jukeTickTimer = null; }
             document.body.classList.remove('juke-active');
             $('jukeboxOverlay')?.classList.remove('open');
             if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && alertQueue.length) playNextAlert();
@@ -28391,6 +28630,30 @@
         if ($('jkExitBtn')) $('jkExitBtn').addEventListener('click', () => exitJukeboxMode());
         if ($('jkSkipBtn')) $('jkSkipBtn').addEventListener('click', () => jukeApiPost({ action: 'skip' }));
         if ($('jkPlayBtn')) $('jkPlayBtn').addEventListener('click', () => jukeApiPost({ action: 'toggle_play' }));
+        if ($('jkVolDnBtn')) $('jkVolDnBtn').addEventListener('click', () => {
+            jukeState.volumePct = Math.max(0, (Number(jukeState.volumePct) || 75) - 10);
+            renderJukeboxOverlay(); showJukeToast(`Volume ${jukeState.volumePct}%`);
+            jukeApiPost({ action: 'volume', volumePct: jukeState.volumePct });
+        });
+        if ($('jkVolUpBtn')) $('jkVolUpBtn').addEventListener('click', () => {
+            jukeState.volumePct = Math.min(100, (Number(jukeState.volumePct) || 75) + 10);
+            renderJukeboxOverlay(); showJukeToast(`Volume ${jukeState.volumePct}%`);
+            jukeApiPost({ action: 'volume', volumePct: jukeState.volumePct });
+        });
+        if ($('jkClearBtn')) $('jkClearBtn').addEventListener('click', () => {
+            if (!window.confirm('Clear all queued song requests?')) return;
+            jukeState.queue = []; window._jkLastQueueHtml = '';
+            renderJukeboxOverlay(); showJukeToast('Queue cleared');
+            jukeApiPost({ action: 'clear_queue' });
+        });
+        if ($('jkLimitBtn')) $('jkLimitBtn').addEventListener('click', () => {
+            const cycle = [1, 2, 3, 0];
+            const cur = Number(jukeState.maxPerGuest);
+            const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+            jukeState.maxPerGuest = next; settings.jukeMaxGuest = next; saveSettings();
+            renderJukeboxOverlay(); showJukeToast(`Limit: ${next === 0 ? 'Unlimited' : `${next} per guest`}`);
+            jukeApiPost({ action: 'host_sync', maxPerGuest: next });
+        });
         if ($('jkAutoBtn')) $('jkAutoBtn').addEventListener('click', () => {
             jukeState.autoQueue = !jukeState.autoQueue; settings.jukeAutoQueue = jukeState.autoQueue; saveSettings();
             renderJukeboxOverlay(); jukeApiPost({ action: 'host_sync', autoQueue: jukeState.autoQueue });

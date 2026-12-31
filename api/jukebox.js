@@ -42,6 +42,18 @@ function sanitizePid(raw) { return String(raw || '').replace(/[^a-zA-Z0-9_\-]/g,
 function sanitizeName(raw) { return String(raw || '').replace(/[^\w\s\-'&.!]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'GUEST'; }
 function sanitizeHol(raw) { const s = String(raw || '').toLowerCase().trim(); return s === 'finalfour' ? 'marchmadness' : (ALLOWED_HOLIDAYS.includes(s) ? s : ''); }
 
+function sanitizeNote(raw) { return String(raw || '').replace(/[^\w\s\-'&.!?,#()]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48); }
+const COOLDOWN_MS = 45 * 60 * 1000;
+const VETO_THRESHOLD = 5;
+const VIBE_PRESETS = [
+    { id: 'rock', label: 'Classic Rock', icon: '🎸', queries: ['Back in Black AC/DC', "Don't Stop Believin' Journey", 'Sweet Home Alabama Lynyrd Skynyrd'] },
+    { id: '90s', label: '90s Hits', icon: '📼', queries: ['Wonderwall Oasis', 'Closing Time Semisonic', 'Smells Like Teen Spirit Nirvana'] },
+    { id: 'country', label: 'Country', icon: '🤠', queries: ['Friends in Low Places Garth Brooks', 'Wagon Wheel Darius Rucker', 'Tennessee Whiskey Chris Stapleton'] },
+    { id: 'party', label: 'Party Bar', icon: '🎉', queries: ['Mr. Brightside The Killers', 'Uptown Funk Mark Ronson Bruno Mars', 'Sweet Caroline Neil Diamond'] },
+    { id: 'hiphop', label: 'Hip-Hop', icon: '🎤', queries: ['In Da Club 50 Cent', 'Jump Around House of Pain', 'Yeah! Usher Lil Jon'] },
+    { id: 'chicago', label: 'Chicago Classics', icon: '🐻', queries: ['Sweet Home Chicago Blues Brothers', 'My Kind of Town Frank Sinatra', 'Go Cubs Go Steve Goodman'] }
+];
+
 function emptyRoom(code) {
     return {
         room: code,
@@ -50,11 +62,13 @@ function emptyRoom(code) {
         autoQueue: true,         // true = push directly to Spotify; false = bartender approves first
         blockExplicit: false,
         maxPerGuest: 2,          // 0 = unlimited
+        volumePct: 75,
+        vetoThreshold: VETO_THRESHOLD,
         playlistId: process.env.SPOTIFY_PLAYLIST_ID || '',
         playlistName: `MONKEY BAR — Queue (${code})`,
         playlistUrl: '',
-        nowPlaying: null,        // { id, uri, title, artist, album, artwork, durationMs, progressMs, isPlaying, reqBy, reqAva }
-        queue: [],               // [{ id, uri, title, artist, album, artwork, durationMs, explicit, reqPid, reqBy, reqAva, votes: [pid], status: 'queued'|'pending'|'synced', addedAt }]
+        nowPlaying: null,        // { id, uri, title, artist, album, artwork, durationMs, progressMs, isPlaying, reqBy, reqAva, note, vetoVotes }
+        queue: [],               // [{ id, uri, title, artist, album, artwork, durationMs, explicit, reqPid, reqBy, reqAva, note, pinnedTop, votes: [pid], status: 'queued'|'pending'|'synced', addedAt }]
         history: []              // last 20 played/synced tracks
     };
 }
@@ -180,6 +194,7 @@ async function refreshNowPlaying(state) {
             state.queue = state.queue.filter((q) => q.id !== hitQ.id);
             state.history = [{ ...hitQ, playedAt: Date.now() }, ...(state.history || [])].slice(0, 20);
         }
+        const sameTrack = state.nowPlaying && state.nowPlaying.uri === tr.uri;
         state.nowPlaying = {
             id: tr.id, uri: tr.uri, title: tr.name,
             artist: (tr.artists || []).map((a) => a.name).join(', '),
@@ -188,8 +203,10 @@ async function refreshNowPlaying(state) {
             durationMs: Number(tr.duration_ms || 0),
             progressMs: Number(cp.progress_ms || 0),
             isPlaying: !!cp.is_playing,
-            reqBy: hitQ ? hitQ.reqBy : (state.nowPlaying?.uri === tr.uri ? state.nowPlaying.reqBy : ''),
-            reqAva: hitQ ? hitQ.reqAva : (state.nowPlaying?.uri === tr.uri ? state.nowPlaying.reqAva : '')
+            reqBy: hitQ ? hitQ.reqBy : (sameTrack ? state.nowPlaying.reqBy : ''),
+            reqAva: hitQ ? hitQ.reqAva : (sameTrack ? state.nowPlaying.reqAva : ''),
+            note: hitQ ? (hitQ.note || '') : (sameTrack ? (state.nowPlaying.note || '') : ''),
+            vetoVotes: sameTrack && Array.isArray(state.nowPlaying.vetoVotes) ? state.nowPlaying.vetoVotes : []
         };
     } catch (_) {}
 }
@@ -240,8 +257,27 @@ function sortQueue(q) {
     return (q || []).slice().sort((a, b) => {
         if (a.status === 'pending' && b.status !== 'pending') return 1;
         if (b.status === 'pending' && a.status !== 'pending') return -1;
+        const pa = Number(a.pinnedTop || 0), pb = Number(b.pinnedTop || 0);
+        if (pa !== pb) return pb - pa;
         return (b.votes?.length || 0) - (a.votes?.length || 0) || (a.addedAt || 0) - (b.addedAt || 0);
     });
+}
+
+function computeTopDj(state) {
+    const map = new Map();
+    const bump = (item) => {
+        if (!item || !item.reqBy || item.reqBy === 'AUTO DJ') return;
+        const key = String(item.reqBy).toUpperCase();
+        const cur = map.get(key) || { name: item.reqBy, avatar: item.reqAva || '🎵', count: 0, votes: 0 };
+        cur.count += 1;
+        cur.votes += Array.isArray(item.votes) ? item.votes.length : Number(item.voteCount || 0);
+        map.set(key, cur);
+    };
+    (state.history || []).forEach(bump);
+    (state.queue || []).forEach(bump);
+    if (state.nowPlaying && state.nowPlaying.reqBy) bump(state.nowPlaying);
+    const list = Array.from(map.values()).sort((a, b) => b.count - a.count || b.votes - a.votes);
+    return list[0] || null;
 }
 
 function buildPayload(state, storage, pid = '') {
@@ -253,6 +289,18 @@ function buildPayload(state, storage, pid = '') {
         isMine: !!(pid && reqPid === pid)
     }));
     const myCount = pid ? (state.queue || []).filter((x) => x.reqPid === pid).length : 0;
+    const npRaw = state.nowPlaying;
+    let npPub = null;
+    if (npRaw) {
+        const { reqPid, votes, vetoVotes, ...rest } = npRaw;
+        const vv = Array.isArray(vetoVotes) ? vetoVotes : [];
+        npPub = {
+            ...rest,
+            note: rest.note || '',
+            vetoCount: vv.length,
+            vetoedByMe: !!(pid && vv.includes(pid))
+        };
+    }
     return {
         ok: true,
         room: state.room,
@@ -264,12 +312,16 @@ function buildPayload(state, storage, pid = '') {
         autoQueue: state.autoQueue !== false,
         blockExplicit: !!state.blockExplicit,
         maxPerGuest: Number.isFinite(Number(state.maxPerGuest)) ? Number(state.maxPerGuest) : 2,
+        volumePct: Number.isFinite(Number(state.volumePct)) ? Math.max(0, Math.min(100, Number(state.volumePct))) : 75,
+        vetoThreshold: Number(state.vetoThreshold || VETO_THRESHOLD),
+        topDj: computeTopDj(state),
+        vibePresets: VIBE_PRESETS.map(({ id, label, icon }) => ({ id, label, icon })),
         playlistId: state.playlistId || '',
         playlistName: state.playlistName || '',
         playlistUrl: state.playlistUrl || (state.playlistId ? `https://open.spotify.com/playlist/${state.playlistId}` : ''),
-        nowPlaying: state.nowPlaying || null,
+        nowPlaying: npPub,
         queue: qSorted,
-        history: (state.history || []).slice(0, 10).map(({ reqPid, votes, ...r }) => r),
+        history: (state.history || []).slice(0, 10).map(({ reqPid, votes, vetoVotes, ...r }) => r),
         myActiveCount: myCount
     };
 }
@@ -349,11 +401,27 @@ module.exports = async (req, res) => {
             const pid = sanitizePid(body.playerId);
             const { state } = await loadRoom(room);
 
+            const advanceTrack = async () => {
+                if (getSpotifyEnv().configured) {
+                    try { await spFetch('/me/player/next', { method: 'POST' }); } catch (_) {}
+                    await refreshNowPlaying(state);
+                } else {
+                    const sorted = sortQueue(state.queue);
+                    if (state.nowPlaying) state.history = [{ ...state.nowPlaying, playedAt: Date.now() }, ...(state.history || [])].slice(0, 20);
+                    const next = sorted.find((x) => x.status !== 'pending');
+                    if (next) {
+                        state.queue = state.queue.filter((x) => x.id !== next.id);
+                        state.nowPlaying = { ...next, progressMs: 0, isPlaying: true, vetoVotes: [] };
+                    } else state.nowPlaying = null;
+                }
+            };
+
             if (action === 'host_sync') {
                 if (typeof body.holidayTheme === 'string') state.holidayTheme = sanitizeHol(body.holidayTheme);
                 if (typeof body.autoQueue === 'boolean') state.autoQueue = body.autoQueue;
                 if (typeof body.blockExplicit === 'boolean') state.blockExplicit = body.blockExplicit;
                 if (Number.isFinite(Number(body.maxPerGuest))) state.maxPerGuest = Math.max(0, Math.min(20, Number(body.maxPerGuest)));
+                if (Number.isFinite(Number(body.vetoThreshold))) state.vetoThreshold = Math.max(2, Math.min(20, Number(body.vetoThreshold)));
                 if (body.playlistName) state.playlistName = String(body.playlistName).slice(0, 60);
                 await refreshNowPlaying(state);
                 const storage = await saveRoom(room, state);
@@ -364,17 +432,34 @@ module.exports = async (req, res) => {
             if (action === 'request') {
                 const tr = body.track;
                 if (!tr || !tr.title) { res.status(400).json({ ok: false, error: 'Missing track' }); return; }
-                if (state.blockExplicit && tr.explicit) { res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, error: 'Explicit songs are blocked by the house.' }); return; }
-                const dup = (state.queue || []).find((x) => (tr.uri && x.uri === tr.uri) || x.id === tr.id || (x.title.toLowerCase() === String(tr.title).toLowerCase() && x.artist.toLowerCase() === String(tr.artist || '').toLowerCase()));
+                const tLow = String(tr.title).toLowerCase();
+                const aLow = String(tr.artist || '').toLowerCase();
+                if (state.blockExplicit && tr.explicit) { res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, code: 'explicit', error: 'Explicit songs are blocked by the house.' }); return; }
+                const dup = (state.queue || []).find((x) => (tr.uri && x.uri === tr.uri) || x.id === tr.id || (x.title.toLowerCase() === tLow && x.artist.toLowerCase() === aLow));
                 if (dup) {
                     if (pid && !dup.votes.includes(pid)) dup.votes.push(pid);
                     const storage = await saveRoom(room, state);
-                    res.status(200).json({ ...buildPayload(state, storage, pid), message: 'Already in queue — added your upvote!' });
+                    res.status(200).json({ ...buildPayload(state, storage, pid), code: 'duplicate', message: 'Already in queue — added your upvote!' });
                     return;
+                }
+                if (!body.override) {
+                    const npMatch = state.nowPlaying && ((tr.uri && state.nowPlaying.uri === tr.uri) || (String(state.nowPlaying.title || '').toLowerCase() === tLow && String(state.nowPlaying.artist || '').toLowerCase() === aLow));
+                    if (npMatch) {
+                        res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, code: 'playing', error: 'That song is playing right now!' });
+                        return;
+                    }
+                    const nowTs = Date.now();
+                    const recent = (state.history || []).find((x) => (nowTs - Number(x.playedAt || 0)) < COOLDOWN_MS && ((tr.uri && x.uri === tr.uri) || (String(x.title || '').toLowerCase() === tLow && String(x.artist || '').toLowerCase() === aLow)));
+                    if (recent) {
+                        const minsAgo = Math.max(1, Math.round((nowTs - Number(recent.playedAt || 0)) / 60000));
+                        const waitMin = Math.max(1, 45 - minsAgo);
+                        res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, code: 'cooldown', error: `Recently played ${minsAgo}m ago — cooldown ${waitMin}m left.` });
+                        return;
+                    }
                 }
                 const maxP = Number(state.maxPerGuest);
                 if (pid && maxP > 0 && state.queue.filter((x) => x.reqPid === pid).length >= maxP) {
-                    res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, error: `Limit ${maxP} active requests per guest.` });
+                    res.status(200).json({ ...buildPayload(state, 'memory', pid), ok: false, code: 'limit', error: `Limit ${maxP} active requests per guest.` });
                     return;
                 }
                 const item = {
@@ -389,6 +474,8 @@ module.exports = async (req, res) => {
                     reqPid: pid,
                     reqBy: sanitizeName(body.name),
                     reqAva: String(body.avatar || '🎵').slice(0, 4),
+                    note: sanitizeNote(body.note),
+                    pinnedTop: 0,
                     votes: pid ? [pid] : [],
                     status: state.autoQueue !== false ? 'queued' : 'pending',
                     addedAt: Date.now()
@@ -399,7 +486,7 @@ module.exports = async (req, res) => {
                 }
                 state.queue.push(item);
                 if (!state.nowPlaying && !getSpotifyEnv().configured) {
-                    state.nowPlaying = { ...item, progressMs: 0, isPlaying: true };
+                    state.nowPlaying = { ...item, progressMs: 0, isPlaying: true, vetoVotes: [] };
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPayload(state, storage, pid));
@@ -419,6 +506,32 @@ module.exports = async (req, res) => {
                 return;
             }
 
+            if (action === 'veto') {
+                let skipped = false;
+                let msg = '';
+                if (state.nowPlaying && pid) {
+                    if (!Array.isArray(state.nowPlaying.vetoVotes)) state.nowPlaying.vetoVotes = [];
+                    const i = state.nowPlaying.vetoVotes.indexOf(pid);
+                    if (i >= 0) {
+                        state.nowPlaying.vetoVotes.splice(i, 1);
+                        msg = 'Skip vote removed.';
+                    } else {
+                        state.nowPlaying.vetoVotes.push(pid);
+                        const thr = Number(state.vetoThreshold || VETO_THRESHOLD);
+                        if (state.nowPlaying.vetoVotes.length >= thr) {
+                            await advanceTrack();
+                            skipped = true;
+                            msg = 'Crowd voted to skip!';
+                        } else {
+                            msg = `Skip vote ${state.nowPlaying.vetoVotes.length}/${thr}`;
+                        }
+                    }
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json({ ...buildPayload(state, storage, pid), skipped, message: msg });
+                return;
+            }
+
             if (action === 'approve') {
                 const tid = String(body.id || '');
                 const it = (state.queue || []).find((x) => x.id === tid);
@@ -426,6 +539,18 @@ module.exports = async (req, res) => {
                     it.status = 'queued';
                     const pushed = await pushTrackToSpotify(state, it);
                     if (pushed.queued || pushed.playlistAdded) it.status = 'synced';
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPayload(state, storage, ''));
+                return;
+            }
+
+            if (action === 'move_top') {
+                const tid = String(body.id || '');
+                const it = (state.queue || []).find((x) => x.id === tid);
+                if (it) {
+                    it.pinnedTop = Date.now();
+                    if (it.status === 'pending') it.status = 'queued';
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPayload(state, storage, ''));
@@ -441,20 +566,68 @@ module.exports = async (req, res) => {
             }
 
             if (action === 'skip') {
+                await advanceTrack();
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPayload(state, storage, ''));
+                return;
+            }
+
+            if (action === 'volume') {
+                const cur = Number.isFinite(Number(state.volumePct)) ? Number(state.volumePct) : 75;
+                const nextVol = Number.isFinite(Number(body.volumePct))
+                    ? Math.round(Number(body.volumePct))
+                    : Math.round(cur + Number(body.delta || 0));
+                const clamped = Math.max(0, Math.min(100, nextVol));
+                state.volumePct = clamped;
                 if (getSpotifyEnv().configured) {
-                    try { await spFetch('/me/player/next', { method: 'POST' }); } catch (_) {}
-                    await refreshNowPlaying(state);
-                } else {
-                    const sorted = sortQueue(state.queue);
-                    if (state.nowPlaying) state.history = [{ ...state.nowPlaying, playedAt: Date.now() }, ...(state.history || [])].slice(0, 20);
-                    const next = sorted.find((x) => x.status !== 'pending');
-                    if (next) {
-                        state.queue = state.queue.filter((x) => x.id !== next.id);
-                        state.nowPlaying = { ...next, progressMs: 0, isPlaying: true };
-                    } else state.nowPlaying = null;
+                    try { await spFetch(`/me/player/volume?volume_percent=${clamped}`, { method: 'PUT' }); } catch (_) {}
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPayload(state, storage, ''));
+                return;
+            }
+
+            if (action === 'seed_vibe') {
+                const preset = VIBE_PRESETS.find((v) => v.id === String(body.vibeId || '').toLowerCase());
+                if (!preset) { res.status(400).json({ ok: false, error: 'Unknown vibe preset' }); return; }
+                let added = 0;
+                for (const qry of preset.queries) {
+                    const out = await searchTracks(qry, state.blockExplicit);
+                    const tr = (out.tracks || [])[0];
+                    if (!tr) continue;
+                    const exists = (state.queue || []).some((x) => (tr.uri && x.uri === tr.uri) || x.title.toLowerCase() === tr.title.toLowerCase());
+                    if (exists) continue;
+                    const item = {
+                        id: String(tr.id || `v_${Date.now()}_${added}`).slice(0, 64),
+                        uri: String(tr.uri || '').slice(0, 96),
+                        title: String(tr.title).slice(0, 80),
+                        artist: String(tr.artist || '').slice(0, 80),
+                        album: String(tr.album || '').slice(0, 80),
+                        artwork: String(tr.artwork || '').slice(0, 300),
+                        durationMs: Number(tr.durationMs || 0),
+                        explicit: !!tr.explicit,
+                        reqPid: '',
+                        reqBy: 'AUTO DJ',
+                        reqAva: preset.icon,
+                        note: `${preset.label} Vibe`,
+                        pinnedTop: 0,
+                        votes: [],
+                        status: 'queued',
+                        addedAt: Date.now() + added
+                    };
+                    if (state.autoQueue !== false && item.uri) {
+                        const pushed = await pushTrackToSpotify(state, item);
+                        if (pushed.queued || pushed.playlistAdded) item.status = 'synced';
+                    }
+                    state.queue.push(item);
+                    added++;
+                }
+                if (!state.nowPlaying && !getSpotifyEnv().configured && state.queue.length) {
+                    const first = state.queue.shift();
+                    state.nowPlaying = { ...first, progressMs: 0, isPlaying: true, vetoVotes: [] };
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json({ ...buildPayload(state, storage, pid), message: `Queued ${added} ${preset.label} track${added === 1 ? '' : 's'}!` });
                 return;
             }
 
