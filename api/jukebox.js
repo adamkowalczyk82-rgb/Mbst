@@ -295,13 +295,17 @@ module.exports = async (req, res) => {
     try {
         if (req.method === 'GET') {
             const q = req.query || {};
-            // One-time Spotify OAuth helper: ?action=auth_url or ?code=...
-            if (q.action === 'auth_url') {
+            // One-time Spotify OAuth helper: ?action=auth_url (JSON), ?action=connect (302 redirect), or ?code=...
+            if (q.action === 'auth_url' || q.action === 'connect') {
                 const env = getSpotifyEnv();
-                if (!env.hasAppCreds) { res.status(400).json({ ok: false, error: 'Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in Vercel first.' }); return; }
+                if (!env.hasAppCreds) {
+                    if (q.action === 'connect') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.status(400).send('<h3>Missing env vars</h3><p>Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in Vercel and redeploy first.</p>'); return; }
+                    res.status(400).json({ ok: false, error: 'Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in Vercel first.' }); return;
+                }
                 const host = req.headers?.host || 'monkey-bar-sports-ticker.vercel.app';
                 const redirectUri = `https://${host}/api/jukebox`;
                 const authUrl = `https://accounts.spotify.com/authorize?response_type=code&client_id=${encodeURIComponent(env.clientId)}&scope=${encodeURIComponent(SPOTIFY_SCOPES)}&redirect_uri=${encodeURIComponent(redirectUri)}`;
+                if (q.action === 'connect') { res.setHeader('Location', authUrl); res.status(302).end(); return; }
                 res.status(200).json({ ok: true, redirectUri, authUrl });
                 return;
             }
@@ -320,7 +324,8 @@ module.exports = async (req, res) => {
                 const tj = await tr.json();
                 res.setHeader('Content-Type', 'text/html; charset=utf-8');
                 if (!tj.refresh_token) { res.status(400).send(`<h3>Spotify OAuth error</h3><pre>${JSON.stringify(tj, null, 2)}</pre>`); return; }
-                res.status(200).send(`<div style="font-family:sans-serif;max-width:680px;margin:40px auto;padding:20px;background:#0b1220;color:#fff;border-radius:12px;"><h2>✅ Spotify Connected!</h2><p>Copy this refresh token and save it as <b>SPOTIFY_REFRESH_TOKEN</b> in Vercel → Settings → Environment Variables, then redeploy:</p><textarea readonly style="width:100%;height:110px;padding:10px;font-family:monospace;">${tj.refresh_token}</textarea><p style="color:#94a3b8;font-size:13px;">Keep this secret. Do not share or commit it to GitHub.</p></div>`);
+                const tokEsc = String(tj.refresh_token).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                res.status(200).send(`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#070d18;color:#fff;font-family:sans-serif;"><div style="max-width:640px;margin:28px auto;padding:22px;background:#0f172a;border:1px solid #1e293b;border-radius:14px;"><h2 style="margin-top:0;">✅ Spotify Connected!</h2><p>Tap <b>Copy Token</b>, then add it in Vercel → Environment Variables as <b>SPOTIFY_REFRESH_TOKEN</b> (Production) and redeploy.</p><textarea id="rt" readonly style="width:100%;box-sizing:border-box;height:110px;padding:10px;font-family:monospace;border-radius:8px;background:#020617;color:#e2e8f0;border:1px solid #334155;">${tokEsc}</textarea><button id="cp" onclick="(function(){var el=document.getElementById('rt');el.select();el.setSelectionRange(0,99999);var done=function(){var b=document.getElementById('cp');b.textContent='✅ Copied!';b.style.background='#16a34a';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(done).catch(function(){document.execCommand('copy');done();});}else{document.execCommand('copy');done();}})()" style="margin-top:12px;width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:#22c55e;color:#052e16;cursor:pointer;">Copy Token</button><p style="color:#94a3b8;font-size:13px;margin-bottom:0;">Keep this secret. Do not share or paste it in chat.</p></div></body></html>`);
                 return;
             }
 
