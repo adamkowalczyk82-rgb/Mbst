@@ -4963,6 +4963,56 @@
         body.rotated-90 .gp-grid { grid-template-columns: 1fr; }
         body.rotated-90 .gm-grid { grid-template-columns: 1fr; }
         body.arcade-active #triviaNextPill, body.arcade-active #triviaHeadsUp { display: none !important; }
+        /* Full-Screen TouchTunes Spotify Jukebox Overlay */
+        .juke-overlay {
+            --jk-acc: #1db954; --jk-acc-txt: #86efac;
+            position: absolute; inset: 0; z-index: 1057;
+            display: none; flex-direction: column; overflow: hidden;
+            background: radial-gradient(ellipse 90% 55% at 25% 10%, #0d331d 0%, #060b16 62%, #02040a 100%);
+            color: #f8fafc; contain: layout style paint; transform: translateZ(0);
+        }
+        .juke-overlay.open { display: flex; }
+        .jk-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+            padding: clamp(8px, 1.2vh, 13px) clamp(12px, 1.8vw, 22px);
+            background: linear-gradient(90deg, #0b2617 0%, #091122 58%, #101828 100%);
+            border-bottom: 3px solid var(--jk-acc);
+        }
+        .jk-body {
+            flex: 1 1 auto; min-height: 0;
+            display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+            gap: clamp(10px, 1.4vw, 18px);
+            padding: clamp(10px, 1.5vh, 18px) clamp(12px, 1.8vw, 24px);
+        }
+        .jk-np {
+            background: rgba(8, 18, 24, 0.92); border: 2px solid var(--jk-acc); border-radius: 14px;
+            padding: clamp(14px, 2.2vh, 26px); display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center; gap: 12px; min-height: 0;
+        }
+        .jk-art {
+            width: clamp(190px, 38vh, 330px); height: clamp(190px, 38vh, 330px);
+            border-radius: 14px; object-fit: cover; border: 4px solid var(--jk-acc);
+            background: #0f172a; box-shadow: 0 16px 40px rgba(0,0,0,0.68);
+        }
+        .jk-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3.8vh, 2.7rem); color: #fff; line-height: 1.05; }
+        .jk-artist { font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.2vh, 1.55rem); color: #cbd5e1; }
+        .jk-req { font-family: 'Oswald', sans-serif; font-size: clamp(0.8rem, 1.6vh, 1.05rem); color: #fde047; letter-spacing: 0.8px; }
+        .jk-prog { width: min(92%, 440px); height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+        .jk-prog-fill { height: 100%; background: var(--jk-acc); width: 0%; transition: width 0.4s linear; }
+        .jk-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+        .jk-q-box { flex: 1 1 auto; min-height: 0; background: rgba(8,15,30,0.92); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
+        .jk-q-row { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 8px; background: #0d1629; border: 1px solid rgba(255,255,255,0.12); }
+        .jk-q-row.pending { border-style: dashed; border-color: rgba(251,191,36,0.6); }
+        .jk-q-art { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
+        .jk-q-meta { min-width: 0; flex: 1; }
+        .jk-q-t { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-q-a { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jk-q-votes { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: #14532d; color: #dcfce7; }
+        .jk-mini-btn { padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.28); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.66rem; cursor: pointer; }
+        body.rotated-90 .jk-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+        body.rotated-90 .jk-art { width: 210px; height: 210px; }
+        body.juke-active #triviaNextPill, body.juke-active #triviaHeadsUp { display: none !important; }
+
 
         /* Bar Bingo Picker Popover (opaque, TV-remote ready, zero blur) */
         .bingo-picker {
@@ -8544,6 +8594,39 @@
                 <div class="thu-big-sub">GRAB YOUR PHONE • ROOM <b id="thuBigRoom">MB82</b></div>
             </div>
         </div>
+        <div class="juke-overlay" id="jukeboxOverlay" data-testid="jukebox-overlay" role="dialog" aria-label="TouchTunes Spotify Jukebox">
+            <div class="jk-top">
+                <div class="gm-top-l">
+                    <div class="bingo-logo">MONKEY BAR <span style="color:#1db954;">JUKEBOX</span></div>
+                    <span class="bingo-pill" id="jkSpPill" style="border-color:#fbbf24;color:#fde047;">QUEUE MODE</span>
+                    <span class="bingo-pill" id="jkRoomPill" style="border-color:#1db954;color:#86efac;">ROOM MB82</span>
+                </div>
+                <div class="gm-top-r">
+                    <button type="button" class="bingo-act-btn" id="jkAutoBtn">Auto-Queue: ON</button>
+                    <button type="button" class="bingo-act-btn" id="jkExplicitBtn">Explicit: OK</button>
+                    <button type="button" class="bingo-act-btn" id="jkPlayBtn">⏯ Pause / Play</button>
+                    <button type="button" class="bingo-act-btn primary" id="jkSkipBtn" style="background:#1db954;color:#05150c;border-color:#fff;">⏭ Skip</button>
+                    <button type="button" class="bingo-act-btn danger" id="jkExitBtn">Exit (Esc)</button>
+                </div>
+            </div>
+            <div class="jk-body">
+                <div class="jk-np" id="jkNowPlaying"></div>
+                <div class="jk-side">
+                    <div class="gm-qr-card" style="border-color:#1db954;">
+                        <div class="gm-qr-svg" id="jkQrSvg"></div>
+                        <div class="bingo-qr-meta">
+                            <div class="t" style="color:#86efac;">REQUEST A SONG</div>
+                            <div class="u" id="jkJoinUrl">jukebox.html</div>
+                            <div style="font-size:0.64rem;color:#94a3b8;margin-top:3px;">Search, queue &amp; upvote from your phone!</div>
+                        </div>
+                    </div>
+                    <div class="jk-q-box">
+                        <div class="bingo-sec-lbl" style="margin-bottom:2px;"><span style="color:#86efac;">UP NEXT QUEUE</span><span id="jkQueueMeta">0 SONGS</span></div>
+                        <div id="jkQueueList" style="display:flex;flex-direction:column;gap:6px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="games-picker" id="gamesPicker" data-testid="games-picker" role="dialog" aria-label="Choose Bar Game">
             <div class="bgp-hdr">
                 <span class="bgp-title" style="color:#c084fc;">Bar Games Arcade • Enabled Games</span>
@@ -9781,6 +9864,33 @@
                         </div>
                         <span class="sm-hint">Holiday Theme styles both the TV caller board and every guest's phone card automatically. All score alerts pause during Bingo.</span>
                     </div>
+                    <div class="sm-section">
+                        <div class="sm-sec-title">TouchTunes Jukebox (Spotify)</div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Auto-Queue Directly to Spotify</span><input type="checkbox" id="setJukeAutoQueue"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Block Explicit Songs</span><input type="checkbox" id="setJukeBlockExplicit"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <div class="sm-grid" style="margin-top:6px;">
+                            <div class="sm-field">
+                                <label for="setJukeMaxGuest">Max Requests Per Guest</label>
+                                <select class="sm-select" id="setJukeMaxGuest">
+                                    <option value="1">1 song at a time</option>
+                                    <option value="2">2 songs (Default)</option>
+                                    <option value="3">3 songs</option>
+                                    <option value="5">5 songs</option>
+                                    <option value="0">Unlimited</option>
+                                </select>
+                            </div>
+                            <div class="sm-field" style="justify-content:flex-end;">
+                                <button type="button" class="sm-btn primary" id="smLaunchJukeBtn" data-testid="launch-jukebox-btn" style="width:100%;">Launch Jukebox (J)</button>
+                            </div>
+                        </div>
+                        <div class="sm-grid" style="margin-top:8px;">
+                            <button class="sm-btn" id="jkCopyBtn" type="button">Copy Jukebox Phone Link</button>
+                            <button class="sm-btn" id="jkConnectSpotifyBtn" type="button">Connect Spotify Account</button>
+                        </div>
+                        <span class="sm-hint" id="jkSpotifyHint">Requires Spotify Premium + env vars (<b>SPOTIFY_CLIENT_ID</b>, <b>SPOTIFY_CLIENT_SECRET</b>, <b>SPOTIFY_REFRESH_TOKEN</b>) in Vercel. Works in Queue Preview Mode until connected.</span>
+                    </div>
                 </div>
 
                 <div class="sm-panel" role="tabpanel" data-sm-panel="alerts">
@@ -10032,7 +10142,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #57</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #58</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -10200,7 +10310,10 @@
             bingoPattern: 'line',
             bingoAutoSec: 10,
             bingoHoliday: 'auto',
-            enabledGames: ['trivia', 'bingo', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'],
+            enabledGames: ['trivia', 'bingo', 'jukebox', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'],
+            jukeAutoQueue: true,
+            jukeBlockExplicit: false,
+            jukeMaxGuest: 2,
             showHighlights: false,
             showCardHighlights: true,
             highlightMaxSec: 30,
@@ -13456,6 +13569,9 @@
         function isHighlightsOpen() {
             return !!(hlOverlayOpen || document.body.classList.contains('highlights-open') || document.querySelector('main')?.classList.contains('showing-highlights'));
         }
+        function isJukeboxActive() {
+            return typeof jukeActive !== 'undefined' && !!jukeActive;
+        }
         function isArcadeGameActive() {
             return typeof arcadeActive !== 'undefined' && !!arcadeActive;
         }
@@ -13501,7 +13617,7 @@
             return false;
         }
         function shiftNextPlayableAlert() {
-            if (!alertQueue.length || isTriviaActive() || isBingoActive() || isArcadeGameActive()) return null;
+            if (!alertQueue.length || isTriviaActive() || isBingoActive() || isArcadeGameActive() || isJukeboxActive()) return null;
             return alertQueue.shift();
         }
         function queueAlert(a) {
@@ -13509,7 +13625,7 @@
             const delayMs = Math.max(0, Math.min(120, Number(settings.spoilerDelaySec) || 0)) * 1000;
             const enqueue = () => {
                 if (alertQueue.length < 8) alertQueue.push(a);
-                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive()) playNextAlert();
+                if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && !isJukeboxActive()) playNextAlert();
             };
             if (delayMs > 0) {
                 const tid = setTimeout(() => {
@@ -19863,6 +19979,7 @@
                 || isBingoPickerOpen()
                 || isArcadeGameActive()
                 || isGamesPickerOpen()
+                || isJukeboxActive()
                 || !!alertPlaying
                 || !!$('celebrationOverlay')?.classList.contains('active')
                 || !!$('scoreAlertOverlay')?.classList.contains('active');
@@ -24522,7 +24639,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen();
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive();
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
@@ -25125,6 +25242,9 @@
             if ($('setBingoHoliday')) $('setBingoHoliday').value = VALID_BINGO_HOLIDAYS.includes(src.bingoHoliday) ? src.bingoHoliday : 'auto';
             if ($('setBingoPattern')) $('setBingoPattern').value = ['line', 'corners', 'blackout'].includes(src.bingoPattern) ? src.bingoPattern : 'line';
             if ($('setBingoAutoSec')) $('setBingoAutoSec').value = String([0, 6, 10, 15].includes(Number(src.bingoAutoSec)) ? Number(src.bingoAutoSec) : 10);
+            if ($('setJukeAutoQueue')) $('setJukeAutoQueue').checked = src.jukeAutoQueue !== false;
+            if ($('setJukeBlockExplicit')) $('setJukeBlockExplicit').checked = !!src.jukeBlockExplicit;
+            if ($('setJukeMaxGuest')) $('setJukeMaxGuest').value = String([0,1,2,3,5].includes(Number(src.jukeMaxGuest)) ? Number(src.jukeMaxGuest) : 2);
             if (typeof renderSettingsGamesCatalog === 'function') renderSettingsGamesCatalog();
             if ($('setWakeLock')) $('setWakeLock').checked = src.wakeLock !== false;
             if ($('setAutoReload')) $('setAutoReload').checked = src.autoReload !== false;
@@ -25259,6 +25379,9 @@
                 bingoHoliday: ($('setBingoHoliday') && VALID_BINGO_HOLIDAYS.includes($('setBingoHoliday').value)) ? $('setBingoHoliday').value : 'auto',
                 bingoPattern: ($('setBingoPattern') && ['line', 'corners', 'blackout'].includes($('setBingoPattern').value)) ? $('setBingoPattern').value : 'line',
                 bingoAutoSec: ($('setBingoAutoSec') && [0, 6, 10, 15].includes(Number($('setBingoAutoSec').value))) ? Number($('setBingoAutoSec').value) : 10,
+                jukeAutoQueue: $('setJukeAutoQueue') ? $('setJukeAutoQueue').checked : true,
+                jukeBlockExplicit: $('setJukeBlockExplicit') ? $('setJukeBlockExplicit').checked : false,
+                jukeMaxGuest: $('setJukeMaxGuest') ? Number($('setJukeMaxGuest').value) : 2,
                 wakeLock: $('setWakeLock') ? $('setWakeLock').checked : true,
                 autoReload: $('setAutoReload') ? $('setAutoReload').checked : true,
                 quietHoursOn: $('setQuietHoursOn') ? $('setQuietHoursOn').checked : false,
@@ -25974,6 +26097,12 @@
             } else if (k === 'g' || k === 'G') {
                 e.preventDefault();
                 toggleGamesPicker();
+            } else if (k === 'j' || k === 'J') {
+                e.preventDefault();
+                if (isJukeboxActive()) exitJukeboxMode(); else enterJukeboxMode();
+            } else if (k === 'Escape' && isJukeboxActive()) {
+                e.preventDefault();
+                exitJukeboxMode();
             } else if (k === 'Escape' && isGamesPickerOpen()) {
                 e.preventDefault();
                 closeGamesPicker();
@@ -26762,10 +26891,11 @@
 
 
         /* ================= BAR GAMES ARCADE HUB (10 NEW GAMES + UNIFIED SETTINGS) ================= */
-        const ALL_GAME_IDS = ['trivia', 'bingo', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'];
+        const ALL_GAME_IDS = ['trivia', 'bingo', 'jukebox', 'squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'];
         const ARCADE_GAMES = [
             { id: 'trivia',   icon: '❓', name: 'Trivia Night',    tag: 'CROWD',     desc: 'BWW-style timed quiz with hints, categories & speed scoring.' },
             { id: 'bingo',    icon: '🎱', name: 'Bar Bingo',       tag: 'CLASSIC',   desc: 'Classic 1–75 caller board & Live Sports Bingo with Holiday Themes.' },
+            { id: 'jukebox',  icon: '🎧', name: 'Bar Jukebox',     tag: 'SPOTIFY',   desc: 'TouchTunes-style song requests, upvotes & live Spotify playlist.' },
             { id: 'squares',  icon: '🟩', name: 'Game Squares',    tag: 'LIVE ESPN', desc: '10×10 score grid — auto-scrambles digits & awards every quarter.' },
             { id: 'pickem',   icon: '⚡', name: "Pick'em Live",    tag: 'LIVE PROP', desc: 'Quick next-play & prop predictions with live vote % bars.' },
             { id: 'ou',       icon: '📈', name: 'Over / Under',    tag: 'RAPID',     desc: 'Rapid-fire stat lines — crowd votes Over or Under for hot streaks.' },
@@ -26867,6 +26997,7 @@
         function launchAnyGame(id) {
             if (id === 'trivia') { enterTriviaNightMode(); return; }
             if (id === 'bingo') { openBingoPicker(); return; }
+            if (id === 'jukebox') { enterJukeboxMode(); return; }
             enterArcadeGame(id);
         }
         function arcadeJoinUrl(gameId) {
@@ -27268,6 +27399,139 @@
         if ($('smGamesAllOnBtn')) $('smGamesAllOnBtn').addEventListener('click', () => { settings.enabledGames = ALL_GAME_IDS.slice(); saveSettings(); syncHeaderGameButtons(); renderSettingsGamesCatalog(); });
         setTimeout(() => { syncHeaderGameButtons(); renderSettingsGamesCatalog(); }, 100);
 
+
+        /* ================= TOUCHTUNES SPOTIFY JUKEBOX ================= */
+        let jukeActive = false;
+        let jukePollTimer = null;
+        let jukeState = {
+            room: 'MB82', spotifyConnected: false, autoQueue: true, blockExplicit: false, maxPerGuest: 2,
+            nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', album: 'Greatest Hits', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥' },
+            queue: [
+                { id: 'jk1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', voteCount: 5, status: 'synced' },
+                { id: 'jk2', title: 'Sweet Caroline', artist: 'Neil Diamond', artwork: '', reqBy: 'DANNY', reqAva: '🍺', voteCount: 3, status: 'queued' },
+                { id: 'jk3', title: 'Wagon Wheel', artist: 'Darius Rucker', artwork: '', reqBy: 'BIG AL', reqAva: '👑', voteCount: 1, status: 'pending' }
+            ]
+        };
+        function jukeJoinUrl() {
+            const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
+                ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
+            return `${base}/jukebox.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        async function jukeApiPost(payload) {
+            if (!canUseBingoApi()) return null;
+            try {
+                const r = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, room: bingoRoomCode() }) });
+                const j = await r.json();
+                if (j && j.ok) { jukeState = { ...jukeState, ...j }; renderJukeboxOverlay(); return j; }
+            } catch (_) {}
+            return null;
+        }
+        function renderJukeboxOverlay() {
+            if (!jukeActive) return;
+            const st = jukeState;
+            const sp = $('jkSpPill');
+            if (sp) {
+                sp.textContent = st.spotifyConnected ? '● SPOTIFY LIVE' : 'QUEUE PREVIEW';
+                sp.style.borderColor = st.spotifyConnected ? '#1db954' : '#fbbf24';
+                sp.style.color = st.spotifyConnected ? '#86efac' : '#fde047';
+            }
+            if ($('jkRoomPill')) $('jkRoomPill').textContent = `ROOM ${bingoRoomCode()}`;
+            if ($('jkAutoBtn')) $('jkAutoBtn').textContent = `Auto-Queue: ${st.autoQueue !== false ? 'ON' : 'APPROVE'}`;
+            if ($('jkExplicitBtn')) $('jkExplicitBtn').textContent = `Explicit: ${st.blockExplicit ? 'BLOCKED' : 'OK'}`;
+            const u = jukeJoinUrl();
+            if ($('jkJoinUrl')) $('jkJoinUrl').textContent = u.replace(/^https?:\/\//, '');
+            if ($('jkQrSvg') && typeof makeQrSvg === 'function') $('jkQrSvg').innerHTML = makeQrSvg(u, { margin: 1 });
+            const npEl = $('jkNowPlaying');
+            const np = st.nowPlaying;
+            if (npEl) {
+                if (np && np.title) {
+                    const pct = np.durationMs ? Math.min(100, Math.round(((np.progressMs || 0) / np.durationMs) * 100)) : 40;
+                    npEl.innerHTML = `<div class="gm-stage-kicker" style="color:#86efac;">${np.isPlaying ? '▶ NOW PLAYING' : '⏸ PAUSED'}</div>
+                        ${np.artwork ? `<img class="jk-art" src="${escapeHtml(np.artwork)}" alt="">` : '<div class="jk-art" style="display:flex;align-items:center;justify-content:center;font-size:4.5rem;">🎵</div>'}
+                        <div class="jk-title">${escapeHtml(np.title)}</div>
+                        <div class="jk-artist">${escapeHtml(np.artist || '')}${np.album ? ` • ${escapeHtml(np.album)}` : ''}</div>
+                        ${np.reqBy ? `<div class="jk-req">REQUESTED BY ${escapeHtml(np.reqAva || '🎵')} ${escapeHtml(np.reqBy)}</div>` : ''}
+                        <div class="jk-prog"><div class="jk-prog-fill" style="width:${pct}%;"></div></div>`;
+                } else {
+                    npEl.innerHTML = '<div class="gm-stage-kicker" style="color:#86efac;">NOW PLAYING</div><div class="jk-title">Ready for Requests!</div><div class="jk-artist">Scan the QR code to add the first song to the bar playlist.</div>';
+                }
+            }
+            const q = Array.isArray(st.queue) ? st.queue : [];
+            if ($('jkQueueMeta')) $('jkQueueMeta').textContent = `${q.length} SONG${q.length === 1 ? '' : 'S'}`;
+            const ql = $('jkQueueList');
+            if (ql) {
+                if (!q.length) ql.innerHTML = '<div class="bingo-empty">Queue is empty — scan the QR code to become the DJ!</div>';
+                else ql.innerHTML = q.map((tr) => `<div class="jk-q-row${tr.status === 'pending' ? ' pending' : ''}">
+                    ${tr.artwork ? `<img class="jk-q-art" src="${escapeHtml(tr.artwork)}" alt="">` : '<div class="jk-q-art" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🎵</div>'}
+                    <div class="jk-q-meta">
+                        <div class="jk-q-t">${escapeHtml(tr.title)}</div>
+                        <div class="jk-q-a">${escapeHtml(tr.artist || '')} • ${escapeHtml(tr.reqAva || '🎵')} ${escapeHtml(tr.reqBy || 'Guest')}</div>
+                    </div>
+                    <span class="jk-q-votes">▲ ${tr.voteCount || 0}</span>
+                    ${tr.status === 'pending' ? `<button type="button" class="jk-mini-btn" style="background:#15803d;" data-jk-app="${escapeHtml(tr.id)}">✓</button>` : ''}
+                    <button type="button" class="jk-mini-btn" data-jk-rm="${escapeHtml(tr.id)}">✕</button>
+                </div>`).join('');
+                ql.querySelectorAll('[data-jk-app]').forEach((b) => b.addEventListener('click', () => jukeApiPost({ action: 'approve', id: b.dataset.jkApp })));
+                ql.querySelectorAll('[data-jk-rm]').forEach((b) => b.addEventListener('click', () => jukeApiPost({ action: 'remove', id: b.dataset.jkRm })));
+            }
+        }
+        function enterJukeboxMode() {
+            closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
+            if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
+            if (typeof arcadeActive !== 'undefined' && arcadeActive) exitArcadeGame();
+            jukeActive = true;
+            document.body.classList.add('juke-active');
+            $('jukeboxOverlay')?.classList.add('open');
+            jukeState.autoQueue = settings.jukeAutoQueue !== false;
+            jukeState.blockExplicit = !!settings.jukeBlockExplicit;
+            jukeState.maxPerGuest = Number.isFinite(Number(settings.jukeMaxGuest)) ? Number(settings.jukeMaxGuest) : 2;
+            renderJukeboxOverlay();
+            if (canUseBingoApi()) {
+                jukeApiPost({ action: 'host_sync', autoQueue: jukeState.autoQueue, blockExplicit: jukeState.blockExplicit, maxPerGuest: jukeState.maxPerGuest, holidayTheme: resolveBingoHolidayKey() });
+                if (jukePollTimer) clearInterval(jukePollTimer);
+                jukePollTimer = setInterval(async () => {
+                    if (!jukeActive || !canUseBingoApi()) return;
+                    try { const r = await fetch(`/api/jukebox?room=${encodeURIComponent(bingoRoomCode())}`); const j = await r.json(); if (j && j.ok) { jukeState = { ...jukeState, ...j }; renderJukeboxOverlay(); } } catch (_) {}
+                }, 4000);
+            }
+        }
+        function exitJukeboxMode() {
+            if (!jukeActive) return;
+            jukeActive = false;
+            if (jukePollTimer) { clearInterval(jukePollTimer); jukePollTimer = null; }
+            document.body.classList.remove('juke-active');
+            $('jukeboxOverlay')?.classList.remove('open');
+            if (!alertPlaying && !isHighlightsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && alertQueue.length) playNextAlert();
+        }
+        if ($('jkExitBtn')) $('jkExitBtn').addEventListener('click', () => exitJukeboxMode());
+        if ($('jkSkipBtn')) $('jkSkipBtn').addEventListener('click', () => jukeApiPost({ action: 'skip' }));
+        if ($('jkPlayBtn')) $('jkPlayBtn').addEventListener('click', () => jukeApiPost({ action: 'toggle_play' }));
+        if ($('jkAutoBtn')) $('jkAutoBtn').addEventListener('click', () => {
+            jukeState.autoQueue = !jukeState.autoQueue; settings.jukeAutoQueue = jukeState.autoQueue; saveSettings();
+            renderJukeboxOverlay(); jukeApiPost({ action: 'host_sync', autoQueue: jukeState.autoQueue });
+        });
+        if ($('jkExplicitBtn')) $('jkExplicitBtn').addEventListener('click', () => {
+            jukeState.blockExplicit = !jukeState.blockExplicit; settings.jukeBlockExplicit = jukeState.blockExplicit; saveSettings();
+            renderJukeboxOverlay(); jukeApiPost({ action: 'host_sync', blockExplicit: jukeState.blockExplicit });
+        });
+        if ($('smLaunchJukeBtn')) $('smLaunchJukeBtn').addEventListener('click', () => { closeSettings(); enterJukeboxMode(); });
+        if ($('jkCopyBtn')) $('jkCopyBtn').addEventListener('click', async () => {
+            const url = jukeJoinUrl();
+            try { await navigator.clipboard.writeText(url); $('jkCopyBtn').textContent = 'Copied Link!'; } catch (_) { $('jkCopyBtn').textContent = url.slice(-26); }
+            setTimeout(() => { if ($('jkCopyBtn')) $('jkCopyBtn').textContent = 'Copy Jukebox Phone Link'; }, 2200);
+        });
+        if ($('jkConnectSpotifyBtn')) $('jkConnectSpotifyBtn').addEventListener('click', async () => {
+            try {
+                const r = await fetch('/api/jukebox?action=auth_url');
+                const j = await r.json();
+                if (j && j.ok && j.authUrl) window.open(j.authUrl, '_blank');
+                else if ($('jkSpotifyHint')) $('jkSpotifyHint').textContent = (j && j.error) || 'Add SPOTIFY_CLIENT_ID & SPOTIFY_CLIENT_SECRET in Vercel env vars first.';
+            } catch (_) {
+                if ($('jkSpotifyHint')) $('jkSpotifyHint').textContent = 'Deploy to Vercel with SPOTIFY_CLIENT_ID & SPOTIFY_CLIENT_SECRET first.';
+            }
+        });
+
         // Inspection hook (used for verification): jump to a game without waiting for rotation.
         window.__monkeyBar = {
             games: () => liveMatchups.map((g, i) => ({
@@ -27375,6 +27639,10 @@
             isTriviaActive,
             isBingoActive,
             isArcadeGameActive,
+            isJukeboxActive,
+            enterJukeboxMode,
+            exitJukeboxMode,
+            jukeboxState: () => ({ active: jukeActive, ...jukeState }),
             openGamesPicker,
             closeGamesPicker,
             enterArcadeGame,

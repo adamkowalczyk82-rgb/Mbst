@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MONKEY BAR — Jukebox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acc: #1db954; --acc-txt: #86efac; --gold: #ffd700;
+    --c1: #0b2416; --c2: #0a1426; --txt: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100dvh;
+    background: radial-gradient(ellipse 90% 45% at 50% 0%, #0d2a1b 0%, #060b16 60%, #02040a 100%);
+    color: var(--txt); font-family: 'Roboto Condensed', Arial, sans-serif;
+  }
+  .wrap { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+  .top {
+    position: sticky; top: 0; z-index: 25; padding: 11px 13px;
+    background: #0a1220; border-bottom: 2px solid var(--acc);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.12rem; letter-spacing: 1px; line-height: 1; }
+  .brand span { color: var(--acc); }
+  .sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; margin-top: 2px; text-transform: uppercase; }
+  .pill {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.7px;
+    padding: 4px 9px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+    border: 1.5px solid var(--acc); background: #071910; color: var(--acc-txt); cursor: pointer;
+  }
+  .pill.warn { border-color: #fbbf24; background: #261a05; color: #fde047; }
+  .body { padding: 12px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+  .card {
+    background: linear-gradient(180deg, #101b2e 0%, #091020 100%);
+    border: 1.5px solid rgba(255,255,255,0.14); border-radius: 13px; padding: 12px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .card.np { border-color: var(--acc); background: linear-gradient(135deg, #0d2b1a 0%, #0a1324 85%); }
+  .np-row { display: flex; align-items: center; gap: 12px; }
+  .np-art { width: 78px; height: 78px; border-radius: 9px; object-fit: cover; border: 2px solid var(--acc); flex-shrink: 0; background: #0f172a; }
+  .np-meta { min-width: 0; flex: 1; }
+  .kicker { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 1.2px; color: var(--acc-txt); font-weight: 700; text-transform: uppercase; }
+  .np-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.2rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-artist { font-size: 0.84rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-req { font-size: 0.72rem; color: #fde047; font-weight: 700; margin-top: 2px; }
+  .prog { width: 100%; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--acc); width: 35%; }
+
+  .search-row { display: flex; gap: 7px; }
+  .inp {
+    flex: 1; min-width: 0; padding: 11px 12px; border-radius: 9px;
+    background: #040914; border: 1.5px solid rgba(255,255,255,0.24); color: #fff;
+    font-family: 'Roboto Condensed', sans-serif; font-size: 1rem; font-weight: 700;
+  }
+  .inp:focus { outline: 2px solid var(--acc); border-color: var(--acc); }
+  .btn-go {
+    padding: 0 15px; border-radius: 9px; border: 1.5px solid #fff; cursor: pointer;
+    background: var(--acc); color: #05140b; font-family: 'Oswald', sans-serif;
+    font-weight: 700; font-size: 0.92rem; letter-spacing: 0.8px; text-transform: uppercase;
+  }
+
+  .list { display: flex; flex-direction: column; gap: 7px; }
+  .tr-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
+    background: #0d1629; border: 1px solid rgba(255,255,255,0.12);
+  }
+  .tr-row.pending { border-style: dashed; border-color: rgba(251,191,36,0.55); }
+  .tr-art { width: 48px; height: 48px; border-radius: 7px; object-fit: cover; flex-shrink: 0; background: #1e293b; }
+  .tr-meta { min-width: 0; flex: 1; }
+  .tr-t { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.94rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr-a { font-size: 0.76rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr-badge { display: inline-block; font-size: 0.58rem; padding: 1px 4px; border-radius: 3px; background: #7f1d1d; color: #fecaca; margin-left: 4px; vertical-align: middle; font-weight: 700; }
+  .act-btn {
+    padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--acc);
+    background: #0a2a18; color: var(--acc-txt); cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.6px; white-space: nowrap;
+  }
+  .act-btn.voted { background: var(--acc); color: #04130a; border-color: #fff; }
+  .toast { text-align: center; font-size: 0.82rem; font-weight: 700; color: #fde047; min-height: 1.1em; }
+  .empty { text-align: center; font-size: 0.84rem; color: #94a3b8; padding: 10px; }
+  .join-box { display: none; flex-direction: column; gap: 9px; padding: 14px; }
+  .join-box.show { display: flex; }
+  .rules { display: none; font-size: 0.82rem; color: #cbd5e1; line-height: 1.38; }
+  .rules.show { display: block; }
+  .rules ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">MONKEY BAR <span>JUKEBOX</span></div>
+      <div class="sub" id="hdrSub">ROOM MB82 • REQUEST &amp; UPVOTE</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span class="pill warn" id="spStatusPill">PREVIEW</span>
+      <button type="button" class="pill" id="btnRules">? Rules</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card rules" id="rulesCard">
+      <div class="kicker">🎵 HOW TO USE THE JUKEBOX</div>
+      <ul>
+        <li>Search any song or artist and tap <b>+ QUEUE</b> to add it to tonight's playlist.</li>
+        <li>Tap <b>▲ Vote</b> on songs already waiting to bump them up the queue!</li>
+        <li>Your name &amp; avatar appear on the TV when your song plays.</li>
+      </ul>
+    </div>
+
+    <div class="card join-box" id="joinCard">
+      <div class="kicker">QUICK CHECK-IN</div>
+      <input class="inp" id="inpName" maxlength="14" placeholder="Your name (shown on TV)">
+      <button type="button" class="btn-go" id="btnSaveName" style="padding:11px;">START REQUESTING</button>
+    </div>
+
+    <!-- Now Playing -->
+    <div class="card np" id="npCard">
+      <div class="kicker" id="npKicker">NOW PLAYING</div>
+      <div class="np-row" id="npBody"><div class="empty">Queue the first song below!</div></div>
+      <div class="prog"><div class="prog-fill" id="npProg"></div></div>
+    </div>
+
+    <!-- Search -->
+    <div class="card">
+      <div class="kicker">SEARCH &amp; REQUEST A SONG</div>
+      <form class="search-row" id="searchForm">
+        <input class="inp" id="inpSearch" placeholder="Song or artist (e.g. Mr. Brightside)" autocomplete="off">
+        <button type="submit" class="btn-go">Search</button>
+      </form>
+      <div class="toast" id="toastMsg"></div>
+      <div class="list" id="searchResults"></div>
+    </div>
+
+    <!-- Up Next Queue -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="kicker">UP NEXT QUEUE</span>
+        <span id="qMeta" style="font-size:0.72rem;color:#94a3b8;font-weight:700;">0 SONGS</span>
+      </div>
+      <div class="list" id="queueList"><div class="empty">No songs queued yet — be the first DJ!</div></div>
+    </div>
+
+    <div style="text-align:center;font-size:0.72rem;color:#64748b;padding:4px 0 10px;">
+      <a href="/games.html" style="color:#86efac;text-decoration:none;font-weight:700;">← Back to Bar Games</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo') === '1';
+  const room = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) || 'MB82';
+  let pid = localStorage.getItem('mb-trv-pid') || '';
+  if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('mb-trv-pid', pid); }
+  let myName = localStorage.getItem('mb-trv-name') || '';
+  let myAva = localStorage.getItem('mb-trv-ava') || '🎵';
+  let lastState = null;
+
+  $('hdrSub').textContent = `ROOM ${room} • REQUEST & UPVOTE`;
+  $('btnRules').onclick = () => $('rulesCard').classList.toggle('show');
+  if (!myName && !demo) $('joinCard').classList.add('show');
+  $('btnSaveName').onclick = () => {
+    const nm = $('inpName').value.trim();
+    if (!nm) return;
+    myName = nm; localStorage.setItem('mb-trv-name', nm); localStorage.setItem('mb-trv-room', room);
+    $('joinCard').classList.remove('show');
+    toast(`Welcome, ${nm}! Search any song.`);
+  };
+
+  function toast(msg) { $('toastMsg').textContent = msg || ''; if (msg) setTimeout(() => { if ($('toastMsg').textContent === msg) $('toastMsg').textContent = ''; }, 2600); }
+
+  function renderState(st) {
+    if (!st) return;
+    lastState = st;
+    const sp = $('spStatusPill');
+    if (st.spotifyConnected) { sp.className = 'pill'; sp.textContent = 'SPOTIFY LIVE'; }
+    else { sp.className = 'pill warn'; sp.textContent = 'QUEUE MODE'; }
+
+    const np = st.nowPlaying;
+    if (np && np.title) {
+      $('npKicker').textContent = np.isPlaying ? '▶ NOW PLAYING' : '⏸ PAUSED';
+      $('npBody').innerHTML = `${np.artwork ? `<img class="np-art" src="${esc(np.artwork)}" alt="">` : '<div class="np-art" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">🎵</div>'}
+        <div class="np-meta">
+          <div class="np-title">${esc(np.title)}</div>
+          <div class="np-artist">${esc(np.artist || '')}</div>
+          ${np.reqBy ? `<div class="np-req">Requested by ${esc(np.reqAva || '🎵')} ${esc(np.reqBy)}</div>` : ''}
+        </div>`;
+      const pct = np.durationMs ? Math.min(100, Math.round(((np.progressMs || 0) / np.durationMs) * 100)) : 40;
+      $('npProg').style.width = `${pct}%`;
+    } else {
+      $('npKicker').textContent = 'NOW PLAYING';
+      $('npBody').innerHTML = '<div class="empty">Queue the first song below!</div>';
+      $('npProg').style.width = '0%';
+    }
+
+    const q = Array.isArray(st.queue) ? st.queue : [];
+    $('qMeta').textContent = `${q.length} SONG${q.length === 1 ? '' : 'S'}${st.maxPerGuest ? ` • MAX ${st.maxPerGuest}/GUEST` : ''}`;
+    const ql = $('queueList');
+    if (!q.length) {
+      ql.innerHTML = '<div class="empty">No songs queued yet — be the first DJ!</div>';
+    } else {
+      ql.innerHTML = q.map((tr) => `<div class="tr-row${tr.status === 'pending' ? ' pending' : ''}">
+        ${tr.artwork ? `<img class="tr-art" src="${esc(tr.artwork)}" alt="">` : '<div class="tr-art" style="display:flex;align-items:center;justify-content:center;font-size:1.35rem;">🎵</div>'}
+        <div class="tr-meta">
+          <div class="tr-t">${esc(tr.title)}${tr.status === 'pending' ? '<span class="tr-badge" style="background:#78350f;color:#fde68a;">PENDING</span>' : ''}</div>
+          <div class="tr-a">${esc(tr.artist || '')} • ${esc(tr.reqAva || '🎵')} ${esc(tr.reqBy || 'Guest')}</div>
+        </div>
+        <button type="button" class="act-btn${tr.votedByMe ? ' voted' : ''}" data-up="${esc(tr.id)}">▲ ${tr.voteCount || 0}</button>
+      </div>`).join('');
+      ql.querySelectorAll('[data-up]').forEach((b) => {
+        b.onclick = async () => {
+          if (demo) return;
+          const r = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'upvote', room, playerId: pid, id: b.dataset.up }) });
+          const j = await r.json(); if (j && j.ok) renderState(j);
+        };
+      });
+    }
+  }
+
+  $('searchForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const q = $('inpSearch').value.trim();
+    if (!q) return;
+    $('searchResults').innerHTML = '<div class="empty">Searching…</div>';
+    if (demo) return;
+    try {
+      const r = await fetch(`/api/jukebox?action=search&room=${encodeURIComponent(room)}&q=${encodeURIComponent(q)}`);
+      const j = await r.json();
+      const items = j.tracks || [];
+      if (!items.length) { $('searchResults').innerHTML = '<div class="empty">No matching songs found.</div>'; return; }
+      $('searchResults').innerHTML = items.map((t, i) => `<div class="tr-row">
+        <img class="tr-art" src="${esc(t.artwork || '')}" alt="">
+        <div class="tr-meta">
+          <div class="tr-t">${esc(t.title)}${t.explicit ? '<span class="tr-badge">E</span>' : ''}</div>
+          <div class="tr-a">${esc(t.artist || '')}</div>
+        </div>
+        <button type="button" class="act-btn" data-add="${i}">+ QUEUE</button>
+      </div>`).join('');
+      $('searchResults').querySelectorAll('[data-add]').forEach((b) => {
+        b.onclick = async () => {
+          if (!myName) { $('joinCard').classList.add('show'); toast('Enter your name first!'); return; }
+          const track = items[Number(b.dataset.add)];
+          b.disabled = true; b.textContent = 'ADDING…';
+          const rr = await fetch('/api/jukebox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'request', room, playerId: pid, name: myName, avatar: myAva, track }) });
+          const rj = await rr.json();
+          if (rj && rj.ok) {
+            renderState(rj);
+            toast(rj.message || `Added "${track.title}"!`);
+            b.textContent = 'ADDED ✓';
+          } else {
+            toast((rj && rj.error) || 'Could not queue song.');
+            b.disabled = false; b.textContent = '+ QUEUE';
+          }
+        };
+      });
+    } catch (_) {
+      $('searchResults').innerHTML = '<div class="empty">Search unavailable right now.</div>';
+    }
+  };
+
+  async function poll() {
+    if (demo) return;
+    try {
+      const r = await fetch(`/api/jukebox?room=${encodeURIComponent(room)}&playerId=${encodeURIComponent(pid)}`, { cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.ok) renderState(j);
+    } catch (_) {}
+  }
+
+  if (demo) {
+    renderState({
+      ok: true, room: 'MB82', spotifyConnected: true, maxPerGuest: 2,
+      nowPlaying: { title: "Don't Stop Believin'", artist: 'Journey', artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', durationMs: 250000, progressMs: 112000, isPlaying: true, reqBy: 'COACH MIKE', reqAva: '🔥' },
+      queue: [
+        { id: 'q1', title: 'Mr. Brightside', artist: 'The Killers', artwork: '', reqBy: 'SARAH', reqAva: '⚡', voteCount: 5, votedByMe: true, status: 'synced' },
+        { id: 'q2', title: 'Sweet Caroline', artist: 'Neil Diamond', artwork: '', reqBy: 'DANNY', reqAva: '🍺', voteCount: 3, votedByMe: false, status: 'queued' },
+        { id: 'q3', title: 'Wagon Wheel', artist: 'Darius Rucker', artwork: '', reqBy: 'BIG AL', reqAva: '👑', voteCount: 1, votedByMe: false, status: 'pending' }
+      ]
+    });
+  } else {
+    poll();
+    setInterval(poll, 4000);
+  }
+})();
+</script>
+</body>
+</html>
