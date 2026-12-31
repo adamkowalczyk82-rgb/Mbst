@@ -210,7 +210,7 @@
     ou:       { icon: '📈', name: 'Over / Under',   desc: 'Rapid-fire stat lines.', rules: ['Check the live stat line (points, yards, goals, or Ks).','Tap OVER or UNDER before voting locks.','Nailed it? +100 pts and keep your streak alive!'] },
     survivor: { icon: '🛡️', name: 'Last Standing',  desc: 'Pick a winner — no repeats!', rules: ['Pick 1 team to win each round — you cannot reuse a team you already picked.','If your team loses, you’re eliminated to the TV graveyard.','Last fan standing wins the room!'] },
     hilow:    { icon: '🔼', name: 'Higher / Lower', desc: 'Compare stars & career stats.', rules: ['Compare the revealed left stat against the hidden right player/team.','Tap HIGHER or LOWER before the reveal.','Call it right to score +100 pts and extend your streak!'] },
-    tune:     { icon: '🎵', name: 'Name That Tune', desc: 'Stadium anthems & fight songs.', rules: ['Listen to the stadium riff on the TV and read the clue.','Tap the matching song title as fast as you can.','Faster correct answers earn a bigger speed bonus (up to +150 pts)!'] },
+    tune:     { icon: '🎵', name: 'Name That Tune', desc: 'Real 30s songs — Rock, Pop, Country & more!', rules: ['Listen to the real song clip on the TV (or tap Hear Clip on your phone).','Pick the matching song title before the reveal.','Faster correct answers earn a bigger speed bonus (up to +150 pts)!'] },
     keno:     { icon: '🔢', name: 'Lucky Keno',     desc: 'Pick 4–10 numbers from 1–80.', rules: ['Tap 4 to 10 lucky numbers on the 1–80 grid while picking is open.','Hit Save Picks — then watch the TV draw 20 winning balls!','Every match earns +25 pts. Most hits tops the board!'] },
     polls:    { icon: '📊', name: 'Bar Polls',      desc: 'Vote live on crowd hot takes.', rules: ['Tap your favorite option to cast your live vote.','You can switch your vote until the poll closes.','Watch the crowd bar chart animate on the big TV!'] },
     derby:    { icon: '🏇', name: 'Derby Race',     desc: 'Pick your horse before the bell!', rules: ['Choose 1 of the 8 horses before the starting bell rings.','Watch all 8 lanes race across the TV screen to the finish line!','If your horse crosses first, you earn +150 pts!'] },
@@ -400,14 +400,29 @@
       mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
     } else if (curGame === 'tune') {
       const tn = st.tune;
+      const artHtml = (tn.revealed && tn.artwork) ? `<img src="${esc(tn.artwork)}" alt="Album cover" style="width:92px;height:92px;border-radius:10px;border:2px solid var(--acc);object-fit:cover;margin:0 auto;display:block;">` : '';
+      const playBtn = tn.previewUrl ? `<button type="button" class="pill-btn" id="btnPhoneClip" style="align-self:flex-start;">🔊 Hear Clip on Phone</button>` : '';
+      const subTitle = (tn.revealed && tn.title) ? `${esc(tn.title)} — ${esc(tn.artist || '')}` : esc(tn.clue);
       mt.innerHTML = `<div class="card">
-        <div class="kicker">🎵 ${esc(tn.cat)} • SPEED BONUS!</div>
-        <div class="title" style="font-size:1.12rem;">${esc(tn.clue)}</div>
+        <div class="kicker">🎵 ${esc(tn.cat)}${tn.previewUrl ? ' • REAL SONG CLIP' : ''} • SPEED BONUS!</div>
+        ${artHtml}
+        <div class="title" style="font-size:1.12rem;${tn.revealed ? 'text-align:center;' : ''}">${subTitle}</div>
+        ${playBtn}
         ${tn.opts.map((o, i) => {
           const cls = tn.revealed ? (i === tn.ans ? 'win' : (me.myTune === i ? 'lose' : '')) : (me.myTune === i ? 'sel' : '');
           return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${tn.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${tn.revealed ? (tn.voteCounts[i] || 0) : ''}</span></button>`;
         }).join('')}
       </div>`;
+      if ($('btnPhoneClip') && tn.previewUrl) {
+        $('btnPhoneClip').onclick = () => {
+          try {
+            if (window.__phAudio) { window.__phAudio.pause(); }
+            window.__phAudio = new Audio(tn.previewUrl);
+            window.__phAudio.play().catch(() => toast('Tap again to allow audio'));
+            toast('Playing clip on phone…');
+          } catch (_) {}
+        };
+      }
       mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'tune_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'keno') {
       const kn = st.keno;

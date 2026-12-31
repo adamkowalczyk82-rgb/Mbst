@@ -4932,10 +4932,20 @@
         .tv-lane-finish { position: absolute; right: 18px; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(180deg, #fff 0 8px, #0b1220 8px 16px); }
         .tv-horse { position: absolute; left: 42px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.75rem, 1.5vh, 0.96rem); color: #fff; border: 2px solid #fff; transition: left 2.4s cubic-bezier(.22,.61,.36,1); white-space: nowrap; }
 
-        /* Equalizer for Name That Tune */
-        .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: clamp(38px, 7vh, 66px); margin: 4px 0; }
-        .tv-eq span { width: 10px; border-radius: 4px; background: linear-gradient(180deg, var(--gm-acc), #ec4899); animation: gmEq 0.75s ease-in-out infinite alternate; }
+        /* Equalizer + Vinyl / Album Reveal for Name That Tune */
+        .tv-eq { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: clamp(32px, 5.5vh, 52px); margin: 2px 0; }
+        .tv-eq span { width: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--gm-acc), #ec4899); animation: gmEq 0.75s ease-in-out infinite alternate; }
         @keyframes gmEq { from { height: 22%; } to { height: 100%; } }
+        .tv-tune-hero { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); padding: 10px 14px; border-radius: 12px; background: linear-gradient(90deg, rgba(15,23,42,0.95), rgba(30,27,75,0.72)); border: 1.5px solid rgba(251,191,36,0.38); }
+        .tv-vinyl { width: clamp(84px, 14vh, 128px); height: clamp(84px, 14vh, 128px); border-radius: 50%; flex-shrink: 0; position: relative; overflow: hidden; border: 3px solid var(--gm-acc); background: radial-gradient(circle, #fbbf24 0 14%, #111827 15% 18%, #030712 19% 38%, #1f2937 40% 42%, #030712 44% 100%); box-shadow: 0 8px 22px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; }
+        .tv-vinyl.spin { animation: tvVinylSpin 3.4s linear infinite; }
+        @keyframes tvVinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .tv-vinyl-art { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
+        .tv-vinyl.revealed { border-radius: 10px; animation: none; background: #0f172a; }
+        .tv-tune-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .tv-tune-prog { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+        .tv-tune-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gm-acc), #ec4899); transition: width 0.2s linear; }
+        .tv-tune-sel { padding: 5px 9px; border-radius: 6px; background: #0d1629; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.26); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase; }
 
         /* Prize Wheel */
         .tv-wheel-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; gap: 22px; flex-wrap: wrap; }
@@ -10018,7 +10028,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #55</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2026-12-30 #56</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -26757,7 +26767,7 @@
             { id: 'ou',       icon: '📈', name: 'Over / Under',    tag: 'RAPID',     desc: 'Rapid-fire stat lines — crowd votes Over or Under for hot streaks.' },
             { id: 'survivor', icon: '🛡️', name: 'Last Standing',   tag: 'ELIM',      desc: 'Pick 1 team to win each round (no repeats) — wrong pick is out!' },
             { id: 'hilow',    icon: '🔼', name: 'Higher / Lower',  tag: 'DUEL',      desc: 'Compare legends & career stats side-by-side in 10 seconds.' },
-            { id: 'tune',     icon: '🎵', name: 'Name That Tune',  tag: 'AUDIO',     desc: 'Stadium anthems, goal songs & walk-outs with synth riff clues.' },
+            { id: 'tune',     icon: '🎵', name: 'Name That Tune',  tag: 'AUDIO',     desc: 'Real 30s song clips — Rock, Pop, 80s/90s, Country, Hip-Hop & Sports!' },
             { id: 'keno',     icon: '🔢', name: 'Lucky Keno',      tag: 'AMBIENT',   desc: 'Pick 4–10 numbers from 1–80 while TV draws 20 winning balls.' },
             { id: 'polls',    icon: '📊', name: 'Bar Polls',       tag: 'CROWD',     desc: 'Live hot-take voting with animated horizontal bar charts.' },
             { id: 'derby',    icon: '🏇', name: 'Derby Race',      tag: 'RACE',      desc: 'Pick horse #1–8 before the bell — animated dash to the finish!' },
@@ -26774,7 +26784,7 @@
             ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
             survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'},{league:'NFL',away:'PHI',home:'DAL'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS','TONY'] },
             hilow: { idx: 0, locked: false, revealed: false, cat:'MLB CAREER HR', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609 }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18, aliveCount: 14 },
-            tune: { idx: 0, locked: false, revealed: false, cat:'HOCKEY GOAL SONG', clue:'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts:['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], notes:[392,392,440,392,523,494,392,440], tempo: 150, ans: -1, voteCounts:[14,2,1,1], totalVotes: 18 },
+            tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
             polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
             derby: { round: 1, phase: 'betting', horses:[{id:0,name:'WINDY CITY',color:'#dc2626',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#ea580c',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#eab308',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#16a34a',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#0284c7',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#7c3aed',num:6,odds:'8-1'},{id:6,name:'SOUTH SIDE',color:'#475569',num:7,odds:'10-1'},{id:7,name:'MIDNIGHT BAR',color:'#db2777',num:8,odds:'12-1'}], order:[], winnerIdx:-1, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
@@ -26894,6 +26904,45 @@
                 });
             } catch (_) {}
         }
+        let gmTuneAudioEl = null;
+        let gmTunePlaying = false;
+        let gmTuneProgInt = null;
+        function stopTuneAudio() {
+            gmTunePlaying = false;
+            if (gmTuneProgInt) { clearInterval(gmTuneProgInt); gmTuneProgInt = null; }
+            if (gmTuneAudioEl) { try { gmTuneAudioEl.pause(); gmTuneAudioEl.currentTime = 0; } catch (_) {} }
+            const v = document.getElementById('tvTuneVinyl'); if (v) v.classList.remove('spin');
+            const pf = document.getElementById('tvTuneProgFill'); if (pf) pf.style.width = '0%';
+            const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '▶ Play Song';
+        }
+        function toggleTuneAudio() {
+            const tn = arcadeState.tune || {};
+            if (gmTunePlaying) { stopTuneAudio(); return; }
+            if (!tn.previewUrl) { playTuneRiff(tn.notes, tn.tempo); return; }
+            if (!gmTuneAudioEl) {
+                gmTuneAudioEl = new Audio();
+                gmTuneAudioEl.crossOrigin = 'anonymous';
+                gmTuneAudioEl.preload = 'auto';
+                gmTuneAudioEl.addEventListener('ended', () => stopTuneAudio());
+                gmTuneAudioEl.addEventListener('error', () => { stopTuneAudio(); playTuneRiff(tn.notes, tn.tempo); });
+            }
+            if (gmTuneAudioEl.src !== tn.previewUrl) gmTuneAudioEl.src = tn.previewUrl;
+            gmTuneAudioEl.currentTime = 0;
+            gmTuneAudioEl.play().then(() => {
+                gmTunePlaying = true;
+                const v = document.getElementById('tvTuneVinyl'); if (v && !tn.revealed) v.classList.add('spin');
+                const btn = document.querySelector('[data-act="tune_play"]'); if (btn) btn.textContent = '⏸ Stop Clip';
+                if (gmTuneProgInt) clearInterval(gmTuneProgInt);
+                gmTuneProgInt = setInterval(() => {
+                    const el = gmTuneAudioEl;
+                    if (!el || el.paused) return;
+                    const dur = Math.min(20, el.duration || 20);
+                    const pct = Math.min(100, (el.currentTime / dur) * 100);
+                    const pf = document.getElementById('tvTuneProgFill'); if (pf) pf.style.width = `${pct}%`;
+                    if (el.currentTime >= 20) stopTuneAudio();
+                }, 180);
+            }).catch(() => { playTuneRiff(tn.notes, tn.tempo); });
+        }
         function applyArcadeHolidayUI() {
             const ov = $('gamesOverlay');
             const bg = $('gmHolBg');
@@ -26954,7 +27003,11 @@
             else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
             else if (g === 'survivor') cHtml = `<button class="bingo-act-btn primary" data-act="surv_next">Next Round</button>`;
             else if (g === 'hilow') cHtml = `<button class="bingo-act-btn primary" data-act="hilow_reveal">Reveal Stat</button><button class="bingo-act-btn" data-act="hilow_next">Next Duel</button>`;
-            else if (g === 'tune') cHtml = `<button class="bingo-act-btn" data-act="tune_play">🔊 Play Riff</button><button class="bingo-act-btn primary" data-act="tune_reveal">Reveal Answer</button><button class="bingo-act-btn" data-act="tune_next">Next Song</button>`;
+            else if (g === 'tune') {
+                const genres = (arcadeState.tune.genres && arcadeState.tune.genres.length) ? arcadeState.tune.genres : [{id:'all',label:'All Genres'}];
+                const curG = arcadeState.tune.genre || 'all';
+                cHtml = `<select class="tv-tune-sel" id="gmTuneGenreSel" aria-label="Song Genre">${genres.map((gn) => `<option value="${escapeHtml(gn.id)}"${gn.id === curG ? ' selected' : ''}>${escapeHtml(gn.label)}</option>`).join('')}</select><button class="bingo-act-btn" data-act="tune_play">${gmTunePlaying ? '⏸ Stop Clip' : '▶ Play Song'}</button><button class="bingo-act-btn primary" data-act="tune_reveal">Reveal Answer</button><button class="bingo-act-btn" data-act="tune_next">Next Song</button>`;
+            }
             else if (g === 'keno') cHtml = `<button class="bingo-act-btn primary" data-act="keno_draw">Draw 20 Balls</button><button class="bingo-act-btn" data-act="keno_next">New Round</button>`;
             else if (g === 'polls') cHtml = `<button class="bingo-act-btn primary" data-act="poll_next">Next Poll</button><button class="bingo-act-btn" data-act="poll_close">${arcadeState.polls.closed ? 'Re-Open' : 'Close Poll'}</button>`;
             else if (g === 'derby') cHtml = `<button class="bingo-act-btn primary" data-act="derby_race">🔔 Start Race!</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
@@ -26963,6 +27016,7 @@
             if (ctrl) {
                 ctrl.innerHTML = cHtml;
                 ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
+                if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
                 if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
             }
 
@@ -26990,13 +27044,20 @@
             } else if (g === 'pickem' || g === 'polls' || g === 'tune') {
                 const obj = g === 'pickem' ? d.pickem : (g === 'polls' ? d.polls : d.tune);
                 const opts = g === 'tune' ? obj.opts : obj.q.opts;
-                const title = g === 'tune' ? obj.clue : obj.q.q;
-                const kicker = g === 'tune' ? `🎵 ${obj.cat} • ${obj.totalVotes || 0} ANSWERS` : (g === 'polls' ? `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES` : `⚡ ${obj.q.cat} • ${obj.totalVotes || 0} PICKS`);
+                const title = g === 'tune' ? (obj.revealed && obj.title ? `${obj.title} — ${obj.artist || ''}` : obj.clue) : obj.q.q;
+                const kicker = g === 'tune' ? `🎵 ${obj.cat}${obj.previewUrl ? ' • REAL 30S CLIP' : ' • RIFF MODE'} • ${obj.totalVotes || 0} ANSWERS` : (g === 'polls' ? `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES` : `⚡ ${obj.q.cat} • ${obj.totalVotes || 0} PICKS`);
                 const tot = Math.max(1, obj.totalVotes || 0);
                 const ans = g === 'tune' ? obj.ans : (g === 'pickem' ? obj.answerIdx : -1);
-                st.innerHTML = `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div>
-                    <div class="gm-stage-title">${escapeHtml(title)}</div>
-                    ${g === 'tune' ? `<div class="tv-eq">${Array.from({length:14}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div>` : ''}
+                const tuneHero = g === 'tune' ? `<div class="tv-tune-hero">
+                    <div class="tv-vinyl${obj.revealed ? ' revealed' : (gmTunePlaying ? ' spin' : '')}" id="tvTuneVinyl">${obj.revealed && obj.artwork ? `<img class="tv-vinyl-art" src="${escapeHtml(obj.artwork)}" alt="Album art">` : '<span style="font-size:1.5rem;z-index:2;">🎵</span>'}</div>
+                    <div class="tv-tune-meta">
+                        <div class="gm-stage-kicker">${escapeHtml(kicker)}</div>
+                        <div class="gm-stage-title" style="font-size:clamp(1.1rem,2.7vh,1.9rem);">${escapeHtml(title)}</div>
+                        <div class="tv-eq" style="justify-content:flex-start;height:28px;">${Array.from({length:16}, (_,i)=>`<span style="animation-delay:${(i%5)*0.12}s;"></span>`).join('')}</div>
+                        <div class="tv-tune-prog"><div class="tv-tune-prog-fill" id="tvTuneProgFill"></div></div>
+                    </div>
+                </div>` : `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div><div class="gm-stage-title">${escapeHtml(title)}</div>`;
+                st.innerHTML = `${tuneHero}
                     <div class="gm-bars">${opts.map((o, i) => {
                         const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
                         const pct = Math.round((cnt / tot) * 100);
@@ -27066,8 +27127,40 @@
                 else rl.innerHTML = items.map((p, i) => `<div class="bingo-cl-row${i === 0 ? ' one' : ''}"><span class="bingo-cl-name">${escapeHtml(p.avatar || '🏈')} ${escapeHtml(p.name || 'PLAYER')}</span><span class="bingo-cl-badge">${g === 'keno' ? `${p.hits} HITS` : `${p.score || 0} PTS`}</span></div>`).join('');
             }
         }
-        async function runArcadeAction(act) {
-            if (act === 'tune_play') { playTuneRiff(arcadeState.tune.notes, arcadeState.tune.tempo); return; }
+        async function runArcadeAction(act, arg) {
+            if (act === 'tune_play') { toggleTuneAudio(); return; }
+            if (act === 'tune_next' || act === 'tune_genre') {
+                stopTuneAudio();
+                const genre = act === 'tune_genre' ? String(arg || 'all') : (arcadeState.tune.genre || 'all');
+                arcadeState.tune.genre = genre;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: act, genre });
+                    if (res && res.ok) return;
+                }
+                // Offline/local fallback: query iTunes directly for real song preview!
+                try {
+                    const list = [
+                        { id:'rk1', genre:'rock', cat:'CLASSIC ROCK', q:"Don't Stop Believin' Journey", title:"Don't Stop Believin'", artist:'Journey', clue:'1981 arena power ballad • "Just a small-town girl..."', decoys:['Faithfully','Separate Ways','Any Way You Want It'] },
+                        { id:'rk2', genre:'rock', cat:'CLASSIC ROCK', q:'Bohemian Rhapsody Queen', title:'Bohemian Rhapsody', artist:'Queen', clue:'1975 six-minute operatic rock epic', decoys:['Somebody to Love','Under Pressure','Killer Queen'] },
+                        { id:'pp1', genre:'pop', cat:'2000S ANTHEM', q:'Mr. Brightside The Killers', title:'Mr. Brightside', artist:'The Killers', clue:'2003 crowd-screaming guitar classic', decoys:['Somebody Told Me','Seven Nation Army','Take Me Out'] },
+                        { id:'ct1', genre:'country', cat:'COUNTRY HIT', q:'Wagon Wheel Darius Rucker', title:'Wagon Wheel', artist:'Darius Rucker', clue:'2013 fiddle-led bar singalong classic', decoys:['Chicken Fried','Friends in Low Places','Tennessee Whiskey'] },
+                        { id:'hh1', genre:'hiphop', cat:'90S HIP-HOP', q:'Jump Around House of Pain', title:'Jump Around', artist:'House of Pain', clue:'1992 iconic horn-blast party track', decoys:['Hip Hop Hooray','In Da Club','Bust a Move'] }
+                    ];
+                    const pool = genre === 'all' ? list : list.filter((x) => x.genre === genre);
+                    const song = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
+                    const opts = [song.title, ...song.decoys].sort(() => Math.random() - 0.5);
+                    let previewUrl = '', artwork = '';
+                    try {
+                        const ir = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(song.q)}&entity=song&limit=1`);
+                        const ij = await ir.json();
+                        const hit = ij?.results?.[0];
+                        if (hit) { previewUrl = hit.previewUrl || ''; artwork = String(hit.artworkUrl100 || '').replace('100x100bb', '400x400bb'); }
+                    } catch (_) {}
+                    arcadeState.tune = { ...arcadeState.tune, cat: song.cat, clue: song.clue, title: song.title, artist: song.artist, opts, ans: -1, _realAns: opts.indexOf(song.title), previewUrl, artwork, _realArt: artwork, revealed: false, locked: false, voteCounts: [0,0,0,0], totalVotes: 0 };
+                } catch (_) {}
+                renderArcadeOverlay();
+                return;
+            }
             if (act === 'wheel_spin') {
                 const n = arcadeState.wheel.slices.length;
                 const pick = Math.floor(Math.random() * n);
@@ -27107,7 +27200,9 @@
                 return;
             }
             if (act === 'tune_reveal') {
-                arcadeState.tune.revealed = true; arcadeState.tune.locked = true; arcadeState.tune.ans = 0;
+                arcadeState.tune.revealed = true; arcadeState.tune.locked = true;
+                arcadeState.tune.ans = Number.isFinite(arcadeState.tune._realAns) ? arcadeState.tune._realAns : arcadeState.tune.opts.indexOf(arcadeState.tune.title);
+                if (arcadeState.tune._realArt) arcadeState.tune.artwork = arcadeState.tune._realArt;
                 renderArcadeOverlay();
                 if (canUseBingoApi()) arcadeApiPost({ action: 'tune_reveal' });
                 return;
@@ -27154,6 +27249,7 @@
         }
         function exitArcadeGame() {
             if (!arcadeActive) return;
+            stopTuneAudio();
             arcadeActive = false;
             if (arcadePollTimer) { clearInterval(arcadePollTimer); arcadePollTimer = null; }
             document.body.classList.remove('arcade-active');

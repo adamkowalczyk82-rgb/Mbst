@@ -55,16 +55,116 @@ const SURVIVOR_MATCHUPS = [
     { id: 'sv6', league: 'NHL', away: 'CHI', home: 'STL' }
 ];
 
-const TUNE_DECK = [
-    { id: 'tn1', cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger', 'Zombie Nation', 'Brass Bonanza', 'Hey Baby'], ans: 0, tempo: 150, notes: [392, 392, 440, 392, 523, 494, 392, 440] },
-    { id: 'tn2', cat: 'NBA INTRO CLASSIC', clue: 'Iconic United Center 90s laser-show player intro instrumental', opts: ['Sirius (Alan Parsons)', 'Rock & Roll Pt 2', 'Sandstorm', 'We Will Rock You'], ans: 0, tempo: 112, notes: [294, 294, 440, 294, 440, 392, 349, 330] },
-    { id: 'tn3', cat: 'MLB 7TH INNING', clue: 'Sung by Harry Caray at Wrigley Field every 7th-inning stretch', opts: ['Take Me Out to the Ball Game', 'Sweet Caroline', 'Go Cubs Go', 'Centerfield'], ans: 0, tempo: 165, notes: [262, 523, 440, 392, 330, 392, 294, 262] },
-    { id: 'tn4', cat: 'NFL FIGHT SONG', clue: '"Down the field for..." — played after every Bears touchdown', opts: ['Bear Down, Chicago Bears', 'Fly Eagles Fly', 'Hail to the Victors', 'Bang on the Drum'], ans: 0, tempo: 140, notes: [392, 440, 494, 523, 523, 392, 440, 494] },
-    { id: 'tn5', cat: 'STADIUM HYPE', clue: 'Stomp-stomp-clap arena anthem by Queen', opts: ['We Will Rock You', 'Seven Nation Army', 'Crazy Train', 'Thunderstruck'], ans: 0, tempo: 100, notes: [196, 196, 392, 196, 196, 392, 330, 294] },
-    { id: 'tn6', cat: 'ARENA RIFF', clue: 'Bass-line chant heard at every college football & soccer stadium', opts: ['Seven Nation Army', 'Welcome to the Jungle', 'Eye of the Tiger', 'Jump Around'], ans: 0, tempo: 120, notes: [330, 330, 392, 330, 294, 262, 247, 262] },
-    { id: 'tn7', cat: 'SOX WALK-OUT', clue: 'AC/DC lightning-bolt intro blasted at Guaranteed Rate Field', opts: ['Thunderstruck', 'Back in Black', 'Enter Sandman', 'Iron Man'], ans: 0, tempo: 138, notes: [494, 330, 440, 330, 494, 330, 440, 330] },
-    { id: 'tn8', cat: 'HOLIDAY ANTHEM', clue: 'Classic upbeat bell-ringing sleigh-ride crowd favorite', opts: ['Jingle Bells', 'Silent Night', 'Auld Lang Syne', 'Deck the Halls'], ans: 0, tempo: 150, notes: [330, 330, 330, 330, 330, 330, 330, 392] }
+const TUNE_GENRES = [
+    { id: 'all', label: 'All Genres (Mix)' },
+    { id: 'rock', label: 'Classic Rock' },
+    { id: '80s90s', label: '80s & 90s' },
+    { id: 'pop', label: 'Pop / 2000s' },
+    { id: 'country', label: 'Country' },
+    { id: 'hiphop', label: 'Hip-Hop / R&B' },
+    { id: 'bar', label: 'Bar Singalongs' },
+    { id: 'sports', label: 'Sports Anthems' },
+    { id: 'holiday', label: 'Holiday' }
 ];
+const TUNE_DECK = [
+    // Classic Rock
+    { id: 'rk1', genre: 'rock', cat: 'CLASSIC ROCK', query: "Don't Stop Believin' Journey", title: "Don't Stop Believin'", artist: 'Journey', clue: '1981 arena power ballad • "Just a small-town girl..."', decoys: ['Faithfully', 'Separate Ways', 'Any Way You Want It'], notes: [330,370,415,494,415,370,330,370], tempo: 118 },
+    { id: 'rk2', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Bohemian Rhapsody Queen', title: 'Bohemian Rhapsody', artist: 'Queen', clue: '1975 six-minute operatic rock epic', decoys: ['Somebody to Love', 'Under Pressure', 'Killer Queen'], notes: [392,440,466,523,466,440,392,349], tempo: 110 },
+    { id: 'rk3', genre: 'rock', cat: 'CLASSIC ROCK', query: "Livin' on a Prayer Bon Jovi", title: "Livin' on a Prayer", artist: 'Bon Jovi', clue: '1986 talk-box anthem about Tommy & Gina', decoys: ['You Give Love a Bad Name', 'Wanted Dead or Alive', 'It’s My Life'], notes: [330,330,330,392,440,392,330,294], tempo: 122 },
+    { id: 'rk4', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Sweet Home Alabama Lynyrd Skynyrd', title: 'Sweet Home Alabama', artist: 'Lynyrd Skynyrd', clue: '1974 Southern rock guitar riff classic', decoys: ['Free Bird', 'Simple Man', 'Gimme Three Steps'], notes: [294,294,262,262,196,196,247,294], tempo: 108 },
+    { id: 'rk5', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Back in Black AC/DC', title: 'Back in Black', artist: 'AC/DC', clue: '1980 crunchy hard-rock chord anthem', decoys: ['Highway to Hell', 'You Shook Me All Night Long', 'T.N.T.'], notes: [330,294,220,247,262,294,330,220], tempo: 96 },
+    { id: 'rk6', genre: 'rock', cat: 'CLASSIC ROCK', query: 'Hotel California Eagles', title: 'Hotel California', artist: 'Eagles', clue: '1977 iconic twin-guitar desert classic', decoys: ['Take It Easy', 'Desperado', 'Life in the Fast Lane'], notes: [247,294,370,494,370,294,330,370], tempo: 90 },
+    // 80s & 90s Throwbacks
+    { id: 'er1', genre: '80s90s', cat: '80S CLASSIC', query: 'Africa Toto', title: 'Africa', artist: 'Toto', clue: '1982 synth-and-percussion singalong', decoys: ['Rosanna', 'Hold the Line', 'Everybody Wants to Rule the World'], notes: [440,494,554,494,440,370,440,494], tempo: 96 },
+    { id: 'er2', genre: '80s90s', cat: '80S POP', query: 'I Wanna Dance with Somebody Whitney Houston', title: 'I Wanna Dance with Somebody', artist: 'Whitney Houston', clue: '1987 dancefloor powerhouse anthem', decoys: ['How Will I Know', 'Girls Just Want to Have Fun', 'Take On Me'], notes: [370,440,494,554,494,440,370,440], tempo: 118 },
+    { id: 'er3', genre: '80s90s', cat: '80S SYNTH-POP', query: 'Take On Me a-ha', title: 'Take On Me', artist: 'a-ha', clue: '1985 high-note synth hook classic', decoys: ['Blinding Lights', 'Blue Monday', 'Tainted Love'], notes: [370,370,294,247,247,330,330,330], tempo: 168 },
+    { id: 'er4', genre: '80s90s', cat: '90S POP', query: 'I Want It That Way Backstreet Boys', title: 'I Want It That Way', artist: 'Backstreet Boys', clue: '1999 boy-band karaoke staple', decoys: ['Bye Bye Bye', 'Everybody', 'Tearin’ Up My Heart'], notes: [370,440,494,440,370,330,370,440], tempo: 100 },
+    { id: 'er5', genre: '80s90s', cat: '90S GRUNGE', query: 'Smells Like Teen Spirit Nirvana', title: 'Smells Like Teen Spirit', artist: 'Nirvana', clue: '1991 Seattle alt-rock explosion', decoys: ['Come as You Are', 'Black Hole Sun', 'Alive'], notes: [175,175,233,208,208,277,175,233], tempo: 116 },
+    { id: 'er6', genre: '80s90s', cat: '80S ANTHEM', query: 'Eye of the Tiger Survivor', title: 'Eye of the Tiger', artist: 'Survivor', clue: '1982 boxing movie training classic', decoys: ['The Final Countdown', 'Jump', 'We Are the Champions'], notes: [262,262,233,262,262,208,262,196], tempo: 108 },
+    // Pop / 2000s
+    { id: 'pp1', genre: 'pop', cat: '2000S ANTHEM', query: 'Mr. Brightside The Killers', title: 'Mr. Brightside', artist: 'The Killers', clue: '2003 crowd-screaming guitar classic', decoys: ['Somebody Told Me', 'Seven Nation Army', 'Take Me Out'], notes: [554,554,494,494,440,440,494,554], tempo: 148 },
+    { id: 'pp2', genre: 'pop', cat: '2000S POP', query: 'Hey Ya! OutKast', title: 'Hey Ya!', artist: 'OutKast', clue: '2003 upbeat party classic • "Shake it like a Polaroid..."', decoys: ['Crazy', 'Ms. Jackson', 'Happy'], notes: [392,392,330,392,440,392,330,294], tempo: 158 },
+    { id: 'pp3', genre: 'pop', cat: '2000S R&B', query: 'Yeah! Usher Lil Jon', title: 'Yeah!', artist: 'Usher ft. Lil Jon', clue: '2004 club synth riff classic', decoys: ['Low', 'In Da Club', 'DJ Got Us Fallin’ in Love'], notes: [330,330,330,370,392,330,294,330], tempo: 105 },
+    { id: 'pp4', genre: 'pop', cat: 'POP HIT', query: 'Uptown Funk Mark Ronson Bruno Mars', title: 'Uptown Funk', artist: 'Mark Ronson ft. Bruno Mars', clue: '2014 brassy funk smash hit', decoys: ['24K Magic', 'Can’t Stop the Feeling!', 'Treasure'], notes: [294,294,262,294,349,330,294,262], tempo: 115 },
+    { id: 'pp5', genre: 'pop', cat: 'POP HIT', query: 'Shake It Off Taylor Swift', title: 'Shake It Off', artist: 'Taylor Swift', clue: '2014 horn-driven pop earworm', decoys: ['Blank Space', 'Call Me Maybe', 'Roar'], notes: [392,392,440,392,330,294,392,440], tempo: 160 },
+    { id: 'pp6', genre: 'pop', cat: '2000S POP', query: 'Party in the U.S.A. Miley Cyrus', title: 'Party in the U.S.A.', artist: 'Miley Cyrus', clue: '2009 singalong pop anthem', decoys: ['Since U Been Gone', 'Firework', 'Teenage Dream'], notes: [370,370,440,370,330,370,440,494], tempo: 96 },
+    // Country
+    { id: 'ct1', genre: 'country', cat: 'COUNTRY CLASSIC', query: 'Friends in Low Places Garth Brooks', title: 'Friends in Low Places', artist: 'Garth Brooks', clue: '1990 barroom chorus staple', decoys: ['Boot Scootin’ Boogie', 'The Dance', 'Chattahoochee'], notes: [440,440,494,440,370,330,370,440], tempo: 108 },
+    { id: 'ct2', genre: 'country', cat: 'COUNTRY HIT', query: 'Wagon Wheel Darius Rucker', title: 'Wagon Wheel', artist: 'Darius Rucker', clue: '2013 fiddle-led singalong classic', decoys: ['Chicken Fried', 'Take Me Home, Country Roads', 'Tennessee Whiskey'], notes: [440,494,554,494,440,370,330,440], tempo: 148 },
+    { id: 'ct3', genre: 'country', cat: '90S COUNTRY', query: "Man! I Feel Like a Woman! Shania Twain", title: "Man! I Feel Like a Woman!", artist: 'Shania Twain', clue: '1999 high-energy country-pop opener', decoys: ['Before He Cheats', 'Jolene', 'Redneck Woman'], notes: [466,466,523,466,392,466,523,587], tempo: 126 },
+    { id: 'ct4', genre: 'country', cat: 'MODERN COUNTRY', query: 'Tennessee Whiskey Chris Stapleton', title: 'Tennessee Whiskey', artist: 'Chris Stapleton', clue: '2015 soulful slow-burn country hit', decoys: ['Fire Away', 'Fast Car', 'Die a Happy Man'], notes: [440,494,554,440,370,440,494,440], tempo: 84 },
+    // Hip-Hop & R&B
+    { id: 'hh1', genre: 'hiphop', cat: '90S HIP-HOP', query: 'Jump Around House of Pain', title: 'Jump Around', artist: 'House of Pain', clue: '1992 iconic horn-blast party track', decoys: ['Hip Hop Hooray', 'Insane in the Brain', 'Bust a Move'], notes: [494,494,392,494,440,392,330,392], tempo: 106 },
+    { id: 'hh2', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'In Da Club 50 Cent', title: 'In Da Club', artist: '50 Cent', clue: '2003 birthday-shoutout club anthem', decoys: ['Still D.R.E.', 'Lose Yourself', 'Gold Digger'], notes: [370,370,330,294,330,370,294,330], tempo: 90 },
+    { id: 'hh3', genre: 'hiphop', cat: '90S R&B', query: 'This Is How We Do It Montell Jordan', title: 'This Is How We Do It', artist: 'Montell Jordan', clue: '1995 Friday-night classic groove', decoys: ['Return of the Mack', 'No Diggity', 'Poison'], notes: [392,440,494,392,330,392,440,494], tempo: 104 },
+    { id: 'hh4', genre: 'hiphop', cat: '2000S HIP-HOP', query: 'Lose Yourself Eminem', title: 'Lose Yourself', artist: 'Eminem', clue: '2002 Oscar-winning hype anthem', decoys: ['Till I Collapse', 'Power', 'Stronger'], notes: [294,294,294,311,294,294,294,262], tempo: 170 },
+    // Bar Singalongs
+    { id: 'br1', genre: 'bar', cat: 'BAR SINGALONG', query: 'Sweet Caroline Neil Diamond', title: 'Sweet Caroline', artist: 'Neil Diamond', clue: '1969 "So good! So good! So good!" classic', decoys: ['Brown Eyed Girl', 'Piano Man', 'Margaritaville'], notes: [392,440,494,523,494,440,392,392], tempo: 126 },
+    { id: 'br2', genre: 'bar', cat: 'BAR SINGALONG', query: 'Piano Man Billy Joel', title: 'Piano Man', artist: 'Billy Joel', clue: '1973 harmonica closing-time staple', decoys: ['Uptown Girl', 'Tiny Dancer', 'American Pie'], notes: [392,392,349,330,294,262,294,330], tempo: 112 },
+    { id: 'br3', genre: 'bar', cat: 'DISCO / BAR', query: 'September Earth Wind & Fire', title: 'September', artist: 'Earth, Wind & Fire', clue: '1978 brass-funk dance classic', decoys: ['I Will Survive', 'Superstition', 'Dancing Queen'], notes: [440,494,554,494,440,370,330,370], tempo: 126 },
+    // Sports & Stadium Anthems
+    { id: 'sp1', genre: 'sports', cat: 'HOCKEY GOAL SONG', query: 'Chelsea Dagger The Fratellis', title: 'Chelsea Dagger', artist: 'The Fratellis', clue: 'Chicago hockey goal-horn crowd chant', decoys: ['Zombie Nation', 'Brass Bonanza', 'Hey Baby'], notes: [392,392,440,392,523,494,392,440], tempo: 150 },
+    { id: 'sp2', genre: 'sports', cat: 'STADIUM ANTHEM', query: 'Seven Nation Army The White Stripes', title: 'Seven Nation Army', artist: 'The White Stripes', clue: '2003 bass-line chant heard in every stadium', decoys: ['We Will Rock You', 'Crazy Train', 'Thunderstruck'], notes: [330,330,392,330,294,262,247,262], tempo: 120 },
+    { id: 'sp3', genre: 'sports', cat: 'STADIUM HYPE', query: 'Thunderstruck AC/DC', title: 'Thunderstruck', artist: 'AC/DC', clue: '1990 rapid-fire electric guitar intro', decoys: ['Welcome to the Jungle', 'Enter Sandman', 'Iron Man'], notes: [494,330,440,330,494,330,440,330], tempo: 138 },
+    // Holiday
+    { id: 'hl1', genre: 'holiday', cat: 'HOLIDAY HIT', query: 'All I Want for Christmas Is You Mariah Carey', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', clue: '1994 modern December chart-topper', decoys: ['Last Christmas', 'Santa Tell Me', 'Rockin’ Around the Christmas Tree'], notes: [392,494,587,659,587,494,440,392], tempo: 150 },
+    { id: 'hl2', genre: 'holiday', cat: 'HOLIDAY CLASSIC', query: 'Jingle Bell Rock Bobby Helms', title: 'Jingle Bell Rock', artist: 'Bobby Helms', clue: '1957 upbeat swing holiday favorite', decoys: ['Jingle Bells', 'Sleigh Ride', 'Feliz Navidad'], notes: [523,523,523,494,494,494,440,494], tempo: 120 },
+    { id: 'hl3', genre: 'holiday', cat: '80S HOLIDAY', query: 'Last Christmas Wham!', title: 'Last Christmas', artist: 'Wham!', clue: '1984 synth-pop winter classic', decoys: ['Wonderful Christmastime', 'Blue Christmas', 'White Christmas'], notes: [554,554,494,370,440,554,554,494], tempo: 108 }
+];
+
+if (!globalThis.__mbTuneCache) globalThis.__mbTuneCache = new Map();
+
+function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+async function resolveTuneAudio(song) {
+    if (!song || !song.query) return { previewUrl: '', artwork: '' };
+    const cached = globalThis.__mbTuneCache.get(song.id);
+    if (cached && cached.previewUrl) return cached;
+    try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 3800);
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(song.query)}&entity=song&limit=3`;
+        const resp = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!resp.ok) return { previewUrl: '', artwork: '' };
+        const data = await resp.json();
+        const hit = (data.results || []).find((r) => r && r.previewUrl);
+        if (!hit) return { previewUrl: '', artwork: '' };
+        const out = {
+            previewUrl: String(hit.previewUrl || ''),
+            artwork: String(hit.artworkUrl100 || '').replace('100x100bb', '400x400bb')
+        };
+        globalThis.__mbTuneCache.set(song.id, out);
+        return out;
+    } catch (_) {
+        return { previewUrl: '', artwork: '' };
+    }
+}
+
+async function buildTuneQuestion(genreRaw, prevId) {
+    const genre = TUNE_GENRES.some((g) => g.id === genreRaw) ? genreRaw : 'all';
+    let pool = genre === 'all' ? TUNE_DECK : TUNE_DECK.filter((s) => s.genre === genre);
+    if (!pool.length) pool = TUNE_DECK;
+    const avail = pool.length > 1 ? pool.filter((s) => s.id !== prevId) : pool;
+    const song = avail[Math.floor(Math.random() * avail.length)];
+    const opts = shuffleArr([song.title, ...song.decoys.slice(0, 3)]);
+    const ans = opts.indexOf(song.title);
+    const media = await resolveTuneAudio(song);
+    return {
+        id: song.id, genre: song.genre, cat: song.cat, clue: song.clue,
+        title: song.title, artist: song.artist,
+        opts, ans: ans >= 0 ? ans : 0,
+        notes: song.notes, tempo: song.tempo,
+        previewUrl: media.previewUrl, artwork: media.artwork
+    };
+}
 
 const POLL_DECK = [
     { id: 'pl1', q: 'Best stadium food at the game?', opts: ['Chicago Hot Dog', 'Loaded Nachos', 'Giant Soft Pretzel', 'Garlic Fries'] },
@@ -142,7 +242,7 @@ function emptyRoom(code) {
         ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
         survivor: { round: 1, locked: false, revealed: false, matchups: SURVIVOR_MATCHUPS, picks: {}, eliminated: [], results: {} },
         hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
-        tune: { idx: 0, locked: false, revealed: false, q: TUNE_DECK[0], votes: {}, openedAt: Date.now() },
+        tune: { idx: 0, genre: 'all', locked: false, revealed: false, q: { ...TUNE_DECK[0], opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
         derby: { round: 1, phase: 'betting', horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1 },
@@ -299,8 +399,13 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             aliveCount: Math.max(0, lbFull.length - (state.hilow.eliminated || []).length)
         },
         tune: {
-            idx: state.tune.idx, locked: state.tune.locked, revealed: state.tune.revealed,
+            idx: state.tune.idx, genre: state.tune.genre || 'all', genres: TUNE_GENRES,
+            locked: state.tune.locked, revealed: state.tune.revealed,
             cat: tnQ.cat, clue: tnQ.clue, opts: tnQ.opts, notes: tnQ.notes, tempo: tnQ.tempo,
+            previewUrl: tnQ.previewUrl || '',
+            artwork: state.tune.revealed ? (tnQ.artwork || '') : '',
+            artist: state.tune.revealed ? (tnQ.artist || '') : '',
+            title: state.tune.revealed ? (tnQ.title || '') : '',
             ans: state.tune.revealed ? tnQ.ans : -1,
             voteCounts: countVotes(state.tune.votes, (tnQ.opts || []).length),
             totalVotes: Object.keys(state.tune.votes || {}).length
@@ -383,6 +488,11 @@ module.exports = async (req, res) => {
 
             if (action === 'host_sync') {
                 if (body.activeGame) state.activeGame = sanitizeGame(body.activeGame);
+                if (state.activeGame === 'tune' && state.tune && state.tune.q && !state.tune.q.previewUrl) {
+                    const nextQ = await buildTuneQuestion(state.tune.genre || 'all', '');
+                    state.tune.q = nextQ;
+                    state.tune.openedAt = Date.now();
+                }
                 if (Array.isArray(body.enabledGames)) state.enabledGames = body.enabledGames.map((x) => String(x || '').toLowerCase()).slice(0, 16);
                 if (typeof body.holidayTheme === 'string') state.holidayTheme = sanitizeHol(body.holidayTheme);
                 if (body.awayLabel) state.squares.awayLabel = String(body.awayLabel).slice(0, 10).toUpperCase();
@@ -596,9 +706,20 @@ module.exports = async (req, res) => {
                 res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
                 return;
             }
-            if (action === 'tune_next') {
-                const nextIdx = (state.tune.idx + 1) % TUNE_DECK.length;
-                state.tune = { idx: nextIdx, locked: false, revealed: false, q: TUNE_DECK[nextIdx], votes: {}, openedAt: Date.now() };
+            if (action === 'tune_next' || action === 'tune_genre') {
+                const nextGenre = typeof body.genre === 'string' ? body.genre.toLowerCase().trim() : (state.tune.genre || 'all');
+                const validGenre = TUNE_GENRES.some((g) => g.id === nextGenre) ? nextGenre : 'all';
+                const prevId = state.tune.q ? state.tune.q.id : '';
+                const nextQ = await buildTuneQuestion(validGenre, prevId);
+                state.tune = {
+                    idx: (state.tune.idx || 0) + 1,
+                    genre: validGenre,
+                    locked: false,
+                    revealed: false,
+                    q: nextQ,
+                    votes: {},
+                    openedAt: Date.now()
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'tune', true));
                 return;
