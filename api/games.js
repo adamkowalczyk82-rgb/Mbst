@@ -165,15 +165,64 @@ const PICKEM_DECK = [
     { id: 'pk104', sport: 'bar', cat: 'STADIUM CAM', q: 'First stat graphic flashed on screen?', opts: ['Player Season Avg', 'Team Streak / Record', 'Win Probability', 'Injury / Weather Note'] }
 ];
 
+const OU_CATS = [
+    { id: 'all', label: 'All Sports' },
+    { id: 'nfl', label: 'NFL' },
+    { id: 'nba', label: 'NBA' },
+    { id: 'mlb', label: 'MLB' },
+    { id: 'nhl', label: 'NHL' },
+    { id: 'cfb', label: 'College FB' },
+    { id: 'chicago', label: 'Chicago' },
+    { id: 'bar', label: 'Bar Night' }
+];
 const OU_DECK = [
-    { id: 'ou1', cat: 'NFL PASSING', label: 'QB Passing Yards', line: 249.5, note: 'Season avg: 238 yds' },
-    { id: 'ou2', cat: 'NFL GAME TOTAL', label: 'Combined Points Scored', line: 44.5, note: 'Both teams combined' },
-    { id: 'ou3', cat: 'NBA SCORING', label: 'Team Leading Scorer PTS', line: 27.5, note: 'Includes OT' },
-    { id: 'ou4', cat: 'NBA GAME TOTAL', label: 'Combined Total Points', line: 221.5, note: 'Live pace: ~219' },
-    { id: 'ou5', cat: 'NHL SHOTS', label: 'Total Goals Scored', line: 5.5, note: 'Regulation + OT' },
-    { id: 'ou6', cat: 'MLB STRIKEOUTS', label: 'Starting Pitcher Ks', line: 6.5, note: 'Regular starter line' },
-    { id: 'ou7', cat: 'CHICAGO CLASSIC', label: 'Bears TD Passes Today', line: 1.5, note: 'Passing TDs only' },
-    { id: 'ou8', cat: 'HOOPS CLASSIC', label: 'Total Made 3-Pointers', line: 24.5, note: 'Both teams combined' }
+    // NFL (8)
+    { id: 'ou1', sport: 'nfl', cat: 'NFL PASSING', label: 'QB Passing Yards', line: 249.5, note: 'Starting QB • Full game' },
+    { id: 'ou2', sport: 'nfl', cat: 'NFL GAME TOTAL', label: 'Combined Points Scored', line: 44.5, note: 'Both teams combined' },
+    { id: 'ou9', sport: 'nfl', cat: 'NFL RUSHING', label: 'Team Rushing Yards', line: 114.5, note: 'Offense total rush yds' },
+    { id: 'ou10', sport: 'nfl', cat: 'NFL PASSING', label: 'Longest Completion (Yds)', line: 34.5, note: 'Either team • Air + YAC' },
+    { id: 'ou11', sport: 'nfl', cat: 'NFL DEFENSE', label: 'Combined Sacks', line: 4.5, note: 'Both defenses combined' },
+    { id: 'ou12', sport: 'nfl', cat: 'NFL TURNOVERS', label: 'Total Turnovers', line: 2.5, note: 'INTs + fumbles lost' },
+    { id: 'ou13', sport: 'nfl', cat: 'NFL KICKING', label: 'Total Field Goals Made', line: 3.5, note: 'Both kickers combined' },
+    { id: 'ou14', sport: 'nfl', cat: 'NFL FLAGS', label: 'Combined Penalties Called', line: 11.5, note: 'Accepted penalties only' },
+    // NBA (6)
+    { id: 'ou3', sport: 'nba', cat: 'NBA SCORING', label: 'Leading Scorer Points', line: 27.5, note: 'Includes overtime' },
+    { id: 'ou4', sport: 'nba', cat: 'NBA GAME TOTAL', label: 'Combined Total Points', line: 221.5, note: 'Both teams • Full game' },
+    { id: 'ou8', sport: 'nba', cat: 'NBA SHOOTING', label: 'Total Made 3-Pointers', line: 24.5, note: 'Both teams combined' },
+    { id: 'ou15', sport: 'nba', cat: 'NBA PLAYMAKING', label: 'Leading Guard Assists', line: 7.5, note: 'Official box score' },
+    { id: 'ou16', sport: 'nba', cat: 'NBA GLASS', label: 'Total Game Rebounds', line: 88.5, note: 'Both teams combined' },
+    { id: 'ou17', sport: 'nba', cat: 'NBA QUARTER', label: 'Highest-Scoring Quarter', line: 61.5, note: 'Single quarter combined' },
+    // MLB (6)
+    { id: 'ou6', sport: 'mlb', cat: 'MLB STRIKEOUTS', label: 'Starting Pitcher Ks', line: 6.5, note: 'Starter only' },
+    { id: 'ou18', sport: 'mlb', cat: 'MLB TOTAL RUNS', label: 'Combined Total Runs', line: 8.5, note: 'Full game incl. extras' },
+    { id: 'ou19', sport: 'mlb', cat: 'MLB POWER', label: 'Total Home Runs Hit', line: 2.5, note: 'Both teams combined' },
+    { id: 'ou20', sport: 'mlb', cat: 'MLB HITS', label: 'Combined Team Hits', line: 16.5, note: 'Both lineups combined' },
+    { id: 'ou21', sport: 'mlb', cat: 'MLB FIRST INNING', label: 'Runs in 1st Inning (NRFI)', line: 0.5, note: 'Over = YRFI • Under = NRFI' },
+    { id: 'ou22', sport: 'mlb', cat: 'MLB PITCHING', label: 'Total Pitches Thrown (1st 5)', line: 159.5, note: 'Both teams combined' },
+    // NHL (6)
+    { id: 'ou5', sport: 'nhl', cat: 'NHL TOTAL GOALS', label: 'Total Goals Scored', line: 5.5, note: 'Regulation + OT' },
+    { id: 'ou23', sport: 'nhl', cat: 'NHL SHOTS', label: 'Combined Shots on Goal', line: 58.5, note: 'Both teams combined' },
+    { id: 'ou24', sport: 'nhl', cat: 'NHL SPECIAL TMS', label: 'Total Power-Play Goals', line: 1.5, note: 'Both teams combined' },
+    { id: 'ou25', sport: 'nhl', cat: 'NHL PHYSICAL', label: 'Combined Penalty Minutes', line: 14.5, note: 'PIM • Both teams' },
+    { id: 'ou26', sport: 'nhl', cat: 'NHL PERIOD', label: 'Goals in THIS Period', line: 1.5, note: 'Current period only' },
+    { id: 'ou27', sport: 'nhl', cat: 'NHL GOALIE', label: 'Combined Goalie Saves', line: 52.5, note: 'Both nets combined' },
+    // College FB (4)
+    { id: 'ou28', sport: 'cfb', cat: 'CFB SHOOTOUT', label: 'Combined Total Points', line: 54.5, note: 'Both teams combined' },
+    { id: 'ou29', sport: 'cfb', cat: 'CFB BIG PLAY', label: 'Longest TD of the Game (Yds)', line: 44.5, note: 'Either team • Rush/Pass' },
+    { id: 'ou30', sport: 'cfb', cat: 'CFB 4TH DOWN', label: 'Combined 4th-Down Tries', line: 3.5, note: 'Going for it only' },
+    { id: 'ou31', sport: 'cfb', cat: 'CFB RUSHING', label: 'Total Rushing TDs', line: 3.5, note: 'Both teams combined' },
+    // Chicago (5)
+    { id: 'ou7', sport: 'chicago', cat: 'BEARS CLASSIC', label: 'Bears TD Passes Today', line: 1.5, note: 'Passing TDs only' },
+    { id: 'ou32', sport: 'chicago', cat: 'BULLS CLASSIC', label: 'Bulls Made 3-Pointers', line: 12.5, note: 'Chicago team total' },
+    { id: 'ou33', sport: 'chicago', cat: 'HAWKS CLASSIC', label: 'Blackhawks Shots on Goal', line: 28.5, note: 'Regulation + OT' },
+    { id: 'ou34', sport: 'chicago', cat: 'WRIGLEY / SOX', label: 'Chicago Team Runs Today', line: 4.5, note: 'Cubs or White Sox' },
+    { id: 'ou35', sport: 'chicago', cat: 'CHI PRIMETIME', label: 'Chicago Margin of Victory', line: 3.5, note: 'Over = win by 4+' },
+    // Bar Night (5)
+    { id: 'ou36', sport: 'bar', cat: 'BAR NIGHT', label: 'Commercials This Break', line: 6.5, note: 'Count full ads until kickoff/play' },
+    { id: 'ou37', sport: 'bar', cat: 'BAR RAIL', label: 'Drinks Ordered Next 5 Min', line: 9.5, note: 'Bartender honors count!' },
+    { id: 'ou38', sport: 'bar', cat: 'BROADCAST', label: 'Times Ref Shown on Replay', line: 2.5, note: 'Next 10 min of clock' },
+    { id: 'ou39', sport: 'bar', cat: 'HALF-HOUR', label: 'Total Cheers / Boos Next 5m', line: 4.5, note: 'Whole bar room noise' },
+    { id: 'ou40', sport: 'bar', cat: 'POSTGAME', label: 'Seconds Until Next Score', line: 119.5, note: 'Game clock under 2:00!' }
 ];
 
 const SURVIVOR_MATCHUPS = [
@@ -740,6 +789,52 @@ function pickNextPickemProp(cur) {
     if (!avail.length) avail = list;
     return avail[Math.floor(Math.random() * avail.length)];
 }
+function defaultOuState() {
+    return {
+        idx: 0,
+        round: 1,
+        catFilter: 'all',
+        locked: false,
+        revealed: false,
+        resolved: false,
+        outcome: '',
+        actualValue: null,
+        isDouble: false,
+        timerSec: 25,
+        closesAt: Date.now() + 25000,
+        recentIds: ['ou1'],
+        game: null,
+        item: { ...OU_DECK[0] },
+        votes: {},
+        lastWinners: [],
+        roundSummary: null,
+        lastEventAt: 0
+    };
+}
+function normalizeOu(ou) {
+    const base = defaultOuState();
+    const out = { ...base, ...(ou || {}) };
+    out.round = Math.max(1, Math.floor(Number(out.round) || 1));
+    out.catFilter = OU_CATS.some((c) => c.id === out.catFilter) ? out.catFilter : 'all';
+    if (!out.item || typeof out.item !== 'object') out.item = { ...OU_DECK[0] };
+    if (!out.votes || typeof out.votes !== 'object') out.votes = {};
+    if (!Array.isArray(out.recentIds)) out.recentIds = [];
+    if (!Array.isArray(out.lastWinners)) out.lastWinners = [];
+    out.game = sanitizePickemGame(out.game);
+    out.isDouble = !!out.isDouble;
+    out.resolved = !!out.resolved;
+    return out;
+}
+function pickNextOuLine(cur) {
+    const cat = cur.catFilter || 'all';
+    const pool = cat === 'all' ? OU_DECK : OU_DECK.filter((p) => p.sport === cat);
+    const list = pool.length ? pool : OU_DECK;
+    const recent = new Set((cur.recentIds || []).slice(-20));
+    let avail = list.filter((p) => !recent.has(p.id) && p.id !== cur.item?.id);
+    if (!avail.length) avail = list.filter((p) => p.id !== cur.item?.id);
+    if (!avail.length) avail = list;
+    return avail[Math.floor(Math.random() * avail.length)];
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -752,7 +847,7 @@ function emptyRoom(code) {
         // Per-game live state
         squares: defaultSquaresState(),
         pickem: defaultPickemState(),
-        ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
+        ou: defaultOuState(),
         survivor: defaultSurvivorState(),
         hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
@@ -938,14 +1033,56 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 lastEventAt: Number(pk.lastEventAt || 0)
             };
         })(),
-        ou: {
-            idx: state.ou.idx, locked: state.ou.locked, revealed: state.ou.revealed,
-            outcome: state.ou.revealed ? state.ou.outcome : '',
-            item: state.ou.item,
-            overCount: Object.values(state.ou.votes || {}).filter((v) => v === 'over').length,
-            underCount: Object.values(state.ou.votes || {}).filter((v) => v === 'under').length,
-            totalVotes: Object.keys(state.ou.votes || {}).length
-        },
+        ou: (() => {
+            const ou = normalizeOu(state.ou);
+            let overCount = 0;
+            let underCount = 0;
+            const overAvatars = [];
+            const underAvatars = [];
+            const showAvas = !!(ou.locked || ou.revealed);
+            Object.entries(ou.votes || {}).forEach(([id, pick]) => {
+                const pl = state.players[id];
+                if (pick === 'over') {
+                    overCount++;
+                    if (showAvas && pl && overAvatars.length < 8) overAvatars.push(pl.avatar || '▲');
+                } else if (pick === 'under') {
+                    underCount++;
+                    if (showAvas && pl && underAvatars.length < 8) underAvatars.push(pl.avatar || '▼');
+                }
+            });
+            const hotStreaks = Object.values(state.players || {})
+                .filter((pl) => Number(pl?.streaks?.ou || 0) >= 2)
+                .sort((a, b) => Number(b.streaks.ou) - Number(a.streaks.ou) || Number(b.scores?.ou || 0) - Number(a.scores?.ou || 0))
+                .slice(0, 6)
+                .map((pl) => ({ name: pl.name, avatar: pl.avatar || '🔥', streak: Number(pl.streaks.ou), score: Number(pl.scores?.ou || 0) }));
+            return {
+                idx: ou.idx,
+                round: ou.round,
+                catFilter: ou.catFilter,
+                cats: OU_CATS,
+                locked: !!ou.locked,
+                revealed: !!ou.revealed,
+                resolved: !!ou.resolved,
+                outcome: ou.revealed ? (ou.outcome || '') : '',
+                actualValue: ou.revealed && ou.actualValue !== null && ou.actualValue !== undefined ? Number(ou.actualValue) : null,
+                isDouble: !!ou.isDouble,
+                ptsValue: ou.isDouble ? 200 : 100,
+                timerSec: Number(ou.timerSec) || 25,
+                closesAt: ou.locked || ou.revealed ? 0 : Number(ou.closesAt || 0),
+                game: ou.game || null,
+                deckSize: OU_DECK.length,
+                item: ou.item,
+                overCount,
+                underCount,
+                totalVotes: Object.keys(ou.votes || {}).length,
+                overAvatars,
+                underAvatars,
+                hotStreaks,
+                lastWinners: ou.lastWinners || [],
+                roundSummary: ou.roundSummary || null,
+                lastEventAt: Number(ou.lastEventAt || 0)
+            };
+        })(),
         survivor: (() => {
             const sv = normalizeSurvivor(state.survivor);
             const pickCounts = {};
@@ -1623,23 +1760,264 @@ module.exports = async (req, res) => {
 
             // ---- OVER / UNDER ----
             if (action === 'ou_vote') {
+                const ou = normalizeOu(state.ou);
                 const pick = body.pick === 'over' ? 'over' : 'under';
-                if (!state.ou.locked) state.ou.votes[pid] = pick;
+                if (!ou.locked && !ou.revealed && pid) {
+                    ou.votes[pid] = pick;
+                    state.ou = ou;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'ou'));
                 return;
             }
+            if (action === 'ou_lock' || action === 'ou_unlock') {
+                const ou = normalizeOu(state.ou);
+                if (action === 'ou_lock') {
+                    ou.locked = true;
+                    ou.closesAt = 0;
+                } else if (!ou.revealed) {
+                    ou.locked = false;
+                    ou.closesAt = Date.now() + (Number(ou.timerSec) || 25) * 1000;
+                }
+                state.ou = ou;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
+            if (action === 'ou_toggle_double') {
+                const ou = normalizeOu(state.ou);
+                ou.isDouble = !ou.isDouble;
+                state.ou = ou;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
+            if (action === 'ou_set_cat') {
+                const ou = normalizeOu(state.ou);
+                const rawCat = String(body.cat || 'all').toLowerCase();
+                ou.catFilter = OU_CATS.some((c) => c.id === rawCat) ? rawCat : 'all';
+                const nextItem = pickNextOuLine(ou);
+                const nextIdx = OU_DECK.findIndex((p) => p.id === nextItem.id);
+                const timerSec = Number(ou.timerSec) || 25;
+                state.ou = {
+                    ...ou,
+                    idx: nextIdx >= 0 ? nextIdx : 0,
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    outcome: '',
+                    actualValue: null,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    recentIds: [...(ou.recentIds || []).slice(-20), nextItem.id],
+                    item: { ...nextItem },
+                    votes: {},
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
+            if (action === 'ou_set_game') {
+                const ou = normalizeOu(state.ou);
+                ou.game = body.game ? sanitizePickemGame(body.game) : null;
+                if (body.matchSport && ou.game) {
+                    const lg = String(ou.game.league || '').toLowerCase();
+                    let mapped = 'all';
+                    if (lg.includes('nfl')) mapped = 'nfl';
+                    else if (lg.includes('nba') || lg.includes('wnba')) mapped = 'nba';
+                    else if (lg.includes('mlb')) mapped = 'mlb';
+                    else if (lg.includes('nhl') || lg.includes('pwhl')) mapped = 'nhl';
+                    else if (lg.includes('ncaaf') || lg.includes('cfb') || lg.includes('college football')) mapped = 'cfb';
+                    ou.catFilter = OU_CATS.some((c) => c.id === mapped) ? mapped : 'all';
+                    if (body.autoProp) {
+                        const nextItem = pickNextOuLine(ou);
+                        const nextIdx = OU_DECK.findIndex((p) => p.id === nextItem.id);
+                        const timerSec = Number(ou.timerSec) || 25;
+                        ou.idx = nextIdx >= 0 ? nextIdx : 0;
+                        ou.item = { ...nextItem };
+                        ou.recentIds = [...(ou.recentIds || []).slice(-20), nextItem.id];
+                        ou.locked = false;
+                        ou.revealed = false;
+                        ou.resolved = false;
+                        ou.outcome = '';
+                        ou.actualValue = null;
+                        ou.votes = {};
+                        ou.lastWinners = [];
+                        ou.roundSummary = null;
+                        ou.closesAt = Date.now() + timerSec * 1000;
+                    }
+                }
+                state.ou = ou;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
+            if (action === 'ou_sync_game') {
+                const ou = normalizeOu(state.ou);
+                if (ou.game && (!body.gameId || String(ou.game.gameId) === String(body.gameId))) {
+                    ou.game = {
+                        ...ou.game,
+                        awayScore: Math.max(0, Number(body.awayScore) || 0),
+                        homeScore: Math.max(0, Number(body.homeScore) || 0),
+                        statusText: String(body.statusText || ou.game.statusText || 'LIVE').slice(0, 36),
+                        isLive: !!body.isLive,
+                        isFinal: !!body.isFinal
+                    };
+                    state.ou = ou;
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
+            if (action === 'ou_custom') {
+                const ou = normalizeOu(state.ou);
+                const label = String(body.label || '').trim().slice(0, 110);
+                const lineNum = Number(body.line);
+                if (!label || !Number.isFinite(lineNum)) {
+                    res.status(400).json({ ok: false, error: 'Provide a valid stat label and numeric line' });
+                    return;
+                }
+                const note = String(body.note || '').trim().slice(0, 90) || 'Bartender Live Stat Line';
+                const timerSec = Math.max(10, Math.min(120, Number(body.timerSec) || Number(ou.timerSec) || 25));
+                const nextGame = body.game !== undefined ? (body.game ? sanitizePickemGame(body.game) : null) : (ou.game || null);
+                state.ou = {
+                    ...ou,
+                    round: ou.round + (ou.revealed ? 1 : 0),
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    outcome: '',
+                    actualValue: null,
+                    isDouble: !!body.isDouble,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    game: nextGame,
+                    item: { id: `ouc_${Date.now()}`, sport: 'bar', cat: 'LIVE STAT LINE', label, line: lineNum, note },
+                    votes: {},
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                return;
+            }
             if (action === 'ou_resolve') {
-                const out = body.outcome === 'over' ? 'over' : 'under';
-                state.ou.locked = true; state.ou.revealed = true; state.ou.outcome = out;
-                Object.entries(state.ou.votes || {}).forEach(([k, v]) => bumpScore(state, k, 'ou', v === out ? 100 : 0, v !== out));
+                const ou = normalizeOu(state.ou);
+                if (ou.resolved && !body.force) {
+                    const storage = await saveRoom(room, state);
+                    res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
+                    return;
+                }
+                const lineVal = Number(ou.item?.line);
+                let out = '';
+                let actualValue = null;
+                if (body.actualValue !== undefined && body.actualValue !== null && String(body.actualValue).trim() !== '' && Number.isFinite(Number(body.actualValue))) {
+                    actualValue = Number(body.actualValue);
+                    if (Number.isFinite(lineVal)) {
+                        out = actualValue > lineVal ? 'over' : (actualValue < lineVal ? 'under' : 'push');
+                    }
+                }
+                if (!out) {
+                    const rawOut = String(body.outcome || '').toLowerCase();
+                    out = (rawOut === 'over' || rawOut === 'under' || rawOut === 'push') ? rawOut : 'over';
+                }
+                const base = ou.isDouble ? 200 : 100;
+                const winners = [];
+                let misses = 0;
+                let pushes = 0;
+                const loyaltyHits = [];
+                Object.entries(ou.votes || {}).forEach(([k, v]) => {
+                    const pl = state.players && state.players[k];
+                    if (out === 'push') {
+                        pushes++;
+                        // Push preserves streak and awards 50 consolation points
+                        if (pl) {
+                            if (!pl.scores) pl.scores = {};
+                            pl.scores.ou = Number(pl.scores.ou || 0) + 50;
+                            pl.score = Number(pl.score || 0) + 50;
+                            winners.push({ name: pl.name, avatar: pl.avatar || '⚖', pts: 50, streak: Number(pl.streaks?.ou || 0), push: true });
+                            loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '⚖', pts: 50, isWin: false });
+                        }
+                    } else if (v === out) {
+                        const nextStreak = Number((pl?.streaks && pl.streaks.ou) || 0) + 1;
+                        const bonus = 25 * Math.min(4, nextStreak);
+                        const pts = base + bonus;
+                        bumpScore(state, k, 'ou', pts, false);
+                        if (pl) {
+                            pl.wins = Number(pl.wins || 0) + 1;
+                            winners.push({ name: pl.name, avatar: pl.avatar || '📈', pts, streak: nextStreak });
+                            loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '📈', pts, isWin: true });
+                        }
+                    } else {
+                        misses++;
+                        bumpScore(state, k, 'ou', 0, true);
+                    }
+                });
+                winners.sort((a, b) => b.pts - a.pts || b.streak - a.streak);
+                ou.locked = true;
+                ou.revealed = true;
+                ou.resolved = true;
+                ou.outcome = out;
+                ou.actualValue = actualValue;
+                ou.closesAt = 0;
+                ou.lastWinners = winners.slice(0, 8);
+                ou.roundSummary = {
+                    outcome: out,
+                    actualValue,
+                    line: Number.isFinite(lineVal) ? lineVal : ou.item?.line,
+                    winnersCount: out === 'push' ? 0 : winners.length,
+                    pushesCount: pushes,
+                    missesCount: misses,
+                    isDouble: !!ou.isDouble,
+                    ptsBase: out === 'push' ? 50 : base,
+                    topWinner: winners[0] || null
+                };
+                ou.lastEventAt = Date.now();
+                state.ou = ou;
+                if (loyaltyHits.length) {
+                    try {
+                        const { recordLoyaltyPoints } = require('./loyalty.js');
+                        if (typeof recordLoyaltyPoints === 'function') {
+                            for (const w of loyaltyHits.slice(0, 12)) {
+                                await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: !!w.isWin });
+                            }
+                        }
+                    } catch { /* non-fatal */ }
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
                 return;
             }
             if (action === 'ou_next') {
-                const nextIdx = (state.ou.idx + 1) % OU_DECK.length;
-                state.ou = { idx: nextIdx, locked: false, revealed: false, outcome: '', item: OU_DECK[nextIdx], votes: {} };
+                const ou = normalizeOu(state.ou);
+                const nextRound = ou.round + 1;
+                const nextItem = pickNextOuLine(ou);
+                const nextIdx = OU_DECK.findIndex((p) => p.id === nextItem.id);
+                const timerSec = Number(ou.timerSec) || 25;
+                state.ou = {
+                    idx: nextIdx >= 0 ? nextIdx : 0,
+                    round: nextRound,
+                    catFilter: ou.catFilter || 'all',
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    outcome: '',
+                    actualValue: null,
+                    isDouble: nextRound % 5 === 0,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    recentIds: [...(ou.recentIds || []).slice(-20), nextItem.id],
+                    game: ou.game || null,
+                    item: { ...nextItem },
+                    votes: {},
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'ou', true));
                 return;

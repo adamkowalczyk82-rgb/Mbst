@@ -172,6 +172,19 @@
   .pk-m-mid small { display: block; font-size: 0.68rem; color: #e2e8f0; letter-spacing: 0.9px; }
   .pk-m-mid span { font-size: 0.86rem; font-weight: 700; color: #fde047; }
   .pk-m-mid span.live { color: #4ade80; }
+  /* Over / Under mobile card */
+  .ou-box { border-radius: 13px; padding: 12px; text-align: center; background: linear-gradient(135deg, #0b1428, #172554); border: 2px solid rgba(255,215,0,0.5); }
+  .ou-line { font-family: 'Oswald', sans-serif; font-size: 2.8rem; font-weight: 700; color: #fde047; line-height: 0.95; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .ou-tug { height: 9px; border-radius: 999px; overflow: hidden; background: #1e293b; display: flex; border: 1px solid rgba(255,255,255,0.2); }
+  .ou-tug .ov { background: linear-gradient(90deg, #15803d, #4ade80); transition: width 0.3s ease; }
+  .ou-tug .un { background: linear-gradient(90deg, #f87171, #b91c1c); transition: width 0.3s ease; }
+  .ou-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 16px 10px; border-radius: 12px; border: 2.5px solid rgba(255,255,255,0.25); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.25rem; cursor: pointer; }
+  .ou-btn.ov { background: #064e3b; border-color: #22c55e; }
+  .ou-btn.un { background: #7f1d1d; border-color: #ef4444; }
+  .ou-btn.sel { box-shadow: 0 0 0 3px #fde047 inset; }
+  .ou-btn.win { border-color: #fde047; box-shadow: 0 0 18px rgba(74,222,128,0.65); }
+  .ou-btn.lose { opacity: 0.45; }
+  .ou-btn:disabled { cursor: not-allowed; }
   .pk-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .pk-opt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 12px; border-radius: 11px; background: #0b1428; border: 2px solid var(--pk-c, #3b82f6); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.98rem; cursor: pointer; text-align: left; }
   .pk-opt .pk-fill { position: absolute; inset: 0 auto 0 0; background: var(--pk-bg, rgba(59,130,246,0.28)); pointer-events: none; transition: width 0.3s ease; }
@@ -494,19 +507,54 @@
       </div>`;
       mt.querySelectorAll('.pk-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'pickem_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'ou') {
-      const ou = st.ou;
-      mt.innerHTML = `<div class="card" style="text-align:center;">
-        <div class="kicker">${esc(ou.item.cat)}</div>
-        <div class="title">${esc(ou.item.label)}</div>
-        <div style="font-family:'Oswald',sans-serif;font-size:2.6rem;font-weight:700;color:var(--acc);line-height:1;">O/U ${ou.item.line}</div>
-        <div style="font-size:0.8rem;color:#94a3b8;">${esc(ou.item.note)}</div>
-        <div class="big-duel">
-          <button type="button" class="big-pick hi${me.myOu === 'over' ? ' sel' : ''}" data-p="over" ${ou.locked ? 'disabled' : ''}>▲ OVER<br><small style="font-size:0.75rem;">${ou.overCount} votes</small></button>
-          <button type="button" class="big-pick lo${me.myOu === 'under' ? ' sel' : ''}" data-p="under" ${ou.locked ? 'disabled' : ''}>▼ UNDER<br><small style="font-size:0.75rem;">${ou.underCount} votes</small></button>
+      const ou = st.ou || {};
+      const item = ou.item || { cat: 'OVER / UNDER', label: 'Stat Line', line: 0.5, note: '' };
+      const tot = Math.max(1, Number(ou.totalVotes || 0));
+      const ovC = Number(ou.overCount || 0), unC = Number(ou.underCount || 0);
+      const ovPct = ou.totalVotes ? Math.round((ovC / tot) * 100) : 50;
+      const unPct = ou.totalVotes ? (100 - ovPct) : 50;
+      const secs = ou.closesAt ? Math.max(0, Math.ceil((ou.closesAt - Date.now()) / 1000)) : 0;
+      const pctTime = ou.closesAt && ou.timerSec ? Math.max(0, Math.min(100, (secs / ou.timerSec) * 100)) : 0;
+      const og = ou.game;
+      const showOgSc = og && (og.isLive || og.isFinal || og.awayScore > 0 || og.homeScore > 0);
+      const matchHtml = og ? `<div class="pk-match" style="--pk-ac:${esc(og.awayColor || '#1e3a8a')};--pk-hc:${esc(og.homeColor || '#7f1d1d')};">
+        <div class="pk-m-side">${og.awayLogo ? `<img src="${esc(og.awayLogo)}" alt="">` : ''}<span>${esc(og.awayLabel)}</span>${showOgSc ? `<span class="pk-m-sc">${Number(og.awayScore)||0}</span>` : ''}</div>
+        <div class="pk-m-mid"><small>${esc(og.league || 'GAME')}</small><span class="${og.isLive ? 'live' : ''}">${esc(og.isLive ? `● ${og.statusText || 'LIVE'}` : (og.isFinal ? 'FINAL' : (og.statusText || 'VS')))}</span></div>
+        <div class="pk-m-side home">${og.homeLogo ? `<img src="${esc(og.homeLogo)}" alt="">` : ''}<span>${esc(og.homeLabel)}</span>${showOgSc ? `<span class="pk-m-sc">${Number(og.homeScore)||0}</span>` : ''}</div>
+      </div>` : '';
+      const myWon = ou.revealed && ou.outcome && ou.outcome !== 'push' && me.myOu === ou.outcome;
+      const myPush = ou.revealed && ou.outcome === 'push' && !!me.myOu;
+      const myMiss = ou.revealed && ou.outcome && ou.outcome !== 'push' && me.myOu && me.myOu !== ou.outcome;
+      mt.innerHTML = `<div class="card">
+        <div class="pk-hud">
+          <span class="pk-pill">RD ${Number(ou.round || 1)} • ${esc(item.cat || 'O/U')}</span>
+          <span style="display:flex;gap:5px;align-items:center;">
+            ${ou.isDouble ? `<span class="pk-pill dbl">🔥 2X • ${ou.ptsValue || 200} PTS</span>` : `<span class="pk-pill">${ou.ptsValue || 100} PTS</span>`}
+            ${ou.revealed ? `<span class="pk-pill" style="background:#14532d;border-color:#4ade80;color:#dcfce7;">${String(ou.outcome || '').toUpperCase()}</span>` : (ou.locked ? `<span class="pk-pill lock">🔒 LOCKED</span>` : (secs ? `<span class="pk-pill" style="color:#fde047;">⏱ ${secs}s</span>` : `<span class="pk-pill">OPEN</span>`))}
+          </span>
         </div>
-        ${ou.revealed ? `<div class="kicker" style="font-size:1rem;">RESULT: ${ou.outcome.toUpperCase()}!</div>` : ''}
+        ${!ou.locked && !ou.revealed && ou.closesAt ? `<div class="pk-timer"><div class="pk-timer-fill" style="width:${pctTime}%;"></div></div>` : ''}
+        ${matchHtml}
+        <div class="ou-box">
+          <div class="title" style="font-size:1.15rem;margin-bottom:2px;">${esc(item.label)}</div>
+          <div class="ou-line">O/U ${item.line}</div>
+          <div style="font-size:0.78rem;color:#94a3b8;">${esc(item.note || '')}</div>
+        </div>
+        ${myWon ? `<div class="pk-res win">🎉 WINNER! ${String(ou.outcome).toUpperCase()} HIT${me.streak ? ` • ${me.streak}🔥 STREAK` : ''}</div>` : (myPush ? `<div class="pk-res" style="background:#78350f;border:1.5px solid #ffd700;color:#fef08a;">⚖ PUSH — +50 PTS • STREAK SAVED</div>` : (myMiss ? `<div class="pk-res miss">❌ MISSED — RESULT: ${String(ou.outcome).toUpperCase()}</div>` : ''))}
+        <div class="ou-tug"><div class="ov" style="width:${ovPct}%;"></div><div class="un" style="width:${unPct}%;"></div></div>
+        <div class="big-duel">
+          <button type="button" class="ou-btn ov${me.myOu === 'over' ? ' sel' : ''}${ou.revealed ? (ou.outcome === 'over' ? ' win' : (ou.outcome === 'under' ? ' lose' : '')) : ''}" data-p="over" ${(ou.locked || ou.revealed) ? 'disabled' : ''}>
+            <span>▲ OVER</span>
+            <small style="font-size:0.86rem;color:#dcfce7;">${ovPct}% • ${ovC} vote${ovC===1?'':'s'}</small>
+          </button>
+          <button type="button" class="ou-btn un${me.myOu === 'under' ? ' sel' : ''}${ou.revealed ? (ou.outcome === 'under' ? ' win' : (ou.outcome === 'over' ? ' lose' : '')) : ''}" data-p="under" ${(ou.locked || ou.revealed) ? 'disabled' : ''}>
+            <span>▼ UNDER</span>
+            <small style="font-size:0.86rem;color:#fecaca;">${unPct}% • ${unC} vote${unC===1?'':'s'}</small>
+          </button>
+        </div>
+        <div style="text-align:center;font-size:0.74rem;color:#94a3b8;font-family:'Oswald',sans-serif;letter-spacing:0.6px;">${ou.totalVotes || 0} TOTAL PICKS${!ou.locked && !ou.revealed ? ' • TAP TO SWITCH ANYTIME BEFORE LOCK' : ''}</div>
       </div>`;
-      mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'ou_vote', pick: b.dataset.p }); });
+      mt.querySelectorAll('.ou-btn').forEach((b) => { b.onclick = () => apiPost({ action: 'ou_vote', pick: b.dataset.p }); });
     } else if (curGame === 'survivor') {
       const sv = st.survivor || {};
       const maxL = Number(sv.maxLives) === 1 ? 1 : 2;
@@ -737,7 +785,7 @@
       me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, lives: 1, maxLives: 2, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC', 'DET'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
       squares: { league: 'NFL', statusText: 'Q3 • 4:12', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡' }, { label:'HALF', awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥' }], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '3,0': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '3,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
       pickem: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, answerIdx: -1, isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000, game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false }, q: { id:'pk1', sport:'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [10, 5, 2, 1], totalVotes: 18, lastWinners: [], hotStreaks: [], roundSummary: null },
-      ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
+      ou: { idx: 0, round: 4, catFilter: 'all', locked: false, revealed: false, resolved: false, outcome: '', isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 19000, game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false }, item: { id:'ou1', cat: 'NFL PASSING', label: 'Caleb Williams Passing Yards', line: 249.5, note: 'Starting QB • Full game' }, overCount: 12, underCount: 6, totalVotes: 18 },
       survivor: {
         round: 2, maxLives: 2, locked: false, revealed: false, totalPlayers: 18, aliveCount: 14,
         matchups: [

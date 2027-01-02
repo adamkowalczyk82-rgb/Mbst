@@ -5247,6 +5247,36 @@
         .gm-duel-box.lo { background: linear-gradient(145deg, #7f1d1d, #dc2626); border-color: #fca5a5; }
         .gm-big-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 7vh, 4.8rem); line-height: 0.95; color: var(--gm-acc); }
 
+        /* Over / Under Broadcast Sportsbook Stage (Zero-flicker: no backdrop-filter or mix-blend-mode) */
+        .tv-ou-wrap { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 0; min-height: 0; position: relative; }
+        .tv-ou-linecard { border-radius: 14px; background: linear-gradient(135deg, #0b1428 0%, #172554 55%, #0b1428 100%); border: 2px solid rgba(255,215,0,0.55); padding: clamp(9px, 1.5vh, 16px) clamp(14px, 2vw, 24px); text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.48); flex-shrink: 0; }
+        .tv-ou-lbl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.2rem, 2.9vh, 2.05rem); line-height: 1.05; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tv-ou-num { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(3rem, 7.6vh, 5.2rem); line-height: 0.84; color: #fde047; letter-spacing: 1px; margin: 2px 0; text-shadow: 0 3px 14px rgba(250,204,21,0.3); font-variant-numeric: tabular-nums; }
+        .tv-ou-note { font-family: 'Oswald', sans-serif; font-size: clamp(0.76rem, 1.5vh, 0.96rem); color: #94a3b8; font-weight: 600; letter-spacing: 0.5px; }
+        .tv-ou-duel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(9px, 1.4vw, 16px); flex: 1 1 0; min-height: 0; }
+        .tv-ou-side { position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 2vh, 22px) clamp(14px, 1.8vw, 22px); min-height: 0; border: 3px solid rgba(255,255,255,0.22); background: #0b1428; box-shadow: 0 10px 28px rgba(0,0,0,0.46); }
+        .tv-ou-side.over { border-color: #22c55e; }
+        .tv-ou-side.under { border-color: #ef4444; }
+        .tv-ou-side.dim { opacity: 0.45; filter: grayscale(0.32); }
+        .tv-ou-side.win { box-shadow: 0 0 30px rgba(74,222,128,0.62); border-color: #fde047; opacity: 1; filter: none; }
+        .tv-ou-fill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); transition: transform 0.35s ease; pointer-events: none; }
+        .tv-ou-side.over .tv-ou-fill { background: linear-gradient(90deg, rgba(6,95,70,0.72), rgba(34,197,94,0.48)); }
+        .tv-ou-side.under .tv-ou-fill { background: linear-gradient(90deg, rgba(127,29,29,0.72), rgba(239,68,68,0.48)); transform-origin: right center; }
+        .tv-ou-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .tv-ou-dir { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.8vh, 3.2rem); line-height: 0.86; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+        .tv-ou-mid { position: relative; z-index: 1; text-align: center; margin: auto 0; }
+        .tv-ou-pct { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(3.4rem, 9vh, 6rem); line-height: 0.82; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 4px 14px rgba(0,0,0,0.72); }
+        .tv-ou-cnt { font-family: 'Oswald', sans-serif; font-size: clamp(0.84rem, 1.8vh, 1.15rem); font-weight: 700; color: #e2e8f0; letter-spacing: 0.8px; }
+        .tv-ou-avas { position: relative; z-index: 1; display: flex; align-items: center; gap: 3px; min-height: 22px; font-size: clamp(0.95rem, 2vh, 1.3rem); }
+        .tv-ou-tug { height: 12px; border-radius: 999px; overflow: hidden; background: #1e293b; border: 1.5px solid rgba(255,255,255,0.22); display: flex; flex-shrink: 0; }
+        .tv-ou-tug .ov { background: linear-gradient(90deg, #15803d, #4ade80); transition: width 0.35s ease; }
+        .tv-ou-tug .un { background: linear-gradient(90deg, #f87171, #b91c1c); transition: width 0.35s ease; }
+        .tv-ou-flash { display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 40; padding: 16px 30px; border-radius: 16px; background: #064e3b; border: 3px solid #ffd700; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.9); pointer-events: none; }
+        .tv-ou-flash.show { display: block; }
+        body.rotated-90 .tv-ou-num { font-size: 3.6rem; }
+        body.rotated-90 .tv-ou-pct { font-size: 4.1rem; }
+        body.rotated-90 .tv-ou-dir { font-size: 2.3rem; }
+
         /* Keno 1-80 TV Grid */
         .tv-keno-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-height: 0; }
         .tv-kn-cell { display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.1); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.85rem, 2.2vh, 1.4rem); color: rgba(203,213,225,0.45); }
@@ -28782,7 +28812,18 @@
                 hotStreaks: [{ name:'MIKE', avatar:'🔥', streak:4, score:650 }, { name:'SARAH', avatar:'⚡', streak:3, score:475 }, { name:'BIG AL', avatar:'👑', streak:2, score:350 }],
                 roundSummary: null
             },
-            ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
+            ou: {
+                idx: 0, round: 4, catFilter: 'all',
+                cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'cfb',label:'College FB'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Night'}],
+                locked: false, revealed: false, resolved: false, outcome: '', actualValue: null,
+                isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 19000,
+                game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false },
+                item: { id:'ou1', sport:'nfl', cat:'NFL PASSING', label:'Caleb Williams Passing Yards', line: 249.5, note:'Starting QB • Full game' },
+                overCount: 12, underCount: 6, totalVotes: 18,
+                overAvatars: ['🔥','⚡','👑','🎯','🍺','🏈'], underAvatars: ['⭐','🦅','🎲'],
+                hotStreaks: [{ name:'MIKE', avatar:'🔥', streak:5, score:750 }, { name:'DANNY', avatar:'🍺', streak:3, score:475 }, { name:'JESS', avatar:'🎯', streak:2, score:325 }],
+                lastWinners: [], roundSummary: null
+            },
             survivor: {
                 round: 2, maxLives: 2, locked: true, revealed: false, sweatGameId: 'sv1', totalPlayers: 18, aliveCount: 14, totalPicks: 14, champion: null, wipeout: false,
                 matchups: [
@@ -29533,6 +29574,7 @@
                 g,
                 g === 'squares' ? `${sqObj.locked?1:0}:${(sqObj.winners||[]).length}:${sqObj.gameId||''}` : '',
                 g === 'pickem' ? (() => { const pk = arcadeState.pickem || {}; return `${pk.round||1}:${pk.catFilter||'all'}:${pk.isDouble?1:0}:${pk.locked?1:0}:${pk.revealed?1:0}:${pk.game?.gameId||''}:${pk.game?.awayLabel||''}`; })() : '',
+                g === 'ou' ? (() => { const ou = arcadeState.ou || {}; return `${ou.round||1}:${ou.catFilter||'all'}:${ou.isDouble?1:0}:${ou.locked?1:0}:${ou.revealed?1:0}:${ou.game?.gameId||''}:${ou.game?.awayLabel||''}`; })() : '',
                 g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
@@ -29559,7 +29601,21 @@
                     `<button class="bingo-act-btn" data-act="pickem_custom_modal">✏️ Custom</button>` +
                     `<button class="bingo-act-btn" data-act="pickem_next">➡ Next</button>`;
             }
-            else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
+            else if (g === 'ou') {
+                const ou = arcadeState.ou || {};
+                const cats = (ou.cats && ou.cats.length) ? ou.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'cfb',label:'College FB'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Night'}];
+                const curC = ou.catFilter || 'all';
+                const gLbl = ou.game ? `🏈 ${escapeHtml(ou.game.awayLabel)} vs ${escapeHtml(ou.game.homeLabel)}` : '🏈 Game';
+                cHtml = `<button class="bingo-act-btn" data-act="ou_game_modal" title="Link line to a live game">${gLbl}</button>` +
+                    `<select class="tv-pk-cat-sel" id="gmOuCatSel" aria-label="O/U Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
+                    `<button class="bingo-act-btn${ou.isDouble ? ' primary' : ''}" data-act="ou_toggle_double">${ou.isDouble ? '🔥 2X' : '2X'}</button>` +
+                    `<button class="bingo-act-btn" data-act="${ou.locked ? 'ou_unlock' : 'ou_lock'}">${ou.locked ? '🔓' : '🔒'}</button>` +
+                    `<button class="bingo-act-btn primary" data-act="ou_over" style="background:#16a34a;color:#fff;border-color:#4ade80;">▲ OVER</button>` +
+                    `<button class="bingo-act-btn" data-act="ou_under" style="background:#dc2626;color:#fff;border-color:#fca5a5;">▼ UNDER</button>` +
+                    `<button class="bingo-act-btn" data-act="ou_push" title="Exact hit — Push saves streaks">⚖ Push</button>` +
+                    `<button class="bingo-act-btn" data-act="ou_custom_modal">✏️</button>` +
+                    `<button class="bingo-act-btn" data-act="ou_next">➡</button>`;
+            }
             else if (g === 'survivor') {
                 const livesLbl = Number(svObj.maxLives) === 1 ? '💀 1 Life' : '❤️❤️ 2 Lives';
                 cHtml = `<button class="bingo-act-btn primary" data-act="surv_slate">📋 Slate</button><button class="bingo-act-btn" data-act="surv_toggle_lives">${livesLbl}</button><button class="bingo-act-btn" data-act="${svObj.locked ? 'surv_unlock' : 'surv_lock'}">${svObj.locked ? '🔓 Open' : '🔒 Lock'}</button><button class="bingo-act-btn" data-act="surv_resolve_modal">⚡ Resolve</button><button class="bingo-act-btn" data-act="surv_next">➡ Next Rd</button><button class="bingo-act-btn" data-act="surv_reset_all">New Game</button>`;
@@ -29593,6 +29649,7 @@
             ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
             if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
             if ($('gmPickemCatSel')) $('gmPickemCatSel').addEventListener('change', (e) => runArcadeAction('pickem_set_cat', e.target.value));
+            if ($('gmOuCatSel')) $('gmOuCatSel').addEventListener('change', (e) => runArcadeAction('ou_set_cat', e.target.value));
             if ($('gmWheelPresetSel')) $('gmWheelPresetSel').addEventListener('change', (e) => { if (e.target.value !== 'custom') runArcadeAction('wheel_preset', e.target.value); });
             if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
         }
@@ -29858,15 +29915,89 @@
                     }).join('')}</div>`;
                 setStageHtmlIfChanged(g, html);
             } else if (g === 'ou') {
-                const ou = d.ou;
-                const tot = Math.max(1, ou.totalVotes || 0);
-                const html = `<div class="gm-stage-kicker">${escapeHtml(ou.item.cat)} • ${ou.totalVotes || 0} VOTES</div>
-                    <div class="gm-stage-title">${escapeHtml(ou.item.label)}</div>
-                    <div style="text-align:center;margin:4px 0;"><div class="gm-big-num">O/U ${ou.item.line}</div><div style="color:#94a3b8;font-weight:700;">${escapeHtml(ou.item.note)}</div></div>
-                    <div class="gm-duel">
-                        <div class="gm-duel-box hi"><div class="gm-stage-kicker" style="color:#dcfce7;">▲ OVER</div><div class="gm-big-num" style="color:#fff;">${Math.round(((ou.overCount||0)/tot)*100)}%</div><div style="font-weight:700;">${ou.overCount||0} votes</div></div>
-                        <div class="gm-duel-box lo"><div class="gm-stage-kicker" style="color:#fecaca;">▼ UNDER</div><div class="gm-big-num" style="color:#fff;">${Math.round(((ou.underCount||0)/tot)*100)}%</div><div style="font-weight:700;">${ou.underCount||0} votes</div></div>
-                    </div>`;
+                const ou = d.ou || {};
+                const item = ou.item || { cat: 'OVER / UNDER', label: 'Waiting for stat line…', line: 0.5, note: '' };
+                const totVotes = Number(ou.totalVotes || 0);
+                const totDenom = Math.max(1, totVotes);
+                const ovC = Number(ou.overCount || 0);
+                const unC = Number(ou.underCount || 0);
+                const ovPct = totVotes ? Math.round((ovC / totDenom) * 100) : 0;
+                const unPct = totVotes ? Math.max(0, 100 - ovPct) : 0;
+                const ovBarW = totVotes ? ovPct : 50;
+                const unBarW = totVotes ? unPct : 50;
+                const secs = ou.closesAt ? Math.max(0, Math.ceil((ou.closesAt - Date.now()) / 1000)) : 0;
+                const tPct = ou.closesAt && ou.timerSec ? Math.max(0, Math.min(1, (ou.closesAt - Date.now()) / (ou.timerSec * 1000))) : 0;
+                const out = ou.revealed ? String(ou.outcome || '').toLowerCase() : '';
+                const statusBadge = ou.revealed
+                    ? (out === 'push'
+                        ? `<span class="tv-pk-badge dbl">⚖ PUSH</span>`
+                        : `<span class="tv-pk-badge rev">${out === 'over' ? '▲ OVER HIT!' : '▼ UNDER HIT!'}</span>`)
+                    : (ou.locked
+                        ? `<span class="tv-pk-badge lock">🔒 PICKS LOCKED</span>`
+                        : `<span class="tv-pk-badge live">● OPEN • ${totVotes} PICK${totVotes===1?'':'S'}</span>`);
+                const timerHtml = (!ou.locked && !ou.revealed && ou.closesAt)
+                    ? `<div class="tv-pk-timer-box"><div class="tv-pk-timer-track"><div class="tv-pk-timer-fill" id="tvOuTimerFill" style="transform:scaleX(${tPct.toFixed(3)});"></div></div><span class="tv-pk-timer-num${secs<=5?' urg':''}" id="tvOuTimer">${secs}s</span></div>`
+                    : `<span class="tv-pk-badge">${totVotes} PICK${totVotes===1?'':'S'} IN</span>`;
+                const og = ou.game || null;
+                const showOgSc = og && (og.isLive || og.isFinal || og.awayScore > 0 || og.homeScore > 0);
+                const matchHtml = og ? `<div class="tv-pk-match" style="--pk-ac:${escapeHtml(og.awayColor || '#1e3a8a')};--pk-hc:${escapeHtml(og.homeColor || '#7f1d1d')};">
+                    <div class="tv-pk-m-side">${og.awayLogo ? `<img src="${escapeHtml(og.awayLogo)}" alt="">` : ''}<span class="tv-pk-m-abbr">${escapeHtml(og.awayLabel)}</span>${showOgSc ? `<span class="tv-pk-m-sc">${Number(og.awayScore)||0}</span>` : ''}</div>
+                    <div class="tv-pk-m-mid"><span class="tv-pk-m-lg">${escapeHtml(og.league || 'GAME')}</span><span class="tv-pk-m-st${og.isLive?' live':''}">${escapeHtml(og.isLive ? `● ${og.statusText || 'LIVE'}` : (og.isFinal ? 'FINAL' : (og.statusText || 'VS')))}</span></div>
+                    <div class="tv-pk-m-side home">${og.homeLogo ? `<img src="${escapeHtml(og.homeLogo)}" alt="">` : ''}<span class="tv-pk-m-abbr">${escapeHtml(og.homeLabel)}</span>${showOgSc ? `<span class="tv-pk-m-sc">${Number(og.homeScore)||0}</span>` : ''}</div>
+                </div>` : '';
+                const showAvas = !!(ou.locked || ou.revealed);
+                const ovAvas = showAvas ? (ou.overAvatars || []).slice(0, 7).map((a) => `<span>${escapeHtml(a)}</span>`).join('') : '';
+                const unAvas = showAvas ? (ou.underAvatars || []).slice(0, 7).map((a) => `<span>${escapeHtml(a)}</span>`).join('') : '';
+                const ovWin = ou.revealed && out === 'over';
+                const unWin = ou.revealed && out === 'under';
+                const ovPop = totVotes > 0 && ovC > unC && !ou.revealed;
+                const unPop = totVotes > 0 && unC > ovC && !ou.revealed;
+                const ovTag = ovWin ? `<span class="tv-pk-tag win">✅ WINNER</span>` : (ovPop ? `<span class="tv-pk-tag pop">🔥 CROWD PICK</span>` : '');
+                const unTag = unWin ? `<span class="tv-pk-tag win">✅ WINNER</span>` : (unPop ? `<span class="tv-pk-tag pop">🔥 CROWD PICK</span>` : '');
+                const actualLineHtml = (ou.revealed && ou.actualValue !== null && ou.actualValue !== undefined)
+                    ? `<span class="tv-pk-badge rev" style="margin-left:8px;vertical-align:middle;">ACTUAL: ${escapeHtml(String(ou.actualValue))}</span>`
+                    : '';
+                let stripHtml = '';
+                if (ou.revealed && ou.lastWinners && ou.lastWinners.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">${out === 'push' ? '⚖ PUSH — SAVED' : '🏆 ROUND WINNERS'}</span>${ou.lastWinners.map((w) => `<span class="tv-pk-chip win">${escapeHtml(w.avatar||'📈')} ${escapeHtml(w.name)} +${Number(w.pts||0)}${w.streak>=2?` 🔥${w.streak}`:''}</span>`).join('')}</div>`;
+                } else if (ou.hotStreaks && ou.hotStreaks.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🔥 HOT STREAKS</span>${ou.hotStreaks.map((h) => `<span class="tv-pk-chip">${escapeHtml(h.avatar||'🔥')} ${escapeHtml(h.name)} • ${Number(h.streak)} IN A ROW</span>`).join('')}</div>`;
+                } else {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">📈 OVER / UNDER</span><span style="color:#94a3b8;font-family:'Oswald',sans-serif;font-size:0.78rem;">Scan QR to pick OVER or UNDER • Push saves streaks (+50 PTS)!</span></div>`;
+                }
+                const html = `<div class="tv-ou-wrap">
+                    <div class="tv-pk-hud">
+                        <div class="tv-pk-badges">
+                            <span class="tv-pk-badge sport">RD ${Number(ou.round||1)} • ${escapeHtml(item.cat||'OVER / UNDER')}</span>
+                            ${ou.isDouble ? `<span class="tv-pk-badge dbl">🔥 2X BONUS • ${Number(ou.ptsValue||200)} PTS</span>` : `<span class="tv-pk-badge">${Number(ou.ptsValue||100)} PTS</span>`}
+                            ${statusBadge}
+                        </div>
+                        ${timerHtml}
+                    </div>
+                    ${matchHtml}
+                    <div class="tv-ou-linecard">
+                        <div class="tv-ou-lbl">${escapeHtml(item.label || '')}</div>
+                        <div class="tv-ou-num">O/U ${escapeHtml(String(item.line ?? ''))}${actualLineHtml}</div>
+                        <div class="tv-ou-note">${escapeHtml(item.note || '')}</div>
+                    </div>
+                    <div class="tv-ou-duel">
+                        <div class="tv-ou-side over${ovWin?' win':''}${unWin?' dim':''}">
+                            <div class="tv-ou-fill" style="transform:scaleX(${(totVotes ? ovC/totDenom : 0).toFixed(3)});"></div>
+                            <div class="tv-ou-top"><span class="tv-ou-dir">▲ OVER</span>${ovTag}</div>
+                            <div class="tv-ou-mid"><div class="tv-ou-pct">${ovPct}%</div><div class="tv-ou-cnt">${ovC} VOTE${ovC===1?'':'S'}</div></div>
+                            <div class="tv-ou-avas">${ovAvas}</div>
+                        </div>
+                        <div class="tv-ou-side under${unWin?' win':''}${ovWin?' dim':''}">
+                            <div class="tv-ou-fill" style="transform:scaleX(${(totVotes ? unC/totDenom : 0).toFixed(3)});"></div>
+                            <div class="tv-ou-top">${unTag}<span class="tv-ou-dir" style="margin-left:auto;">UNDER ▼</span></div>
+                            <div class="tv-ou-mid"><div class="tv-ou-pct">${unPct}%</div><div class="tv-ou-cnt">${unC} VOTE${unC===1?'':'S'}</div></div>
+                            <div class="tv-ou-avas" style="justify-content:flex-end;">${unAvas}</div>
+                        </div>
+                    </div>
+                    <div class="tv-ou-tug"><div class="ov" style="width:${ovBarW}%;"></div><div class="un" style="width:${unBarW}%;"></div></div>
+                    ${stripHtml}
+                    <div class="tv-ou-flash" id="tvOuFlash"></div>
+                </div>`;
                 setStageHtmlIfChanged('ou', html);
             } else if (g === 'survivor') {
                 const sv = d.survivor || {};
@@ -30346,11 +30477,68 @@
                 renderArcadeOverlay();
                 return;
             }
-            if (act === 'ou_over' || act === 'ou_under') {
-                const out = act === 'ou_over' ? 'over' : 'under';
-                arcadeState.ou.outcome = out; arcadeState.ou.locked = true; arcadeState.ou.revealed = true;
+            if (act === 'ou_toggle_double') {
+                arcadeState.ou.isDouble = !arcadeState.ou.isDouble;
+                arcadeState.ou.ptsValue = arcadeState.ou.isDouble ? 200 : 100;
+                window._gmCtrlSig = '';
                 renderArcadeOverlay();
-                if (canUseBingoApi()) arcadeApiPost({ action: 'ou_resolve', outcome: out });
+                if (canUseBingoApi()) arcadeApiPost({ action: 'ou_toggle_double' });
+                return;
+            }
+            if (act === 'ou_lock' || act === 'ou_unlock') {
+                const lock = act === 'ou_lock';
+                arcadeState.ou.locked = lock;
+                arcadeState.ou.closesAt = lock ? 0 : (Date.now() + (Number(arcadeState.ou.timerSec) || 25) * 1000);
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: act });
+                return;
+            }
+            if (act === 'ou_set_cat') {
+                const cat = String(arg || 'all').toLowerCase();
+                arcadeState.ou.catFilter = cat;
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'ou_set_cat', cat });
+                else {
+                    arcadeState.ou = { ...arcadeState.ou, votes: {}, locked: false, revealed: false, resolved: false, outcome: '', actualValue: null, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'ou_game_modal') { openOuGameModal(); return; }
+            if (act === 'ou_custom_modal') { openOuCustomModal(); return; }
+            if (act === 'ou_over' || act === 'ou_under' || act === 'ou_push') {
+                const out = act === 'ou_over' ? 'over' : (act === 'ou_under' ? 'under' : 'push');
+                arcadeState.ou.outcome = out;
+                arcadeState.ou.locked = true;
+                arcadeState.ou.revealed = true;
+                arcadeState.ou.resolved = true;
+                arcadeState.ou.closesAt = 0;
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'ou_resolve', outcome: out });
+                    if (res?.ou?.roundSummary) flashOuResult(res.ou.roundSummary);
+                } else {
+                    const pts = out === 'push' ? 50 : (arcadeState.ou.isDouble ? 200 : 100);
+                    const winCnt = out === 'over' ? Number(arcadeState.ou.overCount || 0) : (out === 'under' ? Number(arcadeState.ou.underCount || 0) : 0);
+                    const missCnt = out === 'push' ? 0 : Math.max(0, Number(arcadeState.ou.totalVotes || 0) - winCnt);
+                    arcadeState.ou.lastWinners = out === 'push'
+                        ? [{ name: 'ALL PLAYERS', avatar: '⚖', pts: 50, streak: 0, push: true }]
+                        : [{ name: 'MIKE', avatar: '🔥', pts: pts + 100, streak: 5 }, { name: 'SARAH', avatar: '⚡', pts: pts + 75, streak: 4 }];
+                    arcadeState.ou.roundSummary = { outcome: out, line: arcadeState.ou.item?.line, winnersCount: winCnt, pushesCount: out === 'push' ? Number(arcadeState.ou.totalVotes || 0) : 0, missesCount: missCnt, isDouble: !!arcadeState.ou.isDouble, ptsBase: pts };
+                    renderArcadeOverlay();
+                    flashOuResult(arcadeState.ou.roundSummary);
+                }
+                return;
+            }
+            if (act === 'ou_next') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'ou_next' });
+                else {
+                    const nextR = (Number(arcadeState.ou.round) || 1) + 1;
+                    arcadeState.ou = { ...arcadeState.ou, round: nextR, isDouble: nextR % 5 === 0, ptsValue: nextR % 5 === 0 ? 200 : 100, locked: false, revealed: false, resolved: false, outcome: '', actualValue: null, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
+                    renderArcadeOverlay();
+                }
                 return;
             }
             if (act === 'pickem_toggle_double') {
@@ -31162,6 +31350,179 @@
             renderEditor();
             bg.classList.add('open');
         }
+        let ouTickInt = null;
+        let ouGameSyncInt = null;
+        let ouFlashTimer = null;
+        let ouLastGameSyncSig = '';
+        function updateOuTimerUI() {
+            if (!arcadeActive || arcadeGameId !== 'ou') return;
+            const ou = arcadeState.ou || {};
+            if (ou.locked || ou.revealed || !ou.closesAt) return;
+            const leftMs = Math.max(0, Number(ou.closesAt) - Date.now());
+            const secs = Math.ceil(leftMs / 1000);
+            const totalMs = Math.max(1000, (Number(ou.timerSec) || 25) * 1000);
+            const scale = Math.max(0, Math.min(1, leftMs / totalMs));
+            const numEl = $('tvOuTimer');
+            const fillEl = $('tvOuTimerFill');
+            if (numEl) {
+                numEl.textContent = `${secs}s`;
+                numEl.classList.toggle('urg', secs <= 5);
+            }
+            if (fillEl) fillEl.style.transform = `scaleX(${scale.toFixed(3)})`;
+        }
+        function flashOuResult(sum) {
+            const el = $('tvOuFlash');
+            if (!el || !sum) return;
+            const out = String(sum.outcome || '').toLowerCase();
+            const isPush = out === 'push';
+            const headline = isPush ? '⚖ EXACT HIT — PUSH!' : (sum.isDouble ? '🔥 2X LINE RESOLVED!' : '✅ LINE RESOLVED!');
+            const big = isPush ? 'PUSH' : (out === 'over' ? '▲ OVER HIT!' : '▼ UNDER HIT!');
+            const sub = isPush
+                ? `STREAKS SAVED • +50 PTS TO ${Number(sum.pushesCount || 0)} PLAYER${Number(sum.pushesCount)===1?'':'S'}`
+                : `🏆 ${Number(sum.winnersCount || 0)} WINNER${Number(sum.winnersCount)===1?'':'S'} • +${Number(sum.ptsBase || 100)} PTS${sum.missesCount ? ` • ${Number(sum.missesCount)} MISSED` : ''}`;
+            el.style.background = isPush ? '#78350f' : (out === 'under' ? '#7f1d1d' : '#064e3b');
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.4px;font-weight:700;">${headline}</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:3.2rem;line-height:0.92;color:#fff;font-weight:700;">${big}</div>` +
+                `<div style="font-family:'Oswald',sans-serif;font-size:0.98rem;color:#e2e8f0;font-weight:700;margin-top:2px;">${sub}</div>`;
+            el.classList.add('show');
+            if (ouFlashTimer) clearTimeout(ouFlashTimer);
+            ouFlashTimer = setTimeout(() => el.classList.remove('show'), 4600);
+        }
+        async function syncOuGameFromMatchups(force = false) {
+            if (!arcadeActive || arcadeGameId !== 'ou') return;
+            const cur = arcadeState.ou?.game;
+            if (!cur || !cur.gameId) return;
+            const g = (liveMatchups || []).find((m) => m && String(m.id) === String(cur.gameId));
+            if (!g) return;
+            const next = pickemGameFromMatchup(g);
+            if (!next) return;
+            const sig = `${next.gameId}:${next.awayScore}-${next.homeScore}:${next.statusText}:${next.isLive?1:0}:${next.isFinal?1:0}`;
+            if (!force && sig === ouLastGameSyncSig) return;
+            ouLastGameSyncSig = sig;
+            arcadeState.ou.game = next;
+            renderArcadeOverlay();
+            if (canUseBingoApi()) await arcadeApiPost({ action: 'ou_sync_game', gameId: next.gameId, awayScore: next.awayScore, homeScore: next.homeScore, statusText: next.statusText, isLive: next.isLive, isFinal: next.isFinal });
+        }
+        function openOuGameModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const list = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr);
+            list.sort((a, b) => (b.isLive ? 2 : (b.isPregame ? 1 : 0)) - (a.isLive ? 2 : (a.isPregame ? 1 : 0)));
+            const curId = String(arcadeState.ou?.game?.gameId || '');
+            const rowsHtml = list.length ? list.slice(0, 24).map((g) => {
+                const isCur = curId && String(g.id) === curId;
+                const badge = g.isLive ? `● ${g.away.score ?? 0}-${g.home.score ?? 0} • ${g.status || 'LIVE'}` : (g.isFinal ? `FINAL ${g.away.score ?? 0}-${g.home.score ?? 0}` : (g.timeCenter || g.status || 'UPCOMING'));
+                return `<button type="button" class="sq-game-row ou-pick-game${isCur ? ' active' : ''}" data-gid="${escapeHtml(String(g.id))}" style="width:100%;text-align:left;cursor:pointer;${isCur ? 'border-color:#ffd700;' : ''}">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <span class="bingo-pill" style="font-size:0.65rem;">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}</span>
+                        ${g.away.logo ? `<img src="${escapeHtml(g.away.logo)}" alt="">` : ''}<b>${escapeHtml(g.away.abbr)}</b> vs <b>${escapeHtml(g.home.abbr)}</b>${g.home.logo ? `<img src="${escapeHtml(g.home.logo)}" alt="">` : ''}
+                    </span>
+                    <span style="font-size:0.76rem;color:${g.isLive ? '#4ade80' : '#cbd5e1'};">${escapeHtml(badge)}</span>
+                </button>`;
+            }).join('') : `<div style="text-align:center;color:#94a3b8;padding:12px;">No live or upcoming games loaded yet — use Custom Matchup below.</div>`;
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">🏈 LINK O/U LINE TO A GAME</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <label style="font-size:0.8rem;color:#fde047;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;"><input type="checkbox" id="ouMatchSportChk" checked style="width:16px;height:16px;"> Auto-match stat deck to game's sport</label>
+                    <button type="button" class="bingo-act-btn" id="ouClearGameBtn">🚫 General / No Game</button>
+                </div>
+                <div class="sq-game-list">${rowsHtml}</div>
+                <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <input type="text" id="ouCustAway" placeholder="AWAY (e.g. CHI)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
+                    <span style="color:#94a3b8;font-weight:700;">vs</span>
+                    <input type="text" id="ouCustHome" placeholder="HOME (e.g. GB)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
+                    <select id="ouCustLg" class="tv-pk-cat-sel"><option value="NFL">NFL</option><option value="NBA">NBA</option><option value="MLB">MLB</option><option value="NHL">NHL</option><option value="CFB">CFB</option><option value="OTHER">OTHER</option></select>
+                    <button type="button" class="bingo-act-btn primary" id="ouApplyCustGameBtn">Use Custom</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            const applyGame = async (gameObj) => {
+                const matchSport = !!$('ouMatchSportChk')?.checked;
+                closeSqModal();
+                window._gmCtrlSig = '';
+                arcadeState.ou.game = gameObj;
+                ouLastGameSyncSig = '';
+                if (canUseBingoApi()) {
+                    await arcadeApiPost({ action: 'ou_set_game', game: gameObj, matchSport, autoProp: matchSport });
+                } else {
+                    renderArcadeOverlay();
+                }
+            };
+            $('ouClearGameBtn').onclick = () => applyGame(null);
+            $('ouApplyCustGameBtn').onclick = () => {
+                const away = ($('ouCustAway').value || '').trim().toUpperCase();
+                const home = ($('ouCustHome').value || '').trim().toUpperCase();
+                if (!away || !home) return;
+                applyGame({ gameId: `cust_${Date.now()}`, league: $('ouCustLg').value || 'GAME', awayLabel: away, homeLabel: home, awayName: away, homeName: home, awayLogo: '', homeLogo: '', awayColor: '#1d4ed8', homeColor: '#dc2626', awayScore: 0, homeScore: 0, statusText: 'LIVE', isLive: false, isFinal: false });
+            };
+            body.querySelectorAll('.ou-pick-game').forEach((btn) => {
+                btn.onclick = () => {
+                    const g = (liveMatchups || []).find((m) => m && String(m.id) === btn.dataset.gid);
+                    if (g) applyGame(pickemGameFromMatchup(g));
+                };
+            });
+        }
+        function openOuCustomModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const curGame = arcadeState.ou?.game || null;
+            const tickerGames = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr).slice(0, 16);
+            const optCur = curGame ? `<option value="__keep__" selected>Current: ${escapeHtml(curGame.awayLabel)} vs ${escapeHtml(curGame.homeLabel)} (${escapeHtml(curGame.league || 'GAME')})</option>` : '';
+            const optGames = tickerGames.map((g) => `<option value="${escapeHtml(String(g.id))}">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}: ${escapeHtml(g.away.abbr)} vs ${escapeHtml(g.home.abbr)}</option>`).join('');
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✏️ CREATE LIVE OVER / UNDER</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <label style="font-size:0.78rem;color:#cbd5e1;font-weight:700;">Attach to Game (optional)</label>
+                    <select id="ouCustGameSel" style="padding:8px 10px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;font-size:0.88rem;">
+                        ${optCur}
+                        <option value="__none__"${!curGame ? ' selected' : ''}>🚫 No Game (General / Bar Fun)</option>
+                        ${optGames}
+                    </select>
+                    <label style="font-size:0.78rem;color:#cbd5e1;font-weight:700;">Stat / Line Description</label>
+                    <input type="text" id="ouCustLbl" placeholder="e.g. Caleb Williams Passing Yards" maxlength="110" style="padding:10px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;font-size:0.95rem;">
+                    <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+                        <div>
+                            <label style="font-size:0.74rem;color:#fde047;font-weight:700;">O/U Line</label>
+                            <input type="number" step="0.5" id="ouCustLine" placeholder="249.5" style="width:100%;padding:9px;border-radius:8px;border:1.5px solid #ffd700;background:#0b1428;color:#fde047;font-weight:700;font-size:1rem;">
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem;color:#cbd5e1;font-weight:700;">Subtitle / Note (optional)</label>
+                            <input type="text" id="ouCustNote" placeholder="e.g. Full game • Push saves streaks" maxlength="90" style="width:100%;padding:9px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;">
+                        </div>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#fde047;font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="ouCustDbl" style="width:18px;height:18px;"> 🔥 Make this a 2X BONUS Line (200 PTS)
+                    </label>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                    <button type="button" class="bingo-act-btn" id="ouCustCancel">Cancel</button>
+                    <button type="button" class="bingo-act-btn primary" id="ouCustLaunch">🚀 Launch Line</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            $('ouCustCancel').onclick = closeSqModal;
+            $('ouCustLaunch').onclick = async () => {
+                const label = ($('ouCustLbl').value || '').trim();
+                const lineVal = Number($('ouCustLine').value);
+                if (!label || !Number.isFinite(lineVal)) return;
+                const note = ($('ouCustNote').value || '').trim() || 'Bartender Live Stat Line';
+                const isDouble = !!$('ouCustDbl').checked;
+                const gVal = $('ouCustGameSel')?.value || '__keep__';
+                let nextGame = curGame;
+                if (gVal === '__none__') nextGame = null;
+                else if (gVal !== '__keep__') {
+                    const mg = (liveMatchups || []).find((m) => m && String(m.id) === gVal);
+                    if (mg) nextGame = pickemGameFromMatchup(mg);
+                }
+                closeSqModal();
+                window._gmCtrlSig = '';
+                ouLastGameSyncSig = '';
+                if (canUseBingoApi()) {
+                    await arcadeApiPost({ action: 'ou_custom', label, line: lineVal, note, isDouble, game: nextGame });
+                } else {
+                    arcadeState.ou = { ...arcadeState.ou, round: (Number(arcadeState.ou.round)||1) + (arcadeState.ou.revealed ? 1 : 0), locked: false, revealed: false, resolved: false, outcome: '', actualValue: null, isDouble, ptsValue: isDouble ? 200 : 100, closesAt: Date.now() + 25000, game: nextGame, item: { id: `ouc_${Date.now()}`, sport: 'bar', cat: 'LIVE STAT LINE', label, line: lineVal, note }, overCount: 0, underCount: 0, totalVotes: 0, overAvatars: [], underAvatars: [], lastWinners: [], roundSummary: null };
+                    renderArcadeOverlay();
+                }
+            };
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -31179,6 +31540,8 @@
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
             if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
             if (pickemGameSyncInt) { clearInterval(pickemGameSyncInt); pickemGameSyncInt = null; }
+            if (ouTickInt) { clearInterval(ouTickInt); ouTickInt = null; }
+            if (ouGameSyncInt) { clearInterval(ouGameSyncInt); ouGameSyncInt = null; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -31194,6 +31557,11 @@
                 pickemTickInt = setInterval(updatePickemTimerUI, 250);
                 pickemGameSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'pickem') syncPickemGameFromMatchups(); }, 12000);
                 setTimeout(() => syncPickemGameFromMatchups(true), 1200);
+            }
+            if (arcadeGameId === 'ou') {
+                ouTickInt = setInterval(updateOuTimerUI, 250);
+                ouGameSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'ou') syncOuGameFromMatchups(); }, 12000);
+                setTimeout(() => syncOuGameFromMatchups(true), 1200);
             }
             if (arcadeGameId === 'squares') {
                 squaresAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'squares') syncSquaresFromMatchups(); }, 12000);
@@ -31232,6 +31600,9 @@
             if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
             if (pickemGameSyncInt) { clearInterval(pickemGameSyncInt); pickemGameSyncInt = null; }
             if (pkFlashTimer) { clearTimeout(pkFlashTimer); pkFlashTimer = null; }
+            if (ouTickInt) { clearInterval(ouTickInt); ouTickInt = null; }
+            if (ouGameSyncInt) { clearInterval(ouGameSyncInt); ouGameSyncInt = null; }
+            if (ouFlashTimer) { clearTimeout(ouFlashTimer); ouFlashTimer = null; }
             clearTunePhaseTimer();
             stopTuneAudio();
             clearDerbyTimers();
@@ -32160,6 +32531,9 @@
             openPickemCustomModal,
             setWheelDemo: (patch) => { arcadeState.wheel = { ...arcadeState.wheel, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             openWheelEditModal,
+            setOuDemo: (patch) => { arcadeState.ou = { ...arcadeState.ou, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            openOuGameModal,
+            openOuCustomModal,
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,
