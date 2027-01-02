@@ -174,6 +174,23 @@
   .pk-m-mid span.live { color: #4ade80; }
   /* Over / Under mobile card */
   .ou-box { border-radius: 13px; padding: 12px; text-align: center; background: linear-gradient(135deg, #0b1428, #172554); border: 2px solid rgba(255,215,0,0.5); }
+  .hl-card { border-radius: 13px; padding: 11px 13px; background: linear-gradient(135deg, #0b1428 0%, #172554 100%); border: 2px solid rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hl-card.left { border-color: rgba(255,215,0,0.58); }
+  .hl-card.right { border-color: rgba(96,165,250,0.62); }
+  .hl-card.win { border-color: #4ade80; box-shadow: 0 0 18px rgba(74,222,128,0.45); }
+  .hl-crest { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); flex-shrink: 0; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+  .hl-info { flex: 1; min-width: 0; text-align: left; }
+  .hl-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.05; color: #fff; }
+  .hl-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+  .hl-val { text-align: right; flex-shrink: 0; }
+  .hl-num { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 2.35rem; line-height: 0.85; color: #fde047; font-variant-numeric: tabular-nums; }
+  .hl-num.mys { color: #93c5fd; }
+  .hl-unit { font-family: 'Oswald', sans-serif; font-size: 0.65rem; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; }
+  .hl-vs-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -3px 0; position: relative; z-index: 2; }
+  .hl-vs-pill { padding: 3px 12px; border-radius: 999px; background: #0f172a; border: 2px solid #ffd700; color: #fde047; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.8px; }
+  .hl-vs-pill.hi { background: #14532d; border-color: #4ade80; color: #bbf7d0; }
+  .hl-vs-pill.lo { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+  .hl-fact { padding: 8px 11px; border-radius: 10px; background: rgba(255,215,0,0.1); border: 1.5px solid rgba(255,215,0,0.45); color: #fef08a; font-size: 0.78rem; line-height: 1.32; text-align: center; font-weight: 600; }
   .ou-line { font-family: 'Oswald', sans-serif; font-size: 2.8rem; font-weight: 700; color: #fde047; line-height: 0.95; margin: 2px 0; font-variant-numeric: tabular-nums; }
   .ou-tug { height: 9px; border-radius: 999px; overflow: hidden; background: #1e293b; display: flex; border: 1px solid rgba(255,255,255,0.2); }
   .ou-tug .ov { background: linear-gradient(90deg, #15803d, #4ade80); transition: width 0.3s ease; }
@@ -596,18 +613,61 @@
       </div>`;
       mt.querySelectorAll('.sv-pick-btn').forEach((b) => { b.onclick = () => apiPost({ action: 'surv_pick', team: b.dataset.t }); });
     } else if (curGame === 'hilow') {
-      const hl = st.hilow;
-      mt.innerHTML = `<div class="card" style="text-align:center;">
-        <div class="kicker">${esc(hl.cat)}</div>
-        <div class="stat-row"><span><b>${esc(hl.left.name)}</b><br><small>${esc(hl.left.sub)}</small></span><b style="font-size:1.3rem;color:var(--acc);">${Number(hl.left.val).toLocaleString()}</b></div>
-        <div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#94a3b8;">IS ${esc(hl.right.name.toUpperCase())} HIGHER OR LOWER?</div>
-        <div style="font-family:'Oswald',sans-serif;font-size:2rem;color:#fff;font-weight:700;">${hl.revealed ? Number(hl.right.val).toLocaleString() : '???'}</div>
-        <div class="big-duel">
-          <button type="button" class="big-pick hi${me.myHilow === 'higher' ? ' sel' : ''}" data-p="higher" ${hl.locked ? 'disabled' : ''}>▲ HIGHER<br><small>${hl.higherCount}</small></button>
-          <button type="button" class="big-pick lo${me.myHilow === 'lower' ? ' sel' : ''}" data-p="lower" ${hl.locked ? 'disabled' : ''}>▼ LOWER<br><small>${hl.lowerCount}</small></button>
+      const hl = st.hilow || {};
+      const L = hl.left || { name: 'Player A', sub: '', val: 0, badge: '', color: '#1d4ed8' };
+      const R = hl.right || { name: 'Player B', sub: '', val: null, badge: '', color: '#dc2626' };
+      const unit = hl.unit || '';
+      const tot = Math.max(1, Number(hl.totalVotes || 0));
+      const hiC = Number(hl.higherCount || 0), loC = Number(hl.lowerCount || 0);
+      const hiPct = hl.totalVotes ? Math.round((hiC / tot) * 100) : 50;
+      const loPct = hl.totalVotes ? (100 - hiPct) : 50;
+      const secs = hl.closesAt ? Math.max(0, Math.ceil((hl.closesAt - Date.now()) / 1000)) : 0;
+      const pctTime = hl.closesAt && hl.timerSec ? Math.max(0, Math.min(100, (secs / hl.timerSec) * 100)) : 0;
+      const lv = Number(L.val), rv = R.val !== null && R.val !== undefined ? Number(R.val) : null;
+      const cor = hl.revealed ? (hl.correct || (rv !== null ? (rv > lv ? 'higher' : (rv < lv ? 'lower' : 'tie')) : '')) : '';
+      const diff = hl.revealed && rv !== null ? +(rv - lv).toFixed(1) : null;
+      const myWon = hl.revealed && (cor === 'tie' || (cor && me.myHilow === cor));
+      const myMiss = hl.revealed && cor && cor !== 'tie' && me.myHilow && me.myHilow !== cor;
+      const vsCls = hl.revealed ? (cor === 'higher' ? 'hi' : (cor === 'lower' ? 'lo' : '')) : '';
+      const vsTxt = hl.revealed
+        ? (cor === 'tie' ? '⚖ TIE — EVEN!' : `${cor === 'higher' ? '▲ +' : '▼ '}${diff !== null ? Math.abs(diff).toLocaleString() : ''} ${esc(unit)} ${cor.toUpperCase()}`)
+        : 'VS • HIGHER OR LOWER?';
+      mt.innerHTML = `<div class="card">
+        <div class="pk-hud">
+          <span class="pk-pill">RD ${Number(hl.round || 1)} • ${esc(hl.cat || 'HIGHER / LOWER')}</span>
+          <span style="display:flex;gap:5px;align-items:center;">
+            ${hl.isDouble ? `<span class="pk-pill dbl">🔥 2X • ${hl.ptsValue || 200} PTS</span>` : `<span class="pk-pill">${hl.ptsValue || 100} PTS</span>`}
+            ${hl.revealed ? `<span class="pk-pill" style="background:#14532d;border-color:#4ade80;color:#dcfce7;">${cor === 'tie' ? 'TIE' : cor.toUpperCase()}</span>` : (hl.locked ? `<span class="pk-pill lock">🔒 LOCKED</span>` : (secs ? `<span class="pk-pill" style="color:#fde047;">⏱ ${secs}s</span>` : `<span class="pk-pill">OPEN</span>`))}
+          </span>
         </div>
+        ${!hl.locked && !hl.revealed && hl.closesAt ? `<div class="pk-timer"><div class="pk-timer-fill" style="width:${pctTime}%;"></div></div>` : ''}
+        <div class="hl-card left${hl.revealed && cor === 'lower' ? ' win' : ''}">
+          <div class="hl-crest" style="background:${esc(L.color || '#1d4ed8')};">${esc(L.badge || String(L.name || 'A').slice(0, 3).toUpperCase())}</div>
+          <div class="hl-info"><div class="hl-name">${esc(L.name)}</div><div class="hl-sub">${esc(L.sub || '')}</div></div>
+          <div class="hl-val"><div class="hl-num">${Number.isFinite(lv) ? lv.toLocaleString() : '—'}</div><div class="hl-unit">${esc(unit)}</div></div>
+        </div>
+        <div class="hl-vs-row"><span class="hl-vs-pill ${vsCls}">${vsTxt}</span></div>
+        <div class="hl-card right${hl.revealed && (cor === 'higher' || cor === 'tie') ? ' win' : ''}">
+          <div class="hl-crest" style="background:${esc(R.color || '#dc2626')};">${esc(R.badge || String(R.name || 'B').slice(0, 3).toUpperCase())}</div>
+          <div class="hl-info"><div class="hl-name">${esc(R.name)}</div><div class="hl-sub">${esc(R.sub || '')}</div></div>
+          <div class="hl-val"><div class="hl-num${hl.revealed ? '' : ' mys'}">${hl.revealed && rv !== null ? rv.toLocaleString() : '???'}</div><div class="hl-unit">${esc(unit)}</div></div>
+        </div>
+        ${hl.revealed && hl.fact ? `<div class="hl-fact">💡 ${esc(hl.fact)}</div>` : ''}
+        ${myWon ? `<div class="pk-res win">🎉 ${cor === 'tie' ? 'TIE — EVERYONE WINS!' : `NAILED IT! ${cor.toUpperCase()}!`}${me.streak ? ` • ${me.streak}🔥 STREAK` : ''}</div>` : (myMiss ? `<div class="pk-res miss">❌ MISSED — IT WAS ${cor.toUpperCase()}</div>` : '')}
+        <div class="ou-tug"><div class="ov" style="width:${hiPct}%;"></div><div class="un" style="width:${loPct}%;"></div></div>
+        <div class="big-duel">
+          <button type="button" class="ou-btn ov${me.myHilow === 'higher' ? ' sel' : ''}${hl.revealed ? ((cor === 'higher' || cor === 'tie') ? ' win' : ' lose') : ''}" data-p="higher" ${(hl.locked || hl.revealed) ? 'disabled' : ''}>
+            <span>▲ HIGHER</span>
+            <small style="font-size:0.86rem;color:#dcfce7;">${hiPct}% • ${hiC} vote${hiC===1?'':'s'}</small>
+          </button>
+          <button type="button" class="ou-btn un${me.myHilow === 'lower' ? ' sel' : ''}${hl.revealed ? ((cor === 'lower' || cor === 'tie') ? ' win' : ' lose') : ''}" data-p="lower" ${(hl.locked || hl.revealed) ? 'disabled' : ''}>
+            <span>▼ LOWER</span>
+            <small style="font-size:0.86rem;color:#fecaca;">${loPct}% • ${loC} vote${loC===1?'':'s'}</small>
+          </button>
+        </div>
+        <div style="text-align:center;font-size:0.74rem;color:#94a3b8;font-family:'Oswald',sans-serif;letter-spacing:0.6px;">${hl.totalVotes || 0} TOTAL PICKS${!hl.locked && !hl.revealed ? ' • TAP TO SWITCH BEFORE LOCK' : ''}</div>
       </div>`;
-      mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
+      mt.querySelectorAll('.ou-btn').forEach((b) => { b.onclick = () => apiPost({ action: 'hilow_vote', pick: b.dataset.p }); });
     } else if (curGame === 'tune') {
       const tn = st.tune;
       if (tn.showComplete) {
@@ -800,7 +860,7 @@
         results: { sv2: 'KC' },
         eliminatedNames: ['DANNY','CHRIS']
       },
-      hilow: { idx: 0, locked: false, revealed: false, cat: 'MLB CAREER HR', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609 }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
+      hilow: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, isDouble: false, ptsValue: 100, timerSec: 15, closesAt: Date.now() + 14000, cat: 'MLB CAREER HR', unit: 'HR', correct: '', diff: null, fact: '', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609, badge: 'CHC', color: '#0e3386' }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN • 1989–2010', val: null, badge: 'SEA', color: '#005c5c' }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
       tune: { idx: 0, locked: false, revealed: false, cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], ans: -1, voteCounts: [14,2,1,1], totalVotes: 18 },
       keno: { round: 1, phase: 'picking', drawn: [4,12,22,33,48,60,72], playersPicked: 14, top: [] },
       polls: { idx: 0, closed: false, q: { q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },

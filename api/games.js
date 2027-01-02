@@ -9,21 +9,79 @@ const MAX_PLAYERS = 80;
 const ALLOWED_GAMES = ['squares', 'pickem', 'ou', 'survivor', 'hilow', 'tune', 'keno', 'polls', 'derby', 'wheel'];
 const ALLOWED_AVATARS = ['🏈', '🏀', '⚾', '🏒', '🍺', '🔥', '👑', '🐂', '🎯', '⚡', '🏆', '🦅', '🐺', '🎲', '⭐', '🥊'];
 
+const HILOW_CATS = [
+    { id: 'all', label: 'All Sports' },
+    { id: 'nfl', label: 'NFL' },
+    { id: 'nba', label: 'NBA' },
+    { id: 'mlb', label: 'MLB' },
+    { id: 'nhl', label: 'NHL' },
+    { id: 'records', label: 'Titles & Rings' },
+    { id: 'chicago', label: 'Chicago Legends' },
+    { id: 'fun', label: 'Pop & Wild' }
+];
+
 const HILOW_DECK = [
-    { id: 'hr_sosa', cat: 'MLB CAREER HR', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609 }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN • 1989–2010', val: 630 } },
-    { id: 'hr_ruth', cat: 'MLB CAREER HR', left: { name: 'Babe Ruth', sub: 'NYY • 1914–1935', val: 714 }, right: { name: 'Albert Pujols', sub: 'STL/LAA • 2001–2022', val: 703 } },
-    { id: 'hr_thomas', cat: 'MLB CAREER HR', left: { name: 'Frank Thomas', sub: 'CWS • 1990–2008', val: 521 }, right: { name: 'David Ortiz', sub: 'BOS • 1997–2016', val: 541 } },
-    { id: 'nba_mj', cat: 'NBA CAREER PTS', left: { name: 'Michael Jordan', sub: 'CHI • 15 Seasons', val: 32292 }, right: { name: 'Kobe Bryant', sub: 'LAL • 20 Seasons', val: 33643 } },
-    { id: 'nba_pip', cat: 'NBA CAREER PTS', left: { name: 'Scottie Pippen', sub: 'CHI • 17 Seasons', val: 18940 }, right: { name: 'Charles Barkley', sub: 'PHI/PHX • 16 Seasons', val: 23757 } },
-    { id: 'nba_curry', cat: 'NBA CAREER 3PM', left: { name: 'Ray Allen', sub: 'MIL/BOS/MIA', val: 2973 }, right: { name: 'Stephen Curry', sub: 'GSW • All-Time #1', val: 3900 } },
-    { id: 'nfl_payton', cat: 'NFL RUSH YARDS', left: { name: 'Walter Payton', sub: 'CHI • 1975–1987', val: 16726 }, right: { name: 'Barry Sanders', sub: 'DET • 1989–1998', val: 15269 } },
-    { id: 'nfl_brady', cat: 'NFL PASSING TD', left: { name: 'Peyton Manning', sub: 'IND/DEN', val: 539 }, right: { name: 'Tom Brady', sub: 'NE/TB', val: 649 } },
-    { id: 'nfl_rice', cat: 'NFL RECEIVING YDS', left: { name: 'Randy Moss', sub: 'MIN/NE', val: 15292 }, right: { name: 'Larry Fitzgerald', sub: 'ARI', val: 17492 } },
-    { id: 'nhl_gretz', cat: 'NHL CAREER GOALS', left: { name: 'Wayne Gretzky', sub: 'EDM/LA', val: 894 }, right: { name: 'Gordie Howe', sub: 'DET', val: 801 } },
-    { id: 'nhl_kane', cat: 'NHL CAREER PTS', left: { name: 'Patrick Kane', sub: 'CHI/DET', val: 1300 }, right: { name: 'Jonathan Toews', sub: 'CHI', val: 883 } },
-    { id: 'sb_wins', cat: 'SUPER BOWL WINS', left: { name: 'Pittsburgh Steelers', sub: 'Franchise Total', val: 6 }, right: { name: 'Dallas Cowboys', sub: 'Franchise Total', val: 5 } },
-    { id: 'mlb_ws', cat: 'WORLD SERIES TITLES', left: { name: 'Chicago Cubs', sub: 'Franchise Total', val: 3 }, right: { name: 'Chicago White Sox', sub: 'Franchise Total', val: 3 } },
-    { id: 'nba_rings', cat: 'NBA TITLES', left: { name: 'Chicago Bulls', sub: 'Franchise Total', val: 6 }, right: { name: 'San Antonio Spurs', sub: 'Franchise Total', val: 5 } }
+    // MLB (8)
+    { id: 'hr_sosa', sport: 'mlb', cat: 'MLB CAREER HR', unit: 'HR', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609, badge: 'CHC', color: '#0e3386' }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN • 1989–2010', val: 630, badge: 'SEA', color: '#005c5c' }, fact: 'Griffey hit 630 HR despite missing massive chunks of his 30s to injury.' },
+    { id: 'hr_ruth', sport: 'mlb', cat: 'MLB CAREER HR', unit: 'HR', left: { name: 'Babe Ruth', sub: 'NYY • 1914–1935', val: 714, badge: 'NYY', color: '#132448' }, right: { name: 'Albert Pujols', sub: 'STL/LAA • 2001–2022', val: 703, badge: 'STL', color: '#c41e3a' }, fact: 'Pujols joined the 700-HR club in his final season, finishing 11 shy of Ruth.' },
+    { id: 'hr_thomas', sport: 'mlb', cat: 'MLB CAREER HR', unit: 'HR', left: { name: 'Frank Thomas', sub: 'CWS • 1990–2008', val: 521, badge: 'CWS', color: '#27251f' }, right: { name: 'David Ortiz', sub: 'BOS • 1997–2016', val: 541, badge: 'BOS', color: '#bd3039' }, fact: 'Big Papi cleared The Big Hurt by exactly 20 career home runs.' },
+    { id: 'hr_aroid', sport: 'mlb', cat: 'MLB CAREER HR', unit: 'HR', left: { name: 'Alex Rodriguez', sub: 'SEA/TEX/NYY', val: 696, badge: 'NYY', color: '#132448' }, right: { name: 'Willie Mays', sub: 'NYG/SF • 1951–1973', val: 660, badge: 'SF', color: '#fd5a1e' }, fact: 'Say Hey Kid finished 36 behind A-Rod — while also winning 12 Gold Gloves.' },
+    { id: 'mlb_hits', sport: 'mlb', cat: 'MLB CAREER HITS', unit: 'HITS', left: { name: 'Derek Jeter', sub: 'NYY • 1995–2014', val: 3465, badge: 'NYY', color: '#132448' }, right: { name: 'Ichiro Suzuki', sub: 'MLB Only • 2001–2019', val: 3089, badge: 'SEA', color: '#005c5c' }, fact: 'Add Ichiro’s 1,278 hits in Japan and he has 4,367 professional hits!' },
+    { id: 'mlb_so', sport: 'mlb', cat: 'MLB STRIKEOUTS', unit: 'SO', left: { name: 'Randy Johnson', sub: '1988–2009', val: 4875, badge: 'ARI', color: '#a71930' }, right: { name: 'Roger Clemens', sub: '1984–2007', val: 4672, badge: 'BOS', color: '#bd3039' }, fact: 'The Big Unit ranks #2 all-time behind Nolan Ryan’s untouchable 5,714.' },
+    { id: 'mlb_sb', sport: 'mlb', cat: 'MLB STOLEN BASES', unit: 'SB', left: { name: 'Rickey Henderson', sub: 'All-Time #1', val: 1406, badge: 'OAK', color: '#003831' }, right: { name: 'Lou Brock', sub: 'CHC/STL • 1961–1979', val: 938, badge: 'STL', color: '#c41e3a' }, fact: 'Rickey stole 468 MORE bases than #2 Lou Brock — a gap bigger than most careers!' },
+    { id: 'mlb_wins', sport: 'mlb', cat: 'MLB PITCHING WINS', unit: 'WINS', left: { name: 'Greg Maddux', sub: 'CHC/ATL • 1986–2008', val: 355, badge: 'ATL', color: '#ce1141' }, right: { name: 'Nolan Ryan', sub: '1966–1993', val: 324, badge: 'TEX', color: '#003278' }, fact: 'Maddux won 31 more games than Ryan despite throwing far fewer innings.' },
+
+    // NBA (8)
+    { id: 'nba_mj', sport: 'nba', cat: 'NBA CAREER PTS', unit: 'PTS', left: { name: 'Michael Jordan', sub: 'CHI • 15 Seasons', val: 32292, badge: 'CHI', color: '#ce1141' }, right: { name: 'Kobe Bryant', sub: 'LAL • 20 Seasons', val: 33643, badge: 'LAL', color: '#552583' }, fact: 'Kobe passed MJ in 2014 — though MJ holds the #1 PPG average (30.1).' },
+    { id: 'nba_pip', sport: 'nba', cat: 'NBA CAREER PTS', unit: 'PTS', left: { name: 'Scottie Pippen', sub: 'CHI • 17 Seasons', val: 18940, badge: 'CHI', color: '#ce1141' }, right: { name: 'Charles Barkley', sub: 'PHI/PHX/HOU', val: 23757, badge: 'PHX', color: '#e56020' }, fact: 'Sir Charles outscored Pippen by 4,817 — but Pippen has 6 more rings.' },
+    { id: 'nba_curry', sport: 'nba', cat: 'NBA CAREER 3PM', unit: '3PM', left: { name: 'Ray Allen', sub: 'MIL/BOS/MIA', val: 2973, badge: 'BOS', color: '#007a33' }, right: { name: 'Stephen Curry', sub: 'GSW • Active Leader', val: 3900, badge: 'GSW', color: '#1d428a' }, fact: 'Curry shattered Allen’s record in 2021 and is closing in on 4,000+ threes.' },
+    { id: 'nba_reb', sport: 'nba', cat: 'NBA CAREER REBOUNDS', unit: 'REB', left: { name: 'Wilt Chamberlain', sub: '1959–1973', val: 23924, badge: 'PHI', color: '#006bb6' }, right: { name: 'Bill Russell', sub: 'BOS • 1956–1969', val: 21620, badge: 'BOS', color: '#007a33' }, fact: 'Wilt edges Russell by 2,304 boards — #1 and #2 all-time by a mile!' },
+    { id: 'nba_ast', sport: 'nba', cat: 'NBA CAREER ASSISTS', unit: 'AST', left: { name: 'Magic Johnson', sub: 'LAL • 13 Seasons', val: 10141, badge: 'LAL', color: '#552583' }, right: { name: 'Jason Kidd', sub: 'DAL/NJN/PHX', val: 12091, badge: 'DAL', color: '#00538c' }, fact: 'Kidd played 6 more seasons, racking up nearly 2,000 more total dimes.' },
+    { id: 'nba_blk', sport: 'nba', cat: 'NBA CAREER BLOCKS', unit: 'BLK', left: { name: 'Hakeem Olajuwon', sub: 'HOU/TOR', val: 3830, badge: 'HOU', color: '#ce1141' }, right: { name: 'Dikembe Mutombo', sub: 'DEN/ATL/HOU', val: 3289, badge: 'ATL', color: '#e03a3e' }, fact: 'The Dream leads all-time blocks by 541 over Dikembe’s finger wag.' },
+    { id: 'nba_ppg', sport: 'nba', cat: 'NBA SINGLE-GAME HIGH', unit: 'PTS', left: { name: 'Kobe Bryant', sub: 'vs TOR • 2006', val: 81, badge: 'LAL', color: '#552583' }, right: { name: 'Devin Booker', sub: 'vs BOS • 2017', val: 70, badge: 'PHX', color: '#e56020' }, fact: 'Booker dropped 70 at age 20 — 11 shy of Kobe’s legendary 81-point night.' },
+    { id: 'nba_steals', sport: 'nba', cat: 'NBA CAREER STEALS', unit: 'STL', left: { name: 'John Stockton', sub: 'UTA • All-Time #1', val: 3265, badge: 'UTA', color: '#002b5c' }, right: { name: 'Michael Jordan', sub: 'CHI/WAS', val: 2514, badge: 'CHI', color: '#ce1141' }, fact: 'Stockton holds the all-time NBA records in BOTH assists AND steals.' },
+
+    // NFL (8)
+    { id: 'nfl_payton', sport: 'nfl', cat: 'NFL RUSH YARDS', unit: 'YDS', left: { name: 'Walter Payton', sub: 'CHI • 1975–1987', val: 16726, badge: 'CHI', color: '#c83803' }, right: { name: 'Barry Sanders', sub: 'DET • 1989–1998', val: 15269, badge: 'DET', color: '#0076b6' }, fact: 'Sweetness finished 1,457 yards ahead of Barry — who retired at age 30!' },
+    { id: 'nfl_brady', sport: 'nfl', cat: 'NFL PASSING TD', unit: 'TD', left: { name: 'Peyton Manning', sub: 'IND/DEN', val: 539, badge: 'IND', color: '#002c5f' }, right: { name: 'Tom Brady', sub: 'NE/TB • Regular Season', val: 649, badge: 'NE', color: '#002244' }, fact: 'Brady threw 110 more regular-season TDs than Manning — plus 88 in playoffs!' },
+    { id: 'nfl_rice', sport: 'nfl', cat: 'NFL RECEIVING YDS', unit: 'YDS', left: { name: 'Randy Moss', sub: 'MIN/NE/OAK', val: 15292, badge: 'MIN', color: '#4f2683' }, right: { name: 'Larry Fitzgerald', sub: 'ARI • 2004–2020', val: 17492, badge: 'ARI', color: '#97233f' }, fact: 'Fitzgerald sits #2 all-time behind Jerry Rice’s 22,895 receiving yards.' },
+    { id: 'nfl_sacks', sport: 'nfl', cat: 'NFL CAREER SACKS', unit: 'SACKS', left: { name: 'Bruce Smith', sub: 'BUF/WAS • #1 All-Time', val: 200, badge: 'BUF', color: '#00338d' }, right: { name: 'Reggie White', sub: 'PHI/GB/CAR', val: 198, badge: 'GB', color: '#203731' }, fact: 'Only 2 sacks separate the two greatest defensive ends in NFL history.' },
+    { id: 'nfl_int', sport: 'nfl', cat: 'NFL CAREER PASS YDS', unit: 'YDS', left: { name: 'Drew Brees', sub: 'SD/NO • 2001–2020', val: 80358, badge: 'NO', color: '#d3bc8d' }, right: { name: 'Brett Favre', sub: 'GB/NYJ/MIN', val: 71838, badge: 'GB', color: '#203731' }, fact: 'Brees threw for 8,520 more yards than Favre — and retired #2 to Brady.' },
+    { id: 'nfl_td_tot', sport: 'nfl', cat: 'NFL CAREER RUSH TD', unit: 'TD', left: { name: 'Emmitt Smith', sub: 'DAL/ARI', val: 164, badge: 'DAL', color: '#041e42' }, right: { name: 'LaDainian Tomlinson', sub: 'SD/NYJ', val: 145, badge: 'LAC', color: '#0080c6' }, fact: 'LT still owns the single-season record with 28 rushing TDs in 2006!' },
+    { id: 'nfl_fg', sport: 'nfl', cat: 'NFL LONGEST FG', unit: 'YDS', left: { name: 'Justin Tucker', sub: 'BAL • 2021 vs DET', val: 66, badge: 'BAL', color: '#241773' }, right: { name: 'Matt Prater', sub: 'DEN • 2013 vs TEN', val: 64, badge: 'DEN', color: '#fb4f14' }, fact: 'Tucker’s 66-yarder bounced off the crossbar and fell through as time expired.' },
+    { id: 'nfl_rush_szn', sport: 'nfl', cat: 'NFL SINGLE-SZN RUSH', unit: 'YDS', left: { name: 'Eric Dickerson', sub: 'LAR • 1984 Record', val: 2105, badge: 'LAR', color: '#003594' }, right: { name: 'Adrian Peterson', sub: 'MIN • 2012 MVP', val: 2097, badge: 'MIN', color: '#4f2683' }, fact: 'All Day fell just 8 yards short of Dickerson’s all-time rushing record!' },
+
+    // NHL (6)
+    { id: 'nhl_gretz', sport: 'nhl', cat: 'NHL CAREER GOALS', unit: 'G', left: { name: 'Wayne Gretzky', sub: 'EDM/LA/NYR', val: 894, badge: 'EDM', color: '#ff4c00' }, right: { name: 'Gordie Howe', sub: 'DET/HFD', val: 801, badge: 'DET', color: '#ce1126' }, fact: 'Gretzky beat Mr. Hockey by 93 goals — and added 1,963 assists!' },
+    { id: 'nhl_kane', sport: 'nhl', cat: 'NHL CAREER PTS', unit: 'PTS', left: { name: 'Patrick Kane', sub: 'CHI/DET/NYR', val: 1300, badge: 'CHI', color: '#cf0a2c' }, right: { name: 'Jonathan Toews', sub: 'CHI • Captain Serious', val: 883, badge: 'CHI', color: '#cf0a2c' }, fact: 'Showtime racked up over 400 more regular-season points than Captain Serious.' },
+    { id: 'nhl_wins', sport: 'nhl', cat: 'NHL GOALIE WINS', unit: 'WINS', left: { name: 'Martin Brodeur', sub: 'NJ/STL • #1 All-Time', val: 691, badge: 'NJ', color: '#ce1126' }, right: { name: 'Patrick Roy', sub: 'MTL/COL', val: 551, badge: 'COL', color: '#6f263d' }, fact: 'Brodeur leads Roy by 140 career wins — and also won 3 Stanley Cups.' },
+    { id: 'nhl_jagr', sport: 'nhl', cat: 'NHL CAREER PTS', unit: 'PTS', left: { name: 'Jaromir Jagr', sub: 'PIT/WSH/NYR', val: 1921, badge: 'PIT', color: '#fcb514' }, right: { name: 'Mark Messier', sub: 'EDM/NYR/VAN', val: 1887, badge: 'NYR', color: '#0038a8' }, fact: 'Jagr played into his mid-40s to edge Messier for #2 all-time in points.' },
+    { id: 'nhl_sid_ovi', sport: 'nhl', cat: 'NHL CAREER GOALS', unit: 'G', left: { name: 'Alex Ovechkin', sub: 'WSH • Chasing 894', val: 870, badge: 'WSH', color: '#c8102e' }, right: { name: 'Sidney Crosby', sub: 'PIT • 2005–Present', val: 605, badge: 'PIT', color: '#fcb514' }, fact: 'Ovi is the pure sniper — though Crosby owns a huge edge in career assists.' },
+    { id: 'nhl_pim', sport: 'nhl', cat: 'NHL PENALTY MINUTES', unit: 'PIM', left: { name: 'Tiger Williams', sub: 'All-Time #1', val: 3971, badge: 'TOR', color: '#00205b' }, right: { name: 'Bob Probert', sub: 'DET/CHI Legend', val: 3300, badge: 'DET', color: '#ce1126' }, fact: 'Tiger spent over 66 full HOURS sitting in the NHL penalty box!' },
+
+    // TITLES & RINGS (6)
+    { id: 'sb_wins', sport: 'records', cat: 'SUPER BOWL TITLES', unit: 'RINGS', left: { name: 'Pittsburgh Steelers', sub: 'Franchise Total', val: 6, badge: 'PIT', color: '#ffb612' }, right: { name: 'Dallas Cowboys', sub: 'Franchise Total', val: 5, badge: 'DAL', color: '#041e42' }, fact: 'Pittsburgh and New England share the NFL record with 6 Lombardi Trophies.' },
+    { id: 'nba_rings', sport: 'records', cat: 'NBA CHAMPIONSHIPS', unit: 'TITLES', left: { name: 'Chicago Bulls', sub: 'Franchise Total', val: 6, badge: 'CHI', color: '#ce1141' }, right: { name: 'San Antonio Spurs', sub: 'Franchise Total', val: 5, badge: 'SA', color: '#27251f' }, fact: 'MJ’s two three-peats keep Chicago one ring ahead of the Duncan-era Spurs.' },
+    { id: 'nhl_cups', sport: 'records', cat: 'STANLEY CUPS', unit: 'CUPS', left: { name: 'Montreal Canadiens', sub: 'All-Time #1', val: 24, badge: 'MTL', color: '#af1e2d' }, right: { name: 'Toronto Maple Leafs', sub: 'All-Time #2', val: 13, badge: 'TOR', color: '#00205b' }, fact: 'Montreal has nearly DOUBLE Toronto’s Cups — and the Leafs haven’t won since 1967.' },
+    { id: 'mlb_ws', sport: 'records', cat: 'WORLD SERIES TITLES', unit: 'TITLES', left: { name: 'New York Yankees', sub: 'Franchise Total', val: 27, badge: 'NYY', color: '#132448' }, right: { name: 'St. Louis Cardinals', sub: 'NL Leader', val: 11, badge: 'STL', color: '#c41e3a' }, fact: 'The Yankees have more World Series titles than the next two teams combined.' },
+    { id: 'mlb_chi_ws', sport: 'records', cat: 'WORLD SERIES TITLES', unit: 'TITLES', left: { name: 'Chicago Cubs', sub: '1907, 1908, 2016', val: 3, badge: 'CHC', color: '#0e3386' }, right: { name: 'Chicago White Sox', sub: '1906, 1917, 2005', val: 3, badge: 'CWS', color: '#27251f' }, fact: 'Dead even at 3 apiece! Both sides win this rare tiebreaker!' },
+    { id: 'sb_brady_vs', sport: 'records', cat: 'SUPER BOWL RINGS', unit: 'RINGS', left: { name: 'Tom Brady', sub: 'NE (6) + TB (1)', val: 7, badge: 'TB', color: '#d50a0a' }, right: { name: 'Green Bay Packers', sub: 'Super Bowl Era Only', val: 4, badge: 'GB', color: '#203731' }, fact: 'Tom Brady personally owns MORE Super Bowl rings than any single NFL franchise!' },
+
+    // CHICAGO LEGENDS (6)
+    { id: 'chi_sacks', sport: 'chicago', cat: 'BEARS SACKS', unit: 'SACKS', left: { name: 'Richard Dent', sub: 'CHI • SB XX MVP', val: 124.5, badge: 'CHI', color: '#c83803' }, right: { name: 'Julius Peppers', sub: 'CHI Only • 2010–2013', val: 37.5, badge: 'CHI', color: '#0b162a' }, fact: 'Dent is the Bears’ all-time sack king — inducted into the Hall of Fame in 2011.' },
+    { id: 'chi_hr', sport: 'chicago', cat: 'CUBS CAREER HR', unit: 'HR', left: { name: 'Sammy Sosa', sub: 'Cubs Only', val: 545, badge: 'CHC', color: '#0e3386' }, right: { name: 'Ernie Banks', sub: 'Mr. Cub • 1953–1971', val: 512, badge: 'CHC', color: '#0e3386' }, fact: 'Slammin’ Sammy holds the Cubs franchise record, 33 ahead of Mr. Cub.' },
+    { id: 'chi_sox_hr', sport: 'chicago', cat: 'WHITE SOX CAREER HR', unit: 'HR', left: { name: 'Frank Thomas', sub: 'Sox Only', val: 448, badge: 'CWS', color: '#27251f' }, right: { name: 'Paul Konerko', sub: 'Sox Captain', val: 432, badge: 'CWS', color: '#27251f' }, fact: 'Only 16 home runs separate #1 Frank Thomas and #2 Paul Konerko on the South Side.' },
+    { id: 'chi_bulls_ast', sport: 'chicago', cat: 'BULLS CAREER AST', unit: 'AST', left: { name: 'Michael Jordan', sub: 'Bulls Only • #1', val: 5012, badge: 'CHI', color: '#ce1141' }, right: { name: 'Scottie Pippen', sub: 'Bulls Only • #2', val: 4494, badge: 'CHI', color: '#ce1141' }, fact: 'MJ is the Bulls’ all-time leader in points, assists, steals, AND rebounds!' },
+    { id: 'chi_hawks_g', sport: 'chicago', cat: 'BLACKHAWKS GOALS', unit: 'G', left: { name: 'Bobby Hull', sub: 'The Golden Jet', val: 604, badge: 'CHI', color: '#cf0a2c' }, right: { name: 'Stan Mikita', sub: 'CHI • 22 Seasons', val: 541, badge: 'CHI', color: '#cf0a2c' }, fact: 'Two statues outside the United Center separated by 63 goals.' },
+    { id: 'chi_bears_td', sport: 'chicago', cat: 'BEARS PASSING TD', unit: 'TD', left: { name: 'Jay Cutler', sub: 'CHI • 2009–2016', val: 154, badge: 'CHI', color: '#c83803' }, right: { name: 'Sid Luckman', sub: 'CHI • 1939–1950', val: 137, badge: 'CHI', color: '#0b162a' }, fact: 'Cutler still holds the Bears’ career records for passing yards (23,443) and TDs.' },
+
+    // POP & WILD (6)
+    { id: 'fun_stadium', sport: 'fun', cat: 'STADIUM CAPACITY', unit: 'SEATS', left: { name: 'Soldier Field', sub: 'Chicago Bears', val: 61500, badge: 'CHI', color: '#c83803' }, right: { name: 'Lambeau Field', sub: 'Green Bay Packers', val: 81441, badge: 'GB', color: '#203731' }, fact: 'Lambeau packs nearly 20,000 more fans into a city of ~107,000 people!' },
+    { id: 'fun_ballpark', sport: 'fun', cat: 'BALLPARK CAPACITY', unit: 'SEATS', left: { name: 'Wrigley Field', sub: 'Built 1914', val: 41649, badge: 'CHC', color: '#0e3386' }, right: { name: 'Fenway Park', sub: 'Built 1912', val: 37755, badge: 'BOS', color: '#bd3039' }, fact: 'The Friendly Confines seats about 3,900 more than MLB’s oldest park.' },
+    { id: 'fun_height', sport: 'fun', cat: 'PLAYER HEIGHT (IN)', unit: 'IN', left: { name: 'Shaquille O’Neal', sub: '7 ft 1 in', val: 85, badge: 'LAL', color: '#552583' }, right: { name: 'Victor Wembanyama', sub: '7 ft 4 in', val: 88, badge: 'SA', color: '#27251f' }, fact: 'Wemby towers 3 full inches taller than prime Shaq!' },
+    { id: 'fun_draft', sport: 'fun', cat: 'DRAFT PICK NUMBER', unit: 'PICK #', left: { name: 'Tom Brady', sub: '2000 NFL Draft', val: 199, badge: 'NE', color: '#002244' }, right: { name: 'Nikola Jokic', sub: '2014 NBA Draft', val: 41, badge: 'DEN', color: '#0e2240' }, fact: 'Brady was drafted during Round 6; Jokic was picked during a Taco Bell ad!' },
+    { id: 'fun_beer', sport: 'fun', cat: 'SKYSCRAPER HEIGHT', unit: 'FT', left: { name: 'Willis Tower', sub: 'Chicago • Roof', val: 1451, badge: 'CHI', color: '#1d4ed8' }, right: { name: 'Empire State Bldg', sub: 'NYC • Roof', val: 1250, badge: 'NYC', color: '#334155' }, fact: 'Roof-to-roof, Chicago’s Willis (Sears) Tower beats the Empire State by 201 ft!' },
+    { id: 'fun_superbowl', sport: 'fun', cat: 'SUPER BOWL TOTAL PTS', unit: 'PTS', left: { name: 'Highest Scoring SB', sub: 'SB XXIX (SF 49–26 SD)', val: 75, badge: 'SB', color: '#b45309' }, right: { name: 'Lowest Scoring SB', sub: 'SB LIII (NE 13–3 LAR)', val: 16, badge: 'SB', color: '#334155' }, fact: 'A massive 59-point swing between the wildest and stingiest Super Bowls!' }
 ];
 
 const PICKEM_CATS = [
@@ -841,6 +899,51 @@ function pickNextOuLine(cur) {
     if (!avail.length) avail = list;
     return avail[Math.floor(Math.random() * avail.length)];
 }
+function defaultHilowState() {
+    return {
+        idx: 0,
+        round: 1,
+        catFilter: 'all',
+        locked: false,
+        revealed: false,
+        resolved: false,
+        isDouble: false,
+        timerSec: 15,
+        closesAt: Date.now() + 15000,
+        recentIds: [HILOW_DECK[0].id],
+        card: { ...HILOW_DECK[0] },
+        votes: {},
+        eliminated: [],
+        lastWinners: [],
+        roundSummary: null,
+        lastEventAt: 0
+    };
+}
+function normalizeHilow(hl) {
+    const base = defaultHilowState();
+    const out = { ...base, ...(hl || {}) };
+    out.round = Math.max(1, Math.floor(Number(out.round) || 1));
+    out.catFilter = HILOW_CATS.some((c) => c.id === out.catFilter) ? out.catFilter : 'all';
+    if (!out.card || typeof out.card !== 'object' || !out.card.left || !out.card.right) out.card = { ...HILOW_DECK[0] };
+    if (!out.votes || typeof out.votes !== 'object') out.votes = {};
+    if (!Array.isArray(out.eliminated)) out.eliminated = [];
+    if (!Array.isArray(out.recentIds)) out.recentIds = [];
+    if (!Array.isArray(out.lastWinners)) out.lastWinners = [];
+    out.isDouble = !!out.isDouble;
+    out.resolved = !!out.resolved;
+    out.timerSec = Math.max(10, Math.min(60, Number(out.timerSec) || 15));
+    return out;
+}
+function pickNextHilowCard(cur) {
+    const cat = cur.catFilter || 'all';
+    const pool = cat === 'all' ? HILOW_DECK : HILOW_DECK.filter((p) => p.sport === cat);
+    const list = pool.length ? pool : HILOW_DECK;
+    const recent = new Set((cur.recentIds || []).slice(-24));
+    let avail = list.filter((p) => !recent.has(p.id) && p.id !== cur.card?.id);
+    if (!avail.length) avail = list.filter((p) => p.id !== cur.card?.id);
+    if (!avail.length) avail = list;
+    return avail[Math.floor(Math.random() * avail.length)];
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -855,7 +958,7 @@ function emptyRoom(code) {
         pickem: defaultPickemState(),
         ou: defaultOuState(),
         survivor: defaultSurvivorState(),
-        hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
+        hilow: defaultHilowState(),
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
@@ -1140,15 +1243,65 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 lastEventAt: Number(sv.lastEventAt || 0)
             };
         })(),
-        hilow: {
-            idx: state.hilow.idx, locked: state.hilow.locked, revealed: state.hilow.revealed,
-            cat: hlCard.cat, left: hlCard.left,
-            right: { name: hlCard.right.name, sub: hlCard.right.sub, val: state.hilow.revealed ? hlCard.right.val : null },
-            higherCount: Object.values(state.hilow.votes || {}).filter((v) => v === 'higher').length,
-            lowerCount: Object.values(state.hilow.votes || {}).filter((v) => v === 'lower').length,
-            totalVotes: Object.keys(state.hilow.votes || {}).length,
-            aliveCount: Math.max(0, lbFull.length - (state.hilow.eliminated || []).length)
-        },
+        hilow: (() => {
+            const hl = normalizeHilow(state.hilow);
+            const card = hl.card || HILOW_DECK[0];
+            let higherCount = 0;
+            let lowerCount = 0;
+            const higherAvatars = [];
+            const lowerAvatars = [];
+            const showAvas = !!(hl.locked || hl.revealed);
+            Object.entries(hl.votes || {}).forEach(([id, pick]) => {
+                const pl = state.players[id];
+                if (pick === 'higher') {
+                    higherCount++;
+                    if (showAvas && pl && higherAvatars.length < 8) higherAvatars.push(pl.avatar || '▲');
+                } else if (pick === 'lower') {
+                    lowerCount++;
+                    if (showAvas && pl && lowerAvatars.length < 8) lowerAvatars.push(pl.avatar || '▼');
+                }
+            });
+            const hotStreaks = Object.values(state.players || {})
+                .filter((pl) => Number(pl?.streaks?.hilow || 0) >= 2)
+                .sort((a, b) => Number(b.streaks.hilow) - Number(a.streaks.hilow) || Number(b.scores?.hilow || 0) - Number(a.scores?.hilow || 0))
+                .slice(0, 6)
+                .map((pl) => ({ name: pl.name, avatar: pl.avatar || '🔥', streak: Number(pl.streaks.hilow), score: Number(pl.scores?.hilow || 0) }));
+            const lv = Number(card.left?.val);
+            const rv = Number(card.right?.val);
+            const correct = hl.revealed ? (rv > lv ? 'higher' : (rv < lv ? 'lower' : 'tie')) : '';
+            const diff = hl.revealed && Number.isFinite(lv) && Number.isFinite(rv) ? +(rv - lv).toFixed(1) : null;
+            return {
+                idx: hl.idx,
+                round: hl.round,
+                catFilter: hl.catFilter,
+                cats: HILOW_CATS,
+                locked: !!hl.locked,
+                revealed: !!hl.revealed,
+                resolved: !!hl.resolved,
+                isDouble: !!hl.isDouble,
+                ptsValue: hl.isDouble ? 200 : 100,
+                timerSec: hl.timerSec,
+                closesAt: hl.locked || hl.revealed ? 0 : Number(hl.closesAt || 0),
+                deckSize: HILOW_DECK.length,
+                cat: card.cat || 'HIGHER / LOWER',
+                unit: card.unit || '',
+                correct,
+                diff,
+                fact: hl.revealed ? (card.fact || '') : '',
+                left: { name: card.left.name, sub: card.left.sub, val: card.left.val, badge: card.left.badge || '', color: card.left.color || '#1d4ed8' },
+                right: { name: card.right.name, sub: card.right.sub, val: hl.revealed ? card.right.val : null, badge: card.right.badge || '', color: card.right.color || '#dc2626' },
+                higherCount,
+                lowerCount,
+                totalVotes: Object.keys(hl.votes || {}).length,
+                higherAvatars,
+                lowerAvatars,
+                hotStreaks,
+                lastWinners: hl.lastWinners || [],
+                roundSummary: hl.roundSummary || null,
+                aliveCount: Math.max(0, lbFull.length - (hl.eliminated || []).length),
+                lastEventAt: Number(hl.lastEventAt || 0)
+            };
+        })(),
         tune: {
             idx: state.tune.idx, genre: state.tune.genre || 'all', genres: TUNE_GENRES,
             locked: state.tune.locked, revealed: state.tune.revealed,
@@ -2305,27 +2458,156 @@ module.exports = async (req, res) => {
 
             // ---- HIGHER / LOWER ----
             if (action === 'hilow_vote') {
+                const hl = normalizeHilow(state.hilow);
                 const pick = body.pick === 'higher' ? 'higher' : 'lower';
-                if (!state.hilow.locked && !state.hilow.eliminated.includes(pid)) state.hilow.votes[pid] = pick;
+                if (!hl.locked && !hl.revealed && !hl.eliminated.includes(pid) && pid) {
+                    hl.votes[pid] = pick;
+                    state.hilow = hl;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'hilow'));
                 return;
             }
+            if (action === 'hilow_lock' || action === 'hilow_unlock') {
+                const hl = normalizeHilow(state.hilow);
+                if (action === 'hilow_lock') {
+                    hl.locked = true;
+                    hl.closesAt = 0;
+                } else if (!hl.revealed) {
+                    hl.locked = false;
+                    hl.closesAt = Date.now() + (Number(hl.timerSec) || 15) * 1000;
+                }
+                state.hilow = hl;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
+                return;
+            }
+            if (action === 'hilow_toggle_double') {
+                const hl = normalizeHilow(state.hilow);
+                hl.isDouble = !hl.isDouble;
+                state.hilow = hl;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
+                return;
+            }
+            if (action === 'hilow_set_cat') {
+                const hl = normalizeHilow(state.hilow);
+                const rawCat = String(body.cat || 'all').toLowerCase();
+                hl.catFilter = HILOW_CATS.some((c) => c.id === rawCat) ? rawCat : 'all';
+                const nextCard = pickNextHilowCard(hl);
+                const nextIdx = HILOW_DECK.findIndex((p) => p.id === nextCard.id);
+                const timerSec = Number(hl.timerSec) || 15;
+                state.hilow = {
+                    ...hl,
+                    idx: nextIdx >= 0 ? nextIdx : 0,
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    recentIds: [...(hl.recentIds || []).slice(-24), nextCard.id],
+                    card: { ...nextCard },
+                    votes: {},
+                    eliminated: [],
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
+                return;
+            }
             if (action === 'hilow_reveal') {
-                const card = state.hilow.card || HILOW_DECK[0];
-                const correct = card.right.val >= card.left.val ? 'higher' : 'lower';
-                state.hilow.locked = true; state.hilow.revealed = true;
-                Object.entries(state.hilow.votes || {}).forEach(([k, v]) => {
-                    if (v === correct) bumpScore(state, k, 'hilow', 100, false);
-                    else { bumpScore(state, k, 'hilow', 0, true); }
+                const hl = normalizeHilow(state.hilow);
+                if (hl.resolved && !body.force) {
+                    const storage = await saveRoom(room, state);
+                    res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
+                    return;
+                }
+                const card = hl.card || HILOW_DECK[0];
+                const lv = Number(card.left?.val);
+                const rv = Number(card.right?.val);
+                const isTie = lv === rv;
+                const correct = isTie ? 'tie' : (rv > lv ? 'higher' : 'lower');
+                const base = hl.isDouble ? 200 : 100;
+                const winners = [];
+                let misses = 0;
+                const loyaltyHits = [];
+                Object.entries(hl.votes || {}).forEach(([k, v]) => {
+                    const pl = state.players && state.players[k];
+                    if (isTie || v === correct) {
+                        const nextStreak = Number((pl?.streaks && pl.streaks.hilow) || 0) + 1;
+                        const pts = base + 25 * Math.min(4, nextStreak);
+                        bumpScore(state, k, 'hilow', pts, false);
+                        if (pl) {
+                            pl.wins = Number(pl.wins || 0) + 1;
+                            winners.push({ name: pl.name, avatar: pl.avatar || '🔼', pts, streak: nextStreak });
+                            loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '🔼', pts, isWin: true });
+                        }
+                    } else {
+                        misses++;
+                        bumpScore(state, k, 'hilow', 0, true);
+                    }
                 });
+                winners.sort((a, b) => b.pts - a.pts || b.streak - a.streak);
+                hl.locked = true;
+                hl.revealed = true;
+                hl.resolved = true;
+                hl.closesAt = 0;
+                hl.lastWinners = winners.slice(0, 8);
+                hl.roundSummary = {
+                    correct,
+                    leftVal: lv,
+                    rightVal: rv,
+                    diff: +(rv - lv).toFixed(1),
+                    unit: card.unit || '',
+                    rightName: card.right?.name || '',
+                    winnersCount: winners.length,
+                    missesCount: misses,
+                    isDouble: !!hl.isDouble,
+                    ptsBase: base,
+                    topWinner: winners[0] || null
+                };
+                hl.lastEventAt = Date.now();
+                state.hilow = hl;
+                if (loyaltyHits.length) {
+                    try {
+                        const { recordLoyaltyPoints } = require('./loyalty.js');
+                        if (typeof recordLoyaltyPoints === 'function') {
+                            for (const w of loyaltyHits.slice(0, 12)) {
+                                await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: !!w.isWin });
+                            }
+                        }
+                    } catch { /* non-fatal */ }
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
                 return;
             }
             if (action === 'hilow_next') {
-                const nextIdx = (state.hilow.idx + 1) % HILOW_DECK.length;
-                state.hilow = { idx: nextIdx, locked: false, revealed: false, card: HILOW_DECK[nextIdx], votes: {}, eliminated: [] };
+                const hl = normalizeHilow(state.hilow);
+                const nextRound = hl.round + 1;
+                const nextCard = pickNextHilowCard(hl);
+                const nextIdx = HILOW_DECK.findIndex((p) => p.id === nextCard.id);
+                const timerSec = Number(hl.timerSec) || 15;
+                state.hilow = {
+                    idx: nextIdx >= 0 ? nextIdx : 0,
+                    round: nextRound,
+                    catFilter: hl.catFilter || 'all',
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    isDouble: nextRound % 5 === 0,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    recentIds: [...(hl.recentIds || []).slice(-24), nextCard.id],
+                    card: { ...nextCard },
+                    votes: {},
+                    eliminated: [],
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'hilow', true));
                 return;

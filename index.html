@@ -5165,7 +5165,7 @@
 
         /* Prop Pick'em Live Broadcast Stage (Zero-flicker: no backdrop-filter or mix-blend-mode) */
         .tv-pk-wrap { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; min-height: 0; position: relative; }
-        .tv-pk-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .tv-pk-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
         .tv-pk-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
         .tv-pk-badge { padding: 3px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.66rem, 1.3vh, 0.84rem); letter-spacing: 0.8px; text-transform: uppercase; background: #1e293b; border: 1.5px solid rgba(255,255,255,0.22); color: #e2e8f0; }
         .tv-pk-badge.sport { background: #172554; border-color: #60a5fa; color: #dbeafe; }
@@ -5293,6 +5293,53 @@
         .lo-acts { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
         .lo-setup { padding: 14px; border-radius: 12px; background: #0f172a; border: 1.5px dashed #ffd700; color: #e2e8f0; font-size: 0.84rem; line-height: 1.48; display: flex; flex-direction: column; gap: 8px; }
         .lo-setup code { background: #1e293b; color: #fde047; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
+
+        /* Higher / Lower Broadcast Tale-of-the-Tape Stage (Zero-flicker) */
+        .tv-hl-wrap { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 0; min-height: 0; position: relative; padding: 2px 4px 0; }
+        .tv-hl-arena { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(8px, 1.2vw, 14px); align-items: stretch; flex: 1 1 0; min-height: 0; }
+        .tv-hl-card { position: relative; border-radius: 16px; background: linear-gradient(160deg, #0b1428 0%, #172554 62%, #0b1428 100%); border: 3px solid rgba(255,255,255,0.22); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 2vh, 22px) clamp(14px, 1.8vw, 24px); box-shadow: 0 12px 30px rgba(0,0,0,0.52); min-height: 0; }
+        .tv-hl-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--hl-c, #3b82f6); }
+        .tv-hl-card.anchor { border-color: rgba(255,215,0,0.62); }
+        .tv-hl-card.challenger { border-color: rgba(96,165,250,0.65); }
+        .tv-hl-card.win { border-color: #4ade80; box-shadow: 0 0 32px rgba(74,222,128,0.58); }
+        .tv-hl-card.lose { opacity: 0.72; }
+        .tv-hl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+        .tv-hl-crest { width: clamp(46px, 7vh, 64px); height: clamp(46px, 7vh, 64px); border-radius: 14px; background: var(--hl-c, #1d4ed8); border: 2px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.85rem, 2vh, 1.15rem); color: #fff; letter-spacing: 0.8px; text-shadow: 0 2px 6px rgba(0,0,0,0.65); flex-shrink: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
+        .tv-hl-role { font-family: 'Oswald', sans-serif; font-size: clamp(0.66rem, 1.4vh, 0.84rem); font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(15,23,42,0.88); border: 1.5px solid rgba(255,255,255,0.22); color: #cbd5e1; letter-spacing: 0.8px; }
+        .tv-hl-role.win { background: #14532d; border-color: #4ade80; color: #bbf7d0; }
+        .tv-hl-who { text-align: center; position: relative; z-index: 1; margin: auto 0; }
+        .tv-hl-name { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(2.3rem, 5.8vh, 4rem); line-height: 0.88; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; text-shadow: 0 3px 12px rgba(0,0,0,0.7); }
+        .tv-hl-sub { font-family: 'Oswald', sans-serif; font-size: clamp(0.82rem, 1.8vh, 1.08rem); font-weight: 600; color: #94a3b8; letter-spacing: 0.6px; margin-top: 3px; }
+        .tv-hl-statbox { text-align: center; position: relative; z-index: 1; padding: clamp(7px, 1.3vh, 12px) 10px; border-radius: 12px; background: rgba(2,6,23,0.72); border: 2px solid rgba(255,255,255,0.16); }
+        .tv-hl-num { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(3.3rem, 8.8vh, 5.8rem); line-height: 0.8; color: #fde047; font-variant-numeric: tabular-nums; text-shadow: 0 3px 16px rgba(250,204,21,0.34); }
+        .tv-hl-num.mys { color: #93c5fd; text-shadow: 0 3px 16px rgba(96,165,250,0.35); }
+        .tv-hl-num.hi { color: #4ade80; text-shadow: 0 3px 16px rgba(74,222,128,0.45); }
+        .tv-hl-num.lo { color: #f87171; text-shadow: 0 3px 16px rgba(248,113,113,0.45); }
+        .tv-hl-unit { font-family: 'Oswald', sans-serif; font-size: clamp(0.76rem, 1.5vh, 0.96rem); font-weight: 700; color: #cbd5e1; letter-spacing: 1.4px; margin-top: 2px; }
+        .tv-hl-vs-col { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tv-hl-vs { width: clamp(64px, 9.2vh, 92px); height: clamp(64px, 9.2vh, 92px); border-radius: 50%; background: #0f172a; border: 4px solid #ffd700; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.72); font-family: 'Teko', sans-serif; font-weight: 700; color: #fde047; line-height: 0.86; font-size: clamp(1.9rem, 4.2vh, 2.8rem); }
+        .tv-hl-vs.hi { background: #14532d; border-color: #4ade80; color: #bbf7d0; }
+        .tv-hl-vs.lo { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+        .tv-hl-vs small { font-family: 'Oswald', sans-serif; font-size: clamp(0.62rem, 1.25vh, 0.78rem); letter-spacing: 0.6px; margin-top: 1px; }
+        .tv-hl-votes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.2vw, 14px); flex-shrink: 0; }
+        .tv-hl-vbar { position: relative; border-radius: 12px; overflow: hidden; padding: clamp(7px, 1.3vh, 11px) clamp(11px, 1.5vw, 16px); border: 2px solid rgba(255,255,255,0.2); background: #0b1428; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: clamp(44px, 7vh, 58px); }
+        .tv-hl-vbar.hi { border-color: #22c55e; }
+        .tv-hl-vbar.lo { border-color: #ef4444; }
+        .tv-hl-vbar.win { border-color: #fde047; box-shadow: 0 0 22px rgba(74,222,128,0.5); }
+        .tv-hl-vbar.dim { opacity: 0.45; }
+        .tv-hl-vfill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); transition: transform 0.35s ease; pointer-events: none; }
+        .tv-hl-vbar.hi .tv-hl-vfill { background: linear-gradient(90deg, rgba(6,95,70,0.72), rgba(34,197,94,0.48)); }
+        .tv-hl-vbar.lo .tv-hl-vfill { background: linear-gradient(90deg, rgba(127,29,29,0.72), rgba(239,68,68,0.48)); transform-origin: right center; }
+        .tv-hl-vlbl { position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.2vh, 1.35rem); color: #fff; display: flex; align-items: center; gap: 7px; }
+        .tv-hl-vpct { position: relative; z-index: 1; font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 4.4vh, 2.8rem); line-height: 0.85; color: #fff; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 5px; }
+        .tv-hl-vpct small { font-family: 'Oswald', sans-serif; font-size: 0.72rem; color: #cbd5e1; }
+        .tv-hl-fact { padding: 7px 14px; border-radius: 10px; background: #1e293b; border: 1.5px solid #ffd700; color: #fef08a; font-family: 'Oswald', sans-serif; font-size: clamp(0.8rem, 1.7vh, 1rem); font-weight: 600; text-align: center; letter-spacing: 0.4px; flex-shrink: 0; }
+        .tv-hl-flash { display: none; position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 40; padding: 16px 30px; border-radius: 16px; background: #064e3b; border: 3px solid #ffd700; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.9); pointer-events: none; }
+        .tv-hl-flash.show { display: block; }
+        body.rotated-90 .tv-hl-arena { grid-template-columns: 1fr; }
+        body.rotated-90 .tv-hl-vs { width: 72px; height: 72px; margin: -18px auto; position: relative; z-index: 5; font-size: 2rem; }
+        body.rotated-90 .tv-hl-name { font-size: 3.1rem; }
+        body.rotated-90 .tv-hl-num { font-size: 4.5rem; }
 
         /* Keno 1-80 TV Grid */
         .tv-keno-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-height: 0; }
@@ -28855,7 +28902,7 @@
                 fallen: [{ name:'DANNY', avatar:'🍺', team:'DAL', round:1 }, { name:'CHRIS', avatar:'🎯', team:'MIN', round:1 }, { name:'TONY', avatar:'🦅', team:'BUF', round:2 }, { name:'LISA', avatar:'⭐', team:'GB', round:2 }],
                 eliminatedNames: ['DANNY','CHRIS','TONY','LISA']
             },
-            hilow: { idx: 0, locked: false, revealed: false, cat:'MLB CAREER HR', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609 }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18, aliveCount: 14 },
+            hilow: { idx: 0, round: 3, catFilter: 'all', cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'records',label:'Titles & Rings'},{id:'chicago',label:'Chicago Legends'},{id:'fun',label:'Pop & Wild'}], locked: false, revealed: false, resolved: false, isDouble: false, ptsValue: 100, timerSec: 15, closesAt: Date.now() + 14000, cat:'MLB CAREER HR', unit:'HR', correct:'', diff:null, fact:'', _realRightVal: 630, _realFact: 'Griffey hit 630 HR despite missing massive chunks of his 30s to injury.', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609, badge:'CHC', color:'#0e3386' }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null, badge:'SEA', color:'#005c5c' }, higherCount: 11, lowerCount: 7, totalVotes: 18, higherAvatars:[], lowerAvatars:[], hotStreaks:[{name:'MIKE',avatar:'🔥',streak:4},{name:'SARAH',avatar:'⚡',streak:3},{name:'DANNY',avatar:'🍺',streak:2}], lastWinners:[], roundSummary:null, aliveCount: 14 },
             tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, openedAt: Date.now(), mode:'song', isDouble:false, promptLabel:'NAME THAT SONG!', cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', album:'', year:'', fact:'', _realAlbum:'Escape', _realYear:'1981', _realFact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', _realArt:'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, roundWinner: null, hotStreaks: [], podium: [], voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
             polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
@@ -29596,7 +29643,8 @@
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
                 g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : '',
-                g === 'wheel' ? (() => { const wh = arcadeState.wheel || {}; return `${wh.preset||'happy_hour'}:${wh.removeOnWin?1:0}:${(wh.slices||[]).length}:${wh.lastIdx}`; })() : ''
+                g === 'wheel' ? (() => { const wh = arcadeState.wheel || {}; return `${wh.preset||'happy_hour'}:${wh.removeOnWin?1:0}:${(wh.slices||[]).length}:${wh.lastIdx}`; })() : '',
+                g === 'hilow' ? (() => { const hl = arcadeState.hilow || {}; return `${hl.catFilter||'all'}:${hl.isDouble?1:0}:${hl.locked?1:0}:${hl.revealed?1:0}:${hl.round||1}`; })() : ''
             ].join('|');
             if (window._gmCtrlSig === sig) return;
             window._gmCtrlSig = sig;
@@ -29639,7 +29687,16 @@
                 const livesLbl = Number(svObj.maxLives) === 1 ? '💀 1 Life' : '❤️❤️ 2 Lives';
                 cHtml = `<button class="bingo-act-btn primary" data-act="surv_slate">📋 Slate</button><button class="bingo-act-btn" data-act="surv_toggle_lives">${livesLbl}</button><button class="bingo-act-btn" data-act="${svObj.locked ? 'surv_unlock' : 'surv_lock'}">${svObj.locked ? '🔓 Open' : '🔒 Lock'}</button><button class="bingo-act-btn" data-act="surv_resolve_modal">⚡ Resolve</button><button class="bingo-act-btn" data-act="surv_next">➡ Next Rd</button><button class="bingo-act-btn" data-act="surv_reset_all">New Game</button>`;
             }
-            else if (g === 'hilow') cHtml = `<button class="bingo-act-btn primary" data-act="hilow_reveal">Reveal Stat</button><button class="bingo-act-btn" data-act="hilow_next">Next Duel</button>`;
+            else if (g === 'hilow') {
+                const hl = arcadeState.hilow || {};
+                const cats = (hl.cats && hl.cats.length) ? hl.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'records',label:'Titles & Rings'},{id:'chicago',label:'Chicago Legends'},{id:'fun',label:'Pop & Wild'}];
+                const curC = hl.catFilter || 'all';
+                cHtml = `<select class="tv-pk-cat-sel" id="gmHilowCatSel" aria-label="Duel Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
+                    `<button class="bingo-act-btn${hl.isDouble ? ' primary' : ''}" data-act="hilow_toggle_double">${hl.isDouble ? '🔥 2X ON' : '2X'}</button>` +
+                    `<button class="bingo-act-btn" data-act="${hl.locked ? 'hilow_unlock' : 'hilow_lock'}">${hl.locked ? '🔓 Open' : '🔒 Lock'}</button>` +
+                    `<button class="bingo-act-btn primary" data-act="hilow_reveal">✅ Reveal Stat</button>` +
+                    `<button class="bingo-act-btn" data-act="hilow_next">➡ Next Duel</button>`;
+            }
             else if (g === 'tune') {
                 const genres = (tn.genres && tn.genres.length) ? tn.genres : [{id:'all',label:'All Genres'}];
                 const curG = tn.genre || 'all';
@@ -29669,6 +29726,7 @@
             if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
             if ($('gmPickemCatSel')) $('gmPickemCatSel').addEventListener('change', (e) => runArcadeAction('pickem_set_cat', e.target.value));
             if ($('gmOuCatSel')) $('gmOuCatSel').addEventListener('change', (e) => runArcadeAction('ou_set_cat', e.target.value));
+            if ($('gmHilowCatSel')) $('gmHilowCatSel').addEventListener('change', (e) => runArcadeAction('hilow_set_cat', e.target.value));
             if ($('gmWheelPresetSel')) $('gmWheelPresetSel').addEventListener('change', (e) => { if (e.target.value !== 'custom') runArcadeAction('wheel_preset', e.target.value); });
             if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
         }
@@ -30113,13 +30171,108 @@
                     setStageHtmlIfChanged('survivor', html);
                 }
             } else if (g === 'hilow') {
-                const hl = d.hilow;
-                const html = `<div class="gm-stage-kicker">🔼 ${escapeHtml(hl.cat)} • ${hl.totalVotes || 0} VOTES</div>
-                    <div class="gm-stage-title">Who has MORE?</div>
-                    <div class="gm-duel">
-                        <div class="gm-duel-box"><span class="gm-stage-kicker">${escapeHtml(hl.left.sub)}</span><div class="gm-stage-title">${escapeHtml(hl.left.name)}</div><div class="gm-big-num">${Number(hl.left.val).toLocaleString()}</div></div>
-                        <div class="gm-duel-box" style="border-color:var(--gm-acc);"><span class="gm-stage-kicker">${escapeHtml(hl.right.sub)}</span><div class="gm-stage-title">${escapeHtml(hl.right.name)}</div><div class="gm-big-num" style="color:#fff;">${hl.revealed ? Number(hl.right.val).toLocaleString() : '???'}</div><div style="font-size:0.85rem;font-weight:700;color:var(--gm-acc-txt);">▲ ${hl.higherCount || 0} HIGHER • ▼ ${hl.lowerCount || 0} LOWER</div></div>
-                    </div>`;
+                const hl = d.hilow || {};
+                const L = hl.left || { name: 'Player A', sub: '', val: 0, badge: 'A', color: '#1d4ed8' };
+                const R = hl.right || { name: 'Player B', sub: '', val: null, badge: 'B', color: '#dc2626' };
+                const unit = hl.unit || '';
+                const totVotes = Number(hl.totalVotes || 0);
+                const totDenom = Math.max(1, totVotes);
+                const hiC = Number(hl.higherCount || 0);
+                const loC = Number(hl.lowerCount || 0);
+                const hiPct = totVotes ? Math.round((hiC / totDenom) * 100) : 0;
+                const loPct = totVotes ? Math.max(0, 100 - hiPct) : 0;
+                const lv = Number(L.val);
+                const rv = R.val !== null && R.val !== undefined ? Number(R.val) : null;
+                const cor = hl.revealed ? (hl.correct || (rv !== null ? (rv > lv ? 'higher' : (rv < lv ? 'lower' : 'tie')) : '')) : '';
+                const diff = hl.revealed && rv !== null ? +(rv - lv).toFixed(1) : null;
+                const secs = hl.closesAt ? Math.max(0, Math.ceil((hl.closesAt - Date.now()) / 1000)) : 0;
+                const tPct = hl.closesAt && hl.timerSec ? Math.max(0, Math.min(1, (hl.closesAt - Date.now()) / (hl.timerSec * 1000))) : 0;
+                const statusBadge = hl.revealed
+                    ? (cor === 'tie'
+                        ? `<span class="tv-pk-badge dbl">⚖ TIE — ALL WIN!</span>`
+                        : `<span class="tv-pk-badge rev">${cor === 'higher' ? '▲ HIGHER WON!' : '▼ LOWER WON!'}</span>`)
+                    : (hl.locked
+                        ? `<span class="tv-pk-badge lock">🔒 PICKS LOCKED</span>`
+                        : `<span class="tv-pk-badge live">● OPEN • ${totVotes} PICK${totVotes===1?'':'S'}</span>`);
+                const timerHtml = (!hl.locked && !hl.revealed && hl.closesAt)
+                    ? `<div class="tv-pk-timer-box"><div class="tv-pk-timer-track"><div class="tv-pk-timer-fill" id="tvHlTimerFill" style="transform:scaleX(${tPct.toFixed(3)});"></div></div><span class="tv-pk-timer-num${secs<=5?' urg':''}" id="tvHlTimer">${secs}s</span></div>`
+                    : `<span class="tv-pk-badge">${totVotes} PICK${totVotes===1?'':'S'} IN</span>`;
+                const vsCls = hl.revealed ? (cor === 'higher' ? 'hi' : (cor === 'lower' ? 'lo' : '')) : '';
+                const vsInner = hl.revealed
+                    ? (cor === 'tie'
+                        ? `⚖<small>TIE</small>`
+                        : `${cor === 'higher' ? '▲' : '▼'}<small>${cor === 'higher' ? '+' : '−'}${diff !== null ? Math.abs(diff).toLocaleString() : ''}</small>`)
+                    : `VS<small>MORE?</small>`;
+                const rightNumCls = hl.revealed ? (cor === 'higher' ? 'hi' : (cor === 'lower' ? 'lo' : '')) : 'mys';
+                const leftWin = hl.revealed && (cor === 'lower' || cor === 'tie');
+                const rightWin = hl.revealed && (cor === 'higher' || cor === 'tie');
+                const showAvas = !!(hl.locked || hl.revealed);
+                const hiAvas = showAvas ? (hl.higherAvatars || []).slice(0, 6).map((a) => escapeHtml(a)).join('') : '';
+                const loAvas = showAvas ? (hl.lowerAvatars || []).slice(0, 6).map((a) => escapeHtml(a)).join('') : '';
+                let stripHtml = '';
+                if (hl.revealed && hl.lastWinners && hl.lastWinners.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🏆 ROUND WINNERS</span>${hl.lastWinners.map((w) => `<span class="tv-pk-chip win">${escapeHtml(w.avatar||'🔼')} ${escapeHtml(w.name)} +${Number(w.pts||0)}${w.streak>=2?` 🔥${w.streak}`:''}</span>`).join('')}</div>`;
+                } else if (hl.hotStreaks && hl.hotStreaks.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🔥 HOT STREAKS</span>${hl.hotStreaks.map((h) => `<span class="tv-pk-chip">${escapeHtml(h.avatar||'🔥')} ${escapeHtml(h.name)} • ${Number(h.streak)} IN A ROW</span>`).join('')}</div>`;
+                } else {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🔼 HIGHER / LOWER</span><span style="color:#94a3b8;font-family:'Oswald',sans-serif;font-size:0.78rem;">Scan QR to guess if the right star is HIGHER or LOWER • Build streaks (+25 bonus each)!</span></div>`;
+                }
+                const html = `<div class="tv-hl-wrap">
+                    <div class="tv-pk-hud">
+                        <div class="tv-pk-badges">
+                            <span class="tv-pk-badge sport">RD ${Number(hl.round||1)} • ${escapeHtml(hl.cat||'HIGHER / LOWER')}</span>
+                            ${hl.isDouble ? `<span class="tv-pk-badge dbl">🔥 2X BONUS • ${Number(hl.ptsValue||200)} PTS</span>` : `<span class="tv-pk-badge">${Number(hl.ptsValue||100)} PTS</span>`}
+                            ${statusBadge}
+                        </div>
+                        ${timerHtml}
+                    </div>
+                    <div class="tv-hl-arena">
+                        <div class="tv-hl-card anchor${leftWin?' win':(hl.revealed&&!leftWin?' lose':'')}" style="--hl-c:${escapeHtml(L.color||'#1d4ed8')};">
+                            <div class="tv-hl-top">
+                                <div class="tv-hl-crest">${escapeHtml(L.badge || String(L.name||'A').slice(0,3).toUpperCase())}</div>
+                                <span class="tv-hl-role${leftWin?' win':''}">${leftWin ? '👑 HIGHER STAT' : 'THE BENCHMARK'}</span>
+                            </div>
+                            <div class="tv-hl-who">
+                                <div class="tv-hl-name">${escapeHtml(L.name)}</div>
+                                <div class="tv-hl-sub">${escapeHtml(L.sub || '')}</div>
+                            </div>
+                            <div class="tv-hl-statbox">
+                                <div class="tv-hl-num">${Number.isFinite(lv) ? lv.toLocaleString() : '—'}</div>
+                                <div class="tv-hl-unit">${escapeHtml(unit)}</div>
+                            </div>
+                        </div>
+                        <div class="tv-hl-vs-col"><div class="tv-hl-vs ${vsCls}">${vsInner}</div></div>
+                        <div class="tv-hl-card challenger${rightWin?' win':(hl.revealed&&!rightWin?' lose':'')}" style="--hl-c:${escapeHtml(R.color||'#dc2626')};">
+                            <div class="tv-hl-top">
+                                <span class="tv-hl-role${rightWin?' win':''}">${rightWin ? '👑 WINNER' : 'IS IT HIGHER OR LOWER?'}</span>
+                                <div class="tv-hl-crest">${escapeHtml(R.badge || String(R.name||'B').slice(0,3).toUpperCase())}</div>
+                            </div>
+                            <div class="tv-hl-who">
+                                <div class="tv-hl-name">${escapeHtml(R.name)}</div>
+                                <div class="tv-hl-sub">${escapeHtml(R.sub || '')}</div>
+                            </div>
+                            <div class="tv-hl-statbox">
+                                <div class="tv-hl-num ${rightNumCls}" id="tvHlRightNum">${hl.revealed && rv !== null ? rv.toLocaleString() : '???'}</div>
+                                <div class="tv-hl-unit">${escapeHtml(unit)}${hl.revealed && diff !== null ? ` • ${diff === 0 ? 'EVEN' : (diff > 0 ? `+${diff.toLocaleString()}` : `${diff.toLocaleString()}`)}` : ''}</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${hl.revealed && hl.fact ? `<div class="tv-hl-fact">💡 ${escapeHtml(hl.fact)}</div>` : ''}
+                    <div class="tv-hl-votes">
+                        <div class="tv-hl-vbar hi${hl.revealed&&cor==='higher'?' win':(hl.revealed&&cor==='lower'?' dim':'')}">
+                            <div class="tv-hl-vfill" style="transform:scaleX(${(totVotes ? hiC/totDenom : 0).toFixed(3)});"></div>
+                            <span class="tv-hl-vlbl">▲ HIGHER ${hiAvas ? `<span style="font-size:0.95rem;">${hiAvas}</span>` : ''}</span>
+                            <span class="tv-hl-vpct">${hiPct}%<small>(${hiC})</small></span>
+                        </div>
+                        <div class="tv-hl-vbar lo${hl.revealed&&cor==='lower'?' win':(hl.revealed&&cor==='higher'?' dim':'')}">
+                            <div class="tv-hl-vfill" style="transform:scaleX(${(totVotes ? loC/totDenom : 0).toFixed(3)});"></div>
+                            <span class="tv-hl-vlbl">${loAvas ? `<span style="font-size:0.95rem;">${loAvas}</span>` : ''} LOWER ▼</span>
+                            <span class="tv-hl-vpct">${loPct}%<small>(${loC})</small></span>
+                        </div>
+                    </div>
+                    ${stripHtml}
+                    <div class="tv-hl-flash" id="tvHlFlash"></div>
+                </div>`;
                 setStageHtmlIfChanged('hilow', html);
             } else if (g === 'keno') {
                 const kn = d.keno;
@@ -30627,10 +30780,71 @@
                 }
                 return;
             }
-            if (act === 'hilow_reveal') {
-                arcadeState.hilow.revealed = true; arcadeState.hilow.locked = true; arcadeState.hilow.right.val = 630;
+            if (act === 'hilow_toggle_double') {
+                arcadeState.hilow.isDouble = !arcadeState.hilow.isDouble;
+                arcadeState.hilow.ptsValue = arcadeState.hilow.isDouble ? 200 : 100;
+                window._gmCtrlSig = '';
                 renderArcadeOverlay();
-                if (canUseBingoApi()) arcadeApiPost({ action: 'hilow_reveal' });
+                if (canUseBingoApi()) arcadeApiPost({ action: 'hilow_toggle_double' });
+                return;
+            }
+            if (act === 'hilow_lock' || act === 'hilow_unlock') {
+                const lock = act === 'hilow_lock';
+                arcadeState.hilow.locked = lock;
+                arcadeState.hilow.closesAt = lock ? 0 : (Date.now() + (Number(arcadeState.hilow.timerSec) || 15) * 1000);
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: act });
+                return;
+            }
+            if (act === 'hilow_set_cat') {
+                const cat = String(arg || 'all').toLowerCase();
+                arcadeState.hilow.catFilter = cat;
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'hilow_set_cat', cat });
+                else {
+                    arcadeState.hilow = { ...arcadeState.hilow, locked: false, revealed: false, resolved: false, correct: '', diff: null, fact: '', lastWinners: [], roundSummary: null, closesAt: Date.now() + 15000 };
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'hilow_reveal') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'hilow_reveal' });
+                    if (res?.hilow) {
+                        const rv = Number(res.hilow.right?.val);
+                        if (Number.isFinite(rv)) animateHilowRevealNum(rv);
+                        if (res.hilow.roundSummary) flashHilowResult(res.hilow.roundSummary);
+                    }
+                } else {
+                    const hl = arcadeState.hilow;
+                    const lv = Number(hl.left?.val || 0);
+                    const rv = Number(hl._realRightVal ?? hl.right?.val ?? 630);
+                    const cor = rv === lv ? 'tie' : (rv > lv ? 'higher' : 'lower');
+                    const pts = hl.isDouble ? 200 : 100;
+                    hl.locked = true; hl.revealed = true; hl.resolved = true; hl.closesAt = 0;
+                    hl.correct = cor; hl.diff = +(rv - lv).toFixed(1);
+                    hl.right = { ...hl.right, val: rv };
+                    hl.fact = hl._realFact || hl.fact || '';
+                    hl.higherAvatars = ['🔥','⚡','👑','🍺','🎯'];
+                    hl.lowerAvatars = ['🧊','🐻','😎'];
+                    hl.lastWinners = [{ name:'MIKE', avatar:'🔥', pts: pts + 100, streak: 5 }, { name:'SARAH', avatar:'⚡', pts: pts + 75, streak: 4 }];
+                    hl.roundSummary = { correct: cor, leftVal: lv, rightVal: rv, diff: hl.diff, unit: hl.unit || '', rightName: hl.right?.name || '', winnersCount: cor === 'higher' ? hl.higherCount : hl.lowerCount, missesCount: cor === 'higher' ? hl.lowerCount : hl.higherCount, isDouble: !!hl.isDouble, ptsBase: pts };
+                    renderArcadeOverlay();
+                    animateHilowRevealNum(rv);
+                    flashHilowResult(hl.roundSummary);
+                }
+                return;
+            }
+            if (act === 'hilow_next') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'hilow_next' });
+                else {
+                    const nextR = (Number(arcadeState.hilow.round) || 1) + 1;
+                    arcadeState.hilow = { ...arcadeState.hilow, round: nextR, isDouble: nextR % 5 === 0, ptsValue: nextR % 5 === 0 ? 200 : 100, locked: false, revealed: false, resolved: false, correct: '', diff: null, fact: '', right: { ...arcadeState.hilow.right, val: null }, lastWinners: [], roundSummary: null, higherAvatars: [], lowerAvatars: [], closesAt: Date.now() + 15000 };
+                    renderArcadeOverlay();
+                }
                 return;
             }
             if (act === 'tune_reveal') {
@@ -31915,6 +32129,59 @@
             bg.classList.add('open');
             render();
         }
+        let hilowTickInt = null;
+        let hilowFlashTimer = null;
+        let hilowAnimRaf = 0;
+        function updateHilowTimerUI() {
+            if (!arcadeActive || arcadeGameId !== 'hilow') return;
+            const hl = arcadeState.hilow || {};
+            if (hl.locked || hl.revealed || !hl.closesAt) return;
+            const leftMs = Math.max(0, Number(hl.closesAt) - Date.now());
+            const secs = Math.ceil(leftMs / 1000);
+            const totalMs = Math.max(1000, (Number(hl.timerSec) || 15) * 1000);
+            const scale = Math.max(0, Math.min(1, leftMs / totalMs));
+            const numEl = $('tvHlTimer');
+            const fillEl = $('tvHlTimerFill');
+            if (numEl) {
+                numEl.textContent = `${secs}s`;
+                numEl.classList.toggle('urg', secs <= 5);
+            }
+            if (fillEl) fillEl.style.transform = `scaleX(${scale.toFixed(3)})`;
+        }
+        function animateHilowRevealNum(targetVal) {
+            if (hilowAnimRaf) { cancelAnimationFrame(hilowAnimRaf); hilowAnimRaf = 0; }
+            const el = $('tvHlRightNum');
+            const target = Number(targetVal);
+            if (!el || !Number.isFinite(target)) return;
+            const isDec = !Number.isInteger(target);
+            const startAt = performance.now();
+            const dur = 680;
+            const step = (now) => {
+                const t = Math.min(1, (now - startAt) / dur);
+                const ease = 1 - Math.pow(1 - t, 3);
+                const cur = target * ease;
+                el.textContent = isDec ? cur.toFixed(1) : Math.round(cur).toLocaleString();
+                if (t < 1) hilowAnimRaf = requestAnimationFrame(step);
+                else { el.textContent = target.toLocaleString(); hilowAnimRaf = 0; }
+            };
+            hilowAnimRaf = requestAnimationFrame(step);
+        }
+        function flashHilowResult(sum) {
+            const el = $('tvHlFlash');
+            if (!el || !sum) return;
+            const cor = String(sum.correct || '').toLowerCase();
+            const isTie = cor === 'tie';
+            el.style.background = isTie ? '#78350f' : (cor === 'lower' ? '#7f1d1d' : '#064e3b');
+            const headline = isTie ? '⚖ DEAD EVEN — ALL WIN!' : (sum.isDouble ? '🔥 2X DUEL REVEALED!' : '✅ STAT REVEALED!');
+            const big = isTie ? `${Number(sum.rightVal).toLocaleString()} ${escapeHtml(sum.unit || '')}` : `${cor === 'higher' ? '▲ HIGHER!' : '▼ LOWER!'} (${Number(sum.rightVal).toLocaleString()} ${escapeHtml(sum.unit || '')})`;
+            const sub = `🏆 ${Number(sum.winnersCount || 0)} WINNER${Number(sum.winnersCount)===1?'':'S'} • +${Number(sum.ptsBase || 100)} PTS${sum.missesCount ? ` • ${Number(sum.missesCount)} MISSED` : ''}`;
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.4px;font-weight:700;">${headline}</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:3rem;line-height:0.94;color:#fff;font-weight:700;">${big}</div>` +
+                `<div style="font-family:'Oswald',sans-serif;font-size:0.96rem;color:#e2e8f0;font-weight:700;margin-top:2px;">${sub}</div>`;
+            el.classList.add('show');
+            if (hilowFlashTimer) clearTimeout(hilowFlashTimer);
+            hilowFlashTimer = setTimeout(() => el.classList.remove('show'), 4200);
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -31934,6 +32201,8 @@
             if (pickemGameSyncInt) { clearInterval(pickemGameSyncInt); pickemGameSyncInt = null; }
             if (ouTickInt) { clearInterval(ouTickInt); ouTickInt = null; }
             if (ouGameSyncInt) { clearInterval(ouGameSyncInt); ouGameSyncInt = null; }
+            if (hilowTickInt) { clearInterval(hilowTickInt); hilowTickInt = null; }
+            if (hilowAnimRaf) { cancelAnimationFrame(hilowAnimRaf); hilowAnimRaf = 0; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -31945,6 +32214,9 @@
             document.body.classList.add('games-active');
             if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
             renderArcadeOverlay();
+            if (arcadeGameId === 'hilow') {
+                hilowTickInt = setInterval(updateHilowTimerUI, 250);
+            }
             if (arcadeGameId === 'pickem') {
                 pickemTickInt = setInterval(updatePickemTimerUI, 250);
                 pickemGameSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'pickem') syncPickemGameFromMatchups(); }, 12000);
@@ -31995,6 +32267,9 @@
             if (ouTickInt) { clearInterval(ouTickInt); ouTickInt = null; }
             if (ouGameSyncInt) { clearInterval(ouGameSyncInt); ouGameSyncInt = null; }
             if (ouFlashTimer) { clearTimeout(ouFlashTimer); ouFlashTimer = null; }
+            if (hilowTickInt) { clearInterval(hilowTickInt); hilowTickInt = null; }
+            if (hilowFlashTimer) { clearTimeout(hilowFlashTimer); hilowFlashTimer = null; }
+            if (hilowAnimRaf) { cancelAnimationFrame(hilowAnimRaf); hilowAnimRaf = 0; }
             clearTunePhaseTimer();
             stopTuneAudio();
             clearDerbyTimers();
@@ -32927,6 +33202,7 @@
             openOuGameModal,
             openOuCustomModal,
             openLiveOddsModal,
+            setHilowDemo: (patch) => { arcadeState.hilow = { ...arcadeState.hilow, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,
