@@ -464,6 +464,30 @@ function normalizeSurvivor(sv) {
     if (!out.results || typeof out.results !== 'object') out.results = {};
     return out;
 }
+function sanitizePickemGame(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const awayLabel = String(raw.awayLabel || '').trim().toUpperCase().slice(0, 12);
+    const homeLabel = String(raw.homeLabel || '').trim().toUpperCase().slice(0, 12);
+    if (!awayLabel || !homeLabel) return null;
+    const league = String(raw.league || '').trim().toUpperCase().slice(0, 16);
+    return {
+        gameId: String(raw.gameId || '').trim().slice(0, 64),
+        league: league || 'GAME',
+        awayLabel,
+        homeLabel,
+        awayName: String(raw.awayName || awayLabel).trim().slice(0, 48),
+        homeName: String(raw.homeName || homeLabel).trim().slice(0, 48),
+        awayLogo: /^https?:\/\//i.test(String(raw.awayLogo || '')) ? String(raw.awayLogo).trim().slice(0, 240) : '',
+        homeLogo: /^https?:\/\//i.test(String(raw.homeLogo || '')) ? String(raw.homeLogo).trim().slice(0, 240) : '',
+        awayColor: /^#[0-9a-f]{3,8}$/i.test(String(raw.awayColor || '')) ? String(raw.awayColor) : '#1d4ed8',
+        homeColor: /^#[0-9a-f]{3,8}$/i.test(String(raw.homeColor || '')) ? String(raw.homeColor) : '#dc2626',
+        awayScore: Math.max(0, Number(raw.awayScore) || 0),
+        homeScore: Math.max(0, Number(raw.homeScore) || 0),
+        statusText: String(raw.statusText || '').trim().slice(0, 36),
+        isLive: !!raw.isLive,
+        isFinal: !!raw.isFinal
+    };
+}
 function defaultPickemState() {
     return {
         idx: 0,
@@ -477,6 +501,7 @@ function defaultPickemState() {
         timerSec: 25,
         closesAt: Date.now() + 25000,
         recentIds: ['pk1'],
+        game: null,
         q: { ...PICKEM_DECK[0] },
         votes: {},       // pid -> idx
         lastWinners: [], // [{ name, avatar, pts, streak }]
@@ -493,6 +518,7 @@ function normalizePickem(pk) {
     if (!out.votes || typeof out.votes !== 'object') out.votes = {};
     if (!Array.isArray(out.recentIds)) out.recentIds = [];
     if (!Array.isArray(out.lastWinners)) out.lastWinners = [];
+    out.game = sanitizePickemGame(out.game);
     out.isDouble = !!out.isDouble;
     out.resolved = !!out.resolved;
     return out;
@@ -693,6 +719,7 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 ptsValue: pk.isDouble ? 200 : 100,
                 timerSec: Number(pk.timerSec) || 25,
                 closesAt: pk.locked || pk.revealed ? 0 : Number(pk.closesAt || 0),
+                game: pk.game || null,
                 q: pk.q,
                 voteCounts: countVotes(pk.votes, optsLen),
                 voteAvatars,
@@ -1204,6 +1231,48 @@ module.exports = async (req, res) => {
                 res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
                 return;
             }
+            if (action === 'pickem_set_game') {
+                const pk = normalizePickem(state.pickem);
+                pk.game = body.game ? sanitizePickemGame(body.game) : null;
+                if (pk.game && body.matchSport) {
+                    const lg = String(pk.game.league || '').toLowerCase();
+                    const mapped = lg.includes('nfl') || lg.includes('ncaaf') ? 'nfl'
+                        : lg.includes('nba') || lg.includes('ncaam') || lg.includes('wnba') ? 'nba'
+                        : lg.includes('mlb') ? 'mlb'
+                        : lg.includes('nhl') ? 'nhl' : '';
+                    if (mapped && PICKEM_CATS.some((c) => c.id === mapped)) {
+                        pk.catFilter = mapped;
+                        if (body.autoProp && pk.q?.sport !== mapped) {
+                            const nextProp = pickNextPickemProp(pk);
+                            const idx = PICKEM_DECK.findIndex((p) => p.id === nextProp.id);
+                            pk.idx = idx >= 0 ? idx : 0;
+                            pk.q = { ...nextProp };
+                            pk.recentIds = [...(pk.recentIds || []).slice(-12), nextProp.id];
+                        }
+                    }
+                }
+                state.pickem = pk;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
+            if (action === 'pickem_sync_game') {
+                const pk = normalizePickem(state.pickem);
+                if (pk.game && body.gameId && String(pk.game.gameId) === String(body.gameId)) {
+                    pk.game = {
+                        ...pk.game,
+                        awayScore: Math.max(0, Number(body.awayScore) || 0),
+                        homeScore: Math.max(0, Number(body.homeScore) || 0),
+                        statusText: String(body.statusText || pk.game.statusText || '').trim().slice(0, 36),
+                        isLive: !!body.isLive,
+                        isFinal: !!body.isFinal
+                    };
+                    state.pickem = pk;
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
             if (action === 'pickem_custom') {
                 const pk = normalizePickem(state.pickem);
                 const qText = String(body.q || '').trim().slice(0, 140);
@@ -1212,6 +1281,9 @@ module.exports = async (req, res) => {
                     pk.round = Math.max(1, Number(pk.round || 1)) + 1;
                     pk.q = { id: `custom_${Date.now()}`, sport: 'bar', cat: 'LIVE BAR PROP', q: qText, opts: rawOpts };
                     pk.isDouble = !!body.isDouble;
+                    if (Object.prototype.hasOwnProperty.call(body, 'game')) {
+                        pk.game = body.game ? sanitizePickemGame(body.game) : null;
+                    }
                     pk.votes = {};
                     pk.locked = false;
                     pk.revealed = false;
@@ -1311,6 +1383,7 @@ module.exports = async (req, res) => {
                     timerSec,
                     closesAt: Date.now() + timerSec * 1000,
                     recentIds: [...(pk.recentIds || []).slice(-12), nextProp.id],
+                    game: pk.game || null,
                     q: { ...nextProp },
                     votes: {},
                     lastWinners: [],

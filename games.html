@@ -163,6 +163,15 @@
   .pk-pill.lock { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
   .pk-timer { height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; }
   .pk-timer-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #facc15, #22c55e); transition: width 0.25s linear; }
+  .pk-match { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 10px; background: linear-gradient(90deg, var(--pk-ac, #1e3a8a) 0%, #0b1428 32%, #0b1428 68%, var(--pk-hc, #7f1d1d) 100%); border: 1px solid rgba(255,255,255,0.22); }
+  .pk-m-side { display: flex; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.94rem; color: #fff; }
+  .pk-m-side.home { flex-direction: row-reverse; }
+  .pk-m-side img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+  .pk-m-sc { color: #fde047; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .pk-m-mid { text-align: center; font-family: 'Oswald', sans-serif; line-height: 1.08; flex-shrink: 0; }
+  .pk-m-mid small { display: block; font-size: 0.6rem; color: #cbd5e1; letter-spacing: 0.7px; }
+  .pk-m-mid span { font-size: 0.72rem; font-weight: 700; color: #fde047; }
+  .pk-m-mid span.live { color: #4ade80; }
   .pk-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .pk-opt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 12px; border-radius: 11px; background: #0b1428; border: 2px solid var(--pk-c, #3b82f6); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.98rem; cursor: pointer; text-align: left; }
   .pk-opt .pk-fill { position: absolute; inset: 0 auto 0 0; background: var(--pk-bg, rgba(59,130,246,0.28)); pointer-events: none; transition: width 0.3s ease; }
@@ -439,6 +448,13 @@
       const pctTime = pk.closesAt && pk.timerSec ? Math.max(0, Math.min(100, (secs / pk.timerSec) * 100)) : 0;
       const myWon = pk.revealed && me.myPickem !== null && me.myPickem !== undefined && Number(me.myPickem) === Number(pk.answerIdx);
       const myMissed = pk.revealed && me.myPickem !== null && me.myPickem !== undefined && Number(me.myPickem) !== Number(pk.answerIdx);
+      const pg = pk.game;
+      const showPgSc = pg && (pg.isLive || pg.isFinal || pg.awayScore > 0 || pg.homeScore > 0);
+      const matchHtml = pg ? `<div class="pk-match" style="--pk-ac:${esc(pg.awayColor || '#1e3a8a')};--pk-hc:${esc(pg.homeColor || '#7f1d1d')};">
+        <div class="pk-m-side">${pg.awayLogo ? `<img src="${esc(pg.awayLogo)}" alt="">` : ''}<span>${esc(pg.awayLabel)}</span>${showPgSc ? `<span class="pk-m-sc">${Number(pg.awayScore)||0}</span>` : ''}</div>
+        <div class="pk-m-mid"><small>${esc(pg.league || 'GAME')}</small><span class="${pg.isLive ? 'live' : ''}">${esc(pg.isLive ? `● ${pg.statusText || 'LIVE'}` : (pg.isFinal ? 'FINAL' : (pg.statusText || 'VS')))}</span></div>
+        <div class="pk-m-side home">${pg.homeLogo ? `<img src="${esc(pg.homeLogo)}" alt="">` : ''}<span>${esc(pg.homeLabel)}</span>${showPgSc ? `<span class="pk-m-sc">${Number(pg.homeScore)||0}</span>` : ''}</div>
+      </div>` : '';
       mt.innerHTML = `<div class="card">
         <div class="pk-hud">
           <span class="pk-pill">RD ${Number(pk.round || 1)} • ${esc(pk.q.cat || 'PROP')}</span>
@@ -448,6 +464,7 @@
           </span>
         </div>
         ${!pk.locked && !pk.revealed && pk.closesAt ? `<div class="pk-timer"><div class="pk-timer-fill" style="width:${pctTime}%;"></div></div>` : ''}
+        ${matchHtml}
         <div class="title" style="margin:2px 0;">${esc(pk.q.q)}</div>
         ${myWon ? `<div class="pk-res win">🎉 WINNER! +${pk.roundSummary?.topWinner?.pts || pk.ptsValue || 100} PTS${me.streak ? ` • ${me.streak}🔥 STREAK` : ''}</div>` : (myMissed ? `<div class="pk-res miss">❌ MISSED — CORRECT: ${String.fromCharCode(65 + Number(pk.answerIdx))}. ${esc(pk.q.opts[pk.answerIdx] || '')}</div>` : '')}
         <div class="pk-opts">
@@ -693,7 +710,7 @@
       enabledGames: Object.keys(GAME_META), holidayTheme: holOverride, playersCount: 18,
       me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, lives: 1, maxLives: 2, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC', 'DET'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
       squares: { league: 'NFL', statusText: 'Q3 • 4:12', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡' }, { label:'HALF', awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥' }], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '3,0': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '3,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
-      pickem: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, answerIdx: -1, isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000, q: { id:'pk1', sport:'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [10, 5, 2, 1], totalVotes: 18, lastWinners: [], hotStreaks: [], roundSummary: null },
+      pickem: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, answerIdx: -1, isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000, game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false }, q: { id:'pk1', sport:'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [10, 5, 2, 1], totalVotes: 18, lastWinners: [], hotStreaks: [], roundSummary: null },
       ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
       survivor: {
         round: 2, maxLives: 2, locked: false, revealed: false, totalPlayers: 18, aliveCount: 14,

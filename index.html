@@ -5178,6 +5178,16 @@
         .tv-pk-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #facc15, #22c55e); transform-origin: left center; transform: scaleX(1); transition: transform 0.25s linear; }
         .tv-pk-timer-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2vh, 1.35rem); color: #fde047; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
         .tv-pk-timer-num.urg { color: #f87171; }
+        .tv-pk-match { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 12px; background: linear-gradient(90deg, var(--pk-ac, #1e3a8a) 0%, #0b1428 28%, #0b1428 72%, var(--pk-hc, #7f1d1d) 100%); border: 1.5px solid rgba(255,255,255,0.24); padding: 6px 14px; flex-shrink: 0; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+        .tv-pk-m-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .tv-pk-m-side.home { flex-direction: row-reverse; }
+        .tv-pk-m-side img { width: clamp(24px, 3.6vh, 34px); height: clamp(24px, 3.6vh, 34px); object-fit: contain; flex-shrink: 0; }
+        .tv-pk-m-abbr { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.35rem, 2.8vh, 1.95rem); line-height: 0.9; color: #fff; letter-spacing: 0.4px; }
+        .tv-pk-m-sc { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3.1vh, 2.15rem); line-height: 0.88; color: #fde047; font-variant-numeric: tabular-nums; }
+        .tv-pk-m-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; flex-shrink: 0; text-align: center; }
+        .tv-pk-m-lg { font-family: 'Oswald', sans-serif; font-size: 0.62rem; font-weight: 800; letter-spacing: 1px; color: #cbd5e1; text-transform: uppercase; }
+        .tv-pk-m-st { font-family: 'Oswald', sans-serif; font-size: clamp(0.7rem, 1.4vh, 0.86rem); font-weight: 700; letter-spacing: 0.6px; color: #fde047; white-space: nowrap; }
+        .tv-pk-m-st.live { color: #4ade80; }
         .tv-pk-qbox { border-radius: 14px; background: linear-gradient(135deg, #0b1428 0%, #172554 100%); border: 2px solid rgba(255,215,0,0.45); padding: clamp(9px, 1.6vh, 16px) clamp(12px, 1.8vw, 22px); text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
         .tv-pk-q { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.2vh, 2.3rem); line-height: 1.1; color: #fff; text-transform: uppercase; letter-spacing: 0.4px; }
         .tv-pk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(7px, 1.3vh, 14px); flex: 1 1 0; min-height: 0; }
@@ -28734,6 +28744,7 @@
                 cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}],
                 locked: false, revealed: false, resolved: false, answerIdx: -1,
                 isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000,
+                game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false },
                 q: { id:'pk1', sport:'nfl', cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] },
                 voteCounts: [10, 5, 2, 1],
                 voteAvatars: { '0':['🔥','⚡','👑','🎯','🍺'], '1':['⭐','🏈','🦅'], '2':['🎲','💥'], '3':['😅'] },
@@ -29446,7 +29457,7 @@
             const sig = [
                 g,
                 g === 'squares' ? `${sqObj.locked?1:0}:${(sqObj.winners||[]).length}:${sqObj.gameId||''}` : '',
-                g === 'pickem' ? (() => { const pk = arcadeState.pickem || {}; return `${pk.round||1}:${pk.catFilter||'all'}:${pk.isDouble?1:0}:${pk.locked?1:0}:${pk.revealed?1:0}`; })() : '',
+                g === 'pickem' ? (() => { const pk = arcadeState.pickem || {}; return `${pk.round||1}:${pk.catFilter||'all'}:${pk.isDouble?1:0}:${pk.locked?1:0}:${pk.revealed?1:0}:${pk.game?.gameId||''}:${pk.game?.awayLabel||''}`; })() : '',
                 g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
@@ -29463,12 +29474,14 @@
                 const pk = arcadeState.pickem || {};
                 const cats = (pk.cats && pk.cats.length) ? pk.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}];
                 const curC = pk.catFilter || 'all';
-                cHtml = `<select class="tv-pk-cat-sel" id="gmPickemCatSel" aria-label="Prop Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
+                const gLbl = pk.game ? `🏈 ${escapeHtml(pk.game.awayLabel)} vs ${escapeHtml(pk.game.homeLabel)}` : '🏈 Game';
+                cHtml = `<button class="bingo-act-btn" data-act="pickem_game_modal" title="Link prop to a live game">${gLbl}</button>` +
+                    `<select class="tv-pk-cat-sel" id="gmPickemCatSel" aria-label="Prop Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
                     `<button class="bingo-act-btn${pk.isDouble ? ' primary' : ''}" data-act="pickem_toggle_double">${pk.isDouble ? '🔥 2X ON' : '2X'}</button>` +
                     `<button class="bingo-act-btn" data-act="${pk.locked ? 'pickem_unlock' : 'pickem_lock'}">${pk.locked ? '🔓 Open' : '🔒 Lock'}</button>` +
                     `<button class="bingo-act-btn primary" data-act="pickem_reveal_modal">✅ Reveal</button>` +
                     `<button class="bingo-act-btn" data-act="pickem_custom_modal">✏️ Custom</button>` +
-                    `<button class="bingo-act-btn" data-act="pickem_next">➡ Next Prop</button>`;
+                    `<button class="bingo-act-btn" data-act="pickem_next">➡ Next</button>`;
             }
             else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
             else if (g === 'survivor') {
@@ -29720,6 +29733,13 @@
                 } else {
                     stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">⚡ PROP PICK'EM</span><span style="color:#94a3b8;font-family:'Oswald',sans-serif;font-size:0.78rem;">Scan QR to lock in your pick • Correct picks build streaks (+25 bonus each)!</span></div>`;
                 }
+                const pg = pk.game || null;
+                const showPgSc = pg && (pg.isLive || pg.isFinal || pg.awayScore > 0 || pg.homeScore > 0);
+                const matchHtml = pg ? `<div class="tv-pk-match" style="--pk-ac:${escapeHtml(pg.awayColor || '#1e3a8a')};--pk-hc:${escapeHtml(pg.homeColor || '#7f1d1d')};">
+                    <div class="tv-pk-m-side">${pg.awayLogo ? `<img src="${escapeHtml(pg.awayLogo)}" alt="">` : ''}<span class="tv-pk-m-abbr">${escapeHtml(pg.awayLabel)}</span>${showPgSc ? `<span class="tv-pk-m-sc">${Number(pg.awayScore)||0}</span>` : ''}</div>
+                    <div class="tv-pk-m-mid"><span class="tv-pk-m-lg">${escapeHtml(pg.league || 'GAME')}</span><span class="tv-pk-m-st${pg.isLive?' live':''}">${escapeHtml(pg.isLive ? `● ${pg.statusText || 'LIVE'}` : (pg.isFinal ? 'FINAL' : (pg.statusText || 'VS')))}</span></div>
+                    <div class="tv-pk-m-side home">${pg.homeLogo ? `<img src="${escapeHtml(pg.homeLogo)}" alt="">` : ''}<span class="tv-pk-m-abbr">${escapeHtml(pg.homeLabel)}</span>${showPgSc ? `<span class="tv-pk-m-sc">${Number(pg.homeScore)||0}</span>` : ''}</div>
+                </div>` : '';
                 const html = `<div class="tv-pk-wrap">
                     <div class="tv-pk-hud">
                         <div class="tv-pk-badges">
@@ -29729,6 +29749,7 @@
                         </div>
                         ${timerHtml}
                     </div>
+                    ${matchHtml}
                     <div class="tv-pk-qbox"><div class="tv-pk-q">${escapeHtml(q.q||'')}</div></div>
                     <div class="tv-pk-grid">${cardsHtml}</div>
                     ${stripHtml}
@@ -30192,6 +30213,7 @@
                 }
                 return;
             }
+            if (act === 'pickem_game_modal') { openPickemGameModal(); return; }
             if (act === 'pickem_reveal_modal') { openPickemRevealModal(); return; }
             if (act === 'pickem_custom_modal') { openPickemCustomModal(); return; }
             if (act === 'pickem_resolve') {
@@ -30724,11 +30746,116 @@
                 };
             });
         }
+        let pickemGameSyncInt = null;
+        let pkLastGameSyncSig = '';
+        function pickemGameFromMatchup(g) {
+            if (!g || !g.away || !g.home) return null;
+            return {
+                gameId: String(g.id || ''),
+                league: String(g.leagueLabel || g.league || 'GAME').toUpperCase(),
+                awayLabel: String(g.away.abbr || '').toUpperCase(),
+                homeLabel: String(g.home.abbr || '').toUpperCase(),
+                awayName: String(g.away.name || g.away.abbr || ''),
+                homeName: String(g.home.name || g.home.abbr || ''),
+                awayLogo: g.away.logo || '',
+                homeLogo: g.home.logo || '',
+                awayColor: g.away.color || '#1d4ed8',
+                homeColor: g.home.color || '#dc2626',
+                awayScore: Math.max(0, Number(g.away.score) || 0),
+                homeScore: Math.max(0, Number(g.home.score) || 0),
+                statusText: String(g.status || g.timeCenter || (g.isFinal ? 'FINAL' : (g.isLive ? 'LIVE' : 'VS'))).slice(0, 36),
+                isLive: !!g.isLive,
+                isFinal: !!g.isFinal
+            };
+        }
+        async function syncPickemGameFromMatchups(force = false) {
+            if (!arcadeActive || arcadeGameId !== 'pickem') return;
+            const cur = arcadeState.pickem?.game;
+            if (!cur || !cur.gameId) return;
+            const g = (liveMatchups || []).find((m) => m && String(m.id) === String(cur.gameId));
+            if (!g) return;
+            const next = pickemGameFromMatchup(g);
+            if (!next) return;
+            const sig = `${next.gameId}:${next.awayScore}-${next.homeScore}:${next.statusText}:${next.isLive?1:0}:${next.isFinal?1:0}`;
+            if (!force && sig === pkLastGameSyncSig) return;
+            pkLastGameSyncSig = sig;
+            arcadeState.pickem.game = next;
+            renderArcadeOverlay();
+            if (canUseBingoApi()) await arcadeApiPost({ action: 'pickem_sync_game', gameId: next.gameId, awayScore: next.awayScore, homeScore: next.homeScore, statusText: next.statusText, isLive: next.isLive, isFinal: next.isFinal });
+        }
+        function openPickemGameModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const list = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr);
+            list.sort((a, b) => (b.isLive ? 2 : (b.isPregame ? 1 : 0)) - (a.isLive ? 2 : (a.isPregame ? 1 : 0)));
+            const curId = String(arcadeState.pickem?.game?.gameId || '');
+            const rowsHtml = list.length ? list.slice(0, 24).map((g) => {
+                const isCur = curId && String(g.id) === curId;
+                const badge = g.isLive ? `● ${g.away.score ?? 0}-${g.home.score ?? 0} • ${g.status || 'LIVE'}` : (g.isFinal ? `FINAL ${g.away.score ?? 0}-${g.home.score ?? 0}` : (g.timeCenter || g.status || 'UPCOMING'));
+                return `<button type="button" class="sq-game-row pk-pick-game${isCur ? ' active' : ''}" data-gid="${escapeHtml(String(g.id))}" style="width:100%;text-align:left;cursor:pointer;${isCur ? 'border-color:#ffd700;' : ''}">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <span class="bingo-pill" style="font-size:0.65rem;">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}</span>
+                        ${g.away.logo ? `<img src="${escapeHtml(g.away.logo)}" alt="">` : ''}<b>${escapeHtml(g.away.abbr)}</b> vs <b>${escapeHtml(g.home.abbr)}</b>${g.home.logo ? `<img src="${escapeHtml(g.home.logo)}" alt="">` : ''}
+                    </span>
+                    <span style="font-size:0.76rem;color:${g.isLive ? '#4ade80' : '#cbd5e1'};">${escapeHtml(badge)}</span>
+                </button>`;
+            }).join('') : `<div style="text-align:center;color:#94a3b8;padding:12px;">No live or upcoming games loaded yet — use Custom Matchup below.</div>`;
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">🏈 LINK PROP TO A GAME</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <label style="font-size:0.8rem;color:#fde047;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;"><input type="checkbox" id="pkMatchSportChk" checked style="width:16px;height:16px;"> Auto-match prop deck to game's sport</label>
+                    <button type="button" class="bingo-act-btn" id="pkClearGameBtn">🚫 General / No Game</button>
+                </div>
+                <div class="sq-game-list">${rowsHtml}</div>
+                <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <input type="text" id="pkCustAway" placeholder="AWAY (e.g. CHI)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
+                    <span style="color:#94a3b8;font-weight:700;">vs</span>
+                    <input type="text" id="pkCustHome" placeholder="HOME (e.g. GB)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
+                    <select id="pkCustLg" class="tv-pk-cat-sel"><option value="NFL">NFL</option><option value="NBA">NBA</option><option value="MLB">MLB</option><option value="NHL">NHL</option><option value="OTHER">OTHER</option></select>
+                    <button type="button" class="bingo-act-btn primary" id="pkApplyCustGameBtn">Use Custom</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            const applyGame = async (gameObj) => {
+                const matchSport = !!$('pkMatchSportChk')?.checked;
+                closeSqModal();
+                window._gmCtrlSig = '';
+                arcadeState.pickem.game = gameObj;
+                pkLastGameSyncSig = '';
+                if (canUseBingoApi()) {
+                    await arcadeApiPost({ action: 'pickem_set_game', game: gameObj, matchSport, autoProp: matchSport });
+                } else {
+                    renderArcadeOverlay();
+                }
+            };
+            $('pkClearGameBtn').onclick = () => applyGame(null);
+            $('pkApplyCustGameBtn').onclick = () => {
+                const away = ($('pkCustAway').value || '').trim().toUpperCase();
+                const home = ($('pkCustHome').value || '').trim().toUpperCase();
+                if (!away || !home) return;
+                applyGame({ gameId: `cust_${Date.now()}`, league: $('pkCustLg').value || 'GAME', awayLabel: away, homeLabel: home, awayName: away, homeName: home, awayLogo: '', homeLogo: '', awayColor: '#1d4ed8', homeColor: '#dc2626', awayScore: 0, homeScore: 0, statusText: 'LIVE', isLive: false, isFinal: false });
+            };
+            body.querySelectorAll('.pk-pick-game').forEach((btn) => {
+                btn.onclick = () => {
+                    const g = (liveMatchups || []).find((m) => m && String(m.id) === btn.dataset.gid);
+                    if (g) applyGame(pickemGameFromMatchup(g));
+                };
+            });
+        }
         function openPickemCustomModal() {
             const body = $('sqModalBody'), bg = $('sqModalBg');
             if (!body || !bg) return;
+            const curGame = arcadeState.pickem?.game || null;
+            const tickerGames = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr).slice(0, 16);
+            const optCur = curGame ? `<option value="__keep__" selected>Current: ${escapeHtml(curGame.awayLabel)} vs ${escapeHtml(curGame.homeLabel)} (${escapeHtml(curGame.league || 'GAME')})</option>` : '';
+            const optGames = tickerGames.map((g) => `<option value="${escapeHtml(String(g.id))}">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}: ${escapeHtml(g.away.abbr)} vs ${escapeHtml(g.home.abbr)}</option>`).join('');
             body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✏️ CREATE LIVE BAR PROP</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
+                    <label style="font-size:0.78rem;color:#cbd5e1;font-weight:700;">Attach to Game (optional)</label>
+                    <select id="pkCustGameSel" style="padding:8px 10px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;font-size:0.88rem;">
+                        ${optCur}
+                        <option value="__none__"${!curGame ? ' selected' : ''}>🚫 No Game (General / Bar Fun)</option>
+                        ${optGames}
+                    </select>
                     <label style="font-size:0.78rem;color:#cbd5e1;font-weight:700;">Prop Question</label>
                     <input type="text" id="pkCustQ" placeholder="e.g. Will Bears convert this 3rd down?" maxlength="140" style="padding:10px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;font-size:0.95rem;">
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -30752,14 +30879,21 @@
                 const q = ($('pkCustQ').value || '').trim();
                 const opts = ['pkCustO0','pkCustO1','pkCustO2','pkCustO3'].map((id) => ($(id).value || '').trim()).filter(Boolean);
                 const isDouble = !!$('pkCustDbl').checked;
+                const gVal = $('pkCustGameSel')?.value || '__keep__';
+                let nextGame = curGame;
+                if (gVal === '__none__') nextGame = null;
+                else if (gVal !== '__keep__') {
+                    const matched = (liveMatchups || []).find((m) => m && String(m.id) === gVal);
+                    if (matched) nextGame = pickemGameFromMatchup(matched);
+                }
                 if (!q || opts.length < 2) return;
                 closeSqModal();
                 window._gmCtrlSig = '';
                 if (canUseBingoApi()) {
-                    await arcadeApiPost({ action: 'pickem_custom', q, opts, isDouble });
+                    await arcadeApiPost({ action: 'pickem_custom', q, opts, isDouble, game: nextGame });
                 } else {
                     const nextR = (Number(arcadeState.pickem.round) || 1) + 1;
-                    arcadeState.pickem = { ...arcadeState.pickem, round: nextR, isDouble, ptsValue: isDouble ? 200 : 100, locked: false, revealed: false, resolved: false, answerIdx: -1, q: { id: `custom_${Date.now()}`, sport: 'bar', cat: 'LIVE BAR PROP', q, opts }, voteCounts: Array(opts.length).fill(0), voteAvatars: {}, totalVotes: 0, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
+                    arcadeState.pickem = { ...arcadeState.pickem, round: nextR, isDouble, ptsValue: isDouble ? 200 : 100, locked: false, revealed: false, resolved: false, answerIdx: -1, game: nextGame, q: { id: `custom_${Date.now()}`, sport: 'bar', cat: 'LIVE BAR PROP', q, opts }, voteCounts: Array(opts.length).fill(0), voteAvatars: {}, totalVotes: 0, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
                     renderArcadeOverlay();
                 }
             };
@@ -30779,6 +30913,7 @@
             if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
             if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
+            if (pickemGameSyncInt) { clearInterval(pickemGameSyncInt); pickemGameSyncInt = null; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -30792,6 +30927,8 @@
             renderArcadeOverlay();
             if (arcadeGameId === 'pickem') {
                 pickemTickInt = setInterval(updatePickemTimerUI, 250);
+                pickemGameSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'pickem') syncPickemGameFromMatchups(); }, 12000);
+                setTimeout(() => syncPickemGameFromMatchups(true), 1200);
             }
             if (arcadeGameId === 'squares') {
                 squaresAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'squares') syncSquaresFromMatchups(); }, 12000);
@@ -30827,6 +30964,7 @@
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
             if (svFlashTimer) { clearTimeout(svFlashTimer); svFlashTimer = null; }
             if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
+            if (pickemGameSyncInt) { clearInterval(pickemGameSyncInt); pickemGameSyncInt = null; }
             if (pkFlashTimer) { clearTimeout(pkFlashTimer); pkFlashTimer = null; }
             clearTunePhaseTimer();
             stopTuneAudio();
@@ -31752,6 +31890,7 @@
             setSurvivorDemo: (patch) => { arcadeState.survivor = { ...arcadeState.survivor, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             setPickemDemo: (patch) => { arcadeState.pickem = { ...arcadeState.pickem, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             openPickemRevealModal,
+            openPickemGameModal,
             openPickemCustomModal,
             openBingoPicker,
             closeBingoPicker,
