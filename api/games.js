@@ -26,13 +26,40 @@ const HILOW_DECK = [
     { id: 'nba_rings', cat: 'NBA TITLES', left: { name: 'Chicago Bulls', sub: 'Franchise Total', val: 6 }, right: { name: 'San Antonio Spurs', sub: 'Franchise Total', val: 5 } }
 ];
 
+const PICKEM_CATS = [
+    { id: 'all', label: 'All Sports' },
+    { id: 'nfl', label: 'NFL' },
+    { id: 'nba', label: 'NBA' },
+    { id: 'mlb', label: 'MLB' },
+    { id: 'nhl', label: 'NHL' },
+    { id: 'chicago', label: 'Chicago' },
+    { id: 'bar', label: 'Bar Night' }
+];
 const PICKEM_DECK = [
-    { id: 'pk1', cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] },
-    { id: 'pk2', cat: 'FOOTBALL PROP', q: 'Which team scores NEXT?', opts: ['Away Team', 'Home Team', 'No Score This Qtr', 'Def / ST Score'] },
-    { id: 'pk3', cat: 'NBA LIVE PROP', q: 'Next basket in the game?', opts: ['3-Pointer', 'Layup / Dunk', 'Mid-Range Jumper', 'Free Throw'] },
-    { id: 'pk4', cat: 'MLB LIVE PROP', q: 'Result of the NEXT plate appearance?', opts: ['Strikeout', 'Base Hit', 'Walk / HBP', 'Out in Play'] },
-    { id: 'pk5', cat: 'NHL LIVE PROP', q: 'What happens FIRST in this period?', opts: ['Power Play', 'Goal Scored', 'Icing Call', 'Timeout / Fight'] },
-    { id: 'pk6', cat: 'GAME NIGHT PROP', q: 'Who wins the final quarter / period?', opts: ['Away by 5+', 'Away by 1–4', 'Home by 1–4', 'Home by 5+'] }
+    { id: 'pk1', sport: 'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] },
+    { id: 'pk2', sport: 'nfl', cat: 'NFL LIVE PROP', q: 'Next play from scrimmage?', opts: ['Run Left / Middle', 'Run Right / Outside', 'Short Pass (≤10 yds)', 'Deep Pass (11+ yds)'] },
+    { id: 'pk3', sport: 'nfl', cat: 'NFL RED ZONE', q: 'Which team scores NEXT?', opts: ['Away Team TD', 'Away Team FG', 'Home Team TD', 'Home Team FG'] },
+    { id: 'pk4', sport: 'nfl', cat: 'NFL GAME FLOW', q: 'Next penalty called on the field?', opts: ['False Start / Holding', 'Pass Interference', 'Offsides / Unsportsman.', 'No Flag Next 3 Plays'] },
+    { id: 'pk5', sport: 'nfl', cat: 'NFL HALFTIME', q: 'First score of the 2nd Half?', opts: ['Passing TD', 'Rushing TD', 'Field Goal', 'Turnover / Def TD'] },
+    { id: 'pk6', sport: 'nba', cat: 'NBA LIVE PROP', q: 'How is the NEXT basket scored?', opts: ['3-Pointer', 'Layup / Dunk', 'Mid-Range Jumper', 'Free Throw'] },
+    { id: 'pk7', sport: 'nba', cat: 'NBA MOMENTUM', q: 'Next whistle on the court?', opts: ['Shooting Foul', 'Turnover / Travel', 'Out of Bounds', 'Timeout Called'] },
+    { id: 'pk8', sport: 'nba', cat: 'NBA CRUNCH TIME', q: 'Who hits the next 3-pointer?', opts: ['Away Starter', 'Away Bench', 'Home Starter', 'Home Bench'] },
+    { id: 'pk9', sport: 'nba', cat: 'NBA QUARTER PROP', q: 'Final margin of THIS quarter?', opts: ['Away by 5+', 'Away by 1–4', 'Home by 1–4', 'Home by 5+'] },
+    { id: 'pk10', sport: 'mlb', cat: 'MLB AT-BAT PROP', q: 'Result of the NEXT plate appearance?', opts: ['Strikeout', 'Base Hit', 'Walk / HBP', 'Out in Play'] },
+    { id: 'pk11', sport: 'mlb', cat: 'MLB PITCH CALL', q: 'First pitch of the next batter?', opts: ['Fastball — Strike', 'Fastball — Ball', 'Off-Speed — Strike', 'Ball Put in Play'] },
+    { id: 'pk12', sport: 'mlb', cat: 'MLB INNING PROP', q: 'Runs scored in THIS half-inning?', opts: ['0 Runs (Scoreless)', '1 Run', '2 Runs', '3+ Runs (Big Inning)'] },
+    { id: 'pk13', sport: 'mlb', cat: 'MLB BIG MOMENT', q: 'Next extra-base hit?', opts: ['Double (2B)', 'Triple (3B)', 'Solo Home Run', '2+ Run Home Run'] },
+    { id: 'pk14', sport: 'nhl', cat: 'NHL LIVE PROP', q: 'What happens FIRST in this period?', opts: ['Power Play / Penalty', 'Goal Scored', 'Icing Call', 'Big Hit / Fight'] },
+    { id: 'pk15', sport: 'nhl', cat: 'NHL GOAL CALL', q: 'How is the NEXT goal scored?', opts: ['Even Strength', 'Power Play Goal', 'Tip-In / Rebound', 'Breakaway / EN'] },
+    { id: 'pk16', sport: 'nhl', cat: 'NHL PERIOD PROP', q: 'Shots on goal next 5 minutes?', opts: ['0–2 Shots', '3–4 Shots', '5–6 Shots', '7+ Shots'] },
+    { id: 'pk17', sport: 'chicago', cat: 'CHICAGO SPORTS', q: 'Next Chicago team to win their next game?', opts: ['Bears', 'Bulls', 'Blackhawks', 'Cubs / White Sox'] },
+    { id: 'pk18', sport: 'chicago', cat: 'BEARS PROP', q: 'How do the Bears score their NEXT TD?', opts: ['Pass Under 20 Yds', 'Pass 20+ Yards', 'Rushing TD', 'Defense / Special Tms'] },
+    { id: 'pk19', sport: 'chicago', cat: 'WRIGLEY / SOUTH SIDE', q: 'Which Chicago game hits a 7+ run inning first?', opts: ['Cubs Home Game', 'Cubs Road Game', 'White Sox Home', 'White Sox Road'] },
+    { id: 'pk20', sport: 'chicago', cat: 'MADHOUSE PROP', q: 'Who leads Chicago in scoring next game?', opts: ['Starting Guard', 'Starting Forward', 'Center / Post', 'Bench Microwave'] },
+    { id: 'pk21', sport: 'bar', cat: 'BAR NIGHT PROP', q: 'Next song played on the Jukebox?', opts: ['Classic Rock', '90s / 2000s Hit', 'Country Anthem', 'Hip-Hop / Party'] },
+    { id: 'pk22', sport: 'bar', cat: 'BAR CROWD CALL', q: 'What do TV cameras show during the next break?', opts: ['Head Coach Reaction', 'Fan Sign / Crowd', 'Slow-Mo Replay', 'Beer / Truck Ad'] },
+    { id: 'pk23', sport: 'bar', cat: 'GAME NIGHT PROP', q: 'First announcer cliché in the next 5 min?', opts: ['“Momentum”', '“Physicality”', '“Red Zone / Clutch”', '“What a Play!”'] },
+    { id: 'pk24', sport: 'bar', cat: 'FINAL BUZZER', q: 'Who takes tonight’s final bar tab brag?', opts: ['Table 1–4', 'Bar Rail Crew', 'Patio Squad', 'Bartender Pick'] }
 ];
 
 const OU_DECK = [
@@ -437,6 +464,49 @@ function normalizeSurvivor(sv) {
     if (!out.results || typeof out.results !== 'object') out.results = {};
     return out;
 }
+function defaultPickemState() {
+    return {
+        idx: 0,
+        round: 1,
+        catFilter: 'all',
+        locked: false,
+        revealed: false,
+        resolved: false,
+        answerIdx: -1,
+        isDouble: false,
+        timerSec: 25,
+        closesAt: Date.now() + 25000,
+        recentIds: ['pk1'],
+        q: { ...PICKEM_DECK[0] },
+        votes: {},       // pid -> idx
+        lastWinners: [], // [{ name, avatar, pts, streak }]
+        roundSummary: null,
+        lastEventAt: 0
+    };
+}
+function normalizePickem(pk) {
+    const base = defaultPickemState();
+    const out = { ...base, ...(pk || {}) };
+    out.round = Math.max(1, Math.floor(Number(out.round) || 1));
+    out.catFilter = PICKEM_CATS.some((c) => c.id === out.catFilter) ? out.catFilter : 'all';
+    if (!out.q || !Array.isArray(out.q.opts) || out.q.opts.length < 2) out.q = { ...PICKEM_DECK[0] };
+    if (!out.votes || typeof out.votes !== 'object') out.votes = {};
+    if (!Array.isArray(out.recentIds)) out.recentIds = [];
+    if (!Array.isArray(out.lastWinners)) out.lastWinners = [];
+    out.isDouble = !!out.isDouble;
+    out.resolved = !!out.resolved;
+    return out;
+}
+function pickNextPickemProp(cur) {
+    const cat = cur.catFilter || 'all';
+    const pool = cat === 'all' ? PICKEM_DECK : PICKEM_DECK.filter((p) => p.sport === cat);
+    const list = pool.length ? pool : PICKEM_DECK;
+    const recent = new Set((cur.recentIds || []).slice(-10));
+    let avail = list.filter((p) => !recent.has(p.id) && p.id !== cur.q?.id);
+    if (!avail.length) avail = list.filter((p) => p.id !== cur.q?.id);
+    if (!avail.length) avail = list;
+    return avail[Math.floor(Math.random() * avail.length)];
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -448,7 +518,7 @@ function emptyRoom(code) {
         players: {},
         // Per-game live state
         squares: defaultSquaresState(),
-        pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: PICKEM_DECK[0], votes: {} },
+        pickem: defaultPickemState(),
         ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
         survivor: defaultSurvivorState(),
         hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
@@ -593,13 +663,46 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 claimedCount: Object.keys(sq.cells || {}).length
             };
         })(),
-        pickem: {
-            idx: state.pickem.idx, locked: state.pickem.locked, revealed: state.pickem.revealed,
-            answerIdx: state.pickem.revealed ? state.pickem.answerIdx : -1,
-            q: state.pickem.q,
-            voteCounts: countVotes(state.pickem.votes, (state.pickem.q?.opts || []).length),
-            totalVotes: Object.keys(state.pickem.votes || {}).length
-        },
+        pickem: (() => {
+            const pk = normalizePickem(state.pickem);
+            const optsLen = (pk.q?.opts || []).length;
+            const voteAvatars = {};
+            if (pk.locked || pk.revealed) {
+                Object.entries(pk.votes || {}).forEach(([id, idx]) => {
+                    const pl = state.players[id];
+                    const k = String(Number(idx));
+                    if (!voteAvatars[k]) voteAvatars[k] = [];
+                    if (pl && voteAvatars[k].length < 8) voteAvatars[k].push(pl.avatar || '🏈');
+                });
+            }
+            const hotStreaks = Object.values(state.players || {})
+                .filter((pl) => Number(pl?.streaks?.pickem || 0) >= 2)
+                .sort((a, b) => Number(b.streaks.pickem) - Number(a.streaks.pickem) || Number(b.scores?.pickem || 0) - Number(a.scores?.pickem || 0))
+                .slice(0, 6)
+                .map((pl) => ({ name: pl.name, avatar: pl.avatar || '🔥', streak: Number(pl.streaks.pickem), score: Number(pl.scores?.pickem || 0) }));
+            return {
+                idx: pk.idx,
+                round: pk.round,
+                catFilter: pk.catFilter,
+                cats: PICKEM_CATS,
+                locked: !!pk.locked,
+                revealed: !!pk.revealed,
+                resolved: !!pk.resolved,
+                answerIdx: pk.revealed ? Number(pk.answerIdx) : -1,
+                isDouble: !!pk.isDouble,
+                ptsValue: pk.isDouble ? 200 : 100,
+                timerSec: Number(pk.timerSec) || 25,
+                closesAt: pk.locked || pk.revealed ? 0 : Number(pk.closesAt || 0),
+                q: pk.q,
+                voteCounts: countVotes(pk.votes, optsLen),
+                voteAvatars,
+                totalVotes: Object.keys(pk.votes || {}).length,
+                lastWinners: pk.lastWinners || [],
+                hotStreaks,
+                roundSummary: pk.roundSummary || null,
+                lastEventAt: Number(pk.lastEventAt || 0)
+            };
+        })(),
         ou: {
             idx: state.ou.idx, locked: state.ou.locked, revealed: state.ou.revealed,
             outcome: state.ou.revealed ? state.ou.outcome : '',
@@ -1047,23 +1150,173 @@ module.exports = async (req, res) => {
 
             // ---- PICK'EM LIVE ----
             if (action === 'pickem_vote') {
+                const pk = normalizePickem(state.pickem);
                 const idx = Number(body.idx);
-                if (!state.pickem.locked && idx >= 0 && idx < (state.pickem.q?.opts || []).length) state.pickem.votes[pid] = idx;
+                if (!pk.locked && !pk.revealed && idx >= 0 && idx < (pk.q?.opts || []).length) {
+                    pk.votes[pid] = idx;
+                }
+                state.pickem = pk;
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'pickem'));
                 return;
             }
+            if (action === 'pickem_lock' || action === 'pickem_unlock') {
+                const pk = normalizePickem(state.pickem);
+                if (action === 'pickem_lock') {
+                    pk.locked = true;
+                    pk.closesAt = 0;
+                } else if (!pk.revealed) {
+                    pk.locked = false;
+                    pk.closesAt = Date.now() + (Number(pk.timerSec) || 25) * 1000;
+                }
+                state.pickem = pk;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
+            if (action === 'pickem_toggle_double') {
+                const pk = normalizePickem(state.pickem);
+                pk.isDouble = !pk.isDouble;
+                state.pickem = pk;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
+            if (action === 'pickem_set_cat') {
+                const pk = normalizePickem(state.pickem);
+                const cat = String(body.cat || 'all').toLowerCase();
+                pk.catFilter = PICKEM_CATS.some((c) => c.id === cat) ? cat : 'all';
+                const nextProp = pickNextPickemProp(pk);
+                const idx = PICKEM_DECK.findIndex((p) => p.id === nextProp.id);
+                pk.idx = idx >= 0 ? idx : 0;
+                pk.q = { ...nextProp };
+                pk.recentIds = [...(pk.recentIds || []).slice(-12), nextProp.id];
+                pk.votes = {};
+                pk.locked = false;
+                pk.revealed = false;
+                pk.resolved = false;
+                pk.answerIdx = -1;
+                pk.lastWinners = [];
+                pk.roundSummary = null;
+                pk.closesAt = Date.now() + (Number(pk.timerSec) || 25) * 1000;
+                state.pickem = pk;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
+            if (action === 'pickem_custom') {
+                const pk = normalizePickem(state.pickem);
+                const qText = String(body.q || '').trim().slice(0, 140);
+                const rawOpts = Array.isArray(body.opts) ? body.opts.map((o) => String(o || '').trim().slice(0, 48)).filter(Boolean).slice(0, 4) : [];
+                if (qText && rawOpts.length >= 2) {
+                    pk.round = Math.max(1, Number(pk.round || 1)) + 1;
+                    pk.q = { id: `custom_${Date.now()}`, sport: 'bar', cat: 'LIVE BAR PROP', q: qText, opts: rawOpts };
+                    pk.isDouble = !!body.isDouble;
+                    pk.votes = {};
+                    pk.locked = false;
+                    pk.revealed = false;
+                    pk.resolved = false;
+                    pk.answerIdx = -1;
+                    pk.lastWinners = [];
+                    pk.roundSummary = null;
+                    pk.closesAt = Date.now() + (Number(pk.timerSec) || 25) * 1000;
+                    state.pickem = pk;
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                return;
+            }
             if (action === 'pickem_resolve') {
+                const pk = normalizePickem(state.pickem);
+                const opts = pk.q?.opts || [];
                 const ans = Number(body.answerIdx);
-                state.pickem.locked = true; state.pickem.revealed = true; state.pickem.answerIdx = ans;
-                Object.entries(state.pickem.votes || {}).forEach(([k, v]) => bumpScore(state, k, 'pickem', Number(v) === ans ? 100 : 0, Number(v) !== ans));
+                if (!Number.isFinite(ans) || ans < 0 || ans >= opts.length) {
+                    const storage = await saveRoom(room, state);
+                    res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                    return;
+                }
+                if (pk.resolved && !body.force) {
+                    const storage = await saveRoom(room, state);
+                    res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
+                    return;
+                }
+                const base = pk.isDouble ? 200 : 100;
+                const winners = [];
+                let misses = 0;
+                const loyaltyHits = [];
+                Object.entries(pk.votes || {}).forEach(([k, v]) => {
+                    const pl = state.players && state.players[k];
+                    if (Number(v) === ans) {
+                        const nextStreak = Number((pl?.streaks && pl.streaks.pickem) || 0) + 1;
+                        const bonus = 25 * Math.min(4, nextStreak);
+                        const pts = base + bonus;
+                        bumpScore(state, k, 'pickem', pts, false);
+                        if (pl) {
+                            pl.wins = Number(pl.wins || 0) + 1;
+                            winners.push({ name: pl.name, avatar: pl.avatar || '🏈', pts, streak: nextStreak });
+                            loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '🏈', pts });
+                        }
+                    } else {
+                        misses++;
+                        bumpScore(state, k, 'pickem', 0, true);
+                    }
+                });
+                winners.sort((a, b) => b.pts - a.pts || b.streak - a.streak);
+                pk.locked = true;
+                pk.revealed = true;
+                pk.resolved = true;
+                pk.answerIdx = ans;
+                pk.closesAt = 0;
+                pk.lastWinners = winners.slice(0, 8);
+                pk.roundSummary = {
+                    answerIdx: ans,
+                    answerText: opts[ans] || '',
+                    winnersCount: winners.length,
+                    missesCount: misses,
+                    isDouble: !!pk.isDouble,
+                    ptsBase: base,
+                    topWinner: winners[0] || null
+                };
+                pk.lastEventAt = Date.now();
+                state.pickem = pk;
+                if (loyaltyHits.length) {
+                    try {
+                        const { recordLoyaltyPoints } = require('./loyalty.js');
+                        if (typeof recordLoyaltyPoints === 'function') {
+                            for (const w of loyaltyHits.slice(0, 12)) {
+                                await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: true });
+                            }
+                        }
+                    } catch { /* non-fatal */ }
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
                 return;
             }
             if (action === 'pickem_next') {
-                const nextIdx = (state.pickem.idx + 1) % PICKEM_DECK.length;
-                state.pickem = { idx: nextIdx, locked: false, revealed: false, answerIdx: -1, q: PICKEM_DECK[nextIdx], votes: {} };
+                const pk = normalizePickem(state.pickem);
+                const nextRound = pk.round + 1;
+                const nextProp = pickNextPickemProp(pk);
+                const nextIdx = PICKEM_DECK.findIndex((p) => p.id === nextProp.id);
+                const timerSec = Number(pk.timerSec) || 25;
+                state.pickem = {
+                    idx: nextIdx >= 0 ? nextIdx : 0,
+                    round: nextRound,
+                    catFilter: pk.catFilter || 'all',
+                    locked: false,
+                    revealed: false,
+                    resolved: false,
+                    answerIdx: -1,
+                    isDouble: nextRound % 5 === 0,
+                    timerSec,
+                    closesAt: Date.now() + timerSec * 1000,
+                    recentIds: [...(pk.recentIds || []).slice(-12), nextProp.id],
+                    q: { ...nextProp },
+                    votes: {},
+                    lastWinners: [],
+                    roundSummary: null,
+                    lastEventAt: 0
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'pickem', true));
                 return;

@@ -5163,6 +5163,58 @@
         .tv-sv-flash.show { display: block; }
         body.rotated-90 .tv-sv-grid { grid-template-columns: 1fr; }
 
+        /* Prop Pick'em Live Broadcast Stage (Zero-flicker: no backdrop-filter or mix-blend-mode) */
+        .tv-pk-wrap { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; min-height: 0; position: relative; }
+        .tv-pk-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .tv-pk-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .tv-pk-badge { padding: 3px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.66rem, 1.3vh, 0.84rem); letter-spacing: 0.8px; text-transform: uppercase; background: #1e293b; border: 1.5px solid rgba(255,255,255,0.22); color: #e2e8f0; }
+        .tv-pk-badge.sport { background: #172554; border-color: #60a5fa; color: #dbeafe; }
+        .tv-pk-badge.dbl { background: #78350f; border-color: #ffd700; color: #fef08a; box-shadow: 0 0 12px rgba(250,204,21,0.35); }
+        .tv-pk-badge.live { background: #064e3b; border-color: #4ade80; color: #bbf7d0; }
+        .tv-pk-badge.lock { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+        .tv-pk-badge.rev { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+        .tv-pk-timer-box { display: flex; align-items: center; gap: 9px; min-width: 170px; }
+        .tv-pk-timer-track { flex: 1 1 110px; height: 9px; border-radius: 999px; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); overflow: hidden; }
+        .tv-pk-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #facc15, #22c55e); transform-origin: left center; transform: scaleX(1); transition: transform 0.25s linear; }
+        .tv-pk-timer-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2vh, 1.35rem); color: #fde047; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+        .tv-pk-timer-num.urg { color: #f87171; }
+        .tv-pk-qbox { border-radius: 14px; background: linear-gradient(135deg, #0b1428 0%, #172554 100%); border: 2px solid rgba(255,215,0,0.45); padding: clamp(9px, 1.6vh, 16px) clamp(12px, 1.8vw, 22px); text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+        .tv-pk-q { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.2vh, 2.3rem); line-height: 1.1; color: #fff; text-transform: uppercase; letter-spacing: 0.4px; }
+        .tv-pk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(7px, 1.3vh, 14px); flex: 1 1 0; min-height: 0; }
+        .tv-pk-opt { position: relative; border-radius: 14px; background: #0b1428; border: 2.5px solid var(--pk-c, #3b82f6); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(8px, 1.5vh, 18px) clamp(10px, 1.5vw, 20px); min-height: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
+        .tv-pk-opt.dim { opacity: 0.55; filter: grayscale(0.28); border-color: rgba(148,163,184,0.4); }
+        .tv-pk-opt.win { border-color: #4ade80; box-shadow: 0 0 26px rgba(74,222,128,0.52); background: #052e16; opacity: 1; filter: none; }
+        .tv-pk-fill { position: absolute; inset: 0; background: var(--pk-bg, rgba(59,130,246,0.28)); transform-origin: left center; transform: scaleX(0); transition: transform 0.35s ease; pointer-events: none; }
+        .tv-pk-opt.win .tv-pk-fill { background: rgba(34,197,94,0.42); }
+        .tv-pk-opt-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .tv-pk-key-lbl { display: flex; align-items: center; gap: 11px; min-width: 0; }
+        .tv-pk-key { width: clamp(34px, 5vh, 52px); height: clamp(34px, 5vh, 52px); border-radius: 10px; background: var(--pk-c, #3b82f6); color: #fff; font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 3.6vh, 2.7rem); line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.7); }
+        .tv-pk-lbl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.1vh, 2.25rem); line-height: 1.08; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.72); }
+        .tv-pk-tag { padding: 3px 9px; border-radius: 6px; font-family: 'Oswald', sans-serif; font-weight: 800; font-size: clamp(0.62rem, 1.2vh, 0.8rem); letter-spacing: 0.7px; white-space: nowrap; flex-shrink: 0; }
+        .tv-pk-tag.pop { background: #facc15; color: #0b1220; }
+        .tv-pk-tag.win { background: #22c55e; color: #052e16; }
+        .tv-pk-opt-bot { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 6px; }
+        .tv-pk-avas { display: flex; align-items: center; gap: 3px; font-size: clamp(0.95rem, 2.1vh, 1.35rem); min-height: 22px; }
+        .tv-pk-stat { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.85rem, 4.6vh, 3.4rem); line-height: 0.82; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+        .tv-pk-stat small { font-family: 'Oswald', sans-serif; font-size: clamp(0.76rem, 1.6vh, 1.15rem); color: #cbd5e1; margin-left: 5px; font-weight: 600; }
+        .tv-pk-strip { border-radius: 10px; background: #0a1020; border: 1.5px solid rgba(255,255,255,0.14); padding: 6px 12px; display: flex; align-items: center; gap: 8px; overflow-x: auto; min-height: 36px; flex-shrink: 0; }
+        .tv-pk-strip-lbl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.9px; color: #fde047; white-space: nowrap; flex-shrink: 0; }
+        .tv-pk-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #1e293b; border: 1px solid rgba(255,215,0,0.38); font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 700; color: #f8fafc; white-space: nowrap; flex-shrink: 0; }
+        .tv-pk-chip.win { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+        .tv-pk-flash { display: none; position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 40; padding: 14px 28px; border-radius: 14px; background: #064e3b; border: 3px solid #ffd700; text-align: center; box-shadow: 0 22px 58px rgba(0,0,0,0.88); pointer-events: none; }
+        .tv-pk-flash.show { display: block; }
+        .tv-pk-cat-sel { background: #0f172a; color: #fff; border: 1.5px solid rgba(255,215,0,0.5); border-radius: 8px; padding: 5px 8px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; }
+        body.rotated-90 .tv-pk-wrap { gap: 7px; }
+        body.rotated-90 .tv-pk-qbox { padding: 9px 14px; }
+        body.rotated-90 .tv-pk-q { font-size: 1.4rem; }
+        body.rotated-90 .tv-pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        body.rotated-90 .tv-pk-opt { padding: 12px 14px; }
+        body.rotated-90 .tv-pk-opt-top { flex-direction: column; align-items: stretch; gap: 8px; }
+        body.rotated-90 .tv-pk-key-lbl { flex-direction: column; align-items: flex-start; gap: 10px; }
+        body.rotated-90 .tv-pk-lbl { font-size: 1.8rem; line-height: 1.06; }
+        body.rotated-90 .tv-pk-tag { align-self: flex-start; }
+        body.rotated-90 .tv-pk-stat { font-size: 2.8rem; }
+
         /* Vote bar charts (Pickem / Polls / Tune) */
         .gm-bars { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; justify-content: center; }
         .gm-bar-row { position: relative; padding: clamp(9px, 1.5vh, 15px) 14px; border-radius: 10px; background: #0f172a; border: 1.5px solid rgba(255,255,255,0.16); overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -28677,7 +28729,19 @@
         let arcadeState = {
             room: 'MB82', activeGame: 'squares', playersCount: 16, leaderboard: [],
             squares: { gameId: '', league: 'NFL', statusText: 'Q3 • 4:12', periodLabel: 'Q3', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '3,0':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'}, '3,1':{name:'SARAH',avatar:'⚡'} }, winners: [{ label:'Q1', awayScore:7, homeScore:0, awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡', prize:'$25 TAB' }, { label:'HALF', awayScore:14, homeScore:10, awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥', prize:'$25 TAB' }], claimedCount: 68 },
-            pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] }, voteCounts: [11,4,2,1], totalVotes: 18 },
+            pickem: {
+                idx: 0, round: 3, catFilter: 'all',
+                cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}],
+                locked: false, revealed: false, resolved: false, answerIdx: -1,
+                isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000,
+                q: { id:'pk1', sport:'nfl', cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] },
+                voteCounts: [10, 5, 2, 1],
+                voteAvatars: { '0':['🔥','⚡','👑','🎯','🍺'], '1':['⭐','🏈','🦅'], '2':['🎲','💥'], '3':['😅'] },
+                totalVotes: 18,
+                lastWinners: [],
+                hotStreaks: [{ name:'MIKE', avatar:'🔥', streak:4, score:650 }, { name:'SARAH', avatar:'⚡', streak:3, score:475 }, { name:'BIG AL', avatar:'👑', streak:2, score:350 }],
+                roundSummary: null
+            },
             ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
             survivor: {
                 round: 2, maxLives: 2, locked: true, revealed: false, sweatGameId: 'sv1', totalPlayers: 18, aliveCount: 14, totalPicks: 14, champion: null, wipeout: false,
@@ -29382,6 +29446,7 @@
             const sig = [
                 g,
                 g === 'squares' ? `${sqObj.locked?1:0}:${(sqObj.winners||[]).length}:${sqObj.gameId||''}` : '',
+                g === 'pickem' ? (() => { const pk = arcadeState.pickem || {}; return `${pk.round||1}:${pk.catFilter||'all'}:${pk.isDouble?1:0}:${pk.locked?1:0}:${pk.revealed?1:0}`; })() : '',
                 g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
@@ -29394,7 +29459,17 @@
                 const canUnlock = sqObj.locked && !(sqObj.winners && sqObj.winners.length);
                 cHtml = `<button class="bingo-act-btn primary" data-act="sq_pick_game">🏈 Pick Game</button><button class="bingo-act-btn" data-act="${canUnlock ? 'sq_unlock' : 'sq_lock'}">${sqObj.locked ? (canUnlock ? '🔓 Re-Open' : '🔒 Locked') : '🔒 Lock &amp; Digits'}</button><button class="bingo-act-btn" data-act="sq_manual_score">🔢 Score</button><button class="bingo-act-btn" data-act="sq_prizes">🏆 Prizes</button><button class="bingo-act-btn" data-act="sq_reset">Clear</button>`;
             }
-            else if (g === 'pickem') cHtml = `<button class="bingo-act-btn primary" data-act="pickem_resolve">Reveal #1</button><button class="bingo-act-btn" data-act="pickem_next">Next Prop</button>`;
+            else if (g === 'pickem') {
+                const pk = arcadeState.pickem || {};
+                const cats = (pk.cats && pk.cats.length) ? pk.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}];
+                const curC = pk.catFilter || 'all';
+                cHtml = `<select class="tv-pk-cat-sel" id="gmPickemCatSel" aria-label="Prop Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
+                    `<button class="bingo-act-btn${pk.isDouble ? ' primary' : ''}" data-act="pickem_toggle_double">${pk.isDouble ? '🔥 2X ON' : '2X'}</button>` +
+                    `<button class="bingo-act-btn" data-act="${pk.locked ? 'pickem_unlock' : 'pickem_lock'}">${pk.locked ? '🔓 Open' : '🔒 Lock'}</button>` +
+                    `<button class="bingo-act-btn primary" data-act="pickem_reveal_modal">✅ Reveal</button>` +
+                    `<button class="bingo-act-btn" data-act="pickem_custom_modal">✏️ Custom</button>` +
+                    `<button class="bingo-act-btn" data-act="pickem_next">➡ Next Prop</button>`;
+            }
             else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
             else if (g === 'survivor') {
                 const livesLbl = Number(svObj.maxLives) === 1 ? '💀 1 Life' : '❤️❤️ 2 Lives';
@@ -29417,6 +29492,7 @@
             ctrl.innerHTML = cHtml;
             ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
             if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
+            if ($('gmPickemCatSel')) $('gmPickemCatSel').addEventListener('change', (e) => runArcadeAction('pickem_set_cat', e.target.value));
             if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
         }
         function renderArcadeOverlay() {
@@ -29590,18 +29666,86 @@
                         });
                     }
                 }
-            } else if (g === 'pickem' || g === 'polls') {
-                const obj = g === 'pickem' ? d.pickem : d.polls;
+            } else if (g === 'pickem') {
+                const pk = d.pickem || {};
+                const q = pk.q || { cat: 'LIVE PROP', q: 'Waiting for prop…', opts: [] };
+                const opts = Array.isArray(q.opts) ? q.opts : [];
+                const totVotes = Number(pk.totalVotes || 0);
+                const totDenom = Math.max(1, totVotes);
+                const counts = pk.voteCounts || [];
+                const maxCnt = counts.reduce((m, c) => Math.max(m, Number(c || 0)), 0);
+                const ans = pk.revealed ? Number(pk.answerIdx) : -1;
+                const PK_PAL = [
+                    { c: '#3b82f6', bg: 'rgba(59,130,246,0.34)' },
+                    { c: '#f97316', bg: 'rgba(249,115,22,0.34)' },
+                    { c: '#a855f7', bg: 'rgba(168,85,247,0.34)' },
+                    { c: '#14b8a6', bg: 'rgba(20,184,166,0.34)' }
+                ];
+                const secs = pk.closesAt ? Math.max(0, Math.ceil((pk.closesAt - Date.now()) / 1000)) : 0;
+                const tPct = pk.closesAt && pk.timerSec ? Math.max(0, Math.min(1, (pk.closesAt - Date.now()) / (pk.timerSec * 1000))) : 0;
+                const statusBadge = pk.revealed
+                    ? `<span class="tv-pk-badge rev">✅ REVEALED</span>`
+                    : (pk.locked ? `<span class="tv-pk-badge lock">🔒 PICKS LOCKED</span>` : `<span class="tv-pk-badge live">● OPEN • ${totVotes} PICK${totVotes===1?'':'S'}</span>`);
+                const timerHtml = (!pk.locked && !pk.revealed && pk.closesAt)
+                    ? `<div class="tv-pk-timer-box"><div class="tv-pk-timer-track"><div class="tv-pk-timer-fill" id="tvPkTimerFill" style="transform:scaleX(${tPct.toFixed(3)});"></div></div><span class="tv-pk-timer-num${secs<=5?' urg':''}" id="tvPkTimer">${secs}s</span></div>`
+                    : `<span class="tv-pk-badge">${totVotes} PICK${totVotes===1?'':'S'} IN</span>`;
+                const showAvas = !!(pk.locked || pk.revealed);
+                const cardsHtml = opts.map((o, i) => {
+                    const pal = PK_PAL[i % 4];
+                    const cnt = Number(counts[i] || 0);
+                    const pct = totVotes ? Math.round((cnt / totDenom) * 100) : 0;
+                    const scale = totVotes ? Math.max(0, Math.min(1, cnt / totDenom)) : 0;
+                    const isPop = totVotes > 0 && cnt === maxCnt && !pk.revealed;
+                    const isWin = pk.revealed && i === ans;
+                    const isDim = pk.revealed && i !== ans;
+                    const avas = showAvas ? ((pk.voteAvatars && pk.voteAvatars[String(i)]) || []).slice(0, 6).map((a) => `<span>${escapeHtml(a)}</span>`).join('') : '';
+                    const tag = isWin ? `<span class="tv-pk-tag win">✅ WINNER</span>` : (isPop ? `<span class="tv-pk-tag pop">🔥 MOST PICKED</span>` : '');
+                    return `<div class="tv-pk-opt${isWin?' win':''}${isDim?' dim':''}" style="--pk-c:${pal.c};--pk-bg:${pal.bg};">
+                        <div class="tv-pk-fill" style="transform:scaleX(${scale.toFixed(3)});"></div>
+                        <div class="tv-pk-opt-top">
+                            <div class="tv-pk-key-lbl"><span class="tv-pk-key">${String.fromCharCode(65+i)}</span><span class="tv-pk-lbl">${escapeHtml(o)}</span></div>
+                            ${tag}
+                        </div>
+                        <div class="tv-pk-opt-bot">
+                            <div class="tv-pk-avas">${avas}</div>
+                            <div class="tv-pk-stat">${pct}%<small>(${cnt})</small></div>
+                        </div>
+                    </div>`;
+                }).join('');
+                let stripHtml = '';
+                if (pk.revealed && pk.lastWinners && pk.lastWinners.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🏆 ROUND WINNERS</span>${pk.lastWinners.map((w) => `<span class="tv-pk-chip win">${escapeHtml(w.avatar||'🏈')} ${escapeHtml(w.name)} +${Number(w.pts||0)}${w.streak>=2?` 🔥${w.streak}`:''}</span>`).join('')}</div>`;
+                } else if (pk.hotStreaks && pk.hotStreaks.length) {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🔥 HOT STREAKS</span>${pk.hotStreaks.map((h) => `<span class="tv-pk-chip">${escapeHtml(h.avatar||'🔥')} ${escapeHtml(h.name)} • ${Number(h.streak)} IN A ROW</span>`).join('')}</div>`;
+                } else {
+                    stripHtml = `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">⚡ PROP PICK'EM</span><span style="color:#94a3b8;font-family:'Oswald',sans-serif;font-size:0.78rem;">Scan QR to lock in your pick • Correct picks build streaks (+25 bonus each)!</span></div>`;
+                }
+                const html = `<div class="tv-pk-wrap">
+                    <div class="tv-pk-hud">
+                        <div class="tv-pk-badges">
+                            <span class="tv-pk-badge sport">RD ${Number(pk.round||1)} • ${escapeHtml(q.cat||'LIVE PROP')}</span>
+                            ${pk.isDouble ? `<span class="tv-pk-badge dbl">🔥 2X BONUS • ${Number(pk.ptsValue||200)} PTS</span>` : `<span class="tv-pk-badge">${Number(pk.ptsValue||100)} PTS</span>`}
+                            ${statusBadge}
+                        </div>
+                        ${timerHtml}
+                    </div>
+                    <div class="tv-pk-qbox"><div class="tv-pk-q">${escapeHtml(q.q||'')}</div></div>
+                    <div class="tv-pk-grid">${cardsHtml}</div>
+                    ${stripHtml}
+                    <div class="tv-pk-flash" id="tvPkFlash"></div>
+                </div>`;
+                setStageHtmlIfChanged('pickem', html);
+            } else if (g === 'polls') {
+                const obj = d.polls;
                 const opts = obj.q.opts;
                 const title = obj.q.q;
-                const kicker = g === 'polls' ? `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES` : `⚡ ${obj.q.cat} • ${obj.totalVotes || 0} PICKS`;
+                const kicker = `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES`;
                 const tot = Math.max(1, obj.totalVotes || 0);
-                const ans = g === 'pickem' ? obj.answerIdx : -1;
                 const html = `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div><div class="gm-stage-title">${escapeHtml(title)}</div>
                     <div class="gm-bars">${opts.map((o, i) => {
                         const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
                         const pct = Math.round((cnt / tot) * 100);
-                        return `<div class="gm-bar-row${i === ans ? ' win' : ''}"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
+                        return `<div class="gm-bar-row"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
                     }).join('')}</div>`;
                 setStageHtmlIfChanged(g, html);
             } else if (g === 'ou') {
@@ -30019,10 +30163,66 @@
                 if (canUseBingoApi()) arcadeApiPost({ action: 'ou_resolve', outcome: out });
                 return;
             }
-            if (act === 'pickem_resolve') {
-                arcadeState.pickem.locked = true; arcadeState.pickem.revealed = true; arcadeState.pickem.answerIdx = 0;
+            if (act === 'pickem_toggle_double') {
+                arcadeState.pickem.isDouble = !arcadeState.pickem.isDouble;
+                arcadeState.pickem.ptsValue = arcadeState.pickem.isDouble ? 200 : 100;
+                window._gmCtrlSig = '';
                 renderArcadeOverlay();
-                if (canUseBingoApi()) arcadeApiPost({ action: 'pickem_resolve', answerIdx: 0 });
+                if (canUseBingoApi()) arcadeApiPost({ action: 'pickem_toggle_double' });
+                return;
+            }
+            if (act === 'pickem_lock' || act === 'pickem_unlock') {
+                const lock = act === 'pickem_lock';
+                arcadeState.pickem.locked = lock;
+                arcadeState.pickem.closesAt = lock ? 0 : (Date.now() + (Number(arcadeState.pickem.timerSec) || 25) * 1000);
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: act });
+                return;
+            }
+            if (act === 'pickem_set_cat') {
+                const cat = String(arg || 'all').toLowerCase();
+                arcadeState.pickem.catFilter = cat;
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'pickem_set_cat', cat });
+                else {
+                    arcadeState.pickem.votes = {}; arcadeState.pickem.locked = false; arcadeState.pickem.revealed = false; arcadeState.pickem.answerIdx = -1;
+                    arcadeState.pickem.closesAt = Date.now() + 25000;
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'pickem_reveal_modal') { openPickemRevealModal(); return; }
+            if (act === 'pickem_custom_modal') { openPickemCustomModal(); return; }
+            if (act === 'pickem_resolve') {
+                const ans = Number.isFinite(Number(arg)) ? Number(arg) : 0;
+                arcadeState.pickem.locked = true;
+                arcadeState.pickem.revealed = true;
+                arcadeState.pickem.resolved = true;
+                arcadeState.pickem.answerIdx = ans;
+                arcadeState.pickem.closesAt = 0;
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'pickem_resolve', answerIdx: ans });
+                    if (res?.pickem?.roundSummary) flashPickemResult(res.pickem.roundSummary);
+                } else {
+                    const opts = arcadeState.pickem.q?.opts || [];
+                    const pts = arcadeState.pickem.isDouble ? 200 : 100;
+                    arcadeState.pickem.lastWinners = [{ name:'MIKE', avatar:'🔥', pts: pts + 100, streak: 5 }, { name:'SARAH', avatar:'⚡', pts: pts + 75, streak: 4 }];
+                    arcadeState.pickem.roundSummary = { answerIdx: ans, answerText: opts[ans] || '', winnersCount: (arcadeState.pickem.voteCounts?.[ans] || 0), missesCount: Math.max(0, (arcadeState.pickem.totalVotes || 0) - (arcadeState.pickem.voteCounts?.[ans] || 0)), isDouble: !!arcadeState.pickem.isDouble, ptsBase: pts };
+                    renderArcadeOverlay();
+                    flashPickemResult(arcadeState.pickem.roundSummary);
+                }
+                return;
+            }
+            if (act === 'pickem_next') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'pickem_next' });
+                else {
+                    const nextR = (Number(arcadeState.pickem.round) || 1) + 1;
+                    arcadeState.pickem = { ...arcadeState.pickem, round: nextR, isDouble: nextR % 5 === 0, ptsValue: nextR % 5 === 0 ? 200 : 100, locked: false, revealed: false, resolved: false, answerIdx: -1, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
+                    renderArcadeOverlay();
+                }
                 return;
             }
             if (act === 'hilow_reveal') {
@@ -30470,6 +30670,100 @@
                 }
             };
         }
+        let pickemTickInt = null;
+        let pkFlashTimer = null;
+        function updatePickemTimerUI() {
+            if (!arcadeActive || arcadeGameId !== 'pickem') return;
+            const pk = arcadeState.pickem || {};
+            if (pk.locked || pk.revealed || !pk.closesAt) return;
+            const leftMs = Math.max(0, Number(pk.closesAt) - Date.now());
+            const secs = Math.ceil(leftMs / 1000);
+            const totalMs = Math.max(1000, (Number(pk.timerSec) || 25) * 1000);
+            const scale = Math.max(0, Math.min(1, leftMs / totalMs));
+            const numEl = $('tvPkTimer');
+            const fillEl = $('tvPkTimerFill');
+            if (numEl) {
+                numEl.textContent = `${secs}s`;
+                numEl.classList.toggle('urg', secs <= 5);
+            }
+            if (fillEl) fillEl.style.transform = `scaleX(${scale.toFixed(3)})`;
+        }
+        function flashPickemResult(sum) {
+            const el = $('tvPkFlash');
+            if (!el || !sum) return;
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.4px;font-weight:700;">${sum.isDouble ? '🔥 2X PROP RESOLVED!' : '✅ PROP RESOLVED!'}</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:2.9rem;line-height:0.95;color:#fff;font-weight:700;">${String.fromCharCode(65 + Number(sum.answerIdx || 0))}. ${escapeHtml(sum.answerText || '')}</div>` +
+                `<div style="font-family:'Oswald',sans-serif;font-size:1rem;color:#bbf7d0;font-weight:700;margin-top:2px;">🏆 ${Number(sum.winnersCount || 0)} WINNER${Number(sum.winnersCount) === 1 ? '' : 'S'} • +${Number(sum.ptsBase || 100)} PTS${sum.missesCount ? ` • ${Number(sum.missesCount)} MISSED` : ''}</div>`;
+            el.classList.add('show');
+            if (pkFlashTimer) clearTimeout(pkFlashTimer);
+            pkFlashTimer = setTimeout(() => el.classList.remove('show'), 4600);
+        }
+        function openPickemRevealModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const pk = arcadeState.pickem || {};
+            const opts = pk.q?.opts || [];
+            const counts = pk.voteCounts || [];
+            const PK_COL = ['#3b82f6', '#f97316', '#a855f7', '#14b8a6'];
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✅ PICK WINNING OUTCOME</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="font-family:'Oswald',sans-serif;font-size:1.05rem;color:#fff;font-weight:700;">${escapeHtml(pk.q?.q || '')}</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    ${opts.map((o, i) => `<button type="button" class="bingo-act-btn pk-rev-btn" data-ans="${i}" style="padding:14px 12px;font-size:1rem;border-color:${PK_COL[i%4]};background:#0b1428;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <span><b style="color:${PK_COL[i%4]};margin-right:6px;">${String.fromCharCode(65+i)}.</b>${escapeHtml(o)}</span>
+                        <span style="font-size:0.78rem;color:#fde047;">${Number(counts[i]||0)}</span>
+                    </button>`).join('')}
+                </div>
+                <div style="font-size:0.78rem;color:#94a3b8;text-align:center;">Base payout: ${pk.isDouble ? '200 PTS (2X BONUS)' : '100 PTS'} + streak bonus (+25 per streak level, max +100).</div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            body.querySelectorAll('.pk-rev-btn').forEach((b) => {
+                b.onclick = () => {
+                    const ans = Number(b.dataset.ans);
+                    closeSqModal();
+                    runArcadeAction('pickem_resolve', ans);
+                };
+            });
+        }
+        function openPickemCustomModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✏️ CREATE LIVE BAR PROP</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <label style="font-size:0.78rem;color:#cbd5e1;font-weight:700;">Prop Question</label>
+                    <input type="text" id="pkCustQ" placeholder="e.g. Will Bears convert this 3rd down?" maxlength="140" style="padding:10px;border-radius:8px;border:1.5px solid #475569;background:#0b1428;color:#fff;font-size:0.95rem;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <input type="text" id="pkCustO0" placeholder="Option A (required)" maxlength="48" style="padding:9px;border-radius:8px;border:1.5px solid #3b82f6;background:#0b1428;color:#fff;">
+                        <input type="text" id="pkCustO1" placeholder="Option B (required)" maxlength="48" style="padding:9px;border-radius:8px;border:1.5px solid #f97316;background:#0b1428;color:#fff;">
+                        <input type="text" id="pkCustO2" placeholder="Option C (optional)" maxlength="48" style="padding:9px;border-radius:8px;border:1.5px solid #a855f7;background:#0b1428;color:#fff;">
+                        <input type="text" id="pkCustO3" placeholder="Option D (optional)" maxlength="48" style="padding:9px;border-radius:8px;border:1.5px solid #14b8a6;background:#0b1428;color:#fff;">
+                    </div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#fde047;font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="pkCustDbl" style="width:18px;height:18px;"> 🔥 Make this a 2X BONUS Prop (200 PTS)
+                    </label>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                    <button type="button" class="bingo-act-btn" id="pkCustCancel">Cancel</button>
+                    <button type="button" class="bingo-act-btn primary" id="pkCustLaunch">🚀 Launch Prop</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            $('pkCustCancel').onclick = closeSqModal;
+            $('pkCustLaunch').onclick = async () => {
+                const q = ($('pkCustQ').value || '').trim();
+                const opts = ['pkCustO0','pkCustO1','pkCustO2','pkCustO3'].map((id) => ($(id).value || '').trim()).filter(Boolean);
+                const isDouble = !!$('pkCustDbl').checked;
+                if (!q || opts.length < 2) return;
+                closeSqModal();
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) {
+                    await arcadeApiPost({ action: 'pickem_custom', q, opts, isDouble });
+                } else {
+                    const nextR = (Number(arcadeState.pickem.round) || 1) + 1;
+                    arcadeState.pickem = { ...arcadeState.pickem, round: nextR, isDouble, ptsValue: isDouble ? 200 : 100, locked: false, revealed: false, resolved: false, answerIdx: -1, q: { id: `custom_${Date.now()}`, sport: 'bar', cat: 'LIVE BAR PROP', q, opts }, voteCounts: Array(opts.length).fill(0), voteAvatars: {}, totalVotes: 0, lastWinners: [], roundSummary: null, closesAt: Date.now() + 25000 };
+                    renderArcadeOverlay();
+                }
+            };
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -30484,6 +30778,7 @@
             gmTuneLastPlayedKey = '';
             if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
+            if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -30495,6 +30790,9 @@
             document.body.classList.add('games-active');
             if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
             renderArcadeOverlay();
+            if (arcadeGameId === 'pickem') {
+                pickemTickInt = setInterval(updatePickemTimerUI, 250);
+            }
             if (arcadeGameId === 'squares') {
                 squaresAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'squares') syncSquaresFromMatchups(); }, 12000);
                 setTimeout(() => syncSquaresFromMatchups(true), 1200);
@@ -30528,6 +30826,8 @@
             if (sqFlashTimer) { clearTimeout(sqFlashTimer); sqFlashTimer = null; }
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
             if (svFlashTimer) { clearTimeout(svFlashTimer); svFlashTimer = null; }
+            if (pickemTickInt) { clearInterval(pickemTickInt); pickemTickInt = null; }
+            if (pkFlashTimer) { clearTimeout(pkFlashTimer); pkFlashTimer = null; }
             clearTunePhaseTimer();
             stopTuneAudio();
             clearDerbyTimers();
@@ -31450,6 +31750,9 @@
             runArcadeAction,
             arcadeState: () => ({ active: arcadeActive, game: arcadeGameId, enabled: getEnabledGamesList() }),
             setSurvivorDemo: (patch) => { arcadeState.survivor = { ...arcadeState.survivor, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            setPickemDemo: (patch) => { arcadeState.pickem = { ...arcadeState.pickem, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            openPickemRevealModal,
+            openPickemCustomModal,
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,

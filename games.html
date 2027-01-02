@@ -156,6 +156,27 @@
   .sv-pick-btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .sv-split { height: 5px; border-radius: 999px; background: #1e293b; overflow: hidden; display: flex; }
 
+  /* Prop Pick'em Live phone cards */
+  .pk-hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .pk-pill { padding: 3px 9px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.6px; background: #1e293b; border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0; }
+  .pk-pill.dbl { background: #78350f; border-color: #ffd700; color: #fef08a; }
+  .pk-pill.lock { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+  .pk-timer { height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+  .pk-timer-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #facc15, #22c55e); transition: width 0.25s linear; }
+  .pk-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .pk-opt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 12px; border-radius: 11px; background: #0b1428; border: 2px solid var(--pk-c, #3b82f6); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.98rem; cursor: pointer; text-align: left; }
+  .pk-opt .pk-fill { position: absolute; inset: 0 auto 0 0; background: var(--pk-bg, rgba(59,130,246,0.28)); pointer-events: none; transition: width 0.3s ease; }
+  .pk-opt .pk-l { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .pk-opt .pk-k { width: 28px; height: 28px; border-radius: 8px; background: var(--pk-c, #3b82f6); border: 1.5px solid rgba(255,255,255,0.7); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+  .pk-opt .pk-r { position: relative; z-index: 1; text-align: right; font-size: 0.88rem; color: #fde047; white-space: nowrap; }
+  .pk-opt.sel { box-shadow: 0 0 0 2px #fde047 inset; }
+  .pk-opt.win { border-color: #4ade80; background: #052e16; }
+  .pk-opt.lose { opacity: 0.48; }
+  .pk-opt:disabled { cursor: not-allowed; }
+  .pk-res { padding: 8px 11px; border-radius: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.86rem; text-align: center; }
+  .pk-res.win { background: #064e3b; border: 1.5px solid #4ade80; color: #dcfce7; }
+  .pk-res.miss { background: #450a0a; border: 1.5px solid #ef4444; color: #fecaca; }
+
   /* Keno 1-80 Grid */
   .keno-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
   .kn-b {
@@ -407,15 +428,44 @@
       mt.querySelectorAll('.sq-c').forEach((b) => { b.onclick = () => apiPost({ action: 'sq_claim', r: Number(b.dataset.r), c: Number(b.dataset.c) }); });
     } else if (curGame === 'pickem') {
       const pk = st.pickem;
+      const PK_PAL = [
+        { c: '#3b82f6', bg: 'rgba(59,130,246,0.34)' },
+        { c: '#f97316', bg: 'rgba(249,115,22,0.34)' },
+        { c: '#a855f7', bg: 'rgba(168,85,247,0.34)' },
+        { c: '#14b8a6', bg: 'rgba(20,184,166,0.34)' }
+      ];
+      const tot = Math.max(1, Number(pk.totalVotes || 0));
+      const secs = pk.closesAt ? Math.max(0, Math.ceil((pk.closesAt - Date.now()) / 1000)) : 0;
+      const pctTime = pk.closesAt && pk.timerSec ? Math.max(0, Math.min(100, (secs / pk.timerSec) * 100)) : 0;
+      const myWon = pk.revealed && me.myPickem !== null && me.myPickem !== undefined && Number(me.myPickem) === Number(pk.answerIdx);
+      const myMissed = pk.revealed && me.myPickem !== null && me.myPickem !== undefined && Number(me.myPickem) !== Number(pk.answerIdx);
       mt.innerHTML = `<div class="card">
-        <div class="kicker">${esc(pk.q.cat)} • ${pk.totalVotes} VOTES</div>
-        <div class="title">${esc(pk.q.q)}</div>
-        ${pk.q.opts.map((o, i) => {
-          const cls = pk.revealed ? (i === pk.answerIdx ? 'win' : (me.myPickem === i ? 'lose' : '')) : (me.myPickem === i ? 'sel' : '');
-          return `<button type="button" class="btn-opt ${cls}" data-i="${i}" ${pk.locked ? 'disabled' : ''}><span>${esc(o)}</span><span>${pk.voteCounts[i] || 0}</span></button>`;
-        }).join('')}
+        <div class="pk-hud">
+          <span class="pk-pill">RD ${Number(pk.round || 1)} • ${esc(pk.q.cat || 'PROP')}</span>
+          <span style="display:flex;gap:5px;align-items:center;">
+            ${pk.isDouble ? `<span class="pk-pill dbl">🔥 2X • ${pk.ptsValue || 200} PTS</span>` : `<span class="pk-pill">${pk.ptsValue || 100} PTS</span>`}
+            ${pk.revealed ? `<span class="pk-pill" style="background:#14532d;border-color:#4ade80;color:#dcfce7;">REVEALED</span>` : (pk.locked ? `<span class="pk-pill lock">🔒 LOCKED</span>` : (secs ? `<span class="pk-pill" style="color:#fde047;">⏱ ${secs}s</span>` : `<span class="pk-pill">OPEN</span>`))}
+          </span>
+        </div>
+        ${!pk.locked && !pk.revealed && pk.closesAt ? `<div class="pk-timer"><div class="pk-timer-fill" style="width:${pctTime}%;"></div></div>` : ''}
+        <div class="title" style="margin:2px 0;">${esc(pk.q.q)}</div>
+        ${myWon ? `<div class="pk-res win">🎉 WINNER! +${pk.roundSummary?.topWinner?.pts || pk.ptsValue || 100} PTS${me.streak ? ` • ${me.streak}🔥 STREAK` : ''}</div>` : (myMissed ? `<div class="pk-res miss">❌ MISSED — CORRECT: ${String.fromCharCode(65 + Number(pk.answerIdx))}. ${esc(pk.q.opts[pk.answerIdx] || '')}</div>` : '')}
+        <div class="pk-opts">
+          ${(pk.q.opts || []).map((o, i) => {
+            const pal = PK_PAL[i % 4];
+            const cnt = Number((pk.voteCounts && pk.voteCounts[i]) || 0);
+            const pct = pk.totalVotes ? Math.round((cnt / tot) * 100) : 0;
+            const cls = pk.revealed ? (i === pk.answerIdx ? 'win' : (me.myPickem === i ? 'lose' : 'lose')) : (me.myPickem === i ? 'sel' : '');
+            return `<button type="button" class="pk-opt ${cls}" data-i="${i}" style="--pk-c:${pal.c};--pk-bg:${pal.bg};" ${(pk.locked || pk.revealed) ? 'disabled' : ''}>
+              <div class="pk-fill" style="width:${(pk.locked || pk.revealed || me.myPickem !== null) ? pct : 0}%;"></div>
+              <span class="pk-l"><span class="pk-k">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span></span>
+              <span class="pk-r">${me.myPickem === i ? '✓ ' : ''}${pct}%<br><small style="font-size:0.66rem;color:#cbd5e1;">${cnt} pick${cnt === 1 ? '' : 's'}</small></span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div style="text-align:center;font-size:0.74rem;color:#94a3b8;font-family:'Oswald',sans-serif;letter-spacing:0.6px;">${pk.totalVotes || 0} TOTAL PICKS${!pk.locked && !pk.revealed ? ' • TAP TO LOCK IN OR CHANGE' : ''}</div>
       </div>`;
-      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'pickem_vote', idx: Number(b.dataset.i) }); });
+      mt.querySelectorAll('.pk-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'pickem_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'ou') {
       const ou = st.ou;
       mt.innerHTML = `<div class="card" style="text-align:center;">
@@ -643,7 +693,7 @@
       enabledGames: Object.keys(GAME_META), holidayTheme: holOverride, playersCount: 18,
       me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, lives: 1, maxLives: 2, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC', 'DET'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
       squares: { league: 'NFL', statusText: 'Q3 • 4:12', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡' }, { label:'HALF', awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥' }], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '3,0': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '3,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
-      pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [11, 4, 2, 1], totalVotes: 18 },
+      pickem: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, answerIdx: -1, isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000, q: { id:'pk1', sport:'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [10, 5, 2, 1], totalVotes: 18, lastWinners: [], hotStreaks: [], roundSummary: null },
       ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
       survivor: {
         round: 2, maxLives: 2, locked: false, revealed: false, totalPlayers: 18, aliveCount: 14,
