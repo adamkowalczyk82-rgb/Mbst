@@ -5123,6 +5123,46 @@
         .sq-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .sq-inp { width: 100%; padding: 9px 11px; border-radius: 8px; background: #050b18; border: 1.5px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.96rem; }
 
+        /* Last Standing (Survivor) Arena UI — zero-flicker */
+        .tv-sv-wrap { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; position: relative; }
+        .tv-sv-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 12px; background: linear-gradient(90deg, #0b162d 0%, #172554 50%, #0b162d 100%); border: 2px solid rgba(255,215,0,0.42); flex-wrap: wrap; }
+        .tv-sv-alive-box { display: flex; align-items: center; gap: 10px; }
+        .tv-sv-alive-num { font-family: 'Teko', sans-serif; font-size: clamp(1.9rem, 4.2vh, 2.8rem); line-height: 0.85; font-weight: 700; color: #4ade80; }
+        .tv-sv-hp { width: clamp(110px, 14vw, 190px); height: 10px; border-radius: 999px; background: #050914; border: 1px solid rgba(255,255,255,0.2); overflow: hidden; }
+        .tv-sv-hp-fill { height: 100%; border-radius: 999px; background: #22c55e; transition: width 0.4s ease; }
+        .tv-sv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex: 1 1 auto; min-height: 0; align-content: stretch; }
+        .tv-sv-card { position: relative; border-radius: 12px; background: #0c162c; border: 2px solid rgba(255,255,255,0.16); padding: 9px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; }
+        .tv-sv-card.sweat { border-color: #f97316; }
+        .tv-sv-card.is-live { border-color: #4ade80; }
+        .tv-sv-card.is-final { border-color: #fde047; }
+        .tv-sv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.7px; }
+        .tv-sv-badge-sweat { padding: 2px 7px; border-radius: 999px; background: #c2410c; color: #fff; font-size: 0.64rem; letter-spacing: 0.8px; }
+        .tv-sv-duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+        .tv-sv-tm { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 9px; background: #142240; border: 1.5px solid rgba(255,255,255,0.12); min-width: 0; position: relative; }
+        .tv-sv-tm.home { flex-direction: row-reverse; text-align: right; }
+        .tv-sv-tm.won { background: #064e3b; border-color: #4ade80; }
+        .tv-sv-tm.lost { opacity: 0.44; border-color: #ef4444; background: #2b0f14; }
+        .tv-sv-tm img { width: clamp(28px, 4.2vh, 40px); height: clamp(28px, 4.2vh, 40px); object-fit: contain; flex-shrink: 0; }
+        .tv-sv-abbr { font-family: 'Teko', sans-serif; font-size: clamp(1.5rem, 3.2vh, 2.2rem); font-weight: 700; line-height: 0.88; color: #fff; }
+        .tv-sv-sc { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.1vh, 1.35rem); font-weight: 700; color: #fde047; margin-left: auto; }
+        .tv-sv-tm.home .tv-sv-sc { margin-left: 0; margin-right: auto; }
+        .tv-sv-stamp { position: absolute; top: -6px; right: 6px; padding: 1px 6px; border-radius: 4px; font-family: 'Oswald', sans-serif; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.7px; }
+        .tv-sv-stamp.w { background: #22c55e; color: #052e16; }
+        .tv-sv-stamp.l { background: #ef4444; color: #fff; }
+        .tv-sv-tug { display: flex; flex-direction: column; gap: 3px; }
+        .tv-sv-tug-bar { height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; display: flex; }
+        .tv-sv-tug-lbl { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+        .tv-sv-tug-lbl > span { display: inline-flex; align-items: center; gap: 4px; }
+        .tv-sv-avas { display: flex; gap: 2px; font-size: 0.76rem; }
+        .tv-sv-grave { border-radius: 10px; background: #12090c; border: 1.5px solid rgba(239,68,68,0.42); padding: 7px 10px; display: flex; align-items: center; gap: 8px; overflow-x: auto; min-height: 46px; }
+        .tv-sv-grave-lbl { font-family: 'Oswald', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; color: #fca5a5; white-space: nowrap; flex-shrink: 0; }
+        .tv-sv-tomb { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: #1f1014; border: 1px solid rgba(248,113,113,0.4); font-family: 'Oswald', sans-serif; font-size: 0.74rem; color: #fecaca; white-space: nowrap; flex-shrink: 0; }
+        .tv-sv-champ { flex: 1 1 auto; border-radius: 16px; border: 3px solid #ffd700; background: radial-gradient(ellipse 80% 60% at 50% 20%, #422006 0%, #0b1428 65%, #03060c 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 20px; }
+        .tv-sv-champ-ava { width: 104px; height: 104px; border-radius: 50%; border: 4px solid #ffd700; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 3.4rem; }
+        .tv-sv-flash { display: none; position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 40; padding: 14px 26px; border-radius: 14px; background: #7f1d1d; border: 3px solid #ffd700; text-align: center; box-shadow: 0 20px 55px rgba(0,0,0,0.85); pointer-events: none; }
+        .tv-sv-flash.show { display: block; }
+        body.rotated-90 .tv-sv-grid { grid-template-columns: 1fr; }
+
         /* Vote bar charts (Pickem / Polls / Tune) */
         .gm-bars { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; justify-content: center; }
         .gm-bar-row { position: relative; padding: clamp(9px, 1.5vh, 15px) 14px; border-radius: 10px; background: #0f172a; border: 1.5px solid rgba(255,255,255,0.16); overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -28639,7 +28679,20 @@
             squares: { gameId: '', league: 'NFL', statusText: 'Q3 • 4:12', periodLabel: 'Q3', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '3,0':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'}, '3,1':{name:'SARAH',avatar:'⚡'} }, winners: [{ label:'Q1', awayScore:7, homeScore:0, awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡', prize:'$25 TAB' }, { label:'HALF', awayScore:14, homeScore:10, awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥', prize:'$25 TAB' }], claimedCount: 68 },
             pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] }, voteCounts: [11,4,2,1], totalVotes: 18 },
             ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
-            survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'},{league:'NFL',away:'PHI',home:'DAL'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS','TONY'] },
+            survivor: {
+                round: 2, maxLives: 2, locked: true, revealed: false, sweatGameId: 'sv1', totalPlayers: 18, aliveCount: 14, totalPicks: 14, champion: null, wipeout: false,
+                matchups: [
+                    { id:'sv1', league:'NFL', away:'CHI', home:'GB', awayLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor:'#c83803', homeColor:'#203731', awayScore:17, homeScore:14, statusText:'Q3 • 4:12', isLive:true, isFinal:false, winner:'' },
+                    { id:'sv2', league:'NFL', away:'KC', home:'BUF', awayLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/kc.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/buf.png', awayColor:'#e31837', homeColor:'#00338d', awayScore:27, homeScore:24, statusText:'FINAL • OT', isLive:false, isFinal:true, winner:'KC' },
+                    { id:'sv3', league:'NBA', away:'BOS', home:'MIL', awayLogo:'https://a.espncdn.com/i/teamlogos/nba/500/bos.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nba/500/mil.png', awayColor:'#007a33', homeColor:'#00471b', awayScore:0, homeScore:0, statusText:'7:00 PM', isLive:false, isFinal:false, winner:'' },
+                    { id:'sv4', league:'NHL', away:'COL', home:'STL', awayLogo:'https://a.espncdn.com/i/teamlogos/nhl/500/col.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nhl/500/stl.png', awayColor:'#6f263d', homeColor:'#002f87', awayScore:2, homeScore:1, statusText:'P2 • 9:05', isLive:true, isFinal:false, winner:'' }
+                ],
+                pickCounts: { CHI: 6, GB: 2, KC: 3, BUF: 1, BOS: 2, MIL: 1, COL: 2, STL: 1 },
+                pickAvatars: { CHI:[{avatar:'🔥',name:'MIKE'},{avatar:'⚡',name:'SARAH'},{avatar:'👑',name:'BIG AL'}], GB:[{avatar:'🍺',name:'DANNY'}], KC:[{avatar:'🎯',name:'JESS'}], BOS:[{avatar:'⭐',name:'LISA'}], COL:[{avatar:'🏒',name:'TOM'}] },
+                results: { sv2: 'KC' },
+                fallen: [{ name:'DANNY', avatar:'🍺', team:'DAL', round:1 }, { name:'CHRIS', avatar:'🎯', team:'MIN', round:1 }, { name:'TONY', avatar:'🦅', team:'BUF', round:2 }, { name:'LISA', avatar:'⭐', team:'GB', round:2 }],
+                eliminatedNames: ['DANNY','CHRIS','TONY','LISA']
+            },
             hilow: { idx: 0, locked: false, revealed: false, cat:'MLB CAREER HR', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609 }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18, aliveCount: 14 },
             tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, openedAt: Date.now(), mode:'song', isDouble:false, promptLabel:'NAME THAT SONG!', cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', album:'', year:'', fact:'', _realAlbum:'Escape', _realYear:'1981', _realFact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', _realArt:'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, roundWinner: null, hotStreaks: [], podium: [], voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
@@ -29325,9 +29378,11 @@
             const tn = arcadeState.tune || {};
             const dr = arcadeState.derby || {};
             const sqObj = arcadeState.squares || {};
+            const svObj = arcadeState.survivor || {};
             const sig = [
                 g,
                 g === 'squares' ? `${sqObj.locked?1:0}:${(sqObj.winners||[]).length}:${sqObj.gameId||''}` : '',
+                g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
                 g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : ''
@@ -29341,7 +29396,10 @@
             }
             else if (g === 'pickem') cHtml = `<button class="bingo-act-btn primary" data-act="pickem_resolve">Reveal #1</button><button class="bingo-act-btn" data-act="pickem_next">Next Prop</button>`;
             else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
-            else if (g === 'survivor') cHtml = `<button class="bingo-act-btn primary" data-act="surv_next">Next Round</button>`;
+            else if (g === 'survivor') {
+                const livesLbl = Number(svObj.maxLives) === 1 ? '💀 1 Life' : '❤️❤️ 2 Lives';
+                cHtml = `<button class="bingo-act-btn primary" data-act="surv_slate">📋 Slate</button><button class="bingo-act-btn" data-act="surv_toggle_lives">${livesLbl}</button><button class="bingo-act-btn" data-act="${svObj.locked ? 'surv_unlock' : 'surv_lock'}">${svObj.locked ? '🔓 Open' : '🔒 Lock'}</button><button class="bingo-act-btn" data-act="surv_resolve_modal">⚡ Resolve</button><button class="bingo-act-btn" data-act="surv_next">➡ Next Rd</button><button class="bingo-act-btn" data-act="surv_reset_all">New Game</button>`;
+            }
             else if (g === 'hilow') cHtml = `<button class="bingo-act-btn primary" data-act="hilow_reveal">Reveal Stat</button><button class="bingo-act-btn" data-act="hilow_next">Next Duel</button>`;
             else if (g === 'tune') {
                 const genres = (tn.genres && tn.genres.length) ? tn.genres : [{id:'all',label:'All Genres'}];
@@ -29558,12 +29616,97 @@
                     </div>`;
                 setStageHtmlIfChanged('ou', html);
             } else if (g === 'survivor') {
-                const sv = d.survivor;
-                const html = `<div class="gm-stage-kicker">🛡️ LAST FAN STANDING • ROUND ${sv.round} • ${sv.aliveCount} ALIVE</div>
-                    <div class="gm-stage-title">Pick 1 Winner — No Repeats Allowed!</div>
-                    <div class="gm-duel" style="grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;">${(sv.matchups || []).map((m) => `<div class="gm-duel-box" style="padding:14px;"><span class="gm-stage-kicker">${escapeHtml(m.league)}</span><div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:1.85rem;color:#fff;">${escapeHtml(m.away)} <span style="color:#94a3b8;font-size:1.2rem;">VS</span> ${escapeHtml(m.home)}</div></div>`).join('')}</div>
-                    <div style="font-size:0.85rem;color:#fca5a5;font-weight:700;border-top:1px solid rgba(255,255,255,0.12);padding-top:6px;">💀 GRAVEYARD: ${(sv.eliminatedNames || []).length ? escapeHtml(sv.eliminatedNames.join(' • ')) : 'Nobody eliminated yet!'}</div>`;
-                setStageHtmlIfChanged('survivor', html);
+                const sv = d.survivor || {};
+                const totalP = Math.max(Number(sv.totalPlayers || d.playersCount || 0), Number(sv.aliveCount || 0));
+                const alive = Math.max(0, Number(sv.aliveCount || 0));
+                const pct = totalP > 0 ? Math.round((alive / totalP) * 100) : 100;
+                const hpColor = pct > 55 ? '#22c55e' : (pct > 25 ? '#f59e0b' : '#ef4444');
+                const modePill = Number(sv.maxLives) === 1 ? '💀 SUDDEN DEATH (1 LIFE)' : '❤️❤️ 2 LIVES MODE';
+                if (sv.champion) {
+                    const ch = sv.champion;
+                    const chHtml = `<div class="tv-sv-wrap">
+                        <div class="tv-sv-champ">
+                            <div style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:2px;color:#fde047;font-weight:700;">🏆 LAST FAN STANDING CHAMPION!</div>
+                            <div class="tv-sv-champ-ava">${escapeHtml(ch.avatar || '🏆')}</div>
+                            <div style="font-family:'Teko',sans-serif;font-size:4rem;line-height:0.88;font-weight:700;color:#fff;">${escapeHtml(ch.name || 'CHAMP')}</div>
+                            <div style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:#4ade80;font-weight:700;">${Number(ch.score || 500).toLocaleString()} PTS • ${'❤️'.repeat(Math.max(1, Number(ch.lives || 1)))} LEFT</div>
+                            <div style="font-family:'Oswald',sans-serif;font-size:0.86rem;color:#fef08a;padding:4px 14px;border-radius:999px;background:rgba(255,215,0,0.16);border:1.5px solid #ffd700;">SURVIVED ${Number(ch.round || sv.round)} ROUNDS • POSTED TO SEASON LEADERBOARD!</div>
+                        </div>
+                        <div class="tv-sv-grave"><span class="tv-sv-grave-lbl">💀 FALLEN FANS (${(sv.fallen || []).length}):</span>${(sv.fallen || []).map((f) => `<span class="tv-sv-tomb">${escapeHtml(f.avatar || '💀')} <b>${escapeHtml(f.name)}</b>${f.team ? ` • ${escapeHtml(f.team)}` : ''} (R${Number(f.round||1)})</span>`).join('')}</div>
+                    </div>`;
+                    setStageHtmlIfChanged('survivor-champ', chHtml);
+                } else {
+                    const counts = sv.pickCounts || {};
+                    const avas = sv.pickAvatars || {};
+                    const cardsHtml = (sv.matchups || []).slice(0, 6).map((m) => {
+                        const aKey = String(m.away || '').toUpperCase();
+                        const hKey = String(m.home || '').toUpperCase();
+                        const aCnt = Number(counts[aKey] || 0), hCnt = Number(counts[hKey] || 0);
+                        const tot = aCnt + hCnt;
+                        const aPct = tot > 0 ? Math.round((aCnt / tot) * 100) : 50;
+                        const hPct = tot > 0 ? 100 - aPct : 50;
+                        const aCol = /^#[0-9a-f]{3,8}$/i.test(m.awayColor || '') ? m.awayColor : '#1d4ed8';
+                        const hCol = /^#[0-9a-f]{3,8}$/i.test(m.homeColor || '') ? m.homeColor : '#dc2626';
+                        const w = String(m.winner || (sv.results && sv.results[m.id]) || '').toUpperCase();
+                        const aWon = w && w === aKey, hWon = w && w === hKey;
+                        const isSweat = sv.sweatGameId && m.id === sv.sweatGameId && tot > 0 && !w;
+                        const stTxt = m.isFinal ? 'FINAL' : (m.statusText || (m.isLive ? '● LIVE' : 'PICKING'));
+                        const showScore = m.isLive || m.isFinal || m.awayScore > 0 || m.homeScore > 0;
+                        const aLogo = m.awayLogo ? `<img src="${escapeHtml(m.awayLogo)}" alt="">` : '';
+                        const hLogo = m.homeLogo ? `<img src="${escapeHtml(m.homeLogo)}" alt="">` : '';
+                        const aAvas = (avas[aKey] || []).slice(0, 5).map((x) => escapeHtml(x.avatar)).join('');
+                        const hAvas = (avas[hKey] || []).slice(0, 5).map((x) => escapeHtml(x.avatar)).join('');
+                        return `<div class="tv-sv-card${isSweat ? ' sweat' : (m.isFinal ? ' is-final' : (m.isLive ? ' is-live' : ''))}">
+                            <div class="tv-sv-top">
+                                <span style="color:#94a3b8;">${escapeHtml(m.league || 'GAME')} • ${escapeHtml(stTxt)}</span>
+                                ${isSweat ? `<span class="tv-sv-badge-sweat">🔥 SWEAT GAME (${tot})</span>` : (w ? `<span class="bingo-pill" style="border-color:#4ade80;color:#86efac;padding:1px 7px;font-size:0.62rem;">FINAL: ${escapeHtml(w)}</span>` : `<span style="color:#fde047;">${tot} PICK${tot===1?'':'S'}</span>`)}
+                            </div>
+                            <div class="tv-sv-duel">
+                                <div class="tv-sv-tm${aWon ? ' won' : (hWon ? ' lost' : '')}" style="border-left:4px solid ${aCol};">${aWon ? `<span class="tv-sv-stamp w">SURVIVED</span>` : (hWon ? `<span class="tv-sv-stamp l">OUT</span>` : '')}${aLogo}<span class="tv-sv-abbr">${escapeHtml(aKey)}</span>${showScore ? `<span class="tv-sv-sc">${Number(m.awayScore)||0}</span>` : ''}</div>
+                                <span style="font-family:'Oswald',sans-serif;font-size:0.75rem;color:#64748b;font-weight:700;">VS</span>
+                                <div class="tv-sv-tm home${hWon ? ' won' : (aWon ? ' lost' : '')}" style="border-right:4px solid ${hCol};">${hWon ? `<span class="tv-sv-stamp w">SURVIVED</span>` : (aWon ? `<span class="tv-sv-stamp l">OUT</span>` : '')}${hLogo}<span class="tv-sv-abbr">${escapeHtml(hKey)}</span>${showScore ? `<span class="tv-sv-sc">${Number(m.homeScore)||0}</span>` : ''}</div>
+                            </div>
+                            <div class="tv-sv-tug">
+                                <div class="tv-sv-tug-lbl">
+                                    <span>${escapeHtml(aKey)} ${tot ? `${aPct}% (${aCnt})` : '—'} <span class="tv-sv-avas">${aAvas}</span></span>
+                                    <span><span class="tv-sv-avas">${hAvas}</span> ${tot ? `(${hCnt}) ${hPct}% ${escapeHtml(hKey)}` : '—'}</span>
+                                </div>
+                                <div class="tv-sv-tug-bar">
+                                    <div style="width:${tot ? aPct : 50}%;background:${aCol};"></div>
+                                    <div style="width:${tot ? hPct : 50}%;background:${hCol};"></div>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                    const fallenArr = Array.isArray(sv.fallen) && sv.fallen.length
+                        ? sv.fallen
+                        : (sv.eliminatedNames || []).map((nm) => ({ name: nm, avatar: '💀', team: '', round: sv.round }));
+                    const graveHtml = fallenArr.length
+                        ? fallenArr.map((f) => `<span class="tv-sv-tomb">${escapeHtml(f.avatar || '💀')} <b>${escapeHtml(f.name)}</b>${f.team ? ` • ${escapeHtml(f.team)}` : ''} <small style="color:#f87171;">R${Number(f.round||1)}</small></span>`).join('')
+                        : `<span style="font-family:'Oswald',sans-serif;font-size:0.78rem;color:#94a3b8;">Nobody knocked out yet — everyone still standing!</span>`;
+                    const html = `<div class="tv-sv-wrap">
+                        <div class="tv-sv-hdr">
+                            <div class="tv-sv-alive-box">
+                                <span style="font-size:1.7rem;">🛡️</span>
+                                <div>
+                                    <div class="tv-sv-alive-num" style="color:${hpColor};">${alive}<span style="font-size:0.6em;color:#94a3b8;"> / ${totalP || alive} ALIVE</span></div>
+                                    <div class="tv-sv-hp"><div class="tv-sv-hp-fill" style="width:${pct}%;background:${hpColor};"></div></div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <span class="bingo-pill">ROUND ${Number(sv.round || 1)}</span>
+                                <span class="bingo-pill" style="border-color:#fb7185;color:#fecdd3;">${modePill}</span>
+                                <span class="bingo-pill" style="border-color:${sv.locked ? '#f59e0b' : '#4ade80'};color:${sv.locked ? '#fde68a' : '#86efac'};">${sv.locked ? '🔒 PICKS LOCKED' : '● PICKING OPEN'}</span>
+                                <span class="bingo-pill">${Number(sv.totalPicks || 0)} PICKS IN</span>
+                            </div>
+                        </div>
+                        ${sv.wipeout ? `<div style="padding:10px 14px;border-radius:10px;background:#7f1d1d;border:2px solid #ffd700;text-align:center;font-family:'Oswald',sans-serif;font-weight:700;color:#fef08a;">💥 TOTAL WIPEOUT! Tap New Game to start a fresh Survivor round!</div>` : ''}
+                        <div class="tv-sv-grid">${cardsHtml}</div>
+                        <div class="tv-sv-grave"><span class="tv-sv-grave-lbl">💀 FALLEN FANS (${fallenArr.length}):</span>${graveHtml}</div>
+                        <div class="tv-sv-flash" id="tvSvFlash"></div>
+                    </div>`;
+                    setStageHtmlIfChanged('survivor', html);
+                }
             } else if (g === 'hilow') {
                 const hl = d.hilow;
                 const html = `<div class="gm-stage-kicker">🔼 ${escapeHtml(hl.cat)} • ${hl.totalVotes || 0} VOTES</div>
@@ -29933,6 +30076,41 @@
                 if (canUseBingoApi()) arcadeApiPost({ action: 'keno_draw' });
                 return;
             }
+            if (act === 'surv_slate') { openSurvivorSlateModal(); return; }
+            if (act === 'surv_resolve_modal') { openSurvivorResolveModal(); return; }
+            if (act === 'surv_toggle_lives') {
+                const nextLives = Number(arcadeState.survivor?.maxLives) === 1 ? 2 : 1;
+                arcadeState.survivor.maxLives = nextLives;
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'surv_set_mode', maxLives: nextLives });
+                return;
+            }
+            if (act === 'surv_lock' || act === 'surv_unlock') {
+                arcadeState.survivor.locked = act === 'surv_lock';
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: act });
+                return;
+            }
+            if (act === 'surv_next') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'surv_next', resetEliminated: false });
+                else { arcadeState.survivor.round = (arcadeState.survivor.round || 1) + 1; arcadeState.survivor.locked = false; arcadeState.survivor.revealed = false; arcadeState.survivor.results = {}; arcadeState.survivor.matchups.forEach((m) => { m.winner = ''; }); renderArcadeOverlay(); }
+                return;
+            }
+            if (act === 'surv_reset_all') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'surv_next', resetEliminated: true });
+                else {
+                    arcadeState.survivor.round = 1; arcadeState.survivor.locked = false; arcadeState.survivor.revealed = false;
+                    arcadeState.survivor.champion = null; arcadeState.survivor.wipeout = false; arcadeState.survivor.fallen = []; arcadeState.survivor.eliminatedNames = [];
+                    arcadeState.survivor.aliveCount = arcadeState.survivor.totalPlayers || 18;
+                    arcadeState.survivor.results = {}; arcadeState.survivor.matchups.forEach((m) => { m.winner = ''; });
+                    renderArcadeOverlay();
+                }
+                return;
+            }
             if (canUseBingoApi()) await arcadeApiPost({ action: act });
             else renderArcadeOverlay();
         }
@@ -30144,6 +30322,154 @@
                 if (canUseBingoApi()) await arcadeApiPost(payload);
             };
         }
+        let survAutoSyncInt = null;
+        let svFlashTimer = null;
+        let svLastSyncSig = '';
+        function flashSurvivorResult(sum) {
+            const el = $('tvSvFlash');
+            if (!el || !sum) return;
+            const parts = [];
+            if (sum.survivedCount) parts.push(`✅ ${sum.survivedCount} SURVIVED`);
+            if (sum.struckCount) parts.push(`💔 ${sum.struckCount} LOST A LIFE`);
+            if (sum.knockedCount) parts.push(`💀 ${sum.knockedCount} KNOCKED OUT`);
+            if (!parts.length) return;
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.4px;font-weight:700;">⚡ ROUND RESOLVED</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:2.4rem;line-height:0.95;color:#fff;font-weight:700;">${parts.join(' • ')}</div>`;
+            el.classList.add('show');
+            if (svFlashTimer) clearTimeout(svFlashTimer);
+            svFlashTimer = setTimeout(() => { if ($('tvSvFlash')) $('tvSvFlash').classList.remove('show'); }, 5200);
+        }
+        async function syncSurvivorFromMatchups(force = false) {
+            if (!arcadeActive || arcadeGameId !== 'survivor') return;
+            const sv = arcadeState.survivor || {};
+            const list = (sv.matchups || []).filter((m) => m && m.gameId);
+            if (!list.length) return;
+            const updates = [];
+            list.forEach((m) => {
+                const g = (liveMatchups || []).find((x) => x && !x.isOverview && !x.isStandings && !x.isSeason && String(x.id) === String(m.gameId));
+                if (!g) return;
+                updates.push({
+                    id: m.id, gameId: String(g.id),
+                    awayScore: Number(g.away?.score) || 0,
+                    homeScore: Number(g.home?.score) || 0,
+                    isLive: !!g.isLive, isFinal: !!g.isFinal,
+                    statusText: g.isFinal ? 'FINAL' : String(g.timeCenter || g.clockDisplay || g.status || (g.isLive ? 'LIVE' : 'UPCOMING')).slice(0, 30)
+                });
+            });
+            if (!updates.length) return;
+            const sig = updates.map((u) => `${u.gameId}:${u.awayScore}-${u.homeScore}:${u.isLive?1:0}:${u.isFinal?1:0}`).join('|');
+            if (!force && sig === svLastSyncSig) return;
+            svLastSyncSig = sig;
+            if (canUseBingoApi()) await arcadeApiPost({ action: 'surv_sync_scores', updates });
+        }
+        function openSurvivorSlateModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const list = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr);
+            list.sort((a, b) => (b.isPregame ? 2 : (b.isLive ? 1 : 0)) - (a.isPregame ? 2 : (a.isLive ? 1 : 0)));
+            const curIds = new Set((arcadeState.survivor?.matchups || []).map((m) => String(m.gameId || m.id)));
+            const rowsHtml = list.length ? list.slice(0, 24).map((g) => {
+                const checked = curIds.has(String(g.id)) ? ' checked' : '';
+                const badge = g.isLive ? '● LIVE' : (g.isFinal ? 'FINAL' : (g.timeCenter || g.status || 'UPCOMING'));
+                return `<label class="sq-game-row" style="cursor:pointer;">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <input type="checkbox" class="sv-slate-chk" value="${escapeHtml(String(g.id))}"${checked} style="width:18px;height:18px;">
+                        <span class="bingo-pill" style="font-size:0.65rem;">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}</span>
+                        ${g.away.logo ? `<img src="${escapeHtml(g.away.logo)}" alt="">` : ''}<b>${escapeHtml(g.away.abbr)}</b> vs <b>${escapeHtml(g.home.abbr)}</b>${g.home.logo ? `<img src="${escapeHtml(g.home.logo)}" alt="">` : ''}
+                    </span>
+                    <span style="font-size:0.76rem;color:#cbd5e1;">${escapeHtml(badge)}</span>
+                </label>`;
+            }).join('') : `<div style="text-align:center;color:#94a3b8;padding:16px;">No live or upcoming games loaded yet — current default matchups will stay active.</div>`;
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">📋 PICK LAST STANDING SLATE (UP TO 6)</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="font-size:0.8rem;color:#cbd5e1;">Choose real ESPN matchups for this round. Scores update live automatically!</div>
+                <div class="sq-game-list">${rowsHtml}</div>
+                <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                    <label style="font-size:0.82rem;color:#cbd5e1;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="svClearPicksChk" checked> Clear old round picks</label>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="bingo-act-btn" id="svTop6Btn">Select First 6</button>
+                        <button type="button" class="bingo-act-btn primary" id="svApplySlateBtn">Apply Slate</button>
+                    </div>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            $('svTop6Btn').onclick = () => {
+                const chks = Array.from(body.querySelectorAll('.sv-slate-chk'));
+                chks.forEach((c, i) => { c.checked = i < 6; });
+            };
+            $('svApplySlateBtn').onclick = async () => {
+                const pickedIds = Array.from(body.querySelectorAll('.sv-slate-chk:checked')).slice(0, 6).map((c) => c.value);
+                if (!pickedIds.length) { closeSqModal(); return; }
+                const matchups = pickedIds.map((gid) => {
+                    const g = list.find((x) => String(x.id) === gid);
+                    return {
+                        id: String(g.id), gameId: String(g.id),
+                        league: String(g.leagueLabel || g.league || '').toUpperCase(),
+                        away: g.away.abbr, home: g.home.abbr,
+                        awayName: g.away.shortName || g.away.name || g.away.abbr,
+                        homeName: g.home.shortName || g.home.name || g.home.abbr,
+                        awayLogo: g.away.logo || '', homeLogo: g.home.logo || '',
+                        awayColor: g.away.color || '#1d4ed8', homeColor: g.home.color || '#dc2626',
+                        awayScore: Number(g.away.score) || 0, homeScore: Number(g.home.score) || 0,
+                        isLive: !!g.isLive, isFinal: !!g.isFinal,
+                        statusText: g.isFinal ? 'FINAL' : String(g.timeCenter || g.clockDisplay || g.status || 'PICKING')
+                    };
+                });
+                const clearPicks = !!$('svClearPicksChk')?.checked;
+                svLastSyncSig = '';
+                arcadeState.survivor = { ...arcadeState.survivor, matchups, ...(clearPicks ? { pickCounts: {}, pickAvatars: {}, totalPicks: 0, results: {}, locked: false, revealed: false } : {}) };
+                closeSqModal();
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'surv_set_slate', matchups, clearPicks });
+            };
+        }
+        function openSurvivorResolveModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const sv = arcadeState.survivor || {};
+            const selMap = {};
+            (sv.matchups || []).forEach((m) => {
+                if (m.winner) selMap[m.id] = m.winner;
+                else if (m.isFinal && m.awayScore !== m.homeScore) selMap[m.id] = m.awayScore > m.homeScore ? m.away : m.home;
+            });
+            const rows = (sv.matchups || []).map((m) => {
+                const w = selMap[m.id] || '';
+                return `<div class="sq-game-row" style="cursor:default;">
+                    <span style="display:flex;align-items:center;gap:6px;"><span class="bingo-pill" style="font-size:0.65rem;">${escapeHtml(m.league || '')}</span><b>${escapeHtml(m.away)}</b> vs <b>${escapeHtml(m.home)}</b> ${m.isFinal ? `<small style="color:#4ade80;">(FINAL)</small>` : ''}</span>
+                    <span style="display:flex;gap:6px;">
+                        <button type="button" class="bingo-act-btn${w === m.away ? ' primary' : ''}" data-mid="${escapeHtml(m.id)}" data-w="${escapeHtml(m.away)}">${escapeHtml(m.away)} Won</button>
+                        <button type="button" class="bingo-act-btn${w === m.home ? ' primary' : ''}" data-mid="${escapeHtml(m.id)}" data-w="${escapeHtml(m.home)}">${escapeHtml(m.home)} Won</button>
+                    </span>
+                </div>`;
+            }).join('');
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">⚡ RESOLVE ROUND ${Number(sv.round || 1)} WINNERS</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="font-size:0.8rem;color:#cbd5e1;">Tap the winning team for any finished game. Players on losing teams lose 1 heart (${Number(sv.maxLives) === 1 ? '1 Life = instant elimination' : '2 Lives = Graveyard at 0 hearts'}).</div>
+                <div class="sq-game-list">${rows}</div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button type="button" class="bingo-act-btn primary" id="svResolveGo">Confirm &amp; Resolve Round</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            body.querySelectorAll('[data-mid]').forEach((btn) => {
+                btn.onclick = () => {
+                    selMap[btn.dataset.mid] = btn.dataset.w;
+                    body.querySelectorAll(`[data-mid="${CSS.escape(btn.dataset.mid)}"]`).forEach((x) => x.classList.toggle('primary', x === btn));
+                };
+            });
+            $('svResolveGo').onclick = async () => {
+                closeSqModal();
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'surv_resolve', winners: selMap });
+                    if (res?.survivor?.roundSummary) flashSurvivorResult(res.survivor.roundSummary);
+                } else {
+                    (arcadeState.survivor.matchups || []).forEach((m) => { if (selMap[m.id]) m.winner = selMap[m.id]; });
+                    arcadeState.survivor.locked = true;
+                    arcadeState.survivor.revealed = true;
+                    renderArcadeOverlay();
+                }
+            };
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -30157,6 +30483,7 @@
             stopTuneAudio();
             gmTuneLastPlayedKey = '';
             if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
+            if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -30171,6 +30498,10 @@
             if (arcadeGameId === 'squares') {
                 squaresAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'squares') syncSquaresFromMatchups(); }, 12000);
                 setTimeout(() => syncSquaresFromMatchups(true), 1200);
+            }
+            if (arcadeGameId === 'survivor') {
+                survAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'survivor') syncSurvivorFromMatchups(); }, 15000);
+                setTimeout(() => syncSurvivorFromMatchups(true), 1400);
             }
             if (arcadeGameId === 'tune') {
                 if (canUseBingoApi()) {
@@ -30195,6 +30526,8 @@
             closeSqModal();
             if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
             if (sqFlashTimer) { clearTimeout(sqFlashTimer); sqFlashTimer = null; }
+            if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
+            if (svFlashTimer) { clearTimeout(svFlashTimer); svFlashTimer = null; }
             clearTunePhaseTimer();
             stopTuneAudio();
             clearDerbyTimers();
@@ -31116,6 +31449,7 @@
             setGameEnabled,
             runArcadeAction,
             arcadeState: () => ({ active: arcadeActive, game: arcadeGameId, enabled: getEnabledGamesList() }),
+            setSurvivorDemo: (patch) => { arcadeState.survivor = { ...arcadeState.survivor, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,

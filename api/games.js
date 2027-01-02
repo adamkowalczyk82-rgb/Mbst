@@ -404,6 +404,39 @@ function normalizeSquares(sq) {
     out.maxPerPlayer = Math.max(0, Math.min(100, Math.floor(Number(out.maxPerPlayer || 0))));
     return out;
 }
+function defaultSurvivorState() {
+    return {
+        round: 1,
+        maxLives: 2, // 2 = Bar Mode (❤️❤️), 1 = Sudden Death
+        locked: false,
+        revealed: false,
+        matchups: SURVIVOR_MATCHUPS.map((m) => ({ ...m })),
+        picks: {},        // pid -> teamAbbr
+        livesMap: {},     // pid -> remaining lives (defaults to maxLives)
+        eliminated: [],   // [pid]
+        fallen: [],       // [{ name, avatar, team, round, reason }]
+        resolvedPids: [], // guard against double-resolution in same round
+        results: {},      // matchupIdOrKey -> winnerAbbr
+        champion: null,   // { name, avatar, score, lives, round }
+        wipeout: false,
+        roundSummary: null,
+        lastEventAt: 0
+    };
+}
+function normalizeSurvivor(sv) {
+    const base = defaultSurvivorState();
+    const out = { ...base, ...(sv || {}) };
+    out.maxLives = Number(out.maxLives) === 1 ? 1 : 2;
+    out.round = Math.max(1, Math.floor(Number(out.round) || 1));
+    if (!Array.isArray(out.matchups) || !out.matchups.length) out.matchups = base.matchups;
+    if (!out.picks || typeof out.picks !== 'object') out.picks = {};
+    if (!out.livesMap || typeof out.livesMap !== 'object') out.livesMap = {};
+    if (!Array.isArray(out.eliminated)) out.eliminated = [];
+    if (!Array.isArray(out.fallen)) out.fallen = [];
+    if (!Array.isArray(out.resolvedPids)) out.resolvedPids = [];
+    if (!out.results || typeof out.results !== 'object') out.results = {};
+    return out;
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -417,7 +450,7 @@ function emptyRoom(code) {
         squares: defaultSquaresState(),
         pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: PICKEM_DECK[0], votes: {} },
         ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
-        survivor: { round: 1, locked: false, revealed: false, matchups: SURVIVOR_MATCHUPS, picks: {}, eliminated: [], results: {} },
+        survivor: defaultSurvivorState(),
         hilow: { idx: 0, locked: false, revealed: false, card: HILOW_DECK[0], votes: {}, eliminated: [] },
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
@@ -490,6 +523,8 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             streak: Number((p.streaks && p.streaks[g]) || 0),
             usedTeams: Array.isArray(p.usedTeams) ? p.usedTeams : [],
             eliminated: (g === 'survivor' && (state.survivor.eliminated || []).includes(pid)) || (g === 'hilow' && (state.hilow.eliminated || []).includes(pid)),
+            lives: (() => { const sv = normalizeSurvivor(state.survivor); return sv.eliminated.includes(pid) ? 0 : (Number.isFinite(Number(sv.livesMap[pid])) ? Number(sv.livesMap[pid]) : sv.maxLives); })(),
+            maxLives: normalizeSurvivor(state.survivor).maxLives,
             mySquares: mySq,
             myPickem: state.pickem.votes[pid] ?? null,
             myOu: state.ou.votes[pid] ?? null,
@@ -573,12 +608,54 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             underCount: Object.values(state.ou.votes || {}).filter((v) => v === 'under').length,
             totalVotes: Object.keys(state.ou.votes || {}).length
         },
-        survivor: {
-            round: state.survivor.round, locked: state.survivor.locked, revealed: state.survivor.revealed,
-            matchups: state.survivor.matchups, results: state.survivor.results,
-            aliveCount: Math.max(0, lbFull.length - (state.survivor.eliminated || []).length),
-            eliminatedNames: (state.survivor.eliminated || []).slice(0, 12).map((id) => state.players[id]?.name || 'OUT')
-        },
+        survivor: (() => {
+            const sv = normalizeSurvivor(state.survivor);
+            const pickCounts = {};
+            const pickAvatars = {};
+            Object.entries(sv.picks || {}).forEach(([id, tm]) => {
+                const k = String(tm || '').toUpperCase();
+                if (!k) return;
+                pickCounts[k] = (pickCounts[k] || 0) + 1;
+                if (sv.locked || sv.revealed) {
+                    const pl = state.players[id];
+                    if (pl) {
+                        if (!pickAvatars[k]) pickAvatars[k] = [];
+                        if (pickAvatars[k].length < 8) pickAvatars[k].push({ avatar: pl.avatar || '🏈', name: String(pl.name || '').slice(0, 10) });
+                    }
+                }
+            });
+            let sweatGameId = '';
+            let maxSweat = 0;
+            (sv.matchups || []).forEach((m) => {
+                const tot = (pickCounts[String(m.away || '').toUpperCase()] || 0) + (pickCounts[String(m.home || '').toUpperCase()] || 0);
+                if (tot > maxSweat) { maxSweat = tot; sweatGameId = m.id; }
+            });
+            const totalPlayers = lbFull.length;
+            const aliveCount = Math.max(0, totalPlayers - sv.eliminated.length);
+            const fallen = sv.fallen.length
+                ? sv.fallen.slice(-16).reverse()
+                : sv.eliminated.slice(-16).map((id) => ({ name: state.players[id]?.name || 'OUT', avatar: state.players[id]?.avatar || '💀', team: '', round: sv.round }));
+            return {
+                round: sv.round,
+                maxLives: sv.maxLives,
+                locked: !!sv.locked,
+                revealed: !!sv.revealed,
+                matchups: sv.matchups,
+                results: sv.results,
+                pickCounts,
+                pickAvatars,
+                totalPicks: Object.keys(sv.picks || {}).length,
+                sweatGameId,
+                totalPlayers,
+                aliveCount,
+                fallen,
+                eliminatedNames: fallen.map((f) => f.name),
+                champion: sv.champion || null,
+                wipeout: !!sv.wipeout,
+                roundSummary: sv.roundSummary || null,
+                lastEventAt: Number(sv.lastEventAt || 0)
+            };
+        })(),
         hilow: {
             idx: state.hilow.idx, locked: state.hilow.locked, revealed: state.hilow.revealed,
             cat: hlCard.cat, left: hlCard.left,
@@ -1016,35 +1093,198 @@ module.exports = async (req, res) => {
                 return;
             }
 
-            // ---- SURVIVOR ----
+            // ---- SURVIVOR (2-LIFE DEFAULT) ----
             if (action === 'surv_pick') {
+                const sv = normalizeSurvivor(state.survivor);
                 const p = state.players[pid];
                 if (!p) { res.status(400).json({ ok: false, error: 'Join first' }); return; }
-                const team = String(body.team || '').toUpperCase().slice(0, 6);
-                if (!state.survivor.locked && !state.survivor.eliminated.includes(pid) && !(p.usedTeams || []).includes(team)) {
-                    state.survivor.picks[pid] = team;
+                const team = String(body.team || '').toUpperCase().slice(0, 10);
+                if (!sv.locked && !sv.eliminated.includes(pid) && !(p.usedTeams || []).includes(team)) {
+                    sv.picks[pid] = team;
+                    state.survivor = sv;
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'survivor'));
                 return;
             }
-            if (action === 'surv_resolve') {
-                const losers = new Set(Array.isArray(body.losers) ? body.losers.map((x) => String(x).toUpperCase()) : []);
-                state.survivor.locked = true; state.survivor.revealed = true;
-                Object.entries(state.survivor.picks || {}).forEach(([k, tm]) => {
-                    const p = state.players[k]; if (!p) return;
-                    p.usedTeams = Array.from(new Set([...(p.usedTeams || []), tm]));
-                    if (losers.has(tm)) { if (!state.survivor.eliminated.includes(k)) state.survivor.eliminated.push(k); bumpScore(state, k, 'survivor', 0, true); }
-                    else bumpScore(state, k, 'survivor', 100, false);
+            if (action === 'surv_set_mode') {
+                const sv = normalizeSurvivor(state.survivor);
+                const nextLives = Number(body.maxLives) === 1 ? 1 : 2;
+                sv.maxLives = nextLives;
+                if (sv.round === 1 && !sv.revealed) {
+                    Object.keys(state.players || {}).forEach((id) => {
+                        if (!sv.eliminated.includes(id)) sv.livesMap[id] = nextLives;
+                    });
+                }
+                state.survivor = sv;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
+                return;
+            }
+            if (action === 'surv_lock' || action === 'surv_unlock') {
+                const sv = normalizeSurvivor(state.survivor);
+                sv.locked = action === 'surv_lock';
+                state.survivor = sv;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
+                return;
+            }
+            if (action === 'surv_set_slate') {
+                const sv = normalizeSurvivor(state.survivor);
+                const cleanUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? String(u).slice(0, 300) : '';
+                const cleanCol = (c, fb) => /^#[0-9a-f]{3,8}$/i.test(String(c || '').trim()) ? String(c).trim() : fb;
+                if (Array.isArray(body.matchups) && body.matchups.length) {
+                    sv.matchups = body.matchups.slice(0, 8).map((m, idx) => ({
+                        id: String(m.id || m.gameId || `sv_${Date.now()}_${idx}`).slice(0, 40),
+                        gameId: String(m.gameId || '').slice(0, 40),
+                        league: String(m.league || '').toUpperCase().slice(0, 12),
+                        away: String(m.away || 'AWAY').toUpperCase().slice(0, 10),
+                        home: String(m.home || 'HOME').toUpperCase().slice(0, 10),
+                        awayName: String(m.awayName || '').slice(0, 26),
+                        homeName: String(m.homeName || '').slice(0, 26),
+                        awayLogo: cleanUrl(m.awayLogo),
+                        homeLogo: cleanUrl(m.homeLogo),
+                        awayColor: cleanCol(m.awayColor, '#1e3a8a'),
+                        homeColor: cleanCol(m.homeColor, '#7f1d1d'),
+                        awayScore: Math.max(0, Math.round(Number(m.awayScore) || 0)),
+                        homeScore: Math.max(0, Math.round(Number(m.homeScore) || 0)),
+                        statusText: String(m.statusText || '').slice(0, 32),
+                        isLive: !!m.isLive,
+                        isFinal: !!m.isFinal,
+                        winner: ''
+                    }));
+                }
+                if (body.clearPicks) {
+                    sv.picks = {};
+                    sv.locked = false;
+                    sv.revealed = false;
+                    sv.results = {};
+                    sv.resolvedPids = [];
+                }
+                state.survivor = sv;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
+                return;
+            }
+            if (action === 'surv_sync_scores') {
+                const sv = normalizeSurvivor(state.survivor);
+                const updates = Array.isArray(body.updates) ? body.updates : [];
+                updates.forEach((u) => {
+                    const m = sv.matchups.find((x) => (u.gameId && String(x.gameId) === String(u.gameId)) || (u.id && String(x.id) === String(u.id)));
+                    if (!m) return;
+                    if (Number.isFinite(Number(u.awayScore))) m.awayScore = Math.max(0, Math.round(Number(u.awayScore)));
+                    if (Number.isFinite(Number(u.homeScore))) m.homeScore = Math.max(0, Math.round(Number(u.homeScore)));
+                    if (u.statusText !== undefined) m.statusText = String(u.statusText || '').slice(0, 32);
+                    if (typeof u.isLive === 'boolean') m.isLive = u.isLive;
+                    if (typeof u.isFinal === 'boolean') m.isFinal = u.isFinal;
+                    if (m.isFinal && m.awayScore !== m.homeScore) {
+                        m.winner = m.awayScore > m.homeScore ? m.away : m.home;
+                        sv.results[m.id] = m.winner;
+                    }
                 });
+                state.survivor = sv;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
+                return;
+            }
+            if (action === 'surv_resolve') {
+                const sv = normalizeSurvivor(state.survivor);
+                const winnersIn = (body.winners && typeof body.winners === 'object') ? body.winners : {};
+                const explicitLosers = new Set(Array.isArray(body.losers) ? body.losers.map((x) => String(x).toUpperCase()) : []);
+                const decidedLosers = new Set(explicitLosers);
+                const decidedWinners = new Set();
+
+                sv.matchups.forEach((m) => {
+                    let w = String(winnersIn[m.id] || winnersIn[m.gameId] || m.winner || '').toUpperCase();
+                    if (!w && m.isFinal && m.awayScore !== m.homeScore) w = m.awayScore > m.homeScore ? m.away : m.home;
+                    if (w && (w === m.away || w === m.home)) {
+                        m.winner = w;
+                        sv.results[m.id] = w;
+                        decidedWinners.add(w);
+                        decidedLosers.add(w === m.away ? m.home : m.away);
+                    }
+                });
+
+                sv.locked = true;
+                sv.revealed = true;
+                const resolvedSet = new Set(sv.resolvedPids || []);
+                let survivedCount = 0, struckCount = 0, knockedCount = 0;
+
+                Object.entries(sv.picks || {}).forEach(([k, tmRaw]) => {
+                    if (resolvedSet.has(k)) return;
+                    const p = state.players[k]; if (!p) return;
+                    const tm = String(tmRaw || '').toUpperCase();
+                    const won = decidedWinners.has(tm);
+                    const lost = decidedLosers.has(tm);
+                    if (!won && !lost) return; // game still live/undecided — wait!
+
+                    resolvedSet.add(k);
+                    p.usedTeams = Array.from(new Set([...(p.usedTeams || []), tm]));
+                    const curLives = Number.isFinite(Number(sv.livesMap[k])) ? Number(sv.livesMap[k]) : sv.maxLives;
+                    if (lost) {
+                        const nextLives = Math.max(0, curLives - 1);
+                        sv.livesMap[k] = nextLives;
+                        if (nextLives <= 0) {
+                            if (!sv.eliminated.includes(k)) {
+                                sv.eliminated.push(k);
+                                sv.fallen.push({ name: p.name, avatar: p.avatar || '💀', team: tm, round: sv.round });
+                            }
+                            knockedCount++;
+                            bumpScore(state, k, 'survivor', 0, true);
+                        } else {
+                            struckCount++;
+                            bumpScore(state, k, 'survivor', 0, true);
+                        }
+                    } else {
+                        sv.livesMap[k] = curLives;
+                        survivedCount++;
+                        bumpScore(state, k, 'survivor', 100, false);
+                    }
+                });
+                sv.resolvedPids = Array.from(resolvedSet);
+                const totalPlayers = Object.keys(state.players || {}).length;
+                const aliveIds = Object.keys(state.players || {}).filter((id) => !sv.eliminated.includes(id));
+                sv.wipeout = totalPlayers > 0 && aliveIds.length === 0;
+                if (totalPlayers >= 2 && aliveIds.length === 1 && !sv.champion) {
+                    const cid = aliveIds[0];
+                    const cp = state.players[cid];
+                    const cLives = Number.isFinite(Number(sv.livesMap[cid])) ? Number(sv.livesMap[cid]) : sv.maxLives;
+                    cp.wins = (cp.wins || 0) + 1;
+                    if (!cp.scores) cp.scores = {};
+                    cp.scores.survivor = Number(cp.scores.survivor || 0) + 500;
+                    sv.champion = { name: cp.name, avatar: cp.avatar || '🏆', score: cp.scores.survivor, lives: cLives, round: sv.round };
+                    try {
+                        const { recordLoyaltyPoints } = require('./loyalty.js');
+                        if (typeof recordLoyaltyPoints === 'function') {
+                            await recordLoyaltyPoints({ room, name: cp.name, avatar: cp.avatar, game: 'arcade', points: 500, isWin: true });
+                        }
+                    } catch (_) {}
+                }
+                sv.roundSummary = { survivedCount, struckCount, knockedCount, at: Date.now() };
+                sv.lastEventAt = Date.now();
+                state.survivor = sv;
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
                 return;
             }
             if (action === 'surv_next') {
-                state.survivor.round = (state.survivor.round || 1) + 1;
-                state.survivor.locked = false; state.survivor.revealed = false; state.survivor.picks = {};
-                if (body.resetEliminated) { state.survivor.eliminated = []; Object.values(state.players).forEach((p) => { p.usedTeams = []; }); }
+                const sv = normalizeSurvivor(state.survivor);
+                if (body.resetEliminated) {
+                    const keepLives = sv.maxLives;
+                    const keepMatchups = sv.matchups.map((m) => ({ ...m, winner: '' }));
+                    state.survivor = { ...defaultSurvivorState(), maxLives: keepLives, matchups: keepMatchups };
+                    Object.values(state.players || {}).forEach((p) => { p.usedTeams = []; });
+                } else {
+                    sv.round = (sv.round || 1) + 1;
+                    sv.locked = false;
+                    sv.revealed = false;
+                    sv.picks = {};
+                    sv.results = {};
+                    sv.resolvedPids = [];
+                    sv.roundSummary = null;
+                    sv.matchups = sv.matchups.map((m) => ({ ...m, winner: '' }));
+                    state.survivor = sv;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'survivor', true));
                 return;

@@ -139,6 +139,23 @@
   .sq-c.live-now { background: #78350f; border: 2px solid #ffd700; color: #fef08a; }
   .sq-c.win { background: #166534; border: 2px solid #4ade80; color: #fff; }
 
+  /* Last Standing (Survivor) phone cards */
+  .sv-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.86rem; background: #064e3b; border: 1.5px solid #4ade80; color: #ecfdf5; }
+  .sv-banner.warn { background: #78350f; border-color: #ffd700; color: #fef08a; }
+  .sv-banner.out { background: #450a0a; border-color: #ef4444; color: #fecaca; }
+  .sv-used { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-family: 'Oswald', sans-serif; font-size: 0.7rem; color: #94a3b8; }
+  .sv-used-chip { padding: 2px 7px; border-radius: 999px; background: #1e293b; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1; text-decoration: line-through; }
+  .sv-match { border-radius: 11px; background: #0b1428; border: 1.5px solid rgba(255,255,255,0.14); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .sv-match-top { display: flex; justify-content: space-between; font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: #94a3b8; font-weight: 700; letter-spacing: 0.6px; }
+  .sv-pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sv-pick-btn { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 10px; border-radius: 9px; background: #13203d; border: 1.5px solid rgba(255,255,255,0.18); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+  .sv-pick-btn img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+  .sv-pick-btn.sel { background: #14532d; border-color: #fde047; }
+  .sv-pick-btn.won { background: #065f46; border-color: #4ade80; }
+  .sv-pick-btn.lost { opacity: 0.45; border-color: #ef4444; }
+  .sv-pick-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .sv-split { height: 5px; border-radius: 999px; background: #1e293b; overflow: hidden; display: flex; }
+
   /* Keno 1-80 Grid */
   .keno-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
   .kn-b {
@@ -221,7 +238,7 @@
     squares:  { icon: '🟩', name: 'Game Squares',   desc: '10×10 score grid — auto winners!', rules: ['Tap as many open squares as you want (unlimited!) before lock.','Once locked, the TV scrambles random 0–9 digits across both teams.','Last digit of each team’s score wins every quarter & final automatically!'] },
     pickem:   { icon: '⚡', name: "Pick'em Live",   desc: 'Quick next-play & prop picks.', rules: ['Read the live prop question shown on the TV & your phone.','Tap your prediction before the bartender locks the round.','Correct calls earn +100 pts and build your hot streak!'] },
     ou:       { icon: '📈', name: 'Over / Under',   desc: 'Rapid-fire stat lines.', rules: ['Check the live stat line (points, yards, goals, or Ks).','Tap OVER or UNDER before voting locks.','Nailed it? +100 pts and keep your streak alive!'] },
-    survivor: { icon: '🛡️', name: 'Last Standing',  desc: 'Pick a winner — no repeats!', rules: ['Pick 1 team to win each round — you cannot reuse a team you already picked.','If your team loses, you’re eliminated to the TV graveyard.','Last fan standing wins the room!'] },
+    survivor: { icon: '🛡️', name: 'Last Standing',  desc: 'Pick a winner — 2 lives, no repeats!', rules: ['Pick 1 team to win each round — you cannot reuse a team you already picked.','You start with 2 lives (❤️❤️) unless the bartender switches to Sudden Death (1 life).','Lose all your hearts and you drop to the TV Graveyard — last fan standing wins!'] },
     hilow:    { icon: '🔼', name: 'Higher / Lower', desc: 'Compare stars & career stats.', rules: ['Compare the revealed left stat against the hidden right player/team.','Tap HIGHER or LOWER before the reveal.','Call it right to score +100 pts and extend your streak!'] },
     tune:     { icon: '🎵', name: 'Name That Tune', desc: 'Real 30s songs — Rock, Pop, Country & more!', rules: ['Listen to the real song clip on the TV (or tap Hear Clip on your phone).','Pick the matching song title before the reveal.','Faster correct answers earn a bigger speed bonus (up to +150 pts)!'] },
     keno:     { icon: '🔢', name: 'Lucky Keno',     desc: 'Pick 4–10 numbers from 1–80.', rules: ['Tap 4 to 10 lucky numbers on the 1–80 grid while picking is open.','Hit Save Picks — then watch the TV draw 20 winning balls!','Every match earns +25 pts. Most hits tops the board!'] },
@@ -414,17 +431,43 @@
       </div>`;
       mt.querySelectorAll('.big-pick').forEach((b) => { b.onclick = () => apiPost({ action: 'ou_vote', pick: b.dataset.p }); });
     } else if (curGame === 'survivor') {
-      const sv = st.survivor;
-      const used = new Set(me.usedTeams || []);
+      const sv = st.survivor || {};
+      const maxL = Number(sv.maxLives) === 1 ? 1 : 2;
+      const myL = me.eliminated ? 0 : (Number.isFinite(Number(me.lives)) ? Number(me.lives) : maxL);
+      const hearts = me.eliminated ? '💀' : ('❤️'.repeat(myL) + '🖤'.repeat(Math.max(0, maxL - myL)));
+      const bCls = me.eliminated ? 'out' : (myL === 1 && maxL > 1 ? 'warn' : '');
+      const bTxt = me.eliminated ? 'ELIMINATED — WATCH MODE' : (myL === 1 && maxL > 1 ? 'LAST LIFE — PICK SMART!' : 'STILL STANDING!');
+      const used = new Set((me.usedTeams || []).map((t) => String(t).toUpperCase()));
+      const usedHtml = used.size ? `<div class="sv-used">USED: ${Array.from(used).map((t) => `<span class="sv-used-chip">${esc(t)}</span>`).join('')}</div>` : '';
+      const counts = sv.pickCounts || {};
       mt.innerHTML = `<div class="card">
-        <div class="kicker">ROUND ${sv.round} • ${sv.aliveCount} ALIVE</div>
-        <div class="title">${me.eliminated ? '💀 ELIMINATED — WATCH MODE' : 'PICK 1 WINNER (NO REPEATS)'}</div>
-        ${sv.matchups.map((m) => `<div class="big-duel" style="gap:6px;">
-          <button type="button" class="btn-opt${me.mySurvivor === m.away ? ' sel' : ''}" data-t="${m.away}" ${(sv.locked || me.eliminated || used.has(m.away)) ? 'disabled' : ''}><span>${m.league} • ${m.away}</span><span>${used.has(m.away) ? 'USED' : 'PICK'}</span></button>
-          <button type="button" class="btn-opt${me.mySurvivor === m.home ? ' sel' : ''}" data-t="${m.home}" ${(sv.locked || me.eliminated || used.has(m.home)) ? 'disabled' : ''}><span>${m.league} • ${m.home}</span><span>${used.has(m.home) ? 'USED' : 'PICK'}</span></button>
-        </div>`).join('')}
+        <div class="kicker">🛡️ ROUND ${Number(sv.round || 1)} • ${Number(sv.aliveCount || 0)}/${Number(sv.totalPlayers || st.playersCount || 0)} ALIVE • ${maxL === 1 ? '1 LIFE' : '2 LIVES'}</div>
+        <div class="sv-banner ${bCls}"><span>${esc(bTxt)}</span><span style="font-size:1.05rem;">${hearts}</span></div>
+        ${usedHtml}
+        ${(sv.matchups || []).map((m) => {
+          const ak = String(m.away || '').toUpperCase(), hk = String(m.home || '').toUpperCase();
+          const ac = Number(counts[ak] || 0), hc = Number(counts[hk] || 0), tot = ac + hc;
+          const ap = tot ? Math.round((ac / tot) * 100) : 50, hp = tot ? 100 - ap : 50;
+          const w = String(m.winner || (sv.results && sv.results[m.id]) || '').toUpperCase();
+          const showSc = m.isLive || m.isFinal || m.awayScore > 0 || m.homeScore > 0;
+          const aCol = m.awayColor || '#1d4ed8', hCol = m.homeColor || '#dc2626';
+          return `<div class="sv-match">
+            <div class="sv-match-top"><span>${esc(m.league || 'GAME')} • ${esc(m.statusText || (m.isFinal ? 'FINAL' : (m.isLive ? '● LIVE' : 'PICK 1')))}</span><span>${tot ? `${tot} PICK${tot===1?'':'S'}` : ''}</span></div>
+            <div class="sv-pick-row">
+              <button type="button" class="sv-pick-btn${me.mySurvivor === ak ? ' sel' : ''}${w && w === ak ? ' won' : (w && w === hk ? ' lost' : '')}" data-t="${esc(ak)}" ${(sv.locked || me.eliminated || used.has(ak)) ? 'disabled' : ''}>
+                <span style="display:flex;align-items:center;gap:5px;">${m.awayLogo ? `<img src="${esc(m.awayLogo)}" alt="">` : ''}${esc(ak)}${showSc ? ` <small style="color:#fde047;">${Number(m.awayScore)||0}</small>` : ''}</span>
+                <small style="font-size:0.65rem;color:${me.mySurvivor===ak?'#fde047':'#94a3b8'};">${used.has(ak) ? 'USED' : (me.mySurvivor===ak ? '✓' : (tot ? `${ap}%` : 'PICK'))}</small>
+              </button>
+              <button type="button" class="sv-pick-btn${me.mySurvivor === hk ? ' sel' : ''}${w && w === hk ? ' won' : (w && w === ak ? ' lost' : '')}" data-t="${esc(hk)}" ${(sv.locked || me.eliminated || used.has(hk)) ? 'disabled' : ''}>
+                <span style="display:flex;align-items:center;gap:5px;">${m.homeLogo ? `<img src="${esc(m.homeLogo)}" alt="">` : ''}${esc(hk)}${showSc ? ` <small style="color:#fde047;">${Number(m.homeScore)||0}</small>` : ''}</span>
+                <small style="font-size:0.65rem;color:${me.mySurvivor===hk?'#fde047':'#94a3b8'};">${used.has(hk) ? 'USED' : (me.mySurvivor===hk ? '✓' : (tot ? `${hp}%` : 'PICK'))}</small>
+              </button>
+            </div>
+            <div class="sv-split"><div style="width:${ap}%;background:${esc(aCol)};"></div><div style="width:${hp}%;background:${esc(hCol)};"></div></div>
+          </div>`;
+        }).join('')}
       </div>`;
-      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'surv_pick', team: b.dataset.t }); });
+      mt.querySelectorAll('.sv-pick-btn').forEach((b) => { b.onclick = () => apiPost({ action: 'surv_pick', team: b.dataset.t }); });
     } else if (curGame === 'hilow') {
       const hl = st.hilow;
       mt.innerHTML = `<div class="card" style="text-align:center;">
@@ -598,11 +641,22 @@
     const base = {
       ok: true, room: 'MB82', activeGame: demo === 'hub' ? 'squares' : demo,
       enabledGames: Object.keys(GAME_META), holidayTheme: holOverride, playersCount: 18,
-      me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
+      me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, lives: 1, maxLives: 2, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC', 'DET'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
       squares: { league: 'NFL', statusText: 'Q3 • 4:12', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡' }, { label:'HALF', awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥' }], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '3,0': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '3,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
       pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [11, 4, 2, 1], totalVotes: 18 },
       ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
-      survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS'] },
+      survivor: {
+        round: 2, maxLives: 2, locked: false, revealed: false, totalPlayers: 18, aliveCount: 14,
+        matchups: [
+          { id:'sv1', league:'NFL', away:'CHI', home:'GB', awayLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor:'#c83803', homeColor:'#203731', awayScore:17, homeScore:14, statusText:'Q3 • 4:12', isLive:true, isFinal:false, winner:'' },
+          { id:'sv2', league:'NFL', away:'KC', home:'BUF', awayLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/kc.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nfl/500/buf.png', awayColor:'#e31837', homeColor:'#00338d', awayScore:27, homeScore:24, statusText:'FINAL • OT', isLive:false, isFinal:true, winner:'KC' },
+          { id:'sv3', league:'NBA', away:'BOS', home:'MIL', awayLogo:'https://a.espncdn.com/i/teamlogos/nba/500/bos.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nba/500/mil.png', awayColor:'#007a33', homeColor:'#00471b', awayScore:0, homeScore:0, statusText:'7:00 PM', isLive:false, isFinal:false, winner:'' },
+          { id:'sv4', league:'NHL', away:'COL', home:'STL', awayLogo:'https://a.espncdn.com/i/teamlogos/nhl/500/col.png', homeLogo:'https://a.espncdn.com/i/teamlogos/nhl/500/stl.png', awayColor:'#6f263d', homeColor:'#002f87', awayScore:2, homeScore:1, statusText:'P2 • 9:05', isLive:true, isFinal:false, winner:'' }
+        ],
+        pickCounts: { CHI: 6, GB: 2, KC: 3, BUF: 1, BOS: 2, MIL: 1, COL: 2, STL: 1 },
+        results: { sv2: 'KC' },
+        eliminatedNames: ['DANNY','CHRIS']
+      },
       hilow: { idx: 0, locked: false, revealed: false, cat: 'MLB CAREER HR', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609 }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN', val: null }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
       tune: { idx: 0, locked: false, revealed: false, cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], ans: -1, voteCounts: [14,2,1,1], totalVotes: 18 },
       keno: { round: 1, phase: 'picking', drawn: [4,12,22,33,48,60,72], playersPicked: 14, top: [] },
