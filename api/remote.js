@@ -1,16 +1,18 @@
-// Vercel Serverless Function: One-Tap Bartender Phone Remote + Live Specials & Bar Takeover Banners
-// Zero npm dependencies. Uses Upstash Redis / Vercel KV REST API automatically when
-// KV_REST_API_URL+KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL+TOKEN) are set,
+// Vercel Serverless Function: Bartender Phone Remote + Multi-TV Zone Sync (Fire Stick & Google TV)
+// + Live Specials/Events/Sponsor Config + "Game Audio On" Indicator Badge + Takeover Banners
+// Zero npm dependencies. Uses Upstash Redis / Vercel KV REST API automatically when configured,
 // and falls back cleanly to warm in-memory room state.
 
 const ROOM_TTL_SEC = 604800; // 7 days
 const MAX_QUEUE = 24;
+const ALLOWED_ZONES = ['main', 'patio', 'games', 'bar2'];
+const ALLOWED_TARGETS = new Set(['all', ...ALLOWED_ZONES]);
 const ALLOWED_CMDS = new Set([
     'mode_ticker', 'mode_trivia', 'mode_bingo_classic', 'mode_bingo_sports',
-    'mode_jukebox', 'mode_games', 'arcade_game', 'mode_specials', 'mode_promo',
+    'mode_jukebox', 'mode_games', 'arcade_game', 'mode_specials', 'mode_promo', 'mode_loyalty',
     'pause_toggle', 'mute_toggle', 'rotate_toggle', 'next_slide', 'prev_slide',
     'celeb', 'bingo_draw', 'juke_skip', 'juke_play', 'juke_vol_up', 'juke_vol_dn',
-    'banner_set', 'banner_clear', 'open_settings', 'reload_tv',
+    'banner_set', 'banner_clear', 'open_settings', 'reload_tv', 'sync_specials',
     'trivia_reveal', 'trivia_next', 'trivia_pause'
 ]);
 
@@ -61,15 +63,19 @@ function sanitizeRoom(raw) {
     const s = String(raw || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
     return s || 'MB82';
 }
-
+function sanitizeZone(raw) {
+    const z = String(raw || 'main').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 12);
+    return ALLOWED_ZONES.includes(z) ? z : 'main';
+}
+function sanitizeTarget(raw) {
+    const t = String(raw || 'all').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 12);
+    return ALLOWED_TARGETS.has(t) ? t : 'all';
+}
 function sanitizePin(raw) {
     const s = String(raw || '').replace(/[^0-9]/g, '').slice(0, 6);
     return s.length >= 4 ? s : '';
 }
-
-function cloneDefaultSpecials() {
-    return JSON.parse(JSON.stringify(DEFAULT_SPECIALS));
-}
+function cloneDefaultSpecials() { return JSON.parse(JSON.stringify(DEFAULT_SPECIALS)); }
 
 function sanitizeSpecials(raw, fallback) {
     const base = fallback ? JSON.parse(JSON.stringify(fallback)) : cloneDefaultSpecials();
@@ -100,6 +106,10 @@ function sanitizeSpecials(raw, fallback) {
     return base;
 }
 
+function emptyZoneStatus(zone) {
+    return { activeMode: 'ticker', paused: false, muted: false, rotated: false, slideTitle: '', buildTag: '', zone, lastSeenAt: 0 };
+}
+
 function emptyRoom(room) {
     return {
         room,
@@ -107,19 +117,36 @@ function emptyRoom(room) {
         seq: 0,
         queue: [],
         banner: null,
+        audioBadge: { enabled: false, text: '', tvLabel: 'TV #1' },
         specials: cloneDefaultSpecials(),
         specialsUpdatedAt: 0,
-        status: {
-            activeMode: 'ticker',
-            paused: false,
-            muted: false,
-            rotated: false,
-            slideTitle: '',
-            buildTag: '',
-            zone: 'main',
-            lastSeenAt: 0
+        status: emptyZoneStatus('main'),
+        zones: {
+            main: emptyZoneStatus('main'),
+            patio: emptyZoneStatus('patio'),
+            games: emptyZoneStatus('games'),
+            bar2: emptyZoneStatus('bar2')
         }
     };
+}
+
+function normalizeRoom(st, code) {
+    if (!st.pin) st.pin = '1234';
+    if (!Array.isArray(st.queue)) st.queue = [];
+    if (!st.specials) st.specials = cloneDefaultSpecials();
+    if (!st.audioBadge) st.audioBadge = { enabled: false, text: '', tvLabel: 'TV #1' };
+    if (!st.status) st.status = emptyZoneStatus('main');
+    if (!st.zones) {
+        st.zones = {
+            main: { ...emptyZoneStatus('main'), ...(st.status.zone === 'main' ? st.status : {}) },
+            patio: { ...emptyZoneStatus('patio'), ...(st.status.zone === 'patio' ? st.status : {}) },
+            games: { ...emptyZoneStatus('games'), ...(st.status.zone === 'games' ? st.status : {}) },
+            bar2: { ...emptyZoneStatus('bar2'), ...(st.status.zone === 'bar2' ? st.status : {}) }
+        };
+    } else {
+        ALLOWED_ZONES.forEach((z) => { if (!st.zones[z]) st.zones[z] = emptyZoneStatus(z); });
+    }
+    return st;
 }
 
 async function loadRoom(code) {
@@ -128,18 +155,13 @@ async function loadRoom(code) {
         try {
             const j = await kvFetch(cfg, ['GET', `mbremote:${code}`]);
             if (j && typeof j.result === 'string' && j.result) {
-                const st = JSON.parse(j.result);
-                if (!st.pin) st.pin = '1234';
-                if (!Array.isArray(st.queue)) st.queue = [];
-                if (!st.specials) st.specials = cloneDefaultSpecials();
-                if (!st.status) st.status = emptyRoom(code).status;
-                return { state: st, storage: 'redis' };
+                return { state: normalizeRoom(JSON.parse(j.result), code), storage: 'redis' };
             }
             return { state: emptyRoom(code), storage: 'redis' };
         } catch (_) {}
     }
     const ex = globalThis.__mbRemoteRooms.get(code);
-    if (ex) return { state: ex, storage: 'memory' };
+    if (ex) return { state: normalizeRoom(ex, code), storage: 'memory' };
     const fresh = emptyRoom(code);
     globalThis.__mbRemoteRooms.set(code, fresh);
     return { state: fresh, storage: 'memory' };
@@ -159,41 +181,59 @@ async function saveRoom(code, state) {
 
 function activeBanner(state) {
     if (!state.banner) return null;
-    if (state.banner.until && Number(state.banner.until) > 0 && Date.now() > Number(state.banner.until)) {
-        return null;
-    }
+    if (state.banner.until && Number(state.banner.until) > 0 && Date.now() > Number(state.banner.until)) return null;
     return state.banner;
 }
 
-function buildTvPayload(state, storage, afterId = 0) {
-    const b = activeBanner(state);
-    const pending = (state.queue || []).filter((c) => Number(c.id || 0) > afterId);
+function zoneSummary(state) {
+    const now = Date.now();
+    const out = {};
+    ALLOWED_ZONES.forEach((z) => {
+        const s = state.zones[z] || emptyZoneStatus(z);
+        out[z] = {
+            ...s,
+            online: !!(s.lastSeenAt && (now - Number(s.lastSeenAt)) < 25000)
+        };
+    });
+    return out;
+}
+
+function buildTvPayload(state, storage, afterId = 0, tvZone = 'main') {
+    const pending = (state.queue || []).filter((c) => {
+        if (Number(c.id || 0) <= afterId) return false;
+        const tgt = c.target || 'all';
+        return tgt === 'all' || tgt === tvZone;
+    });
     return {
         ok: true,
         storage,
         room: state.room,
+        zone: tvZone,
         seq: Number(state.seq || 0),
         commands: pending,
-        banner: b,
+        banner: activeBanner(state),
+        audioBadge: state.audioBadge,
         specials: state.specials,
         specialsUpdatedAt: Number(state.specialsUpdatedAt || 0),
-        status: state.status
+        status: state.zones[tvZone] || state.status
     };
 }
 
 function buildRemotePayload(state, storage) {
-    const b = activeBanner(state);
-    const online = state.status?.lastSeenAt && (Date.now() - Number(state.status.lastSeenAt)) < 25000;
+    const zs = zoneSummary(state);
+    const anyOnline = Object.values(zs).some((z) => z.online);
     return {
         ok: true,
         storage,
         room: state.room,
         seq: Number(state.seq || 0),
-        tvOnline: !!online,
-        banner: b,
+        tvOnline: anyOnline,
+        banner: activeBanner(state),
+        audioBadge: state.audioBadge,
         specials: state.specials,
         specialsUpdatedAt: Number(state.specialsUpdatedAt || 0),
-        status: state.status
+        status: zs.main?.online ? zs.main : (Object.values(zs).find((z) => z.online) || state.status),
+        zones: zs
     };
 }
 
@@ -209,14 +249,17 @@ module.exports = async function handler(req, res) {
             const roomCode = sanitizeRoom(req.query?.room);
             const role = String(req.query?.role || 'remote').toLowerCase();
             const afterId = Number(req.query?.afterId || 0) || 0;
+            const zone = sanitizeZone(req.query?.zone);
             const { state, storage } = await loadRoom(roomCode);
             if (role === 'tv') {
-                state.status.lastSeenAt = Date.now();
-                await saveRoom(roomCode, state);
-                res.status(200).json(buildTvPayload(state, storage, afterId));
+                if (!req.query?.readonly) {
+                    state.zones[zone] = { ...(state.zones[zone] || emptyZoneStatus(zone)), zone, lastSeenAt: Date.now() };
+                    state.status = state.zones[zone];
+                    await saveRoom(roomCode, state);
+                }
+                res.status(200).json(buildTvPayload(state, storage, afterId, zone));
                 return;
             }
-            // Remote client must pass matching PIN
             const pin = String(req.query?.pin || '').trim();
             if (!pin || pin !== String(state.pin || '1234')) {
                 res.status(401).json({ ok: false, error: 'Wrong PIN — check TV Settings → Display → Bartender Remote PIN.' });
@@ -234,16 +277,19 @@ module.exports = async function handler(req, res) {
 
             if (action === 'host_sync') {
                 const st = body.status || {};
-                state.status = {
-                    activeMode: String(st.activeMode || state.status.activeMode || 'ticker').slice(0, 24),
-                    paused: typeof st.paused === 'boolean' ? st.paused : !!state.status.paused,
-                    muted: typeof st.muted === 'boolean' ? st.muted : !!state.status.muted,
-                    rotated: typeof st.rotated === 'boolean' ? st.rotated : !!state.status.rotated,
+                const zone = sanitizeZone(st.zone || body.zone);
+                const updated = {
+                    activeMode: String(st.activeMode || state.zones[zone]?.activeMode || 'ticker').slice(0, 24),
+                    paused: typeof st.paused === 'boolean' ? st.paused : !!state.zones[zone]?.paused,
+                    muted: typeof st.muted === 'boolean' ? st.muted : !!state.zones[zone]?.muted,
+                    rotated: typeof st.rotated === 'boolean' ? st.rotated : !!state.zones[zone]?.rotated,
                     slideTitle: String(st.slideTitle || '').slice(0, 64),
                     buildTag: String(st.buildTag || '').slice(0, 32),
-                    zone: String(st.zone || 'main').slice(0, 16),
+                    zone,
                     lastSeenAt: Date.now()
                 };
+                state.zones[zone] = updated;
+                if (zone === 'main' || !state.status?.lastSeenAt) state.status = updated;
                 if (body.pin) {
                     const cleanPin = sanitizePin(body.pin);
                     if (cleanPin) state.pin = cleanPin;
@@ -253,12 +299,10 @@ module.exports = async function handler(req, res) {
                     state.specialsUpdatedAt = Date.now();
                 }
                 const saved = await saveRoom(roomCode, state);
-                const afterId = Number(body.afterId || 0) || 0;
-                res.status(200).json(buildTvPayload(state, saved, afterId));
+                res.status(200).json(buildTvPayload(state, saved, Number(body.afterId || 0) || 0, zone));
                 return;
             }
 
-            // All bartender actions require valid PIN
             const pin = String(body.pin || '').trim();
             if (!pin || pin !== String(state.pin || '1234')) {
                 res.status(401).json({ ok: false, error: 'Wrong PIN — try again.' });
@@ -269,7 +313,6 @@ module.exports = async function handler(req, res) {
                 res.status(200).json(buildRemotePayload(state, storage));
                 return;
             }
-
             if (action === 'change_pin') {
                 const np = sanitizePin(body.newPin);
                 if (!np) { res.status(400).json({ ok: false, error: 'PIN must be 4–6 digits.' }); return; }
@@ -278,19 +321,30 @@ module.exports = async function handler(req, res) {
                 res.status(200).json({ ...buildRemotePayload(state, saved), message: 'PIN updated!' });
                 return;
             }
-
+            if (action === 'set_audio_badge') {
+                const ab = body.audioBadge || {};
+                state.audioBadge = {
+                    enabled: !!ab.enabled,
+                    text: String(ab.text || '').trim().slice(0, 48),
+                    tvLabel: String(ab.tvLabel || 'TV #1').trim().slice(0, 18)
+                };
+                const saved = await saveRoom(roomCode, state);
+                res.status(200).json({ ...buildRemotePayload(state, saved), message: state.audioBadge.enabled ? 'Audio badge ON!' : 'Audio badge cleared.' });
+                return;
+            }
             if (action === 'save_specials') {
+                const target = sanitizeTarget(body.target || 'all');
                 state.specials = sanitizeSpecials(body.specials, state.specials);
                 state.specialsUpdatedAt = Date.now();
                 state.seq = Number(state.seq || 0) + 1;
-                state.queue = [...(state.queue || []), { id: state.seq, cmd: 'sync_specials', payload: { show: !!body.showNow }, at: Date.now() }].slice(-MAX_QUEUE);
+                state.queue = [...(state.queue || []), { id: state.seq, target, cmd: 'sync_specials', payload: { show: !!body.showNow, enabled: !!state.specials.enabled }, at: Date.now() }].slice(-MAX_QUEUE);
                 const saved = await saveRoom(roomCode, state);
-                res.status(200).json({ ...buildRemotePayload(state, saved), message: 'Specials pushed to TV!' });
+                res.status(200).json({ ...buildRemotePayload(state, saved), message: body.showNow ? 'Specials live on TV!' : 'Specials synced!' });
                 return;
             }
-
             if (action === 'cmd') {
                 const cmd = String(body.cmd || '').trim();
+                const target = sanitizeTarget(body.target || 'all');
                 if (!ALLOWED_CMDS.has(cmd)) {
                     res.status(400).json({ ok: false, error: `Unknown command: ${cmd}` });
                     return;
@@ -311,16 +365,14 @@ module.exports = async function handler(req, res) {
                     state.banner = null;
                 }
                 state.seq = Number(state.seq || 0) + 1;
-                state.queue = [...(state.queue || []), { id: state.seq, cmd, payload, at: Date.now() }].slice(-MAX_QUEUE);
+                state.queue = [...(state.queue || []), { id: state.seq, target, cmd, payload, at: Date.now() }].slice(-MAX_QUEUE);
                 const saved = await saveRoom(roomCode, state);
-                res.status(200).json({ ...buildRemotePayload(state, saved), cmdSent: cmd });
+                res.status(200).json({ ...buildRemotePayload(state, saved), cmdSent: cmd, target });
                 return;
             }
-
             res.status(400).json({ ok: false, error: 'Invalid action' });
             return;
         }
-
         res.status(405).json({ ok: false, error: 'Method not allowed' });
     } catch (err) {
         res.status(500).json({ ok: false, error: String(err?.message || err) });

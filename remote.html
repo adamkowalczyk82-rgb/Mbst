@@ -8,18 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #050811;
-    --panel: #0d1629;
-    --card: #111c34;
-    --gold: #ffd700;
-    --gold2: #b45309;
-    --green: #16a34a;
-    --red: #dc2626;
-    --blue: #2563eb;
-    --txt: #f8fafc;
-    --muted: #94a3b8;
-  }
+  :root { --bg: #050811; --gold: #ffd700; --green: #16a34a; --red: #dc2626; --txt: #f8fafc; --muted: #94a3b8; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; min-height: 100dvh;
@@ -29,12 +18,12 @@
   .wrap { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding-bottom: 18px; }
   .top {
     position: sticky; top: 0; z-index: 20;
-    padding: 10px 14px; background: #0a1222; border-bottom: 2px solid var(--gold);
+    padding: 9px 13px; background: #0a1222; border-bottom: 2px solid var(--gold);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; line-height: 1; }
+  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.12rem; letter-spacing: 1px; line-height: 1; }
   .brand span { color: var(--gold); }
-  .sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.7px; margin-top: 2px; text-transform: uppercase; }
+  .sub { font-size: 0.66rem; color: var(--muted); font-weight: 700; letter-spacing: 0.7px; margin-top: 2px; text-transform: uppercase; }
   .status-pill {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-size: 0.68rem;
@@ -45,7 +34,7 @@
   .status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
   .status-pill.on .dot { background: #4ade80; }
 
-  .scr { display: none; flex-direction: column; gap: 10px; padding: 12px; flex: 1; }
+  .scr { display: none; flex-direction: column; gap: 9px; padding: 11px; flex: 1; }
   .scr.active { display: flex; }
 
   /* PIN Lock Screen */
@@ -56,62 +45,73 @@
   }
   .lock-title { font-family: 'Oswald', sans-serif; font-size: 1.55rem; font-weight: 700; text-align: center; letter-spacing: 1px; }
   .lock-title span { color: var(--gold); }
-  label { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; display: block; margin-bottom: 4px; }
-  input.inp, textarea.inp {
-    width: 100%; padding: 10px 12px; border-radius: 9px;
+  label { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; display: block; margin-bottom: 3px; }
+  input.inp {
+    width: 100%; padding: 9px 11px; border-radius: 9px;
     background: #040914; border: 1.5px solid rgba(255,255,255,0.22);
-    color: #fff; font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600;
+    color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.96rem; font-weight: 600;
   }
-  input.inp:focus, textarea.inp:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  input.inp:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
   .pin-dots { display: flex; justify-content: center; gap: 12px; padding: 6px 0; }
-  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,215,0,0.55); background: transparent; }
+  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,215,0,0.55); }
   .pin-dot.fill { background: var(--gold); border-color: #fff; }
   .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .kbtn {
-    padding: 14px 0; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.16);
-    background: #0f1b34; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem;
-    font-weight: 700; cursor: pointer;
-  }
+  .kbtn { padding: 14px 0; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.16); background: #0f1b34; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; cursor: pointer; }
   .kbtn:active { background: #ffd700; color: #090d16; }
   .kbtn.act { background: #1e293b; font-size: 0.95rem; color: #fde047; }
   .err { color: #fca5a5; font-size: 0.84rem; text-align: center; font-weight: 700; min-height: 1.1em; }
 
+  /* Multi-TV Zone Bar */
+  .zone-bar {
+    display: flex; gap: 5px; overflow-x: auto; padding: 4px; border-radius: 10px;
+    background: #071022; border: 1px solid rgba(255,215,0,0.28);
+  }
+  .zbtn {
+    flex: 1; min-width: 66px; padding: 6px 6px; border-radius: 7px; border: 1.5px solid transparent;
+    background: transparent; color: #94a3b8; font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+    font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+  }
+  .zbtn .zd { width: 6px; height: 6px; border-radius: 50%; background: #475569; }
+  .zbtn.online .zd { background: #4ade80; }
+  .zbtn.active { background: rgba(255,215,0,0.18); border-color: #ffd700; color: #fef08a; }
+
   /* Tabs */
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .tab {
-    padding: 9px 4px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.16);
+    padding: 8px 4px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.16);
     background: #0b1427; color: #94a3b8; font-family: 'Oswald', sans-serif;
-    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
   }
   .tab.active { background: linear-gradient(180deg, #ffe44d 0%, #ca8a04 100%); border-color: #fff; color: #0b1220; }
-  .panel { display: none; flex-direction: column; gap: 10px; }
+  .panel { display: none; flex-direction: column; gap: 9px; }
   .panel.active { display: flex; }
 
   .sec {
     background: #0d172b; border: 1px solid rgba(148,163,184,0.22); border-left: 3px solid var(--gold);
-    border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+    border-radius: 11px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
   }
-  .sec-title { font-family: 'Oswald', sans-serif; font-size: 0.74rem; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .sec-title { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
   .now-bar {
-    padding: 8px 11px; border-radius: 9px; background: #071022; border: 1px solid rgba(255,215,0,0.3);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem;
+    padding: 7px 10px; border-radius: 9px; background: #071022; border: 1px solid rgba(255,215,0,0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem;
   }
   .now-bar b { color: #fde047; font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; }
   .now-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 
   .rbtn {
-    padding: 11px 8px; border-radius: 10px; cursor: pointer;
+    padding: 10px 6px; border-radius: 9px; cursor: pointer;
     border: 1.5px solid rgba(255,255,255,0.18); background: #142240; color: #f8fafc;
-    font-family: 'Oswald', sans-serif; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.6px;
+    font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
     text-transform: uppercase; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     line-height: 1.05; text-align: center;
   }
-  .rbtn .em { font-size: 1.25rem; line-height: 1; }
+  .rbtn .em { font-size: 1.2rem; line-height: 1; }
   .rbtn:active { transform: scale(0.96); }
   .rbtn.gold { background: linear-gradient(180deg, #facc15 0%, #b45309 100%); border-color: #fff6b0; color: #0b1220; }
   .rbtn.green { background: linear-gradient(180deg, #16a34a 0%, #14532d 100%); border-color: #4ade80; color: #ecfdf5; }
@@ -119,24 +119,28 @@
   .rbtn.blue { background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%); border-color: #93c5fd; color: #fff; }
   .rbtn.orange { background: linear-gradient(180deg, #ea580c 0%, #7c2d12 100%); border-color: #fdba74; color: #fff; }
   .rbtn.purple { background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%); border-color: #d8b4fe; color: #fff; }
-  .rbtn.active { box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(255,215,0,0.6); }
 
+  .tog-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 9px; background: #071022; border: 1.5px solid rgba(255,215,0,0.32);
+    font-family: 'Oswald', sans-serif; font-size: 0.84rem; font-weight: 700; color: #fff;
+  }
+  .tog-row input { width: 22px; height: 22px; accent-color: #ffd700; cursor: pointer; }
   .toast {
     position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
     background: #14532d; border: 1.5px solid #4ade80; color: #dcfce7;
     padding: 8px 16px; border-radius: 999px; font-family: 'Oswald', sans-serif;
-    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.7px; z-index: 40;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.7px; z-index: 40;
     display: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
   }
   .toast.show { display: block; }
   .toast.err { background: #7f1d1d; border-color: #fca5a5; color: #fff; }
   .item-row { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 6px; padding: 6px; border-radius: 8px; background: #071022; border: 1px solid rgba(255,255,255,0.1); }
-  .item-row input.detail { grid-column: 1 / -1; font-size: 0.82rem; padding: 6px 9px; font-family: 'Roboto Condensed', sans-serif; }
-  .item-row input { font-size: 0.88rem; padding: 6px 9px; }
-  .link-btn { background: none; border: none; color: #93c5fd; font-weight: 700; font-size: 0.74rem; text-decoration: underline; cursor: pointer; padding: 0; }
-  .banner-active { background: rgba(220,38,38,0.22); border: 1.5px solid #f87171; border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; display: none; justify-content: space-between; align-items: center; gap: 8px; }
+  .item-row input.detail { grid-column: 1 / -1; font-size: 0.8rem; padding: 6px 8px; font-family: 'Roboto Condensed', sans-serif; }
+  .item-row input { font-size: 0.86rem; padding: 6px 8px; }
+  .banner-active { background: rgba(220,38,38,0.22); border: 1.5px solid #f87171; border-radius: 9px; padding: 7px 10px; font-size: 0.78rem; display: none; justify-content: space-between; align-items: center; gap: 8px; }
   .banner-active.show { display: flex; }
-  .small-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+  .small-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -161,18 +165,10 @@
         <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
       </div>
       <div class="keypad" id="keypad">
-        <button type="button" class="kbtn" data-k="1">1</button>
-        <button type="button" class="kbtn" data-k="2">2</button>
-        <button type="button" class="kbtn" data-k="3">3</button>
-        <button type="button" class="kbtn" data-k="4">4</button>
-        <button type="button" class="kbtn" data-k="5">5</button>
-        <button type="button" class="kbtn" data-k="6">6</button>
-        <button type="button" class="kbtn" data-k="7">7</button>
-        <button type="button" class="kbtn" data-k="8">8</button>
-        <button type="button" class="kbtn" data-k="9">9</button>
-        <button type="button" class="kbtn act" data-k="clr">CLEAR</button>
-        <button type="button" class="kbtn" data-k="0">0</button>
-        <button type="button" class="kbtn act" data-k="go">ENTER</button>
+        <button type="button" class="kbtn" data-k="1">1</button><button type="button" class="kbtn" data-k="2">2</button><button type="button" class="kbtn" data-k="3">3</button>
+        <button type="button" class="kbtn" data-k="4">4</button><button type="button" class="kbtn" data-k="5">5</button><button type="button" class="kbtn" data-k="6">6</button>
+        <button type="button" class="kbtn" data-k="7">7</button><button type="button" class="kbtn" data-k="8">8</button><button type="button" class="kbtn" data-k="9">9</button>
+        <button type="button" class="kbtn act" data-k="clr">CLEAR</button><button type="button" class="kbtn" data-k="0">0</button><button type="button" class="kbtn act" data-k="go">ENTER</button>
       </div>
       <div class="err" id="lockErr"></div>
       <div style="text-align:center;font-size:0.74rem;color:var(--muted);">Default PIN: <b style="color:#fde047;">1234</b> (change in TV Settings → Display)</div>
@@ -181,35 +177,45 @@
 
   <!-- Unlocked Remote -->
   <div class="scr" id="scrRemote">
+    <!-- Multi-TV Zone Picker (#9 Google TV + Fire Stick) -->
+    <div class="zone-bar" id="zoneBar" aria-label="Target TV Zone">
+      <button type="button" class="zbtn active" data-zone="all"><i class="zd"></i>ALL TVs</button>
+      <button type="button" class="zbtn" data-zone="main"><i class="zd"></i>MAIN</button>
+      <button type="button" class="zbtn" data-zone="patio"><i class="zd"></i>PATIO</button>
+      <button type="button" class="zbtn" data-zone="games"><i class="zd"></i>GAMES</button>
+      <button type="button" class="zbtn" data-zone="bar2"><i class="zd"></i>BAR 2</button>
+    </div>
+
     <div class="now-bar">
-      <span id="nowMode"><b>MODE:</b> TICKER</span>
+      <span id="nowMode"><b>TARGET:</b> ALL TVs</span>
       <span id="nowSlide" style="color:#94a3b8;font-size:0.74rem;">Connecting…</span>
     </div>
 
     <div class="banner-active" id="activeBannerBar">
-      <span id="activeBannerTxt"><b>LIVE BANNER:</b> LAST CALL!</span>
+      <span id="activeBannerTxt"><b>LIVE:</b> LAST CALL!</span>
       <button type="button" class="small-btn" id="btnQuickClearBanner">Clear</button>
     </div>
 
     <div class="tabs">
       <button type="button" class="tab active" data-t="ctrl">🎛 Controls</button>
-      <button type="button" class="tab" data-t="flash">📢 Banners</button>
+      <button type="button" class="tab" data-t="flash">📢 Audio / Flash</button>
       <button type="button" class="tab" data-t="menu">🍸 Specials</button>
     </div>
 
     <!-- Tab 1: One-Tap Controls -->
     <div class="panel active" data-p="ctrl">
       <div class="sec">
-        <div class="sec-title">Switch TV Mode</div>
-        <div class="grid-2">
-          <button type="button" class="rbtn gold" data-cmd="mode_ticker"><span class="em">📺</span>Sports Ticker</button>
-          <button type="button" class="rbtn green" data-cmd="mode_jukebox"><span class="em">🎧</span>Bar Jukebox</button>
-          <button type="button" class="rbtn red" data-cmd="mode_trivia"><span class="em">❓</span>Trivia Night</button>
+        <div class="sec-title">Switch TV Mode <span id="tgtLbl" style="color:#93c5fd;">→ ALL TVs</span></div>
+        <div class="grid-3">
+          <button type="button" class="rbtn gold" data-cmd="mode_ticker"><span class="em">📺</span>Ticker</button>
+          <button type="button" class="rbtn green" data-cmd="mode_jukebox"><span class="em">🎧</span>Jukebox</button>
+          <button type="button" class="rbtn red" data-cmd="mode_trivia"><span class="em">❓</span>Trivia</button>
           <button type="button" class="rbtn blue" data-cmd="mode_bingo_classic"><span class="em">🎱</span>Bingo 1–75</button>
           <button type="button" class="rbtn orange" data-cmd="mode_bingo_sports"><span class="em">🏈</span>Sports Bingo</button>
-          <button type="button" class="rbtn purple" data-cmd="mode_games"><span class="em">🎮</span>Games Arcade</button>
-          <button type="button" class="rbtn" data-cmd="mode_specials"><span class="em">🍸</span>Drink Specials</button>
-          <button type="button" class="rbtn" data-cmd="mode_promo"><span class="em">📅</span>Events / Promo</button>
+          <button type="button" class="rbtn purple" data-cmd="mode_games"><span class="em">🎮</span>Games</button>
+          <button type="button" class="rbtn" data-cmd="mode_specials"><span class="em">🍸</span>Specials</button>
+          <button type="button" class="rbtn" data-cmd="mode_promo"><span class="em">📅</span>Events</button>
+          <button type="button" class="rbtn gold" data-cmd="mode_loyalty"><span class="em">🏆</span>Leaderboard</button>
         </div>
       </div>
 
@@ -217,16 +223,16 @@
         <div class="sec-title">Ticker &amp; TV Controls</div>
         <div class="grid-3">
           <button type="button" class="rbtn" data-cmd="prev_slide"><span class="em">⏮</span>Prev Card</button>
-          <button type="button" class="rbtn gold" data-cmd="pause_toggle" id="btnPause"><span class="em">⏯</span>Pause / Play</button>
+          <button type="button" class="rbtn gold" data-cmd="pause_toggle"><span class="em">⏯</span>Pause / Play</button>
           <button type="button" class="rbtn" data-cmd="next_slide"><span class="em">⏭</span>Next Card</button>
-          <button type="button" class="rbtn" data-cmd="mute_toggle" id="btnMute"><span class="em">🔊</span>Mute / Sound</button>
+          <button type="button" class="rbtn" data-cmd="mute_toggle"><span class="em">🔊</span>Mute / Sound</button>
           <button type="button" class="rbtn" data-cmd="rotate_toggle"><span class="em">↻</span>Rotate 90°</button>
           <button type="button" class="rbtn" data-cmd="bingo_draw"><span class="em">🎱</span>Draw Ball</button>
         </div>
       </div>
 
       <div class="sec">
-        <div class="sec-title">Jukebox &amp; Trivia Quick Bar</div>
+        <div class="sec-title">Jukebox Quick Bar</div>
         <div class="grid-4">
           <button type="button" class="rbtn" data-cmd="juke_vol_dn"><span class="em">🔉</span>Vol −</button>
           <button type="button" class="rbtn green" data-cmd="juke_play"><span class="em">⏯</span>Song</button>
@@ -256,37 +262,45 @@
       </div>
     </div>
 
-    <!-- Tab 2: Instant Bar Banners -->
+    <!-- Tab 2: Game Audio On Badge + Instant Bar Banners -->
     <div class="panel" data-p="flash">
+      <div class="sec">
+        <div class="sec-title">🔊 “Game Audio On” Corner Badge (All TVs)</div>
+        <div class="grid-2">
+          <div><label for="abText">Game With Sound</label><input class="inp" id="abText" maxlength="48" placeholder="e.g. BEARS @ PACKERS"></div>
+          <div><label for="abTv">TV Location</label><input class="inp" id="abTv" maxlength="18" value="TV #3" placeholder="TV #3"></div>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="rbtn green" id="btnAudioOn">🔊 SHOW BADGE ON TVs</button>
+          <button type="button" class="rbtn" id="btnAudioOff">✕ HIDE BADGE</button>
+        </div>
+      </div>
+
       <div class="sec">
         <div class="sec-title">One-Tap Closing &amp; Promo Flashes</div>
         <div class="grid-2">
-          <button type="button" class="rbtn red" id="btnLastCall"><span class="em">🍻</span>Last Call!<small style="font-size:0.65rem;opacity:0.85;">20 min • Safe-Ride Note</small></button>
-          <button type="button" class="rbtn orange" id="btnKitchenClose"><span class="em">🍔</span>Kitchen Closing<small style="font-size:0.65rem;opacity:0.85;">15 min • Last Food Order</small></button>
-          <button type="button" class="rbtn green" id="btnHappyHour"><span class="em">🍹</span>Happy Hour!<small style="font-size:0.65rem;opacity:0.85;">60 min • Specials Alert</small></button>
-          <button type="button" class="rbtn" id="btnClearBanner"><span class="em">✕</span>Clear Banner<small style="font-size:0.65rem;opacity:0.85;">Remove from TV Now</small></button>
+          <button type="button" class="rbtn red" id="btnLastCall"><span class="em">🍻</span>Last Call!<small style="font-size:0.62rem;opacity:0.85;">20 min • Safe-Ride Note</small></button>
+          <button type="button" class="rbtn orange" id="btnKitchenClose"><span class="em">🍔</span>Kitchen Closing<small style="font-size:0.62rem;opacity:0.85;">15 min • Last Order</small></button>
+          <button type="button" class="rbtn green" id="btnHappyHour"><span class="em">🍹</span>Happy Hour!<small style="font-size:0.62rem;opacity:0.85;">60 min • Specials Alert</small></button>
+          <button type="button" class="rbtn" id="btnClearBanner"><span class="em">✕</span>Clear Banner<small style="font-size:0.62rem;opacity:0.85;">Remove Now</small></button>
         </div>
       </div>
+
       <div class="sec">
         <div class="sec-title">Custom TV Announcement</div>
-        <div>
-          <label for="bTitle">Headline</label>
-          <input class="inp" id="bTitle" maxlength="48" placeholder="e.g. HAPPY BIRTHDAY MIKE!">
-        </div>
-        <div>
-          <label for="bSub">Sub-line / Message</label>
-          <input class="inp" id="bSub" maxlength="96" placeholder="e.g. First round is on Table 4! Cheers!">
-        </div>
-        <div>
-          <label for="bNote">Small Footer Note (optional)</label>
-          <input class="inp" id="bNote" maxlength="72" placeholder="e.g. Ask your server for Uber/Lyft QR">
-        </div>
-        <button type="button" class="rbtn gold" id="btnSendBanner" style="padding:13px;">📢 PUSH ANNOUNCEMENT TO TV</button>
+        <div><label for="bTitle">Headline</label><input class="inp" id="bTitle" maxlength="48" placeholder="e.g. HAPPY BIRTHDAY MIKE!"></div>
+        <div><label for="bSub">Sub-line / Message</label><input class="inp" id="bSub" maxlength="96" placeholder="e.g. First round is on Table 4!"></div>
+        <div><label for="bNote">Small Footer Note</label><input class="inp" id="bNote" maxlength="72" placeholder="e.g. Ask your server for Uber/Lyft QR"></div>
+        <button type="button" class="rbtn gold" id="btnSendBanner" style="padding:12px;">📢 PUSH ANNOUNCEMENT TO TV</button>
       </div>
     </div>
 
-    <!-- Tab 3: Live Specials & Events Editor -->
+    <!-- Tab 3: Live Specials & Events Editor + ON/OFF Toggle -->
     <div class="panel" data-p="menu">
+      <label class="tog-row">
+        <span>Rotate Specials &amp; Events on TVs (#3)</span>
+        <input type="checkbox" id="spEnabledTog" checked>
+      </label>
       <div class="sec">
         <div class="sec-title">Happy Hour &amp; Daily Specials</div>
         <div class="grid-2">
@@ -305,8 +319,8 @@
         <div><label for="spSponsorTag">Sponsor Tagline</label><input class="inp" id="spSponsorTag" maxlength="110"></div>
       </div>
       <div class="grid-2">
-        <button type="button" class="rbtn gold" id="btnSaveSpecials" style="padding:13px;">💾 SAVE &amp; SYNC</button>
-        <button type="button" class="rbtn green" id="btnSaveShowSpecials" style="padding:13px;">📺 SAVE &amp; SHOW NOW</button>
+        <button type="button" class="rbtn gold" id="btnSaveSpecials" style="padding:12px;">💾 SAVE &amp; SYNC</button>
+        <button type="button" class="rbtn green" id="btnSaveShowSpecials" style="padding:12px;">📺 SAVE &amp; SHOW</button>
       </div>
     </div>
   </div>
@@ -323,6 +337,7 @@
   let room = (params.get('room') || localStorage.getItem('mb-rem-room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'MB82';
   let pin = localStorage.getItem('mb-rem-pin') || '';
   let enteredPin = '';
+  let targetZone = 'all';
   let specialsObj = null;
   let pollInt = null;
 
@@ -337,69 +352,85 @@
     window._remToastT = setTimeout(() => t.classList.remove('show'), 2200);
   }
   function updateDots() {
-    const dots = $('pinDots').querySelectorAll('.pin-dot');
-    dots.forEach((d, i) => d.classList.toggle('fill', i < enteredPin.length));
+    $('pinDots').querySelectorAll('.pin-dot').forEach((d, i) => d.classList.toggle('fill', i < enteredPin.length));
   }
   function showScreen(id) {
     ['scrLock', 'scrRemote'].forEach((s) => $(s).classList.toggle('active', s === id));
   }
+  function selectZone(z) {
+    targetZone = z || 'all';
+    $('zoneBar').querySelectorAll('.zbtn').forEach((b) => b.classList.toggle('active', b.dataset.zone === targetZone));
+    const lbl = targetZone === 'all' ? 'ALL TVs' : targetZone.toUpperCase();
+    $('tgtLbl').textContent = `→ ${lbl}`;
+    $('nowMode').innerHTML = `<b>TARGET:</b> ${esc(lbl)}`;
+  }
+  $('zoneBar').querySelectorAll('.zbtn').forEach((b) => b.addEventListener('click', () => selectZone(b.dataset.zone)));
+
   function populateSpecialsEditor(sp) {
     if (!sp) return;
     specialsObj = JSON.parse(JSON.stringify(sp));
+    $('spEnabledTog').checked = sp.enabled !== false;
     $('spTitle').value = sp.hhTitle || '';
     $('spHours').value = sp.hhHours || '';
     $('spSpotTitle').value = sp.spotlightTitle || '';
     $('spSpotSub').value = sp.spotlightSub || '';
     $('spSponsorName').value = sp.sponsorName || '';
     $('spSponsorTag').value = sp.sponsorTag || '';
-    const box = $('spItemsBox');
     const list = (sp.items && sp.items.length) ? sp.items : [{ name: '', detail: '', price: '' }];
     while (list.length < 6) list.push({ name: '', detail: '', price: '' });
-    box.innerHTML = list.slice(0, 6).map((it, i) => `
+    $('spItemsBox').innerHTML = list.slice(0, 6).map((it, i) => `
       <div class="item-row" data-si="${i}">
-        <input class="inp nm" placeholder="Special #${i + 1} (e.g. Draft Pints)" value="${esc(it.name || '')}">
+        <input class="inp nm" placeholder="Special #${i + 1}" value="${esc(it.name || '')}">
         <input class="inp pr" placeholder="$4.00" value="${esc(it.price || '')}">
-        <input class="inp detail" placeholder="Short description (optional)" value="${esc(it.detail || '')}">
-      </div>
-    `).join('');
+        <input class="inp detail" placeholder="Description (optional)" value="${esc(it.detail || '')}">
+      </div>`).join('');
   }
+
   function renderState(d) {
     if (!d || !d.ok) return;
     const pill = $('tvStatusPill'), stTxt = $('tvStatusTxt');
+    const zs = d.zones || {};
+    const onlineCount = Object.values(zs).filter((z) => z && z.online).length;
     pill.classList.toggle('on', !!d.tvOnline);
-    stTxt.textContent = d.tvOnline ? 'TV ONLINE' : 'TV STANDBY';
+    stTxt.textContent = d.tvOnline ? `${onlineCount || 1} TV${onlineCount === 1 ? '' : 's'} LIVE` : 'TV STANDBY';
+    $('zoneBar').querySelectorAll('.zbtn').forEach((b) => {
+      const z = b.dataset.zone;
+      if (z === 'all') b.classList.toggle('online', !!d.tvOnline);
+      else b.classList.toggle('online', !!(zs[z] && zs[z].online));
+    });
     $('hdrSub').textContent = `BARTENDER CONTROL • ROOM ${d.room || room}`;
-    const st = d.status || {};
-    $('nowMode').innerHTML = `<b>MODE:</b> ${esc(String(st.activeMode || 'ticker').toUpperCase())}`;
-    $('nowSlide').textContent = st.slideTitle || (st.paused ? 'PAUSED' : 'Live Rotation');
-    const bar = $('activeBannerBar');
+    const st = (targetZone !== 'all' && zs[targetZone]) ? zs[targetZone] : (d.status || {});
+    $('nowSlide').textContent = `${String(st.activeMode || 'ticker').toUpperCase()}${st.slideTitle ? ` • ${st.slideTitle}` : ''}`;
     if (d.banner && d.banner.title) {
-      bar.classList.add('show');
+      $('activeBannerBar').classList.add('show');
       $('activeBannerTxt').innerHTML = `<b>LIVE:</b> ${esc(d.banner.title)}`;
     } else {
-      bar.classList.remove('show');
+      $('activeBannerBar').classList.remove('show');
+    }
+    if (d.audioBadge && document.activeElement !== $('abText') && document.activeElement !== $('abTv')) {
+      if (d.audioBadge.text) $('abText').value = d.audioBadge.text;
+      if (d.audioBadge.tvLabel) $('abTv').value = d.audioBadge.tvLabel;
     }
     if (!specialsObj && d.specials) populateSpecialsEditor(d.specials);
   }
+
   async function postRemote(payload) {
     const res = await fetch('/api/remote', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ room, pin, ...payload })
+      body: JSON.stringify({ room, pin, target: targetZone, ...payload })
     });
     return { status: res.status, data: await res.json() };
   }
   async function sendCmd(cmd, payload) {
-    if (demo) { toast(`Sent: ${cmd}`); return; }
+    if (demo) { toast(`Sent to ${targetZone.toUpperCase()}: ${cmd}`); return; }
     try {
       const { status, data } = await postRemote({ action: 'cmd', cmd, payload: payload || {} });
       if (status === 401) { doLock('PIN expired — unlock again.'); return; }
       if (data && data.ok) {
         if (navigator.vibrate) try { navigator.vibrate(25); } catch {}
         renderState(data);
-        toast(`✓ Sent to TV!`);
-      } else {
-        toast((data && data.error) || 'Failed', true);
-      }
+        toast(`✓ Sent → ${targetZone === 'all' ? 'ALL TVs' : targetZone.toUpperCase()}!`);
+      } else toast((data && data.error) || 'Failed', true);
     } catch (_) { toast('Network error', true); }
   }
   async function pollStatus() {
@@ -416,61 +447,50 @@
     $('lockErr').textContent = '';
     if (demo) {
       pin = code; showScreen('scrRemote');
-      renderState({ ok: true, room, tvOnline: true, status: { activeMode: 'ticker', slideTitle: 'CHI 17 - GB 14 • Q3' }, banner: null, specials: { hhTitle: 'HAPPY HOUR', hhHours: '3 PM – 6 PM', spotlightTitle: 'HOUSE SPECIAL', spotlightSub: '$5 Draft Pints', items: [{ name: 'Domestic Drafts', detail: 'Miller / Coors', price: '$3.50' }], sponsorName: 'LOCAL BREWERY', sponsorTag: 'Ask what is on tap!' } });
+      renderState({
+        ok: true, room, tvOnline: true,
+        zones: {
+          main: { online: true, activeMode: 'ticker', slideTitle: 'CHI 17 - GB 14' },
+          patio: { online: true, activeMode: 'jukebox', slideTitle: 'Sweet Home Chicago' },
+          games: { online: true, activeMode: 'bingo', slideTitle: 'Classic 1-75' },
+          bar2: { online: false, activeMode: 'ticker', slideTitle: '' }
+        },
+        audioBadge: { enabled: true, text: 'BEARS @ PACKERS', tvLabel: 'TV #3' },
+        specials: { enabled: true, hhTitle: 'HAPPY HOUR SPECIALS', hhHours: '3 PM – 6 PM', spotlightTitle: 'HOUSE SPECIAL', spotlightSub: '$5 Draft Pints', items: [{ name: 'Domestic Drafts', detail: 'Miller / Coors', price: '$3.50' }], sponsorName: 'LOCAL BREWERY', sponsorTag: 'Ask what is on tap!' }
+      });
       return;
     }
     try {
       const res = await fetch(`/api/remote?room=${encodeURIComponent(room)}&pin=${encodeURIComponent(code)}`, { cache: 'no-store' });
       const d = await res.json();
-      if (!res.ok || !d.ok) {
-        $('lockErr').textContent = d.error || 'Wrong PIN.';
-        enteredPin = ''; updateDots();
-        return;
-      }
-      pin = code;
-      localStorage.setItem('mb-rem-room', room);
-      localStorage.setItem('mb-rem-pin', pin);
-      specialsObj = null;
-      showScreen('scrRemote');
-      renderState(d);
+      if (!res.ok || !d.ok) { $('lockErr').textContent = d.error || 'Wrong PIN.'; enteredPin = ''; updateDots(); return; }
+      pin = code; localStorage.setItem('mb-rem-room', room); localStorage.setItem('mb-rem-pin', pin);
+      specialsObj = null; showScreen('scrRemote'); renderState(d);
       if (pollInt) clearInterval(pollInt);
       pollInt = setInterval(pollStatus, 5000);
-    } catch (_) {
-      $('lockErr').textContent = 'Network error — try again.';
-    }
+    } catch (_) { $('lockErr').textContent = 'Network error — try again.'; }
   }
   function doLock(msg) {
-    pin = ''; enteredPin = ''; updateDots();
-    localStorage.removeItem('mb-rem-pin');
-    clearInterval(pollInt);
-    $('tvStatusPill').classList.remove('on');
-    $('tvStatusTxt').textContent = 'LOCKED';
+    pin = ''; enteredPin = ''; updateDots(); localStorage.removeItem('mb-rem-pin'); clearInterval(pollInt);
+    $('tvStatusPill').classList.remove('on'); $('tvStatusTxt').textContent = 'LOCKED';
     if (msg) $('lockErr').textContent = msg;
     showScreen('scrLock');
   }
 
-  // Keypad
   $('keypad').querySelectorAll('.kbtn').forEach((b) => {
     b.addEventListener('click', () => {
       const k = b.dataset.k;
       if (k === 'clr') { enteredPin = ''; updateDots(); return; }
       if (k === 'go') { if (enteredPin.length >= 4) tryUnlock(enteredPin); return; }
-      if (enteredPin.length < 4) {
-        enteredPin += k; updateDots();
-        if (enteredPin.length === 4) setTimeout(() => tryUnlock(enteredPin), 90);
-      }
+      if (enteredPin.length < 4) { enteredPin += k; updateDots(); if (enteredPin.length === 4) setTimeout(() => tryUnlock(enteredPin), 90); }
     });
   });
-
-  // Tabs
   document.querySelectorAll('.tab').forEach((t) => {
     t.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.dataset.p === t.dataset.t));
     });
   });
-
-  // Command buttons
   document.querySelectorAll('[data-cmd]').forEach((b) => {
     b.addEventListener('click', () => {
       let payload = {};
@@ -481,20 +501,26 @@
   $('btnLock').addEventListener('click', () => doLock(''));
   $('btnQuickClearBanner').addEventListener('click', () => sendCmd('banner_clear'));
   $('btnClearBanner').addEventListener('click', () => sendCmd('banner_clear'));
-  $('btnLastCall').addEventListener('click', () => sendCmd('banner_set', {
-    kind: 'last_call', title: '🍻 LAST CALL!', subtitle: 'Please close out your tabs — last round at the bar now!', note: 'Need a ride home? Ask your bartender for a safe ride / Uber!', durationMin: 20
-  }));
-  $('btnKitchenClose').addEventListener('click', () => sendCmd('banner_set', {
-    kind: 'kitchen', title: '🍔 KITCHEN CLOSING SOON', subtitle: 'Last food orders are being taken now — grab wings or nachos!', note: 'Bar stays open late!', durationMin: 15
-  }));
-  $('btnHappyHour').addEventListener('click', () => sendCmd('banner_set', {
-    kind: 'happy_hour', title: '🍹 HAPPY HOUR SPECIALS!', subtitle: '$3.50 Domestic Drafts • $5 Well Drinks • Half-Price Wings', note: 'Limited time — check the Specials board!', durationMin: 60
-  }));
+  $('btnLastCall').addEventListener('click', () => sendCmd('banner_set', { kind: 'last_call', title: '🍻 LAST CALL!', subtitle: 'Please close out your tabs — last round at the bar now!', note: 'Need a ride home? Ask your bartender for a safe ride / Uber!', durationMin: 20 }));
+  $('btnKitchenClose').addEventListener('click', () => sendCmd('banner_set', { kind: 'kitchen', title: '🍔 KITCHEN CLOSING SOON', subtitle: 'Last food orders are being taken now — grab wings or nachos!', note: 'Bar stays open late!', durationMin: 15 }));
+  $('btnHappyHour').addEventListener('click', () => sendCmd('banner_set', { kind: 'happy_hour', title: '🍹 HAPPY HOUR SPECIALS!', subtitle: '$3.50 Domestic Drafts • $5 Well Drinks • Half-Price Wings', note: 'Limited time — check the Specials board!', durationMin: 60 }));
   $('btnSendBanner').addEventListener('click', () => {
     const title = $('bTitle').value.trim();
     if (!title) { toast('Enter a headline first!', true); return; }
     sendCmd('banner_set', { kind: 'custom', title, subtitle: $('bSub').value.trim(), note: $('bNote').value.trim(), durationMin: 10 });
   });
+
+  async function pushAudioBadge(enabled) {
+    const text = $('abText').value.trim() || 'LIVE GAME';
+    const tvLabel = $('abTv').value.trim() || 'TV #1';
+    if (demo) { toast(enabled ? `🔊 Badge ON: ${text}` : 'Audio badge hidden'); return; }
+    try {
+      const { data } = await postRemote({ action: 'set_audio_badge', audioBadge: { enabled, text, tvLabel } });
+      if (data && data.ok) { renderState(data); toast(enabled ? `🔊 Sound badge live!` : 'Badge cleared'); }
+    } catch (_) { toast('Network error', true); }
+  }
+  $('btnAudioOn').addEventListener('click', () => pushAudioBadge(true));
+  $('btnAudioOff').addEventListener('click', () => pushAudioBadge(false));
 
   async function saveSpecials(showNow) {
     const items = Array.from($('spItemsBox').querySelectorAll('.item-row')).map((row) => ({
@@ -504,6 +530,7 @@
     })).filter((x) => x.name);
     const sp = {
       ...(specialsObj || {}),
+      enabled: $('spEnabledTog').checked,
       hhTitle: $('spTitle').value.trim(),
       hhHours: $('spHours').value.trim(),
       spotlightTitle: $('spSpotTitle').value.trim(),
@@ -512,17 +539,15 @@
       sponsorTag: $('spSponsorTag').value.trim(),
       items
     };
-    if (demo) { toast(showNow ? 'Saved & Showing Specials!' : 'Specials Saved!'); return; }
+    if (demo) { toast(sp.enabled ? 'Specials ON & Saved!' : 'Specials OFF!'); return; }
     try {
       const { status, data } = await postRemote({ action: 'save_specials', specials: sp, showNow });
       if (status === 401) { doLock('PIN expired.'); return; }
-      if (data && data.ok) {
-        specialsObj = data.specials;
-        renderState(data);
-        toast(showNow ? '✓ Specials live on TV!' : '✓ Specials synced!');
-      } else toast((data && data.error) || 'Save failed', true);
+      if (data && data.ok) { specialsObj = data.specials; renderState(data); toast(showNow ? '✓ Specials live on TV!' : (sp.enabled ? '✓ Specials ON & synced!' : '✓ Specials rotation OFF!')); }
+      else toast((data && data.error) || 'Save failed', true);
     } catch (_) { toast('Network error', true); }
   }
+  $('spEnabledTog').addEventListener('change', () => saveSpecials(false));
   $('btnSaveSpecials').addEventListener('click', () => saveSpecials(false));
   $('btnSaveShowSpecials').addEventListener('click', () => saveSpecials(true));
 

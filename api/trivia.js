@@ -777,6 +777,18 @@ module.exports = async (req, res) => {
                 }
                 if (phase === 'podium' && prevPhase !== 'podium') {
                     await recordChampionToHof(roomCode, state);
+                    try {
+                        const { recordLoyaltyPoints } = require('./loyalty.js');
+                        if (typeof recordLoyaltyPoints === 'function') {
+                            const ranked = Object.values(state.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 10);
+                            for (let i = 0; i < ranked.length; i++) {
+                                const pl = ranked[i];
+                                if ((pl.score || 0) > 0) {
+                                    await recordLoyaltyPoints({ room: roomCode, name: pl.name, avatar: pl.avatar, game: 'trivia', points: Math.min(5000, Math.round(pl.score)), isWin: i === 0 });
+                                }
+                            }
+                        }
+                    } catch (_) {}
                 }
                 const storage = await saveRoom(roomCode, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', true));

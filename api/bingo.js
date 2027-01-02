@@ -902,6 +902,12 @@ module.exports = async (req, res) => {
                 });
                 p.wins = (p.wins || 0) + 1;
                 await recordBingoWinnerHof(roomCode, state, p);
+                try {
+                    const { recordLoyaltyPoints } = require('./loyalty.js');
+                    if (typeof recordLoyaltyPoints === 'function') {
+                        await recordLoyaltyPoints({ room: roomCode, name: p.name, avatar: p.avatar, game: 'bingo', points: 500, isWin: true });
+                    }
+                } catch (_) {}
                 state.winner = {
                     playerId: pid,
                     name: p.name,

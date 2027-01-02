@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MONKEY BAR — Guest Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Teko:wght@700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    min-height: 100dvh;
+    background: radial-gradient(ellipse 95% 45% at 50% 0%, #2a1d06 0%, #091224 55%, #03060c 100%);
+    color: #f8fafc; font-family: 'Roboto Condensed', sans-serif;
+  }
+  .wrap { max-width: 460px; min-height: 100dvh; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 11px; }
+  .hdr {
+    text-align: center; padding: 12px 10px 10px; border-radius: 16px;
+    background: linear-gradient(145deg, #161f36 0%, #0a1020 100%);
+    border: 2px solid #ffd700;
+  }
+  .kicker { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 2px; color: #fde047; font-weight: 700; }
+  .logo { font-family: 'Teko', sans-serif; font-size: 3rem; line-height: 0.88; font-style: italic; letter-spacing: 2px; }
+  .logo span { color: #ffd700; }
+  .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 3px; font-weight: 700; }
+  .live-strip {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 7px 12px; border-radius: 999px;
+    background: #14532d; border: 1.5px solid #4ade80; color: #dcfce7;
+    font-family: 'Oswald', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+  }
+  .live-strip.idle { background: #1e293b; border-color: #64748b; color: #cbd5e1; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+  .live-strip.idle .dot { background: #94a3b8; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  a.tile, button.tile {
+    text-decoration: none; color: inherit; text-align: left; cursor: pointer;
+    border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; gap: 5px;
+    border: 1.5px solid rgba(255,255,255,0.16); background: #0f1930; position: relative; font-family: inherit;
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile.span2 { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; padding: 13px 16px; }
+  .tile.gold { background: linear-gradient(135deg, #422006 0%, #1c1917 75%); border-color: #fbbf24; }
+  .tile.green { background: linear-gradient(135deg, #064e3b 0%, #0b192c 75%); border-color: #4ade80; }
+  .tile.red { background: linear-gradient(135deg, #450a0a 0%, #0d1528 75%); border-color: #f87171; }
+  .tile.blue { background: linear-gradient(135deg, #172554 0%, #0b1224 75%); border-color: #60a5fa; }
+  .tile.purple { background: linear-gradient(135deg, #3b0764 0%, #0b1224 75%); border-color: #c084fc; }
+  .badge {
+    position: absolute; top: 9px; right: 9px; padding: 2px 7px; border-radius: 999px;
+    font-family: 'Oswald', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.6px;
+    background: #ef4444; color: #fff; text-transform: uppercase;
+  }
+  .badge.g { background: #22c55e; color: #052e16; }
+  .badge.y { background: #facc15; color: #111827; }
+  .em { font-size: 1.9rem; line-height: 1; }
+  .nm { font-family: 'Oswald', sans-serif; font-size: 1.06rem; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+  .ds { font-size: 0.74rem; color: #cbd5e1; line-height: 1.2; }
+
+  .foot-card {
+    margin-top: auto; padding: 11px 14px; border-radius: 12px;
+    background: #0b1428; border: 1.5px solid rgba(255,215,0,0.35);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .foot-card .l b { color: #fde047; font-family: 'Oswald', sans-serif; font-size: 0.88rem; }
+  .foot-card .l div { font-size: 0.72rem; color: #94a3b8; }
+  .foot-card button.r {
+    padding: 7px 12px; border-radius: 8px; border: 0; cursor: pointer;
+    background: #ffd700; color: #0b1220; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.76rem;
+  }
+
+  /* Slide-Up Drawer */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(2, 6, 14, 0.84); align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .drawer {
+    width: 100%; max-width: 460px; max-height: 84dvh; overflow-y: auto;
+    border-radius: 18px 18px 0 0; padding: 16px 15px 22px;
+    background: #0c162b; border-top: 3px solid #ffd700;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .d-title { font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700; color: #ffd700; letter-spacing: 0.8px; text-transform: uppercase; }
+  .d-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #1e293b; color: #fff; font-weight: 700; cursor: pointer; }
+  .sp-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 10px; background: #071022; border-left: 3px solid #ffd700; }
+  .sp-row b { color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.96rem; }
+  .sp-row small { display: block; color: #94a3b8; font-size: 0.74rem; }
+  .sp-row .pr { color: #4ade80; font-family: 'Teko', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .lb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 9px; background: #071022; border: 1px solid rgba(255,255,255,0.1); }
+  .lb-row.r1 { border-color: #ffd700; background: rgba(180,83,9,0.28); }
+  .lb-row b { font-family: 'Oswald', sans-serif; font-size: 0.95rem; }
+  .lb-row .pts { font-family: 'Teko', sans-serif; font-size: 1.5rem; color: #4ade80; font-weight: 700; line-height: 1; }
+  input.inp { width: 100%; padding: 11px 12px; border-radius: 9px; background: #040914; border: 1.5px solid rgba(255,255,255,0.24); color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .ava-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .ava { aspect-ratio: 1; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.16); background: #071022; font-size: 1.35rem; cursor: pointer; }
+  .ava.sel { border-color: #ffd700; background: rgba(255,215,0,0.2); }
+  .btn-save { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #fff; background: linear-gradient(90deg, #b45309, #ffd700); color: #0b1220; font-family: 'Oswald', sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="kicker" id="roomKicker">★ WELCOME TO • ROOM MB82 ★</div>
+    <div class="logo">MONKEY <span>BAR</span></div>
+    <div class="sub">ONE QR FOR EVERYTHING — PICK AN EXPERIENCE</div>
+  </div>
+
+  <div class="live-strip idle" id="liveStrip"><i class="dot"></i><span id="liveTxt">CHECKING WHAT’S LIVE…</span></div>
+
+  <div class="grid">
+    <a class="tile span2 green" id="lnkBingo" href="/bingo.html">
+      <div class="em">🎱</div>
+      <div>
+        <div class="nm">BAR BINGO LIVE</div>
+        <div class="ds">1 or 2 cards • Custom beer daubers • Auto-marks live plays!</div>
+      </div>
+      <span class="badge g" id="bdgBingo">PLAY</span>
+    </a>
+
+    <a class="tile red" id="lnkTrivia" href="/play.html">
+      <span class="badge y" id="bdgTrivia">QUIZ</span>
+      <div class="em">❓</div>
+      <div class="nm">TRIVIA NIGHT</div>
+      <div class="ds">Teams, 50/50 lifeline &amp; Final Wager!</div>
+    </a>
+
+    <a class="tile green" id="lnkJuke" href="/jukebox.html">
+      <span class="badge g" id="bdgJuke">MUSIC</span>
+      <div class="em">🎧</div>
+      <div class="nm">BAR JUKEBOX</div>
+      <div class="ds">Request songs &amp; upvote the queue!</div>
+    </a>
+
+    <a class="tile purple" id="lnkGames" href="/games.html">
+      <div class="em">🎮</div>
+      <div class="nm">ARCADE GAMES</div>
+      <div class="ds">Squares, Derby, Name That Tune, Keno &amp; more</div>
+    </a>
+
+    <button type="button" class="tile gold" id="btnSpecials">
+      <span class="badge y">NOW</span>
+      <div class="em">🍸</div>
+      <div class="nm">DRINK SPECIALS</div>
+      <div class="ds" id="spSubPreview">Happy Hour deals &amp; weekly events</div>
+    </button>
+
+    <button type="button" class="tile blue" id="btnEvents">
+      <div class="em">📅</div>
+      <div class="nm">THIS WEEK</div>
+      <div class="ds">Live bands, trivia, bingo &amp; watch parties</div>
+    </button>
+
+    <button type="button" class="tile gold" id="btnLoyalty">
+      <div class="em">🏆</div>
+      <div class="nm">LEADERBOARD</div>
+      <div class="ds">Monthly bar champ standings &amp; prizes</div>
+    </button>
+  </div>
+
+  <div class="foot-card">
+    <div class="l">
+      <b id="profTitle">SET YOUR BAR NICKNAME</b>
+      <div id="profSub">Use the same name across every game to earn season points!</div>
+    </div>
+    <button type="button" class="r" id="btnProfile">EDIT</button>
+  </div>
+
+  <div style="text-align:center;font-size:0.68rem;color:#64748b;letter-spacing:0.6px;font-weight:700;">
+    NO APP DOWNLOAD NEEDED • WORKS ON ANY PHONE
+  </div>
+</div>
+
+<!-- Shared Drawer -->
+<div class="modal-bg" id="drawerBg">
+  <div class="drawer">
+    <div class="d-top">
+      <div class="d-title" id="drawerTitle">MENU</div>
+      <button type="button" class="d-close" id="drawerClose">✕</button>
+    </div>
+    <div id="drawerBody" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const AVATARS = ['🏈','🏀','⚾','🏒','🍺','🔥','👑','🐂','🎯','⚡','🏆','🦅'];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo') === '1';
+
+  const room = (params.get('room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'MB82';
+  localStorage.setItem('mb-trv-room', room);
+  $('roomKicker').textContent = `★ WELCOME TO • ROOM ${room} ★`;
+  $('lnkBingo').href = `/bingo.html?room=${encodeURIComponent(room)}`;
+  $('lnkTrivia').href = `/play.html?room=${encodeURIComponent(room)}`;
+  $('lnkJuke').href = `/jukebox.html?room=${encodeURIComponent(room)}`;
+  $('lnkGames').href = `/games.html?room=${encodeURIComponent(room)}`;
+
+  let specialsData = null;
+  let loyaltyData = null;
+
+  function refreshProfileUI() {
+    const nm = localStorage.getItem('mb-trv-name') || '';
+    const av = localStorage.getItem('mb-trv-ava') || '🔥';
+    if (nm) {
+      $('profTitle').textContent = `YOUR PROFILE: ${av} ${nm}`;
+      let rankTxt = 'Playing Room ' + room;
+      if (loyaltyData && Array.isArray(loyaltyData.leaderboard)) {
+        const idx = loyaltyData.leaderboard.findIndex((p) => String(p.name || '').toUpperCase() === nm.toUpperCase());
+        if (idx >= 0) {
+          const me = loyaltyData.leaderboard[idx];
+          rankTxt = `Rank #${idx + 1} This Month • ${me.total.toLocaleString()} pts • ${me.wins} Win${me.wins === 1 ? '' : 's'}`;
+        }
+      }
+      $('profSub').textContent = rankTxt;
+    } else {
+      $('profTitle').textContent = 'SET YOUR BAR NICKNAME';
+      $('profSub').textContent = 'One name across all games — saves automatically!';
+    }
+  }
+  refreshProfileUI();
+
+  function openDrawer(title, html) {
+    $('drawerTitle').textContent = title;
+    $('drawerBody').innerHTML = html;
+    $('drawerBg').classList.add('open');
+  }
+  $('drawerClose').onclick = () => $('drawerBg').classList.remove('open');
+  $('drawerBg').onclick = (e) => { if (e.target === $('drawerBg')) $('drawerBg').classList.remove('open'); };
+
+  $('btnSpecials').onclick = () => {
+    const sp = specialsData || { hhTitle: 'HAPPY HOUR SPECIALS', hhHours: 'DAILY SPECIALS', spotlightTitle: 'HOUSE SPECIAL', spotlightSub: 'Ask your bartender for today’s specials!', items: [] };
+    const items = Array.isArray(sp.items) && sp.items.length ? sp.items : [{ name: 'Domestic Drafts', detail: 'Miller / Coors / Bud Light', price: '$3.50' }];
+    openDrawer(sp.hhTitle || 'DRINK SPECIALS',
+      `<div style="padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#78350f,#b45309);border:1.5px solid #fde047;color:#fef08a;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.86rem;">★ ${esc(sp.spotlightTitle || 'SPECIAL')}: ${esc(sp.spotlightSub || sp.hhHours || '')}</div>` +
+      items.map((it) => `<div class="sp-row"><div><b>${esc(it.name)}</b>${it.detail ? `<small>${esc(it.detail)}</small>` : ''}</div><div class="pr">${esc(it.price || '')}</div></div>`).join('')
+    );
+  };
+
+  $('btnEvents').onclick = () => {
+    const sp = specialsData || {};
+    const evs = Array.isArray(sp.promoEvents) && sp.promoEvents.length ? sp.promoEvents : [{ day: 'TUE', title: 'Trivia Night', time: '7:00 PM', note: '$50 Bar Tab Prize' }];
+    openDrawer(sp.promoTitle || 'THIS WEEK AT THE BAR',
+      evs.map((ev) => `<div class="sp-row"><div><b>${esc(ev.day)} • ${esc(ev.title)}</b><small>${esc(ev.note || '')}</small></div><div class="pr" style="color:#fde047;font-size:1.25rem;">${esc(ev.time || '')}</div></div>`).join('') +
+      (sp.sponsorName ? `<div style="padding:10px;border-radius:10px;background:#0b1f3a;border:1.5px solid #38bdf8;font-size:0.8rem;"><b style="color:#7dd3fc;">★ SPONSOR: ${esc(sp.sponsorName)}</b><div style="color:#e2e8f0;margin-top:2px;">${esc(sp.sponsorTag || '')}</div></div>` : '')
+    );
+  };
+
+  $('btnLoyalty').onclick = () => {
+    const lb = loyaltyData?.leaderboard || [];
+    const header = `<div style="font-size:0.78rem;color:#fde047;font-weight:700;font-family:'Oswald',sans-serif;">${esc(loyaltyData?.monthLabel || 'THIS MONTH')} • ${esc(loyaltyData?.resetLabel || '')}</div>` +
+      `<div style="padding:7px 10px;border-radius:8px;background:rgba(180,83,9,0.28);border:1px solid #fbbf24;font-size:0.74rem;color:#fef3c7;">🏆 ${esc(loyaltyData?.prizeText || 'Monthly bar tab prizes!')}</div>`;
+    const rows = !lb.length
+      ? `<div style="text-align:center;color:#94a3b8;padding:18px;font-size:0.88rem;">No points recorded yet this month — play Bingo, Trivia, or Arcade Games to take #1!</div>`
+      : lb.map((p, i) => `<div class="lb-row${i === 0 ? ' r1' : ''}"><span><b>#${i + 1}</b> ${esc(p.avatar || '🏆')} <b>${esc(p.name)}</b> <small style="color:#94a3b8;">(${p.wins}W)</small></span><span class="pts">${p.total.toLocaleString()}</span></div>`).join('');
+    openDrawer('SEASON LEADERBOARD', header + rows);
+  };
+
+  $('btnProfile').onclick = () => {
+    let curNm = localStorage.getItem('mb-trv-name') || '';
+    let curAv = localStorage.getItem('mb-trv-ava') || '🔥';
+    openDrawer('YOUR BAR PROFILE',
+      `<label style="font-family:'Oswald',sans-serif;font-size:0.74rem;color:#9ab0cc;">YOUR NICKNAME (SHARED ACROSS ALL GAMES)</label>` +
+      `<input class="inp" id="pInpName" maxlength="16" placeholder="e.g. COACH MIKE" value="${esc(curNm)}">` +
+      `<div class="ava-grid" id="pAvaGrid">${AVATARS.map((a) => `<button type="button" class="ava${a === curAv ? ' sel' : ''}" data-a="${a}">${a}</button>`).join('')}</div>` +
+      `<button type="button" class="btn-save" id="pSaveBtn">SAVE PROFILE</button>`
+    );
+    $('pAvaGrid').querySelectorAll('.ava').forEach((b) => {
+      b.onclick = () => {
+        curAv = b.dataset.a;
+        $('pAvaGrid').querySelectorAll('.ava').forEach((x) => x.classList.toggle('sel', x === b));
+      };
+    });
+    $('pSaveBtn').onclick = () => {
+      const nm = $('pInpName').value.trim();
+      if (!nm) return;
+      localStorage.setItem('mb-trv-name', nm);
+      localStorage.setItem('mb-trv-ava', curAv);
+      refreshProfileUI();
+      $('drawerBg').classList.remove('open');
+    };
+  };
+
+  async function loadLive() {
+    if (demo) {
+      $('liveStrip').className = 'live-strip';
+      $('liveTxt').textContent = 'LIVE NOW: BAR BINGO RD 2 • CHI 17 – GB 14 (Q3)';
+      $('bdgBingo').textContent = 'LIVE';
+      $('bdgJuke').textContent = 'SPOTIFY';
+      specialsData = { hhTitle: 'HAPPY HOUR SPECIALS', spotlightTitle: 'HOUSE SPECIAL', spotlightSub: '$5 Draft Pints & $12 Pitchers', items: [{ name: 'Domestic Drafts', detail: 'Miller / Coors / Bud Light', price: '$3.50' }, { name: 'Half-Price Wings', detail: 'Buffalo / Garlic Parm / BBQ', price: '$7.99' }], promoTitle: 'THIS WEEK', promoEvents: [{ day: 'TUE', title: 'Trivia Night', time: '7 PM', note: '$50 Tab' }], sponsorName: 'LOCAL BREWERY', sponsorTag: 'Ask your bartender what is on tap!' };
+      loyaltyData = { monthLabel: 'JANUARY 2027', resetLabel: 'RESETS FEB 1', prizeText: '#1 $100 Tab • #2 $50 Tab', leaderboard: [{ name: 'SARAH K.', avatar: '🔥', total: 16420, wins: 5 }, { name: 'COACH MIKE', avatar: '🍺', total: 14850, wins: 3 }] };
+      refreshProfileUI();
+      return;
+    }
+    const [rRem, rBin, rTrv, rJuk, rLoy] = await Promise.allSettled([
+      fetch(`/api/remote?room=${encodeURIComponent(room)}&role=tv&readonly=1`, { cache: 'no-store' }).then((r) => r.json()),
+      fetch(`/api/bingo?room=${encodeURIComponent(room)}`, { cache: 'no-store' }).then((r) => r.json()),
+      fetch(`/api/trivia?room=${encodeURIComponent(room)}`, { cache: 'no-store' }).then((r) => r.json()),
+      fetch(`/api/jukebox?room=${encodeURIComponent(room)}`, { cache: 'no-store' }).then((r) => r.json()),
+      fetch(`/api/loyalty?room=${encodeURIComponent(room)}`, { cache: 'no-store' }).then((r) => r.json())
+    ]);
+    if (rRem.status === 'fulfilled' && rRem.value?.ok) {
+      if (rRem.value.specials) {
+        specialsData = rRem.value.specials;
+        if (specialsData.spotlightSub) $('spSubPreview').textContent = specialsData.spotlightSub;
+      }
+      const mode = rRem.value.status?.activeMode || 'ticker';
+      const slide = rRem.value.status?.slideTitle || '';
+      const on = rRem.value.status?.lastSeenAt && (Date.now() - Number(rRem.value.status.lastSeenAt)) < 30000;
+      $('liveStrip').className = on ? 'live-strip' : 'live-strip idle';
+      $('liveTxt').textContent = on ? `LIVE ON TV: ${mode.toUpperCase()}${slide ? ` • ${slide}` : ''}` : `ROOM ${room} READY — PICK A GAME`;
+      if (mode === 'bingo') $('bdgBingo').textContent = 'LIVE';
+      if (mode === 'trivia') $('bdgTrivia').textContent = 'LIVE';
+      if (mode === 'jukebox') $('bdgJuke').textContent = 'LIVE';
+    } else {
+      $('liveStrip').className = 'live-strip idle';
+      $('liveTxt').textContent = `ROOM ${room} — PICK AN EXPERIENCE`;
+    }
+    if (rBin.status === 'fulfilled' && rBin.value?.playersCount > 0) $('bdgBingo').textContent = `${rBin.value.playersCount} IN`;
+    if (rTrv.status === 'fulfilled' && rTrv.value?.playersCount > 0) $('bdgTrivia').textContent = `${rTrv.value.playersCount} IN`;
+    if (rJuk.status === 'fulfilled' && rJuk.value?.nowPlaying?.title) $('bdgJuke').textContent = 'PLAYING';
+    if (rLoy.status === 'fulfilled' && rLoy.value?.ok) { loyaltyData = rLoy.value; refreshProfileUI(); }
+  }
+  loadLive();
+})();
+</script>
+</body>
+</html>

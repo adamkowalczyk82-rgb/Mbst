@@ -7116,6 +7116,69 @@
         body.specials-active #bgLayer *,
         body.specials-active #stadiumFlare { animation-play-state: paused !important; }
 
+        /* ===== #9 "Game Audio On" Corner Badge (Multi-TV Google TV & Fire Stick) ===== */
+        .audio-on-badge {
+            display: none; position: absolute; bottom: clamp(54px, 7.6vh, 72px); right: 18px; z-index: 640;
+            align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+            background: linear-gradient(90deg, #064e3b 0%, #14532d 100%);
+            border: 2px solid #4ade80; color: #ecfdf5;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.76rem, 1.5vh, 0.96rem);
+            font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.68); pointer-events: none;
+        }
+        .audio-on-badge.show { display: inline-flex; }
+        .audio-on-badge .ab-tv { padding: 2px 8px; border-radius: 999px; background: #ffd700; color: #0b1220; font-size: 0.8em; }
+        body.rotated-90 .audio-on-badge { bottom: 64px; right: 14px; font-size: 0.82rem; padding: 5px 12px; }
+        body.settings-open .audio-on-badge,
+        body.loyalty-active .audio-on-badge,
+        body.specials-active .audio-on-badge,
+        body.bingo-active .audio-on-badge,
+        body.games-active .audio-on-badge,
+        body.juke-active .audio-on-badge,
+        body.trivia-night-on .audio-on-badge { display: none !important; }
+
+        /* ===== #7 Bar-Wide Monthly Loyalty & Season Championship Leaderboard ===== */
+        .loyalty-ov {
+            display: none; position: absolute; inset: 0; z-index: 625;
+            flex-direction: column; gap: 12px;
+            padding: clamp(14px, 2.4vh, 24px) clamp(16px, 2.6vw, 32px);
+            background: radial-gradient(ellipse 85% 55% at 50% 0%, #2b1d05 0%, #091224 58%, #03060c 100%);
+            color: #f8fafc; overflow: hidden;
+        }
+        .loyalty-ov.open { display: flex; }
+        .loy-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 3px solid #ffd700; }
+        .loy-brand { font-family: 'Teko', sans-serif; font-size: clamp(2.0rem, 4.8vh, 3.1rem); font-style: italic; font-weight: 700; line-height: 0.9; letter-spacing: 1.8px; }
+        .loy-brand span { color: #ffd700; }
+        .loy-pill { padding: 4px 12px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.9px; background: rgba(255,215,0,0.16); border: 2px solid #ffd700; color: #fef08a; }
+        .loy-prize { padding: 7px 14px; border-radius: 10px; background: linear-gradient(90deg, #78350f, #b45309, #78350f); border: 2px solid #fde047; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.82rem, 1.75vh, 1.02rem); letter-spacing: 0.8px; color: #fef08a; text-align: center; }
+        .loy-main { display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+        .loy-champ { border-radius: 16px; padding: 16px 14px; text-align: center; background: linear-gradient(180deg, #3b2605 0%, #10192e 65%, #091020 100%); border: 3px solid #ffd700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+        .loy-cava { width: 74px; height: 74px; flex-shrink: 0; border-radius: 50%; border: 3px solid #ffd700; background: #0b1326; display: flex; align-items: center; justify-content: center; font-size: 2.3rem; }
+        .loy-cname { font-family: 'Teko', sans-serif; font-size: 2.6rem; line-height: 0.9; font-weight: 700; color: #fff; }
+        .loy-cpts { font-family: 'Oswald', sans-serif; font-size: 1.38rem; color: #4ade80; font-weight: 700; }
+        .loy-board { border-radius: 16px; background: #0b1428; border: 2px solid rgba(255,215,0,0.32); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; overflow: hidden; }
+        .loy-hdr, .loy-row { display: grid; grid-template-columns: 38px minmax(110px, 1.85fr) repeat(5, minmax(40px, 0.72fr)) minmax(62px, 0.95fr); align-items: center; gap: 6px; padding: 0 8px; min-width: 0; }
+        .loy-hdr { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 0.7px; color: #94a3b8; font-weight: 700; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: center; }
+        .loy-hdr .l { text-align: left; }
+        .loy-row { flex: 1; max-height: 62px; border-radius: 9px; background: #101c36; border: 1px solid rgba(255,255,255,0.08); font-family: 'Oswald', sans-serif; font-size: 0.92rem; font-weight: 700; text-align: center; }
+        .loy-row.r1 { background: linear-gradient(90deg, rgba(180,83,9,0.55), #12203b 70%); border: 2px solid #ffd700; }
+        .loy-row.r2 { background: linear-gradient(90deg, rgba(148,163,184,0.28), #12203b 70%); border: 1.5px solid #cbd5e1; }
+        .loy-row.r3 { background: linear-gradient(90deg, rgba(180,83,9,0.28), #12203b 70%); border: 1.5px solid #f59e0b; }
+        .loy-rk { font-family: 'Teko', sans-serif; font-size: 1.6rem; line-height: 1; color: #fde047; }
+        .loy-pl { text-align: left; display: flex; align-items: center; gap: 6px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .loy-pl span:last-child { overflow: hidden; text-overflow: ellipsis; }
+        .loy-tot { font-family: 'Teko', sans-serif; font-size: 1.68rem; line-height: 1; color: #4ade80; text-align: right; }
+        body.rotated-90 .loy-main { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+        body.rotated-90 .loy-champ { flex-direction: row; justify-content: space-between; padding: 12px 18px; text-align: left; gap: 14px; flex-wrap: wrap; }
+        body.rotated-90 .loy-brand { font-size: 2.2rem; }
+        body.rotated-90 .loy-cava { width: 58px; height: 58px; font-size: 1.85rem; }
+        body.rotated-90 .loy-cname { font-size: 2.1rem; }
+        body.rotated-90 .loy-hdr, body.rotated-90 .loy-row { grid-template-columns: 36px minmax(115px, 1.8fr) repeat(5, minmax(44px, 0.72fr)) minmax(66px, 0.95fr); gap: 5px; font-size: 0.9rem; }
+        body.rotated-90 .loy-row { max-height: 92px; }
+        @media (max-width: 820px) { .loy-main { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } }
+        body.loyalty-active #cyberCanvas, body.loyalty-active #wxFxCanvas, body.loyalty-active #holidayFrameImg { visibility: hidden !important; }
+        body.loyalty-active #bgLayer *, body.loyalty-active #stadiumFlare { animation-play-state: paused !important; }
+
         /* ===== Broadcast Polish Settings Modal (TV-remote & pointer friendly, zero-flicker opaque layer) ===== */
         body.settings-open, body.settings-open * { cursor: auto !important; user-select: text; -webkit-user-select: text; }
         body.settings-open #tvFrame { visibility: hidden; }
@@ -10035,6 +10098,27 @@
         </div>
     </div>
 
+    <div class="audio-on-badge" id="audioOnBadge" role="status" aria-live="polite">
+        <span>🔊 SOUND ON:</span>
+        <span id="abBadgeText">BEARS @ PACKERS</span>
+        <span class="ab-tv" id="abBadgeTv">TV #1</span>
+    </div>
+
+    <div class="loyalty-ov" id="loyaltyOverlay" role="dialog" aria-label="Season Championship Leaderboard">
+        <div class="loy-top">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <div class="loy-brand">MONKEY BAR <span>SEASON CHAMPIONSHIP</span></div>
+                <span class="loy-pill" id="loyMonthPill">JANUARY 2027</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="loy-pill" id="loyResetPill" style="border-color:#4ade80;color:#dcfce7;background:#14532d;">RESETS NEXT MONTH</span>
+                <button type="button" class="sp-btn" id="loyExitBtn">Exit (Esc)</button>
+            </div>
+        </div>
+        <div class="loy-prize" id="loyPrizeBar">🏆 #1 = $100 BAR TAB + TROPHY &nbsp;•&nbsp; #2 = $50 TAB &nbsp;•&nbsp; #3 = FREE PIZZA &amp; PITCHER</div>
+        <div class="loy-main" id="loyBody"></div>
+    </div>
+
     <div class="settings-backdrop" id="settingsBackdrop" data-testid="settings-modal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
         <div class="settings-modal">
             <div class="sm-header">
@@ -10231,21 +10315,29 @@
                     </div>
 
                     <div class="sm-section">
-                        <div class="sm-sec-title">📱 Bartender Phone Remote &amp; Digital Specials</div>
-                        <div class="sm-grid">
-                            <div class="sm-field" style="justify-content:center;">
-                                <label class="sm-toggle"><span>Show Specials &amp; Events in Rotation</span><input type="checkbox" id="setShowSpecials"><span class="sm-switch" aria-hidden="true"></span></label>
-                                <span class="sm-hint">Edit prices &amp; trigger Last Call / Kitchen Closing from <b>/remote.html</b> on your phone!</span>
-                            </div>
+                        <div class="sm-sec-title">📱 Remote, Guest Hub (/hub.html), Specials &amp; Multi-TV Zones <span id="smZoneBadge" style="float:right;color:#4ade80;">ZONE: MAIN</span></div>
+                        <div class="sm-toggles">
+                            <label class="sm-toggle"><span>Show Specials &amp; Events in Rotation (#3)</span><input type="checkbox" id="setShowSpecials"><span class="sm-switch" aria-hidden="true"></span></label>
+                            <label class="sm-toggle"><span>Show Season Leaderboard in Rotation (#7)</span><input type="checkbox" id="setShowLoyalty"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                        <div class="sm-grid" style="margin-top:6px;">
                             <div class="sm-field">
                                 <label for="setRemotePin">Bartender Remote PIN (4–6 digits)</label>
                                 <input type="text" class="sm-input" id="setRemotePin" maxlength="6" placeholder="1234" inputmode="numeric">
+                            </div>
+                            <div class="sm-field" style="display:flex;align-items:flex-end;">
+                                <button type="button" class="sm-btn primary" id="smCopyHubBtn" style="width:100%;">Copy Guest Hub QR Link (/hub.html)</button>
                             </div>
                         </div>
                         <div class="sm-grid-3" style="margin-top:8px;">
                             <button type="button" class="sm-btn primary" id="smCopyRemoteBtn">Copy Remote Link</button>
                             <button type="button" class="sm-btn" id="smPreviewSpecialsBtn">Show Specials</button>
-                            <button type="button" class="sm-btn" id="smPreviewPromoBtn">Show Events</button>
+                            <button type="button" class="sm-btn" id="smPreviewLoyaltyBtn">Season Board</button>
+                        </div>
+                        <div class="sm-grid-3" style="margin-top:6px;">
+                            <button type="button" class="sm-btn" id="smZoneMainBtn">Copy Main TV URL</button>
+                            <button type="button" class="sm-btn" id="smZonePatioBtn">Copy Patio TV URL</button>
+                            <button type="button" class="sm-btn" id="smZoneGamesBtn">Copy Games TV URL</button>
                         </div>
                         <div class="sm-grid" style="margin-top:6px;">
                             <button type="button" class="sm-btn danger" id="smTestLastCallBtn">🍻 Test Last Call Banner</button>
@@ -10853,7 +10945,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2027-01-02 #66</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2027-01-02 #67</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -11013,6 +11105,7 @@
             showBracket: true,
             showTrivia: true,
             showSpecialsRotation: true,
+            showLoyaltyRotation: true,
             remotePin: '1234',
             showTriviaPlay: true,
             showTriviaCountdown: true,
@@ -14086,7 +14179,7 @@
 
         function needsCanvasLoop() {
             const cls = document.body.classList;
-            if (cls.contains('settings-open') || cls.contains('trivia-night-on') || cls.contains('bingo-active') || cls.contains('games-active') || cls.contains('juke-active') || cls.contains('specials-active')) return false;
+            if (cls.contains('settings-open') || cls.contains('trivia-night-on') || cls.contains('bingo-active') || cls.contains('games-active') || cls.contains('juke-active') || cls.contains('specials-active') || cls.contains('loyalty-active')) return false;
             if (document.querySelector('main')?.classList.contains('showing-highlights')) return false;
             const bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
             const hasParticles = (bg === 'classic' || bg === 'lite');
@@ -25851,7 +25944,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive() || (typeof isSpecialsActive === 'function' && isSpecialsActive());
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive() || (typeof isSpecialsActive === 'function' && isSpecialsActive()) || (typeof isLoyaltyActive === 'function' && isLoyaltyActive());
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff || (typeof triviaNightMode !== 'undefined' && triviaNightMode && (triviaPaused || triviaNightLastKind === 'podium'))) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
@@ -26542,6 +26635,8 @@
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
             if ($('setShowSpecials')) $('setShowSpecials').checked = src.showSpecialsRotation !== false;
+            if ($('setShowLoyalty')) $('setShowLoyalty').checked = src.showLoyaltyRotation !== false;
+            if ($('smZoneBadge')) $('smZoneBadge').textContent = `ZONE: ${String(typeof tvZoneName !== 'undefined' ? tvZoneName : 'main').toUpperCase()}`;
             if ($('setRemotePin')) $('setRemotePin').value = String(src.remotePin || '1234').replace(/[^0-9]/g, '').slice(0, 6) || '1234';
             syncFavModeUI();
             syncQuietModeUI();
@@ -26607,6 +26702,7 @@
                 showBracket: $('setShowBracket') ? $('setShowBracket').checked : true,
                 showTrivia: $('setShowTrivia') ? $('setShowTrivia').checked : true,
                 showSpecialsRotation: $('setShowSpecials') ? $('setShowSpecials').checked : true,
+                showLoyaltyRotation: $('setShowLoyalty') ? $('setShowLoyalty').checked : true,
                 remotePin: ($('setRemotePin')?.value || '1234').replace(/[^0-9]/g, '').slice(0, 6) || '1234',
                 showTriviaPlay: $('setShowTriviaPlay') ? $('setShowTriviaPlay').checked : true,
                 showTriviaCountdown: $('setShowTriviaCountdown') ? $('setShowTriviaCountdown').checked : true,
@@ -26700,6 +26796,12 @@
             settings = next;
             saveSettings();
             syncSettingsDerived();
+            if (typeof tvSpecialsData === 'object' && tvSpecialsData) {
+                tvSpecialsData.enabled = settings.showSpecialsRotation !== false;
+                try { localStorage.setItem('mb-specials-cache', JSON.stringify(tvSpecialsData)); } catch (_) {}
+            }
+            if (settings.showSpecialsRotation === false && typeof closeSpecialsBoard === 'function') closeSpecialsBoard();
+            if (settings.showLoyaltyRotation === false && typeof closeLoyaltyBoard === 'function') closeLoyaltyBoard();
             if (prevHideOff !== (settings.hideOutOfSeason !== false)) {
                 feedSkipUntil.clear();
                 refreshAll();
@@ -30279,20 +30381,142 @@
         }
         if ($('barBannerCloseBtn')) $('barBannerCloseBtn').addEventListener('click', () => clearBarBanner());
 
-        // Settings -> Bartender Remote & Digital Specials buttons
-        function remoteControlUrl() {
-            const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
-                ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
-            return `${base}/remote.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        let loyaltyActive = false;
+        let loyaltyAutoTimer = null;
+        let loyaltyDataCache = null;
+        function isLoyaltyActive() { return !!loyaltyActive; }
+        function setAudioBadge(ab) {
+            const el = $('audioOnBadge');
+            if (!el) return;
+            if (ab && ab.enabled && (ab.text || ab.tvLabel)) {
+                if ($('abBadgeText')) $('abBadgeText').textContent = String(ab.text || 'GAME AUDIO ON').toUpperCase();
+                if ($('abBadgeTv')) {
+                    const tv = String(ab.tvLabel || '').trim();
+                    $('abBadgeTv').textContent = tv.toUpperCase();
+                    $('abBadgeTv').style.display = tv ? '' : 'none';
+                }
+                el.classList.add('show');
+            } else {
+                el.classList.remove('show');
+            }
         }
-        if ($('smCopyRemoteBtn')) $('smCopyRemoteBtn').addEventListener('click', async () => {
-            const u = remoteControlUrl();
-            try { await navigator.clipboard.writeText(u); $('smCopyRemoteBtn').textContent = 'Copied URL!'; }
-            catch (_) { $('smCopyRemoteBtn').textContent = u.slice(-24); }
-            setTimeout(() => { if ($('smCopyRemoteBtn')) $('smCopyRemoteBtn').textContent = 'Copy Remote Link'; }, 2200);
-        });
+        function renderLoyaltyBoard(data) {
+            const d = data || loyaltyDataCache || {};
+            if ($('loyMonthPill')) $('loyMonthPill').textContent = d.monthLabel || 'THIS MONTH';
+            if ($('loyResetPill')) $('loyResetPill').textContent = d.resetLabel || 'RESETS NEXT MONTH';
+            if ($('loyPrizeBar')) $('loyPrizeBar').textContent = `🏆 ${d.prizeText || '#1 = $100 BAR TAB + TROPHY • #2 = $50 TAB • #3 = FREE PIZZA & PITCHER'}`;
+            const body = $('loyBody');
+            if (!body) return;
+            const list = Array.isArray(d.leaderboard) ? d.leaderboard.slice(0, 8) : [];
+            if (!list.length) {
+                body.innerHTML = `
+                    <div class="loy-champ">
+                        <div class="loy-cava">🏆</div>
+                        <div class="loy-cname">WIDE OPEN!</div>
+                        <div class="loy-cpts">0 PTS</div>
+                        <div style="font-family:'Oswald',sans-serif;font-size:0.86rem;color:#cbd5e1;line-height:1.35;">Scan the table-tent QR code to play Bar Bingo, Trivia Night, or Arcade Games and claim #1 this month.</div>
+                    </div>
+                    <div class="loy-board" style="align-items:center;justify-content:center;text-align:center;color:#94a3b8;font-family:'Oswald',sans-serif;font-size:1.1rem;letter-spacing:0.6px;">
+                        NO SCORES RECORDED YET FOR ${escapeHtml(d.monthLabel || 'THIS MONTH')}
+                        <div style="font-size:0.84rem;color:#64748b;margin-top:6px;">Trivia Night podium finishers &amp; Bar Bingo winners post here automatically!</div>
+                    </div>`;
+                return;
+            }
+            const champ = list[0];
+            const rowsHtml = list.map((p, i) => `
+                <div class="loy-row${i === 0 ? ' r1' : (i === 1 ? ' r2' : (i === 2 ? ' r3' : ''))}">
+                    <div class="loy-rk">#${i + 1}</div>
+                    <div class="loy-pl"><span>${escapeHtml(p.avatar || '🏆')}</span><span>${escapeHtml(p.name || 'PLAYER')}</span></div>
+                    <div style="color:#93c5fd;">${Number(p.trivia || 0).toLocaleString()}</div>
+                    <div style="color:#fde047;">${Number(p.bingo || 0).toLocaleString()}</div>
+                    <div style="color:#fca5a5;">${Number(p.derby || 0).toLocaleString()}</div>
+                    <div style="color:#c4b5fd;">${Number(p.tune || 0).toLocaleString()}</div>
+                    <div style="color:#cbd5e1;">${Number(p.wins || 0)}W</div>
+                    <div class="loy-tot">${Number(p.total || 0).toLocaleString()}</div>
+                </div>`).join('');
+            body.innerHTML = `
+                <div class="loy-champ">
+                    <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:1.4px;color:#fde047;font-weight:700;">👑 CURRENT #1 CHAMPION</div>
+                    <div class="loy-cava">${escapeHtml(champ.avatar || '🏆')}</div>
+                    <div class="loy-cname">${escapeHtml(champ.name || 'CHAMP')}</div>
+                    <div class="loy-cpts">${Number(champ.total || 0).toLocaleString()} PTS</div>
+                    <div style="font-family:'Oswald',sans-serif;font-size:0.88rem;color:#fef3c7;padding:4px 12px;border-radius:999px;background:rgba(255,215,0,0.16);border:1px solid rgba(255,215,0,0.5);">${Number(champ.wins || 0)} WINS${champ.streak > 1 ? ` • ${Number(champ.streak)} STREAK` : ''}</div>
+                    <div style="font-family:'Oswald',sans-serif;font-size:0.74rem;color:#94a3b8;margin-top:4px;">TRIVIA • BINGO • DERBY • TUNE • ARCADE</div>
+                </div>
+                <div class="loy-board">
+                    <div class="loy-hdr">
+                        <div>RK</div><div class="l">PLAYER</div><div>TRV</div><div>BGO</div><div>DRB</div><div>TUN</div><div>WINS</div><div style="text-align:right;">TOTAL</div>
+                    </div>
+                    ${rowsHtml}
+                </div>`;
+        }
+        async function openLoyaltyBoard(autoCloseMs, demoData) {
+            if (typeof closeGamesPicker === 'function') closeGamesPicker();
+            if (typeof closeBingoPicker === 'function') closeBingoPicker();
+            if (typeof closeBracketPicker === 'function') closeBracketPicker();
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
+            if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
+            if (typeof arcadeActive !== 'undefined' && arcadeActive) exitArcadeGame();
+            if (typeof jukeActive !== 'undefined' && jukeActive) exitJukeboxMode();
+            if (specialsActive) closeSpecialsBoard();
+            loyaltyActive = true;
+            document.body.classList.add('loyalty-active');
+            $('loyaltyOverlay')?.classList.add('open');
+            if (demoData) {
+                loyaltyDataCache = demoData;
+                renderLoyaltyBoard(demoData);
+            } else {
+                renderLoyaltyBoard(loyaltyDataCache);
+                try {
+                    const r = await fetch(`/api/loyalty?room=${encodeURIComponent(bingoRoomCode())}`, { cache: 'no-store' });
+                    const d = await r.json();
+                    if (d && d.ok) { loyaltyDataCache = d; if (loyaltyActive) renderLoyaltyBoard(d); }
+                } catch (_) {}
+            }
+            if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
+            if (loyaltyAutoTimer) { clearTimeout(loyaltyAutoTimer); loyaltyAutoTimer = null; }
+            if (autoCloseMs && autoCloseMs > 0) {
+                loyaltyAutoTimer = setTimeout(() => closeLoyaltyBoard(), autoCloseMs);
+            }
+        }
+        function closeLoyaltyBoard() {
+            if (loyaltyAutoTimer) { clearTimeout(loyaltyAutoTimer); loyaltyAutoTimer = null; }
+            if (!loyaltyActive) return;
+            loyaltyActive = false;
+            document.body.classList.remove('loyalty-active');
+            $('loyaltyOverlay')?.classList.remove('open');
+            if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
+        }
+        if ($('loyExitBtn')) $('loyExitBtn').addEventListener('click', () => closeLoyaltyBoard());
+
+        // Settings -> Bartender Remote, Guest Hub, Digital Specials, Loyalty & Multi-TV Zone URLs
+        function tickerBaseUrl() {
+            return (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
+                ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
+        }
+        function remoteControlUrl() {
+            return `${tickerBaseUrl()}/remote.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        function guestHubUrl() {
+            return `${tickerBaseUrl()}/hub.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        function tvZoneUrl(zone) {
+            return `${tickerBaseUrl()}/?zone=${encodeURIComponent(zone)}&room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        async function copyBtnFeedback(btn, url, label) {
+            if (!btn) return;
+            try { await navigator.clipboard.writeText(url); btn.textContent = 'Copied!'; }
+            catch (_) { btn.textContent = url.slice(-24); }
+            setTimeout(() => { if (btn) btn.textContent = label; }, 2200);
+        }
+        if ($('smCopyRemoteBtn')) $('smCopyRemoteBtn').addEventListener('click', () => copyBtnFeedback($('smCopyRemoteBtn'), remoteControlUrl(), 'Copy Remote Link'));
+        if ($('smCopyHubBtn')) $('smCopyHubBtn').addEventListener('click', () => copyBtnFeedback($('smCopyHubBtn'), guestHubUrl(), 'Copy Guest Hub QR Link (/hub.html)'));
+        if ($('smZoneMainBtn')) $('smZoneMainBtn').addEventListener('click', () => copyBtnFeedback($('smZoneMainBtn'), tvZoneUrl('main'), 'Copy Main TV URL'));
+        if ($('smZonePatioBtn')) $('smZonePatioBtn').addEventListener('click', () => copyBtnFeedback($('smZonePatioBtn'), tvZoneUrl('patio'), 'Copy Patio TV URL'));
+        if ($('smZoneGamesBtn')) $('smZoneGamesBtn').addEventListener('click', () => copyBtnFeedback($('smZoneGamesBtn'), tvZoneUrl('games'), 'Copy Games TV URL'));
         if ($('smPreviewSpecialsBtn')) $('smPreviewSpecialsBtn').addEventListener('click', () => { closeSettings(); openSpecialsBoard('hh'); });
         if ($('smPreviewPromoBtn')) $('smPreviewPromoBtn').addEventListener('click', () => { closeSettings(); openSpecialsBoard('promo'); });
+        if ($('smPreviewLoyaltyBtn')) $('smPreviewLoyaltyBtn').addEventListener('click', () => { closeSettings(); openLoyaltyBoard(); });
         if ($('smTestLastCallBtn')) $('smTestLastCallBtn').addEventListener('click', () => {
             closeSettings();
             showBarBanner({ kind: 'last_call', title: '🍻 LAST CALL!', subtitle: 'Please close out your tabs — last round at the bar now!', note: 'Need a ride home? Ask your bartender for a safe ride / Uber!' });
@@ -30300,6 +30524,7 @@
         if ($('smClearBannerBtn')) $('smClearBannerBtn').addEventListener('click', () => clearBarBanner());
 
         function tvActiveModeName() {
+            if (isLoyaltyActive()) return 'loyalty';
             if (isSpecialsActive()) return specialsView === 'promo' ? 'events' : 'specials';
             if (isJukeboxActive()) return 'jukebox';
             if (isBingoActive()) return 'bingo';
@@ -30319,23 +30544,36 @@
             const info = map[String(team || 'bears').toLowerCase()] || map.bears;
             if (typeof showCelebration === 'function') showCelebration(info);
         }
+        function applyRemoteSpecialsEnabled(on) {
+            const val = !!on;
+            if (settings.showSpecialsRotation !== val) {
+                settings.showSpecialsRotation = val;
+                saveSettings();
+            }
+            if ($('setShowSpecials')) $('setShowSpecials').checked = val;
+            if (!val && isSpecialsActive()) closeSpecialsBoard();
+        }
         function executeRemoteCmd(item) {
             const cmd = item?.cmd;
             const pl = item?.payload || {};
-            if (cmd === 'mode_ticker') { closeSpecialsBoard(); closeSettings(); if (isTriviaActive()) exitTriviaNightMode(); if (isBingoActive()) exitBingoMode(); if (isArcadeGameActive()) exitArcadeGame(); if (isJukeboxActive()) exitJukeboxMode(); }
-            else if (cmd === 'mode_trivia') { closeSpecialsBoard(); closeSettings(); if (typeof enterTriviaNightMode === 'function') enterTriviaNightMode(); }
-            else if (cmd === 'mode_bingo_classic') { closeSpecialsBoard(); closeSettings(); enterBingoMode('classic'); }
-            else if (cmd === 'mode_bingo_sports') { closeSpecialsBoard(); closeSettings(); const lf = (liveMatchups || []).find((g) => g && g.isLive && !g.isOverview); enterBingoMode('sports', lf || null); }
-            else if (cmd === 'mode_jukebox') { closeSpecialsBoard(); closeSettings(); enterJukeboxMode(); }
-            else if (cmd === 'mode_games') { closeSpecialsBoard(); closeSettings(); openGamesPicker(); }
-            else if (cmd === 'mode_specials') { closeSettings(); openSpecialsBoard('hh'); }
-            else if (cmd === 'mode_promo') { closeSettings(); openSpecialsBoard('promo'); }
-            else if (cmd === 'sync_specials' && pl.show) { closeSettings(); openSpecialsBoard('hh'); }
+            if (cmd === 'mode_ticker') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); if (isTriviaActive()) exitTriviaNightMode(); if (isBingoActive()) exitBingoMode(); if (isArcadeGameActive()) exitArcadeGame(); if (isJukeboxActive()) exitJukeboxMode(); }
+            else if (cmd === 'mode_trivia') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); if (typeof enterTriviaNightMode === 'function') enterTriviaNightMode(); }
+            else if (cmd === 'mode_bingo_classic') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); enterBingoMode('classic'); }
+            else if (cmd === 'mode_bingo_sports') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); const lf = (liveMatchups || []).find((g) => g && g.isLive && !g.isOverview); enterBingoMode('sports', lf || null); }
+            else if (cmd === 'mode_jukebox') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); enterJukeboxMode(); }
+            else if (cmd === 'mode_games') { closeLoyaltyBoard(); closeSpecialsBoard(); closeSettings(); openGamesPicker(); }
+            else if (cmd === 'mode_specials') { closeLoyaltyBoard(); closeSettings(); openSpecialsBoard('hh'); }
+            else if (cmd === 'mode_promo') { closeLoyaltyBoard(); closeSettings(); openSpecialsBoard('promo'); }
+            else if (cmd === 'mode_loyalty') { closeSettings(); closeSpecialsBoard(); openLoyaltyBoard(); }
+            else if (cmd === 'sync_specials') {
+                if (typeof pl.enabled === 'boolean') applyRemoteSpecialsEnabled(pl.enabled);
+                if (pl.show) { closeLoyaltyBoard(); closeSettings(); openSpecialsBoard('hh'); }
+            }
             else if (cmd === 'pause_toggle') { isPaused = !isPaused; }
             else if (cmd === 'mute_toggle') { if (typeof toggleSound === 'function') toggleSound(); }
             else if (cmd === 'rotate_toggle') { $('rotateBtn')?.click(); }
-            else if (cmd === 'next_slide') { if (liveMatchups.length) { closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex + 1) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
-            else if (cmd === 'prev_slide') { if (liveMatchups.length) { closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex - 1 + liveMatchups.length) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
+            else if (cmd === 'next_slide') { if (liveMatchups.length) { closeLoyaltyBoard(); closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex + 1) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
+            else if (cmd === 'prev_slide') { if (liveMatchups.length) { closeLoyaltyBoard(); closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex - 1 + liveMatchups.length) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
             else if (cmd === 'bingo_draw') { if (typeof drawBingoBall === 'function') drawBingoBall(); }
             else if (cmd === 'celeb') { triggerRemoteCeleb(pl.team); }
             else if (cmd === 'juke_skip') { if (typeof jukeApiPost === 'function') jukeApiPost({ action: 'skip' }); }
@@ -30375,8 +30613,12 @@
                 if (d.specials && Number(d.specialsUpdatedAt || 0) > remoteLastSpecialsTs) {
                     remoteLastSpecialsTs = Number(d.specialsUpdatedAt || 0);
                     tvSpecialsData = d.specials;
+                    if (typeof d.specials.enabled === 'boolean') applyRemoteSpecialsEnabled(d.specials.enabled);
                     try { localStorage.setItem('mb-specials-cache', JSON.stringify(tvSpecialsData)); } catch (_) {}
                     if (isSpecialsActive()) renderSpecialsBoard();
+                }
+                if (Object.prototype.hasOwnProperty.call(d, 'audioBadge')) {
+                    setAudioBadge(d.audioBadge);
                 }
                 if (d.banner && d.banner.title) showBarBanner(d.banner);
                 else if (d.banner === null && $('barBannerOverlay')?.classList.contains('open') && barBannerUntil > 0) clearBarBanner();
@@ -30392,7 +30634,7 @@
                 }
             } catch (_) {}
         }
-        // Lightweight remote heartbeat & command poll (3.5s) + occasional auto-show of Specials/Events in normal rotation
+        // Lightweight remote heartbeat & command poll (3.5s) + occasional auto-show of Specials/Events/Leaderboard in normal rotation
         setInterval(() => {
             if (!document.hidden) syncRemoteHost();
         }, 3500);
@@ -30400,17 +30642,24 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if ($('barBannerOverlay')?.classList.contains('open')) { clearBarBanner(); return; }
+                if (isLoyaltyActive()) { closeLoyaltyBoard(); return; }
                 if (isSpecialsActive()) { closeSpecialsBoard(); return; }
             }
         });
-        // Rotate Digital Specials & Events every ~10 normal slides when enabled
+        // Rotate Digital Specials (#3), Events & Sponsor (#3), and Season Championship Leaderboard (#7) cleanly
         const _origRenderMatchupForSp = renderMatchup;
         renderMatchup = function (index, instant) {
-            if (settings.showSpecialsRotation !== false && !isSettingsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && !isJukeboxActive() && !isSpecialsActive() && !hlOverlayOpen) {
+            const spOn = settings.showSpecialsRotation !== false && tvSpecialsData?.enabled !== false;
+            const loyOn = settings.showLoyaltyRotation !== false;
+            if ((spOn || loyOn) && !isSettingsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && !isJukeboxActive() && !isSpecialsActive() && !isLoyaltyActive() && !hlOverlayOpen) {
                 remoteRotCount++;
                 if (remoteRotCount > 0 && remoteRotCount % 12 === 0) {
-                    const nextV = (Math.floor(remoteRotCount / 12) % 2 === 1) ? 'hh' : 'promo';
-                    openSpecialsBoard(nextV, 11000);
+                    const slots = [];
+                    if (spOn) slots.push('hh', 'promo');
+                    if (loyOn) slots.push('loyalty');
+                    const pick = slots[(Math.floor(remoteRotCount / 12) - 1) % slots.length];
+                    if (pick === 'loyalty') openLoyaltyBoard(11000);
+                    else openSpecialsBoard(pick, 11000);
                     return;
                 }
             }
@@ -30421,6 +30670,10 @@
         window.__monkeyBar = {
             openSpecialsBoard,
             closeSpecialsBoard,
+            openLoyaltyBoard,
+            closeLoyaltyBoard,
+            setAudioBadge,
+            tvZoneName,
             showBarBanner,
             clearBarBanner,
             games: () => liveMatchups.map((g, i) => ({
