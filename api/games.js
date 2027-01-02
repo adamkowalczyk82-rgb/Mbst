@@ -32,34 +32,137 @@ const PICKEM_CATS = [
     { id: 'nba', label: 'NBA' },
     { id: 'mlb', label: 'MLB' },
     { id: 'nhl', label: 'NHL' },
+    { id: 'cfb', label: 'College FB' },
+    { id: 'cbb', label: 'College Hoops' },
+    { id: 'ufc', label: 'UFC / Boxing' },
+    { id: 'soccer', label: 'Soccer' },
     { id: 'chicago', label: 'Chicago' },
     { id: 'bar', label: 'Bar Night' }
 ];
 const PICKEM_DECK = [
+    // ---- NFL (16) ----
     { id: 'pk1', sport: 'nfl', cat: 'NFL LIVE PROP', q: 'How does the NEXT drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] },
     { id: 'pk2', sport: 'nfl', cat: 'NFL LIVE PROP', q: 'Next play from scrimmage?', opts: ['Run Left / Middle', 'Run Right / Outside', 'Short Pass (≤10 yds)', 'Deep Pass (11+ yds)'] },
     { id: 'pk3', sport: 'nfl', cat: 'NFL RED ZONE', q: 'Which team scores NEXT?', opts: ['Away Team TD', 'Away Team FG', 'Home Team TD', 'Home Team FG'] },
     { id: 'pk4', sport: 'nfl', cat: 'NFL GAME FLOW', q: 'Next penalty called on the field?', opts: ['False Start / Holding', 'Pass Interference', 'Offsides / Unsportsman.', 'No Flag Next 3 Plays'] },
     { id: 'pk5', sport: 'nfl', cat: 'NFL HALFTIME', q: 'First score of the 2nd Half?', opts: ['Passing TD', 'Rushing TD', 'Field Goal', 'Turnover / Def TD'] },
+    { id: 'pk25', sport: 'nfl', cat: 'NFL 3RD DOWN', q: 'Result of the NEXT 3rd down?', opts: ['1st Down — Pass', '1st Down — Run', 'Incomplete / Stuffed', 'Sack or Penalty'] },
+    { id: 'pk26', sport: 'nfl', cat: 'NFL BIG PLAY', q: 'Next play of 20+ yards?', opts: ['Away Completion', 'Away Run', 'Home Completion', 'Home Run'] },
+    { id: 'pk27', sport: 'nfl', cat: 'NFL TURNOVER', q: 'How is the NEXT turnover created?', opts: ['Interception', 'Strip-Sack / Fumble', 'Turnover on Downs', 'Muffed Kick / Punt'] },
+    { id: 'pk28', sport: 'nfl', cat: 'NFL KICKING', q: 'Next Field Goal attempt result?', opts: ['Good (Under 40 yds)', 'Good (40–49 yds)', 'Good (50+ yds)', 'Missed / Blocked'] },
+    { id: 'pk29', sport: 'nfl', cat: 'NFL 2-MIN DRILL', q: 'Points scored in the final 2 min?', opts: ['0 Points', '3 Points (FG)', '6–8 Points (TD)', '9+ Points (Wild!)'] },
+    { id: 'pk30', sport: 'nfl', cat: 'NFL SACK ALERT', q: 'Who gets the NEXT sack?', opts: ['Away Team D-Line', 'Away Team Blitz', 'Home Team D-Line', 'Home Team Blitz'] },
+    { id: 'pk31', sport: 'nfl', cat: 'NFL FIRST DOWN', q: 'Yards gained on the next 1st down?', opts: ['Loss / 0 Yards', '1–4 Yards', '5–9 Yards', '10+ Yards (1st Down)'] },
+    { id: 'pk32', sport: 'nfl', cat: 'NFL CHALLENGE', q: 'Next replay review / challenge?', opts: ['Catch / No Catch', 'Spot / First Down', 'TD / Goal Line', 'Turnover Confirmed'] },
+    { id: 'pk33', sport: 'nfl', cat: 'NFL SPECIAL TMS', q: 'Next kickoff or punt outcome?', opts: ['Touchback / Fair Catch', 'Return 1–19 Yards', 'Return 20+ Yards', 'Flag / Muff / Block'] },
+    { id: 'pk34', sport: 'nfl', cat: 'NFL QB CALL', q: 'Next pass target on the field?', opts: ['Wide Receiver', 'Tight End', 'RB Checkdown', 'Throwaway / Scramble'] },
+    { id: 'pk35', sport: 'nfl', cat: 'NFL QUARTER', q: 'Who wins THIS quarter?', opts: ['Away by 7+', 'Away by 1–6', 'Home by 1–6', 'Home by 7+'] },
+
+    // ---- NBA (14) ----
     { id: 'pk6', sport: 'nba', cat: 'NBA LIVE PROP', q: 'How is the NEXT basket scored?', opts: ['3-Pointer', 'Layup / Dunk', 'Mid-Range Jumper', 'Free Throw'] },
     { id: 'pk7', sport: 'nba', cat: 'NBA MOMENTUM', q: 'Next whistle on the court?', opts: ['Shooting Foul', 'Turnover / Travel', 'Out of Bounds', 'Timeout Called'] },
     { id: 'pk8', sport: 'nba', cat: 'NBA CRUNCH TIME', q: 'Who hits the next 3-pointer?', opts: ['Away Starter', 'Away Bench', 'Home Starter', 'Home Bench'] },
     { id: 'pk9', sport: 'nba', cat: 'NBA QUARTER PROP', q: 'Final margin of THIS quarter?', opts: ['Away by 5+', 'Away by 1–4', 'Home by 1–4', 'Home by 5+'] },
+    { id: 'pk36', sport: 'nba', cat: 'NBA BIG MOMENT', q: 'Next highlight play on the floor?', opts: ['Poster Dunk', 'Logo / Stepback 3', 'Chase-Down Block', 'Alley-Oop / Steal'] },
+    { id: 'pk37', sport: 'nba', cat: 'NBA FREE THROWS', q: 'Result of the next 2-shot trip?', opts: ['Makes Both (2/2)', 'Makes 1st Only', 'Makes 2nd Only', 'Bricks Both (0/2)'] },
+    { id: 'pk38', sport: 'nba', cat: 'NBA TIMEOUT', q: 'Who calls the NEXT timeout?', opts: ['Away Coach', 'Home Coach', 'TV / Media Timeout', 'No TO Next 2 Min'] },
+    { id: 'pk39', sport: 'nba', cat: 'NBA RUN ALERT', q: 'First team to score 6 unanswered?', opts: ['Away Team Run', 'Home Team Run', 'Trades Baskets', 'Scoreless Drought'] },
+    { id: 'pk40', sport: 'nba', cat: 'NBA REBOUND', q: 'Next missed FG rebound?', opts: ['Away Defensive', 'Away Offensive', 'Home Defensive', 'Home Offensive'] },
+    { id: 'pk41', sport: 'nba', cat: 'NBA BUZZER', q: 'Last shot of THIS quarter?', opts: ['Made 2-Pointer', 'Made 3-Pointer', 'Free Throws / Foul', 'Miss / Blocked'] },
+    { id: 'pk42', sport: 'nba', cat: 'NBA FOUL TROUBLE', q: 'Next personal foul called?', opts: ['Away Guard/Wing', 'Away Big Man', 'Home Guard/Wing', 'Home Big Man'] },
+    { id: 'pk43', sport: 'nba', cat: 'NBA TURNOVER', q: 'Type of the NEXT turnover?', opts: ['Steal (Live Ball)', 'Bad Pass Out of Bounds', 'Travel / Charge', 'Shot Clock Violation'] },
+    { id: 'pk44', sport: 'nba', cat: 'NBA REVIEW', q: 'Next Coach Challenge / Review?', opts: ['Call Overturned', 'Call Stands', 'Clear Path / Flagrant', 'Out of Bounds Flip'] },
+    { id: 'pk45', sport: 'nba', cat: 'NBA HALF TOTAL', q: 'Points scored next 2 minutes?', opts: ['0–4 Points', '5–7 Points', '8–10 Points', '11+ Points (Track Meet)'] },
+
+    // ---- MLB (14) ----
     { id: 'pk10', sport: 'mlb', cat: 'MLB AT-BAT PROP', q: 'Result of the NEXT plate appearance?', opts: ['Strikeout', 'Base Hit', 'Walk / HBP', 'Out in Play'] },
     { id: 'pk11', sport: 'mlb', cat: 'MLB PITCH CALL', q: 'First pitch of the next batter?', opts: ['Fastball — Strike', 'Fastball — Ball', 'Off-Speed — Strike', 'Ball Put in Play'] },
     { id: 'pk12', sport: 'mlb', cat: 'MLB INNING PROP', q: 'Runs scored in THIS half-inning?', opts: ['0 Runs (Scoreless)', '1 Run', '2 Runs', '3+ Runs (Big Inning)'] },
     { id: 'pk13', sport: 'mlb', cat: 'MLB BIG MOMENT', q: 'Next extra-base hit?', opts: ['Double (2B)', 'Triple (3B)', 'Solo Home Run', '2+ Run Home Run'] },
+    { id: 'pk46', sport: 'mlb', cat: 'MLB STRIKEOUT', q: 'How is the NEXT strikeout recorded?', opts: ['Swinging — Fastball', 'Swinging — Breaking', 'Looking (Caught K)', 'Foul Tip / Dropped 3rd'] },
+    { id: 'pk47', sport: 'mlb', cat: 'MLB BASERUNNING', q: 'What happens with the next runner?', opts: ['Stolen Base', 'Caught Stealing', 'Wild Pitch / Error', 'Double Play'] },
+    { id: 'pk48', sport: 'mlb', cat: 'MLB COUNT CALL', q: 'How many pitches in THIS at-bat?', opts: ['1–2 Pitches', '3–4 Pitches', '5–6 Pitches', '7+ Pitches (Battle)'] },
+    { id: 'pk49', sport: 'mlb', cat: 'MLB HIT LOCATION', q: 'Where is the next ball in play hit?', opts: ['Pull Side (Infield)', 'Up the Middle', 'Opposite Field', 'Outfield Fly / Line'] },
+    { id: 'pk50', sport: 'mlb', cat: 'MLB BULLPEN', q: 'Next mound interruption?', opts: ['Pitching Change', 'Catcher Visit', 'Coach Mound Visit', 'Pitch Clock Violation'] },
+    { id: 'pk51', sport: 'mlb', cat: 'MLB DEFENSE', q: 'Next out recorded?', opts: ['Strikeout (K)', 'Groundout', 'Flyout / Popout', 'Lineout / Tag Out'] },
+    { id: 'pk52', sport: 'mlb', cat: 'MLB SCORING', q: 'How does the NEXT run score?', opts: ['Single / Double', 'Home Run', 'Sac Fly / Groundout', 'Walk / WP / Error'] },
+    { id: 'pk53', sport: 'mlb', cat: 'MLB REPLAY', q: 'Next challenge on the bases?', opts: ['Safe at 1st/2nd', 'Out at 1st/2nd', 'Home Plate Play', 'Fair / Foul Review'] },
+    { id: 'pk54', sport: 'mlb', cat: 'MLB CLEAN INNING', q: 'Next 3 batters faced?', opts: ['1-2-3 Clean', '1 Baserunner', '2 Baserunners', '3+ (Traffic!)'] },
+    { id: 'pk55', sport: 'mlb', cat: 'MLB LEAD CHANGE', q: 'Next scoring team?', opts: ['Away — 1 Run', 'Away — 2+ Runs', 'Home — 1 Run', 'Home — 2+ Runs'] },
+
+    // ---- NHL (12) ----
     { id: 'pk14', sport: 'nhl', cat: 'NHL LIVE PROP', q: 'What happens FIRST in this period?', opts: ['Power Play / Penalty', 'Goal Scored', 'Icing Call', 'Big Hit / Fight'] },
     { id: 'pk15', sport: 'nhl', cat: 'NHL GOAL CALL', q: 'How is the NEXT goal scored?', opts: ['Even Strength', 'Power Play Goal', 'Tip-In / Rebound', 'Breakaway / EN'] },
     { id: 'pk16', sport: 'nhl', cat: 'NHL PERIOD PROP', q: 'Shots on goal next 5 minutes?', opts: ['0–2 Shots', '3–4 Shots', '5–6 Shots', '7+ Shots'] },
+    { id: 'pk56', sport: 'nhl', cat: 'NHL POWER PLAY', q: 'Next penalty called on the ice?', opts: ['Tripping / Hooking', 'Slashing / High-Stick', 'Roughing / Boarding', 'Too Many Men / Delay'] },
+    { id: 'pk57', sport: 'nhl', cat: 'NHL GOALIE WATCH', q: 'Next big save made?', opts: ['Glove Snag', 'Pad Kick Save', 'Blocker Deflection', 'Post / Crossbar!'] },
+    { id: 'pk58', sport: 'nhl', cat: 'NHL FACEOFF', q: 'Next faceoff win?', opts: ['Away — Clean Win', 'Home — Clean Win', 'Scramble / Tied Up', 'Ref Drops / Violation'] },
+    { id: 'pk59', sport: 'nhl', cat: 'NHL SHOT TYPE', q: 'Next shot on goal?', opts: ['Wrist / Snap Shot', 'Slap Shot from Point', 'Backhand / Wrap', 'Tip / Deflection'] },
+    { id: 'pk60', sport: 'nhl', cat: 'NHL NEXT WHISTLE', q: 'What stops the clock NEXT?', opts: ['Goalie Cover / Freeze', 'Icing', 'Offside', 'Penalty / Goal'] },
+    { id: 'pk61', sport: 'nhl', cat: 'NHL PHYSICAL', q: 'First team to land a big hit / scrum?', opts: ['Away Forward', 'Away Defenseman', 'Home Forward', 'Home Defenseman'] },
+    { id: 'pk62', sport: 'nhl', cat: 'NHL PERIOD SCORE', q: 'Total goals in THIS period?', opts: ['0 Goals', '1 Goal', '2 Goals', '3+ Goals (Lamp Lit!)'] },
+    { id: 'pk63', sport: 'nhl', cat: 'NHL EMPTY NET', q: 'Late-game goalie pull outcome?', opts: ['Empty-Net Goal', 'Tying Goal Scored!', 'Icing / Timeout', 'Clock Runs Out'] },
+    { id: 'pk64', sport: 'nhl', cat: 'NHL NEXT SCORE', q: 'Which team lights the lamp NEXT?', opts: ['Away Team Forward', 'Away Team D-Man', 'Home Team Forward', 'Home Team D-Man'] },
+
+    // ---- COLLEGE FOOTBALL (8) ----
+    { id: 'pk65', sport: 'cfb', cat: 'CFB 4TH DOWN', q: 'Next 4th-down decision?', opts: ['Go For It — Convert', 'Go For It — Stuffed', 'Field Goal Attempt', 'Punt It Away'] },
+    { id: 'pk66', sport: 'cfb', cat: 'CFB LIVE PROP', q: 'How does the NEXT drive end?', opts: ['Big-Play TD (25+ yds)', 'Short TD (Inside 25)', 'Field Goal', 'Punt / Turnover'] },
+    { id: 'pk67', sport: 'cfb', cat: 'CFB CHAOS', q: 'Next wild college play?', opts: ['QB Scramble 15+ Yds', 'Trick / Gadget Play', 'Pick / Fumble', 'Blocked Kick'] },
+    { id: 'pk68', sport: 'cfb', cat: 'CFB RIVALRY', q: 'Next penalty flag?', opts: ['False Start (Crowd!)', 'Holding / Illegal', 'Pass Interference', 'Targeting / Personal'] },
+    { id: 'pk69', sport: 'cfb', cat: 'CFB RED ZONE', q: 'Red zone trip outcome?', opts: ['Passing TD', 'Rushing TD', 'Field Goal', 'Turnover / Miss'] },
+    { id: 'pk70', sport: 'cfb', cat: 'CFB 2-PT CALL', q: 'Next PAT / 2-Point decision?', opts: ['Extra Point Good', 'Go For 2 — Good', 'Go For 2 — Failed', 'Miss / Block'] },
+    { id: 'pk71', sport: 'cfb', cat: 'CFB MOMENTUM', q: 'Next team to score?', opts: ['Away TD', 'Away FG', 'Home TD', 'Home FG'] },
+    { id: 'pk72', sport: 'cfb', cat: 'CFB BROADCAST', q: 'First sideline cutaway next break?', opts: ['Student Section', 'Marching Band', 'Head Coach Yelling', 'Mascot Cam'] },
+
+    // ---- COLLEGE HOOPS (8) ----
+    { id: 'pk73', sport: 'cbb', cat: 'CBB LIVE PROP', q: 'How is the NEXT bucket scored?', opts: ['3-Pointer', 'Paint / Layup', 'Mid-Range Shot', 'Free Throw'] },
+    { id: 'pk74', sport: 'cbb', cat: 'CBB MADNESS', q: 'First team to go on a 5–0 run?', opts: ['Away Team', 'Home Team', 'Deadlocked', 'Free Throw Trade'] },
+    { id: 'pk75', sport: 'cbb', cat: 'CBB PRESS BREAK', q: 'Next turnover in the backcourt?', opts: ['Steal / Breakaway', '10-Second / Travel', 'Bad Pass Out', 'Foul on Press'] },
+    { id: 'pk76', sport: 'cbb', cat: 'CBB FOUL LINE', q: 'Next 1-and-1 bonus trip?', opts: ['Makes Both (2/2)', 'Makes Front End Only', 'Bricks Front End (0)', 'Lane Violation / Off Reb'] },
+    { id: 'pk77', sport: 'cbb', cat: 'CBB NEXT STOP', q: 'What stops play NEXT?', opts: ['Shooting Foul', 'Turnover', 'Under-4/8/12 Media TO', 'Team Timeout'] },
+    { id: 'pk78', sport: 'cbb', cat: 'CBB CRUNCH TIME', q: 'Game margin at next media timeout?', opts: ['Away by 6+', 'Away by 1–5', 'Home by 1–5', 'Home by 6+'] },
+    { id: 'pk79', sport: 'cbb', cat: 'CBB UPSET WATCH', q: 'Who hits the next clutch 3?', opts: ['Away Guard', 'Away Wing / Big', 'Home Guard', 'Home Wing / Big'] },
+    { id: 'pk80', sport: 'cbb', cat: 'CBB REBOUND', q: 'Result after next missed 3-pointer?', opts: ['Defense Rebound', 'Off Reb + Putback', 'Off Reb + Kickout', 'Tipped Out of Bounds'] },
+
+    // ---- UFC / BOXING (8) ----
+    { id: 'pk81', sport: 'ufc', cat: 'FIGHT NIGHT', q: 'How does THIS fight end?', opts: ['KO / TKO', 'Submission', 'Unanimous Decision', 'Split / Draw'] },
+    { id: 'pk82', sport: 'ufc', cat: 'FIGHT ROUND', q: 'Which round does it finish?', opts: ['Round 1–2', 'Round 3', 'Championship Rd (4–5)', 'Goes the Distance'] },
+    { id: 'pk83', sport: 'ufc', cat: 'COMBAT PROP', q: 'First major moment THIS round?', opts: ['Knockdown / Stagger', 'Takedown Landed', 'Big Body / Leg Kick', 'Clinch / Cage Control'] },
+    { id: 'pk84', sport: 'ufc', cat: 'OCTAGON CALL', q: 'Will a fighter get taken down this rd?', opts: ['Red / Home Fighter', 'Blue / Away Fighter', 'Both Score TDs', 'All Stand-Up!'] },
+    { id: 'pk85', sport: 'ufc', cat: 'FIGHT STOP', q: 'First referee interruption?', opts: ['Low Blow / Eye Poke', 'Fence Grab Warning', 'Cut / Doctor Check', 'No Pause This Round'] },
+    { id: 'pk86', sport: 'ufc', cat: 'STRIKING', q: 'Who lands the harder shot first?', opts: ['Away — Head Shot', 'Away — Body / Leg', 'Home — Head Shot', 'Home — Body / Leg'] },
+    { id: 'pk87', sport: 'ufc', cat: 'SCORECARD', q: 'Who wins THIS round on cards?', opts: ['Away Clear (10–9)', 'Home Clear (10–9)', '10–8 Dominant Round', 'Too Close to Call'] },
+    { id: 'pk88', sport: 'ufc', cat: 'CORNER CAM', q: 'What happens between rounds?', opts: ['Ice / Cutman Work', 'Coach Fires Fighter Up', 'Water Spill / Slow Replay', 'Both Fighters Standing'] },
+
+    // ---- SOCCER / MLS (8) ----
+    { id: 'pk89', sport: 'soccer', cat: 'SOCCER LIVE', q: 'How is the NEXT goal scored?', opts: ['Open Play — Foot', 'Header / Set Piece', 'Penalty / Free Kick', 'Own Goal / Long Shot'] },
+    { id: 'pk90', sport: 'soccer', cat: 'SOCCER EVENT', q: 'What happens FIRST in the next 5 min?', opts: ['Corner Kick', 'Shot on Target', 'Yellow Card', 'Throw-In / Foul Run'] },
+    { id: 'pk91', sport: 'soccer', cat: 'CARD WATCH', q: 'Next card shown by the ref?', opts: ['Away Yellow Card', 'Home Yellow Card', 'Red Card (Sent Off!)', 'No Card Next 10 Min'] },
+    { id: 'pk92', sport: 'soccer', cat: 'SET PIECE', q: 'Outcome of the NEXT corner kick?', opts: ['Header / Shot on Goal', 'Keeper Punches/Claims', 'Cleared Out of Box', 'Penalty / Short Corner'] },
+    { id: 'pk93', sport: 'soccer', cat: 'VAR CHECK', q: 'Next big stoppage / VAR call?', opts: ['Offside Check', 'Penalty Check', 'Foul / Goal Review', 'Injury / Time Waste'] },
+    { id: 'pk94', sport: 'soccer', cat: 'STOPPAGE TIME', q: 'How much added time announced?', opts: ['1–2 Minutes', '3–4 Minutes', '5–6 Minutes', '7+ Minutes!'] },
+    { id: 'pk95', sport: 'soccer', cat: 'KEEPER CALL', q: 'Next big save by goalkeeper?', opts: ['Diving Stop', 'Foot / Reaction Save', 'Punch Over Bar', 'Hits Post / Wide'] },
+    { id: 'pk96', sport: 'soccer', cat: 'NEXT SCORE', q: 'Next team to hit the back of the net?', opts: ['Away Team', 'Home Team', 'Woodwork First', 'Scoreless Next 15 Min'] },
+
+    // ---- CHICAGO (8) ----
     { id: 'pk17', sport: 'chicago', cat: 'CHICAGO SPORTS', q: 'Next Chicago team to win their next game?', opts: ['Bears', 'Bulls', 'Blackhawks', 'Cubs / White Sox'] },
     { id: 'pk18', sport: 'chicago', cat: 'BEARS PROP', q: 'How do the Bears score their NEXT TD?', opts: ['Pass Under 20 Yds', 'Pass 20+ Yards', 'Rushing TD', 'Defense / Special Tms'] },
     { id: 'pk19', sport: 'chicago', cat: 'WRIGLEY / SOUTH SIDE', q: 'Which Chicago game hits a 7+ run inning first?', opts: ['Cubs Home Game', 'Cubs Road Game', 'White Sox Home', 'White Sox Road'] },
     { id: 'pk20', sport: 'chicago', cat: 'MADHOUSE PROP', q: 'Who leads Chicago in scoring next game?', opts: ['Starting Guard', 'Starting Forward', 'Center / Post', 'Bench Microwave'] },
+    { id: 'pk97', sport: 'chicago', cat: 'SOLDIER FIELD', q: 'Bears drive inside opponent 30?', opts: ['Touchdown!', 'Field Goal', 'Turnover / Sack Out', '4th-Down Stop'] },
+    { id: 'pk98', sport: 'chicago', cat: 'UNITED CENTER', q: 'Next Blackhawks goal scorer?', opts: ['Top-Line Center', 'Winger', 'Defenseman Point Shot', 'Power-Play Unit'] },
+    { id: 'pk99', sport: 'chicago', cat: 'WINDY CITY', q: 'Next Cubs / Sox highlight play?', opts: ['Home Run!', 'Stolen Base', 'Double Play', 'Diving Catch'] },
+    { id: 'pk100', sport: 'chicago', cat: 'CHITOWN PRIDE', q: 'Best bar chant tonight?', opts: ['BEAR DOWN!', 'GO CUBS GO!', 'CHELSEA DAGGER!', 'SEE RED!'] },
+
+    // ---- BAR NIGHT (8) ----
     { id: 'pk21', sport: 'bar', cat: 'BAR NIGHT PROP', q: 'Next song played on the Jukebox?', opts: ['Classic Rock', '90s / 2000s Hit', 'Country Anthem', 'Hip-Hop / Party'] },
     { id: 'pk22', sport: 'bar', cat: 'BAR CROWD CALL', q: 'What do TV cameras show during the next break?', opts: ['Head Coach Reaction', 'Fan Sign / Crowd', 'Slow-Mo Replay', 'Beer / Truck Ad'] },
     { id: 'pk23', sport: 'bar', cat: 'GAME NIGHT PROP', q: 'First announcer cliché in the next 5 min?', opts: ['“Momentum”', '“Physicality”', '“Red Zone / Clutch”', '“What a Play!”'] },
-    { id: 'pk24', sport: 'bar', cat: 'FINAL BUZZER', q: 'Who takes tonight’s final bar tab brag?', opts: ['Table 1–4', 'Bar Rail Crew', 'Patio Squad', 'Bartender Pick'] }
+    { id: 'pk24', sport: 'bar', cat: 'FINAL BUZZER', q: 'Who takes tonight’s final bar tab brag?', opts: ['Table 1–4', 'Bar Rail Crew', 'Patio Squad', 'Bartender Pick'] },
+    { id: 'pk101', sport: 'bar', cat: 'COMMERCIAL BREAK', q: 'First TV commercial up next?', opts: ['Beer / Seltzer Ad', 'Sportsbook / Betting', 'Car / Truck Ad', 'Fast Food / Pizza'] },
+    { id: 'pk102', sport: 'bar', cat: 'NEXT DRINK ORDER', q: 'Next order at the bar rail?', opts: ['Domestic Draft / Can', 'Craft Beer / IPA', 'Shot / Mixed Drink', 'Wings / Appetizer'] },
+    { id: 'pk103', sport: 'bar', cat: 'BAR REACTION', q: 'Loudest bar moment next 5 min?', opts: ['Big Score Cheer', 'Ref Boo!', 'Close Miss Gasp', 'Song Singalong'] },
+    { id: 'pk104', sport: 'bar', cat: 'STADIUM CAM', q: 'First stat graphic flashed on screen?', opts: ['Player Season Avg', 'Team Streak / Record', 'Win Probability', 'Injury / Weather Note'] }
 ];
 
 const OU_DECK = [
@@ -523,11 +626,22 @@ function normalizePickem(pk) {
     out.resolved = !!out.resolved;
     return out;
 }
+function formatPickemQuestion(q, game) {
+    if (!q || !game || !game.awayLabel || !game.homeLabel) return q;
+    const away = String(game.awayLabel).toUpperCase();
+    const home = String(game.homeLabel).toUpperCase();
+    const swap = (txt) => String(txt || '')
+        .replace(/\bAway Team\b/g, away)
+        .replace(/\bHome Team\b/g, home)
+        .replace(/\bAway\b(?!\s+(?:Game|Jersey|Crowd)\b)/g, away)
+        .replace(/\bHome\b(?!\s+(?:Run|Runs|Plate|Game|Crowd|Field|Ice|Stand)\b)/g, home);
+    return { ...q, q: swap(q.q), opts: Array.isArray(q.opts) ? q.opts.map(swap) : q.opts };
+}
 function pickNextPickemProp(cur) {
     const cat = cur.catFilter || 'all';
     const pool = cat === 'all' ? PICKEM_DECK : PICKEM_DECK.filter((p) => p.sport === cat);
     const list = pool.length ? pool : PICKEM_DECK;
-    const recent = new Set((cur.recentIds || []).slice(-10));
+    const recent = new Set((cur.recentIds || []).slice(-30));
     let avail = list.filter((p) => !recent.has(p.id) && p.id !== cur.q?.id);
     if (!avail.length) avail = list.filter((p) => p.id !== cur.q?.id);
     if (!avail.length) avail = list;
@@ -720,7 +834,8 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 timerSec: Number(pk.timerSec) || 25,
                 closesAt: pk.locked || pk.revealed ? 0 : Number(pk.closesAt || 0),
                 game: pk.game || null,
-                q: pk.q,
+                deckSize: PICKEM_DECK.length,
+                q: formatPickemQuestion(pk.q, pk.game),
                 voteCounts: countVotes(pk.votes, optsLen),
                 voteAvatars,
                 totalVotes: Object.keys(pk.votes || {}).length,
@@ -1236,10 +1351,14 @@ module.exports = async (req, res) => {
                 pk.game = body.game ? sanitizePickemGame(body.game) : null;
                 if (pk.game && body.matchSport) {
                     const lg = String(pk.game.league || '').toLowerCase();
-                    const mapped = lg.includes('nfl') || lg.includes('ncaaf') ? 'nfl'
-                        : lg.includes('nba') || lg.includes('ncaam') || lg.includes('wnba') ? 'nba'
+                    const mapped = lg.includes('ncaaf') || lg.includes('cfb') || lg.includes('college football') ? 'cfb'
+                        : lg.includes('ncaam') || lg.includes('ncaab') || lg.includes('cbb') || lg.includes('college') ? 'cbb'
+                        : lg.includes('nfl') ? 'nfl'
+                        : lg.includes('nba') || lg.includes('wnba') ? 'nba'
                         : lg.includes('mlb') ? 'mlb'
-                        : lg.includes('nhl') ? 'nhl' : '';
+                        : lg.includes('nhl') ? 'nhl'
+                        : lg.includes('ufc') || lg.includes('mma') || lg.includes('boxing') ? 'ufc'
+                        : lg.includes('mls') || lg.includes('epl') || lg.includes('soccer') || lg.includes('ucl') ? 'soccer' : '';
                     if (mapped && PICKEM_CATS.some((c) => c.id === mapped)) {
                         pk.catFilter = mapped;
                         if (body.autoProp && pk.q?.sport !== mapped) {
@@ -1247,7 +1366,7 @@ module.exports = async (req, res) => {
                             const idx = PICKEM_DECK.findIndex((p) => p.id === nextProp.id);
                             pk.idx = idx >= 0 ? idx : 0;
                             pk.q = { ...nextProp };
-                            pk.recentIds = [...(pk.recentIds || []).slice(-12), nextProp.id];
+                            pk.recentIds = [...(pk.recentIds || []).slice(-30), nextProp.id];
                         }
                     }
                 }

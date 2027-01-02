@@ -28747,7 +28747,7 @@
             squares: { gameId: '', league: 'NFL', statusText: 'Q3 • 4:12', periodLabel: 'Q3', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '3,0':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'}, '3,1':{name:'SARAH',avatar:'⚡'} }, winners: [{ label:'Q1', awayScore:7, homeScore:0, awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡', prize:'$25 TAB' }, { label:'HALF', awayScore:14, homeScore:10, awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥', prize:'$25 TAB' }], claimedCount: 68 },
             pickem: {
                 idx: 0, round: 3, catFilter: 'all',
-                cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}],
+                cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'cfb',label:'College FB'},{id:'cbb',label:'College Hoops'},{id:'ufc',label:'UFC / Boxing'},{id:'soccer',label:'Soccer'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Night'}],
                 locked: false, revealed: false, resolved: false, answerIdx: -1,
                 isDouble: true, ptsValue: 200, timerSec: 25, closesAt: Date.now() + 18000,
                 game: { gameId: 'demo-chi-gb', league: 'NFL', awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, statusText: 'Q3 • 4:12', isLive: true, isFinal: false },
@@ -29478,7 +29478,7 @@
             }
             else if (g === 'pickem') {
                 const pk = arcadeState.pickem || {};
-                const cats = (pk.cats && pk.cats.length) ? pk.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Fun'}];
+                const cats = (pk.cats && pk.cats.length) ? pk.cats : [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'cfb',label:'College FB'},{id:'cbb',label:'College Hoops'},{id:'ufc',label:'UFC / Boxing'},{id:'soccer',label:'Soccer'},{id:'chicago',label:'Chicago'},{id:'bar',label:'Bar Night'}];
                 const curC = pk.catFilter || 'all';
                 const gLbl = pk.game ? `🏈 ${escapeHtml(pk.game.awayLabel)} vs ${escapeHtml(pk.game.homeLabel)}` : '🏈 Game';
                 cHtml = `<button class="bingo-act-btn" data-act="pickem_game_modal" title="Link prop to a live game">${gLbl}</button>` +
@@ -30816,7 +30816,7 @@
                     <input type="text" id="pkCustAway" placeholder="AWAY (e.g. CHI)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
                     <span style="color:#94a3b8;font-weight:700;">vs</span>
                     <input type="text" id="pkCustHome" placeholder="HOME (e.g. GB)" maxlength="10" style="flex:1 1 80px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;text-transform:uppercase;">
-                    <select id="pkCustLg" class="tv-pk-cat-sel"><option value="NFL">NFL</option><option value="NBA">NBA</option><option value="MLB">MLB</option><option value="NHL">NHL</option><option value="OTHER">OTHER</option></select>
+                    <select id="pkCustLg" class="tv-pk-cat-sel"><option value="NFL">NFL</option><option value="NBA">NBA</option><option value="MLB">MLB</option><option value="NHL">NHL</option><option value="CFB">CFB</option><option value="CBB">CBB</option><option value="UFC">UFC</option><option value="SOCCER">SOCCER</option><option value="OTHER">OTHER</option></select>
                     <button type="button" class="bingo-act-btn primary" id="pkApplyCustGameBtn">Use Custom</button>
                 </div>`;
             bg.classList.add('open');
