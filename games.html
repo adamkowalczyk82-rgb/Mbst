@@ -222,9 +222,23 @@
     aspect-ratio: 1; border-radius: 6px; padding: 0; border: 1px solid rgba(255,255,255,0.16);
     background: #0c1426; color: #e2e8f0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer;
   }
-  .kn-b.sel { background: #2563eb; border-color: #93c5fd; color: #fff; }
+  .kn-b.sel { background: #2563eb; border-color: #93c5fd; color: #fff; box-shadow: 0 0 8px rgba(59,130,246,0.45); }
   .kn-b.drawn { background: #b45309; border-color: #fde047; color: #fff; }
-  .kn-b.hit { background: #16a34a; border-color: #fff; color: #fff; }
+  .kn-b.hit { background: #16a34a; border-color: #fde047; color: #fff; box-shadow: 0 0 10px rgba(74,222,128,0.65); }
+  .kn-b.be { background: linear-gradient(135deg, #fde047, #b45309); border-color: #fff; color: #0b1220; font-weight: 800; box-shadow: 0 0 12px rgba(250,204,21,0.75); }
+  .kn-qp-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .kn-qp { flex: 1 1 56px; padding: 6px 4px; border-radius: 8px; border: 1.5px solid #334155; background: #0f172a; color: #fde047; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.74rem; cursor: pointer; }
+  .kn-qp.clr { color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+  .kn-balls { display: flex; gap: 5px; overflow-x: auto; padding: 4px 2px; align-items: center; }
+  .kn-ball { min-width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.78rem; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); flex-shrink: 0; }
+  .kn-ball.c1 { background: radial-gradient(circle at 30% 30%, #f87171, #991b1b); }
+  .kn-ball.c2 { background: radial-gradient(circle at 30% 30%, #60a5fa, #1e40af); }
+  .kn-ball.c3 { background: radial-gradient(circle at 30% 30%, #4ade80, #166534); }
+  .kn-ball.c4 { background: radial-gradient(circle at 30% 30%, #fcd34d, #b45309); color: #0b1220; }
+  .kn-ball.be { background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04); border-color: #fff; color: #0b1220; box-shadow: 0 0 10px rgba(250,204,21,0.8); }
+  .kn-pay { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 0.7rem; color: #cbd5e1; padding: 6px 8px; border-radius: 9px; background: #0b1428; border: 1px solid rgba(255,255,255,0.12); }
+  .kn-pay span { padding: 1px 6px; border-radius: 6px; background: #1e293b; }
+  .kn-pay span.hi { background: #14532d; border: 1px solid #4ade80; color: #bbf7d0; font-weight: 700; }
 
   /* Derby horse picker */
   .horse-btn {
@@ -718,18 +732,56 @@
         mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'tune_vote', idx: Number(b.dataset.i) }); });
       }
     } else if (curGame === 'keno') {
-      const kn = st.keno;
+      const kn = st.keno || {};
       if (kenoDraftRound !== kn.round) { kenoDraftRound = kn.round; kenoDraft = (me.myKeno || []).slice(); }
-      const drawnSet = new Set(kn.drawn || []);
-      const selSet = new Set(kn.phase === 'picking' ? kenoDraft : (me.myKeno || []));
+      const drawnArr = Array.isArray(kn.drawn) ? kn.drawn : [];
+      const drawnSet = new Set(drawnArr);
+      const selArr = kn.phase === 'picking' ? kenoDraft : (me.myKeno || []);
+      const selSet = new Set(selArr);
+      const be = kn.bonusMode !== false && kn.bullsEye ? Number(kn.bullsEye) : null;
+      const hits = selArr.filter((n) => drawnSet.has(n)).length;
+      const hitBE = !!(be && selSet.has(be) && drawnSet.has(be));
+      const ballCls = (n) => n === be ? 'be' : (n <= 20 ? 'c1' : (n <= 40 ? 'c2' : (n <= 60 ? 'c3' : 'c4')));
+      const DEF_PAY = { 4:{2:40,3:150,4:450}, 5:{3:75,4:250,5:650}, 6:{3:50,4:150,5:425,6:900}, 7:{3:40,4:100,5:275,6:650,7:1200}, 8:{4:75,5:200,6:475,7:950,8:1500}, 9:{4:60,5:150,6:350,7:750,8:1300,9:2000}, 10:{5:100,6:250,7:550,8:1100,9:1800,10:2500} };
+      const payMap = (kn.paytable && kn.paytable[selSet.size]) || DEF_PAY[selSet.size] || null;
+      const myPay = (kn.phase === 'done' && payMap && payMap[hits]) ? (hitBE ? payMap[hits] * 2 : payMap[hits]) : 0;
+      const savedOk = kn.phase === 'picking' && Array.isArray(me.myKeno) && me.myKeno.length >= 1 && me.myKeno.length === kenoDraft.length && kenoDraft.every((n) => me.myKeno.includes(n));
       let html = `<div class="card">
-        <div class="kicker">LUCKY KENO • ROUND ${kn.round} • ${selSet.size}/10 PICKED</div>
-        <div class="keno-grid">`;
-      for (let n = 1; n <= 80; n++) {
-        const isSel = selSet.has(n), isDr = drawnSet.has(n);
-        html += `<button type="button" class="kn-b${isSel && isDr ? ' hit' : (isDr ? ' drawn' : (isSel ? ' sel' : ''))}" data-n="${n}">${n}</button>`;
+        <div class="pk-hud">
+          <span class="pk-pill">RD ${Number(kn.round||1)} • LUCKY KENO</span>
+          <span style="display:flex;gap:5px;align-items:center;">
+            ${kn.bonusMode !== false ? `<span class="pk-pill dbl">★ 2X BULLSEYE</span>` : ''}
+            <span class="pk-pill" style="${hits?'border-color:#4ade80;color:#bbf7d0;':''}">${selSet.size}/10 • ${hits} HIT${hits===1?'':'S'}</span>
+          </span>
+        </div>`;
+      if (kn.phase === 'picking') {
+        html += `<div class="kn-qp-row">
+          <button type="button" class="kn-qp" data-qp="4">🎲 QP 4</button>
+          <button type="button" class="kn-qp" data-qp="6">🎲 QP 6</button>
+          <button type="button" class="kn-qp" data-qp="8">🎲 QP 8</button>
+          <button type="button" class="kn-qp" data-qp="10">🎲 QP 10</button>
+          <button type="button" class="kn-qp clr" id="btnKenoClr">🗑 Clear</button>
+        </div>`;
       }
-      html += `</div><button type="button" class="btn-main" id="btnKenoSave" ${kn.phase !== 'picking' || selSet.size < 4 ? 'disabled' : ''}>${kn.phase === 'picking' ? `LOCK IN ${selSet.size} NUMBERS` : `${(kn.drawn || []).length}/20 DRAWN`}</button></div>`;
+      if (drawnArr.length) {
+        html += `<div class="kn-balls">${drawnArr.slice().reverse().slice(0, 12).map((n) => `<span class="kn-ball ${ballCls(n)}">${n===be?'★':''}${n}</span>`).join('')}</div>`;
+      }
+      if (myPay > 0) {
+        html += `<div class="pk-res win">🎉 WINNER! ${hits}/${selSet.size}${hitBE ? ' • ★2X BULLSEYE' : ''} • +${myPay.toLocaleString()} PTS</div>`;
+      } else if (kn.phase === 'done' && selSet.size > 0) {
+        html += `<div class="pk-res miss">${hits}/${selSet.size} HIT${hits===1?'':'S'} — BETTER LUCK NEXT DRAW!</div>`;
+      }
+      html += `<div class="keno-grid">`;
+      for (let n = 1; n <= 80; n++) {
+        const isSel = selSet.has(n), isDr = drawnSet.has(n), isBE = be === n;
+        const cls = isBE && isSel ? 'be' : (isSel && isDr ? 'hit' : (isBE ? 'be' : (isDr ? 'drawn' : (isSel ? 'sel' : ''))));
+        html += `<button type="button" class="kn-b ${cls}" data-n="${n}">${isBE ? '★' : ''}${n}</button>`;
+      }
+      html += `</div>`;
+      if (payMap) {
+        html += `<div class="kn-pay"><b style="color:#fde047;margin-right:3px;">${selSet.size}-SPOT:</b>${Object.entries(payMap).map(([h, p]) => `<span class="${Number(h)===hits&&hits>0?'hi':''}">${h}→${p}</span>`).join('')}${kn.bonusMode!==false?'<span style="color:#fde047;">★=2X</span>':''}</div>`;
+      }
+      html += `<button type="button" class="btn-main" id="btnKenoSave" ${kn.phase !== 'picking' || selSet.size < 1 ? 'disabled' : ''}>${kn.phase === 'picking' ? (savedOk ? `✓ SAVED (${selSet.size} SPOTS) — WATCH TV!` : `LOCK IN ${selSet.size} NUMBER${selSet.size===1?'':'S'}`) : `${drawnArr.length}/20 BALLS DRAWN`}</button></div>`;
       mt.innerHTML = html;
       mt.querySelectorAll('.kn-b').forEach((b) => {
         b.onclick = () => {
@@ -741,6 +793,18 @@
           renderGame(lastState);
         };
       });
+      mt.querySelectorAll('[data-qp]').forEach((b) => {
+        b.onclick = () => {
+          if (kn.phase !== 'picking') return;
+          const want = Math.min(10, Math.max(1, Number(b.dataset.qp) || 6));
+          const pool = Array.from({ length: 80 }, (_, i) => i + 1);
+          const pick = [];
+          while (pick.length < want && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+          kenoDraft = pick.sort((a, b) => a - b);
+          renderGame(lastState);
+        };
+      });
+      if ($('btnKenoClr')) $('btnKenoClr').onclick = () => { kenoDraft = []; renderGame(lastState); };
       if ($('btnKenoSave')) $('btnKenoSave').onclick = () => { apiPost({ action: 'keno_pick', nums: kenoDraft }); toast('Numbers locked in — watch the TV!'); };
     } else if (curGame === 'polls') {
       const pl = st.polls;
@@ -862,7 +926,7 @@
       },
       hilow: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, isDouble: false, ptsValue: 100, timerSec: 15, closesAt: Date.now() + 14000, cat: 'MLB CAREER HR', unit: 'HR', correct: '', diff: null, fact: '', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609, badge: 'CHC', color: '#0e3386' }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN • 1989–2010', val: null, badge: 'SEA', color: '#005c5c' }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
       tune: { idx: 0, locked: false, revealed: false, cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], ans: -1, voteCounts: [14,2,1,1], totalVotes: 18 },
-      keno: { round: 1, phase: 'picking', drawn: [4,12,22,33,48,60,72], playersPicked: 14, top: [] },
+      keno: { round: 4, phase: 'done', drawn: [4,6,12,15,18,22,27,33,41,44,48,54,58,60,67,74,77,78,79,72], bullsEye: 72, bonusMode: true, playersPicked: 14, hotNums: [7,27,42,67,12], coldNums: [13,29,51,63,76], top: [] },
       polls: { idx: 0, closed: false, q: { q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },
       derby: { round: 1, phase: 'betting', horses: [{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1'}], winnerIdx: -1 },
       wheel: { preset: 'happy_hour', presetName: 'Happy Hour', slices: [{label:'FREE APP',color:'#dc2626',weight:1},{label:'$2 OFF DRAFT',color:'#15803d',weight:2},{label:'HOUSE SHOT',color:'#ca8a04',weight:1},{label:'SPIN AGAIN',color:'#2563eb',weight:2},{label:'50% OFF TAB',color:'#7c3aed',weight:1},{label:'FREE WINGS',color:'#ea580c',weight:1},{label:'BAR MERCH',color:'#0f766e',weight:1},{label:'HIGH FIVE',color:'#475569',weight:2}], lastIdx: 5, spins: 4, winnerPlayer: { name: 'COACH MIKE', avatar: '🔥' }, claimCode: 'MB-4821', history: [{spin:4,label:'FREE WINGS',color:'#ea580c',playerName:'COACH MIKE',playerAvatar:'🔥'},{spin:3,label:'$2 OFF DRAFT',color:'#15803d',playerName:'SARAH',playerAvatar:'⚡'},{spin:2,label:'BAR MERCH',color:'#0f766e',playerName:'DANNY',playerAvatar:'🍺'}] }

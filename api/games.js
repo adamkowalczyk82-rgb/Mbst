@@ -944,6 +944,64 @@ function pickNextHilowCard(cur) {
     if (!avail.length) avail = list;
     return avail[Math.floor(Math.random() * avail.length)];
 }
+const KENO_PAYTABLE = {
+    1: { 1: 120 },
+    2: { 1: 30, 2: 200 },
+    3: { 2: 60, 3: 320 },
+    4: { 2: 40, 3: 150, 4: 450 },
+    5: { 3: 75, 4: 250, 5: 650 },
+    6: { 3: 50, 4: 150, 5: 425, 6: 900 },
+    7: { 3: 40, 4: 100, 5: 275, 6: 650, 7: 1200 },
+    8: { 4: 75, 5: 200, 6: 475, 7: 950, 8: 1500 },
+    9: { 4: 60, 5: 150, 6: 350, 7: 750, 8: 1300, 9: 2000 },
+    10: { 5: 100, 6: 250, 7: 550, 8: 1100, 9: 1800, 10: 2500 }
+};
+function calcKenoPayout(spots, hits, hitBullsEye) {
+    const s = Math.max(0, Math.min(10, Math.floor(Number(spots) || 0)));
+    const h = Math.max(0, Math.min(s, Math.floor(Number(hits) || 0)));
+    if (!s || !h) return 0;
+    const base = (KENO_PAYTABLE[s] && KENO_PAYTABLE[s][h]) ? KENO_PAYTABLE[s][h] : (h >= 2 ? h * 20 : h * 15);
+    return hitBullsEye ? base * 2 : base;
+}
+function defaultKenoState() {
+    return {
+        round: 1,
+        phase: 'picking',
+        drawn: [],
+        picks: {},
+        bullsEye: null,
+        bonusMode: true,
+        scored: false,
+        history: [],
+        roundWinners: [],
+        lastEventAt: 0
+    };
+}
+function normalizeKeno(kn) {
+    const base = defaultKenoState();
+    const out = { ...base, ...(kn || {}) };
+    out.round = Math.max(1, Math.floor(Number(out.round) || 1));
+    out.phase = ['picking', 'drawing', 'done'].includes(out.phase) ? out.phase : 'picking';
+    out.drawn = Array.isArray(out.drawn) ? Array.from(new Set(out.drawn.map(Number).filter((n) => n >= 1 && n <= 80))).slice(0, 20) : [];
+    if (!out.picks || typeof out.picks !== 'object') out.picks = {};
+    out.bullsEye = (out.bullsEye >= 1 && out.bullsEye <= 80) ? Number(out.bullsEye) : null;
+    out.bonusMode = out.bonusMode !== false;
+    out.scored = !!out.scored;
+    out.history = Array.isArray(out.history) ? out.history.slice(-10) : [];
+    out.roundWinners = Array.isArray(out.roundWinners) ? out.roundWinners : [];
+    return out;
+}
+function computeKenoHotCold(history) {
+    const freq = {};
+    for (let n = 1; n <= 80; n++) freq[n] = 0;
+    (history || []).forEach((arr) => {
+        if (Array.isArray(arr)) arr.forEach((n) => { if (n >= 1 && n <= 80) freq[n] = (freq[n] || 0) + 1; });
+    });
+    const entries = Object.entries(freq).map(([n, c]) => ({ n: Number(n), c }));
+    const hot = entries.slice().sort((a, b) => b.c - a.c || a.n - b.n).filter((e) => e.c > 0).slice(0, 5).map((e) => e.n);
+    const cold = entries.slice().sort((a, b) => a.c - b.c || a.n - b.n).slice(0, 5).map((e) => e.n);
+    return { hotNums: hot, coldNums: (history && history.length) ? cold : [] };
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -960,7 +1018,7 @@ function emptyRoom(code) {
         survivor: defaultSurvivorState(),
         hilow: defaultHilowState(),
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
-        keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
+        keno: defaultKenoState(),
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
         derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
         wheel: defaultWheelState()
@@ -1330,10 +1388,38 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             voteCounts: countVotes(state.tune.votes, (tnQ.opts || []).length),
             totalVotes: Object.keys(state.tune.votes || {}).length
         },
-        keno: {
-            round: state.keno.round, phase: state.keno.phase, drawn: state.keno.drawn || [],
-            playersPicked: Object.keys(state.keno.picks || {}).length, top: kenoTop
-        },
+        keno: (() => {
+            const kn = normalizeKeno(state.keno);
+            const ds = new Set(kn.drawn || []);
+            const pickCounts = {};
+            const liveTop = [];
+            Object.entries(kn.picks || {}).forEach(([id, nums]) => {
+                const arr = Array.isArray(nums) ? nums : [];
+                arr.forEach((n) => { pickCounts[n] = (pickCounts[n] || 0) + 1; });
+                const pl = state.players[id] || { name: 'PLAYER', avatar: '🎯' };
+                const hits = arr.filter((n) => ds.has(n)).length;
+                const hitBullsEye = !!(kn.bonusMode && kn.bullsEye && arr.includes(kn.bullsEye) && ds.has(kn.bullsEye));
+                const payout = kn.phase === 'done' ? calcKenoPayout(arr.length, hits, hitBullsEye) : 0;
+                liveTop.push({ name: pl.name, avatar: pl.avatar || '🎯', count: arr.length, hits, hitBullsEye, payout });
+            });
+            liveTop.sort((a, b) => b.hits - a.hits || b.payout - a.payout || a.count - b.count);
+            const { hotNums, coldNums } = computeKenoHotCold(kn.history);
+            return {
+                round: kn.round,
+                phase: kn.phase,
+                drawn: kn.drawn,
+                bullsEye: kn.bonusMode ? kn.bullsEye : null,
+                bonusMode: kn.bonusMode,
+                playersPicked: Object.keys(kn.picks || {}).length,
+                pickCounts,
+                hotNums,
+                coldNums,
+                top: liveTop.slice(0, 8),
+                roundWinners: kn.roundWinners || [],
+                paytable: KENO_PAYTABLE,
+                lastEventAt: Number(kn.lastEventAt || 0)
+            };
+        })(),
         polls: {
             idx: state.polls.idx, closed: state.polls.closed, q: state.polls.q,
             voteCounts: countVotes(state.polls.votes, (state.polls.q?.opts || []).length),
@@ -2744,38 +2830,97 @@ module.exports = async (req, res) => {
 
             // ---- LUCKY KENO ----
             if (action === 'keno_pick') {
+                const kn = normalizeKeno(state.keno);
                 const nums = Array.isArray(body.nums) ? Array.from(new Set(body.nums.map(Number).filter((n) => n >= 1 && n <= 80))).slice(0, 10) : [];
-                if (state.keno.phase === 'picking') state.keno.picks[pid] = nums;
+                if (kn.phase === 'picking' && pid) {
+                    if (nums.length) kn.picks[pid] = nums;
+                    else delete kn.picks[pid];
+                    state.keno = kn;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'keno'));
                 return;
             }
+            if (action === 'keno_toggle_bonus') {
+                const kn = normalizeKeno(state.keno);
+                kn.bonusMode = !kn.bonusMode;
+                state.keno = kn;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'keno', true));
+                return;
+            }
             if (action === 'keno_draw') {
-                state.keno.phase = 'drawing';
-                if ((state.keno.drawn || []).length < 20) {
-                    const used = new Set(state.keno.drawn || []);
+                const kn = normalizeKeno(state.keno);
+                kn.phase = 'drawing';
+                if (kn.drawn.length < 20) {
+                    const used = new Set(kn.drawn);
                     const avail = [];
                     for (let n = 1; n <= 80; n++) if (!used.has(n)) avail.push(n);
-                    const count = Math.min(avail.length, Math.max(1, Number(body.count) || 20 - used.size));
+                    const count = Math.min(avail.length, Math.max(1, Number(body.count) || (20 - used.size)));
                     for (let i = 0; i < count; i++) {
                         const j = Math.floor(Math.random() * avail.length);
-                        state.keno.drawn.push(avail.splice(j, 1)[0]);
+                        kn.drawn.push(avail.splice(j, 1)[0]);
                     }
-                    if (state.keno.drawn.length >= 20) {
-                        state.keno.phase = 'done';
-                        const ds = new Set(state.keno.drawn);
-                        Object.entries(state.keno.picks || {}).forEach(([k, nums]) => {
-                            const hits = (nums || []).filter((n) => ds.has(n)).length;
-                            bumpScore(state, k, 'keno', hits * 25, hits === 0);
-                        });
+                    if (kn.drawn.length >= 20) {
+                        kn.phase = 'done';
+                        if (kn.bonusMode && !kn.bullsEye) {
+                            // 20th drawn ball is the golden 2X Bullseye Bonus Ball!
+                            kn.bullsEye = kn.drawn[kn.drawn.length - 1];
+                        }
+                        if (!kn.scored) {
+                            kn.scored = true;
+                            const ds = new Set(kn.drawn);
+                            const winners = [];
+                            const loyaltyHits = [];
+                            Object.entries(kn.picks || {}).forEach(([k, nums]) => {
+                                const arr = Array.isArray(nums) ? nums : [];
+                                const hits = arr.filter((n) => ds.has(n)).length;
+                                const hitBE = !!(kn.bonusMode && kn.bullsEye && arr.includes(kn.bullsEye));
+                                const pts = calcKenoPayout(arr.length, hits, hitBE);
+                                bumpScore(state, k, 'keno', pts, pts === 0);
+                                const pl = state.players && state.players[k];
+                                if (pl && pts > 0) {
+                                    pl.wins = Number(pl.wins || 0) + 1;
+                                    winners.push({ name: pl.name, avatar: pl.avatar || '🎯', hits, count: arr.length, hitBullsEye: hitBE, pts });
+                                    loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '🎯', pts });
+                                }
+                            });
+                            winners.sort((a, b) => b.pts - a.pts || b.hits - a.hits);
+                            kn.roundWinners = winners.slice(0, 8);
+                            kn.history = [...(kn.history || []).slice(-9), kn.drawn.slice()];
+                            kn.lastEventAt = Date.now();
+                            if (loyaltyHits.length) {
+                                try {
+                                    const { recordLoyaltyPoints } = require('./loyalty.js');
+                                    if (typeof recordLoyaltyPoints === 'function') {
+                                        for (const w of loyaltyHits.slice(0, 12)) {
+                                            await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: true });
+                                        }
+                                    }
+                                } catch { /* non-fatal */ }
+                            }
+                        }
                     }
                 }
+                state.keno = kn;
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'keno', true));
                 return;
             }
             if (action === 'keno_next') {
-                state.keno = { round: (state.keno.round || 1) + 1, phase: 'picking', drawn: [], picks: {} };
+                const kn = normalizeKeno(state.keno);
+                state.keno = {
+                    round: kn.round + 1,
+                    phase: 'picking',
+                    drawn: [],
+                    picks: {},
+                    bullsEye: null,
+                    bonusMode: kn.bonusMode,
+                    scored: false,
+                    history: kn.history || [],
+                    roundWinners: [],
+                    lastEventAt: 0
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'keno', true));
                 return;
