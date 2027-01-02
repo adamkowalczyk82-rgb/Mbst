@@ -5277,6 +5277,23 @@
         body.rotated-90 .tv-ou-pct { font-size: 4.1rem; }
         body.rotated-90 .tv-ou-dir { font-size: 2.3rem; }
 
+        /* Live Odds & Player Props Modal (Zero-flicker) */
+        .lo-tabs { display: flex; gap: 6px; border-bottom: 1.5px solid rgba(255,255,255,0.12); padding-bottom: 8px; }
+        .lo-tab { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #334155; background: #0b1428; color: #cbd5e1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.5px; cursor: pointer; }
+        .lo-tab.active { background: #1e3a8a; border-color: #ffd700; color: #fff; }
+        .lo-list { display: flex; flex-direction: column; gap: 7px; max-height: 330px; overflow-y: auto; padding-right: 2px; }
+        .lo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; background: #0b1428; border: 1.5px solid #334155; flex-wrap: wrap; }
+        .lo-row:hover { border-color: #60a5fa; }
+        .lo-meta { display: flex; flex-direction: column; gap: 2px; min-width: 170px; flex: 1 1 200px; }
+        .lo-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.94rem; color: #fff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .lo-title img { width: 20px; height: 20px; object-fit: contain; }
+        .lo-sub { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
+        .lo-bk { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 0.64rem; font-weight: 700; background: #1e293b; border: 1px solid #475569; color: #fde047; letter-spacing: 0.4px; }
+        .lo-bk.auto { background: #064e3b; border-color: #4ade80; color: #bbf7d0; }
+        .lo-acts { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+        .lo-setup { padding: 14px; border-radius: 12px; background: #0f172a; border: 1.5px dashed #ffd700; color: #e2e8f0; font-size: 0.84rem; line-height: 1.48; display: flex; flex-direction: column; gap: 8px; }
+        .lo-setup code { background: #1e293b; color: #fde047; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
+
         /* Keno 1-80 TV Grid */
         .tv-keno-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-height: 0; }
         .tv-kn-cell { display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.1); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.85rem, 2.2vh, 1.4rem); color: rgba(203,213,225,0.45); }
@@ -29594,6 +29611,7 @@
                 const curC = pk.catFilter || 'all';
                 const gLbl = pk.game ? `🏈 ${escapeHtml(pk.game.awayLabel)} vs ${escapeHtml(pk.game.homeLabel)}` : '🏈 Game';
                 cHtml = `<button class="bingo-act-btn" data-act="pickem_game_modal" title="Link prop to a live game">${gLbl}</button>` +
+                    `<button class="bingo-act-btn" data-act="pickem_odds_modal" title="Pull live ESPN game odds or sportsbook player props" style="border-color:#ffd700;color:#fde047;">📡 Odds</button>` +
                     `<select class="tv-pk-cat-sel" id="gmPickemCatSel" aria-label="Prop Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
                     `<button class="bingo-act-btn${pk.isDouble ? ' primary' : ''}" data-act="pickem_toggle_double">${pk.isDouble ? '🔥 2X ON' : '2X'}</button>` +
                     `<button class="bingo-act-btn" data-act="${pk.locked ? 'pickem_unlock' : 'pickem_lock'}">${pk.locked ? '🔓 Open' : '🔒 Lock'}</button>` +
@@ -29607,6 +29625,7 @@
                 const curC = ou.catFilter || 'all';
                 const gLbl = ou.game ? `🏈 ${escapeHtml(ou.game.awayLabel)} vs ${escapeHtml(ou.game.homeLabel)}` : '🏈 Game';
                 cHtml = `<button class="bingo-act-btn" data-act="ou_game_modal" title="Link line to a live game">${gLbl}</button>` +
+                    `<button class="bingo-act-btn" data-act="ou_odds_modal" title="Pull live ESPN game totals or sportsbook player props" style="border-color:#ffd700;color:#fde047;">📡 Odds</button>` +
                     `<select class="tv-pk-cat-sel" id="gmOuCatSel" aria-label="O/U Sport">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
                     `<button class="bingo-act-btn${ou.isDouble ? ' primary' : ''}" data-act="ou_toggle_double">${ou.isDouble ? '🔥 2X' : '2X'}</button>` +
                     `<button class="bingo-act-btn" data-act="${ou.locked ? 'ou_unlock' : 'ou_lock'}">${ou.locked ? '🔓' : '🔒'}</button>` +
@@ -29969,6 +29988,8 @@
                     <div class="tv-pk-hud">
                         <div class="tv-pk-badges">
                             <span class="tv-pk-badge sport">RD ${Number(ou.round||1)} • ${escapeHtml(item.cat||'OVER / UNDER')}</span>
+                            ${ou.book ? `<span class="tv-pk-badge" style="border-color:#ffd700;color:#fde047;">📊 ${escapeHtml(ou.book)}</span>` : ''}
+                            ${ou.autoGrade ? `<span class="tv-pk-badge rev" title="Auto-grades when game goes Final">🤖 AUTO-GRADE</span>` : ''}
                             ${ou.isDouble ? `<span class="tv-pk-badge dbl">🔥 2X BONUS • ${Number(ou.ptsValue||200)} PTS</span>` : `<span class="tv-pk-badge">${Number(ou.ptsValue||100)} PTS</span>`}
                             ${statusBadge}
                         </div>
@@ -30506,6 +30527,7 @@
                 return;
             }
             if (act === 'ou_game_modal') { openOuGameModal(); return; }
+            if (act === 'ou_odds_modal') { openLiveOddsModal('ou'); return; }
             if (act === 'ou_custom_modal') { openOuCustomModal(); return; }
             if (act === 'ou_over' || act === 'ou_under' || act === 'ou_push') {
                 const out = act === 'ou_over' ? 'over' : (act === 'ou_under' ? 'under' : 'push');
@@ -30571,6 +30593,7 @@
                 return;
             }
             if (act === 'pickem_game_modal') { openPickemGameModal(); return; }
+            if (act === 'pickem_odds_modal') { openLiveOddsModal('pickem'); return; }
             if (act === 'pickem_reveal_modal') { openPickemRevealModal(); return; }
             if (act === 'pickem_custom_modal') { openPickemCustomModal(); return; }
             if (act === 'pickem_resolve') {
@@ -31401,7 +31424,10 @@
             ouLastGameSyncSig = sig;
             arcadeState.ou.game = next;
             renderArcadeOverlay();
-            if (canUseBingoApi()) await arcadeApiPost({ action: 'ou_sync_game', gameId: next.gameId, awayScore: next.awayScore, homeScore: next.homeScore, statusText: next.statusText, isLive: next.isLive, isFinal: next.isFinal });
+            if (canUseBingoApi()) {
+                const res = await arcadeApiPost({ action: 'ou_sync_game', gameId: next.gameId, awayScore: next.awayScore, homeScore: next.homeScore, statusText: next.statusText, isLive: next.isLive, isFinal: next.isFinal });
+                if (res?.ou?.roundSummary?.autoGraded) flashOuResult(res.ou.roundSummary);
+            }
         }
         function openOuGameModal() {
             const body = $('sqModalBody'), bg = $('sqModalBg');
@@ -31522,6 +31548,372 @@
                     renderArcadeOverlay();
                 }
             };
+        }
+        function fmtAmOdds(n) {
+            const v = Number(n);
+            if (!Number.isFinite(v)) return '';
+            return v > 0 ? `+${v}` : String(v);
+        }
+        function getEspnLiveLines(g) {
+            if (!g || !g.away || !g.home) return null;
+            const b = g.betting || {};
+            const o = g.odds || {};
+            let total = (b.total && Number.isFinite(Number(b.total.close))) ? Number(b.total.close) : null;
+            if (total === null && o.total) {
+                const m = String(o.total).match(/(-?\d+(?:\.\d+)?)/);
+                if (m) total = Number(m[1]);
+            }
+            const overOdds = (b.total && Number.isFinite(Number(b.total.overOdds))) ? Number(b.total.overOdds) : null;
+            const underOdds = (b.total && Number.isFinite(Number(b.total.underOdds))) ? Number(b.total.underOdds) : null;
+            const awayMl = (b.moneyline && Number.isFinite(Number(b.moneyline.awayClose))) ? Number(b.moneyline.awayClose) : null;
+            const homeMl = (b.moneyline && Number.isFinite(Number(b.moneyline.homeClose))) ? Number(b.moneyline.homeClose) : null;
+            const details = String(o.spread || b.details || '').trim();
+            const homeSpread = (b.spread && Number.isFinite(Number(b.spread.homeClose))) ? Number(b.spread.homeClose) : null;
+            const provider = String(b.provider || 'ESPN BET').trim();
+            if (total === null && awayMl === null && homeMl === null && !details) return null;
+            return { total, overOdds, underOdds, awayMl, homeMl, details, homeSpread, provider };
+        }
+        async function launchLiveLineToOu({ gameObj, cat, sport, label, line, note, autoKind, autoGrade, book }) {
+            closeSqModal();
+            window._gmCtrlSig = '';
+            ouLastGameSyncSig = '';
+            const isDouble = !!arcadeState.ou?.isDouble;
+            if (canUseBingoApi()) {
+                await arcadeApiPost({ action: 'ou_custom', cat, sport, label, line, note, isDouble, game: gameObj, autoKind: autoKind || '', autoGrade: !!autoGrade, book: book || '' });
+            } else {
+                arcadeState.ou = {
+                    ...arcadeState.ou,
+                    round: (Number(arcadeState.ou?.round) || 1) + (arcadeState.ou?.revealed ? 1 : 0),
+                    locked: false, revealed: false, resolved: false, outcome: '', actualValue: null,
+                    isDouble, ptsValue: isDouble ? 200 : 100, closesAt: Date.now() + 25000,
+                    game: gameObj || arcadeState.ou?.game || null,
+                    autoGrade: !!autoGrade, autoKind: autoKind || '', book: book || '',
+                    item: { id: `lo_${Date.now()}`, sport: sport || 'nfl', cat: cat || 'LIVE TOTAL', label, line, note: note || '' },
+                    overCount: 0, underCount: 0, totalVotes: 0, overAvatars: [], underAvatars: [], lastWinners: [], roundSummary: null
+                };
+                renderArcadeOverlay();
+            }
+        }
+        async function launchLivePropToPickem({ gameObj, cat, q, opts }) {
+            closeSqModal();
+            window._gmCtrlSig = '';
+            pkLastGameSyncSig = '';
+            const isDouble = !!arcadeState.pickem?.isDouble;
+            if (canUseBingoApi()) {
+                await arcadeApiPost({ action: 'pickem_custom', q, opts, isDouble, game: gameObj });
+            } else {
+                arcadeState.pickem = {
+                    ...arcadeState.pickem,
+                    round: (Number(arcadeState.pickem?.round) || 1) + (arcadeState.pickem?.revealed ? 1 : 0),
+                    locked: false, revealed: false, resolved: false, answerIdx: -1,
+                    isDouble, ptsValue: isDouble ? 200 : 100, closesAt: Date.now() + 25000,
+                    game: gameObj || arcadeState.pickem?.game || null,
+                    q: { id: `lopk_${Date.now()}`, sport: 'live', cat: cat || 'LIVE ODDS PROP', q, opts },
+                    voteCounts: opts.map(() => 0), totalVotes: 0, lastWinners: [], roundSummary: null
+                };
+                renderArcadeOverlay();
+            }
+        }
+        function openLiveOddsModal(target = 'ou', initialTab = 'espn') {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const isOu = target !== 'pickem';
+            let activeTab = initialTab;
+            let propsSport = 'nfl';
+            let propsEventId = '';
+            let oddsStatus = null;
+            let oddsEvents = [];
+            let oddsGames = [];
+            let oddsProps = [];
+            let oddsMode = 'props';
+            let oddsError = '';
+            let oddsLoading = false;
+
+            const mapSportId = (lg) => {
+                const s = String(lg || '').toLowerCase();
+                if (s.includes('nfl')) return 'nfl';
+                if (s.includes('nba') || s.includes('wnba')) return 'nba';
+                if (s.includes('mlb')) return 'mlb';
+                if (s.includes('nhl')) return 'nhl';
+                if (s.includes('ncaaf') || s.includes('cfb')) return 'cfb';
+                if (s.includes('ncaab') || s.includes('cbb')) return 'cbb';
+                return 'nfl';
+            };
+
+            const renderEspnPane = () => {
+                const games = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && !g.isFinal && g.away && g.home && g.away.abbr && g.home.abbr);
+                const withOdds = games.map((g) => ({ g, l: getEspnLiveLines(g) })).filter((x) => x.l);
+                withOdds.sort((a, b) => (b.g.isLive ? 2 : 1) - (a.g.isLive ? 2 : 1));
+                if (!withOdds.length) {
+                    return `<div class="lo-setup">
+                        <div style="font-family:'Oswald',sans-serif;font-weight:700;color:#fde047;font-size:0.98rem;">NO LIVE ESPN ODDS ON THE CURRENT SLATE YET</div>
+                        <div>As soon as live or upcoming games with posted totals/spreads load on your ticker, they appear here automatically with <b>1-tap launch</b> and <b>auto-grading at Final</b>.</div>
+                        <div style="color:#94a3b8;font-size:0.78rem;">Tip: Check the <b>🎰 Props &amp; Books (The Odds API)</b> tab for upcoming DraftKings/FanDuel lines &amp; game totals.</div>
+                    </div>`;
+                }
+                const rows = withOdds.slice(0, 20).map(({ g, l }, idx) => {
+                    const lg = String(g.leagueLabel || g.league || 'GAME').toUpperCase();
+                    const st = g.isLive ? `● ${g.status || 'LIVE'}` : (g.timeCenter || g.status || 'UPCOMING');
+                    const parts = [];
+                    if (l.details) parts.push(`Spread: ${l.details}`);
+                    if (l.total !== null) {
+                        const oTxt = l.overOdds !== null ? ` (${fmtAmOdds(l.overOdds)}/${fmtAmOdds(l.underOdds)})` : '';
+                        parts.push(`Total: O/U ${l.total}${oTxt}`);
+                    }
+                    if (l.awayMl !== null && l.homeMl !== null) parts.push(`ML: ${g.away.abbr} ${fmtAmOdds(l.awayMl)} / ${g.home.abbr} ${fmtAmOdds(l.homeMl)}`);
+                    let btns = '';
+                    if (isOu) {
+                        if (l.total !== null) btns += `<button type="button" class="bingo-act-btn primary lo-launch-ou" data-idx="${idx}" data-kind="total" style="padding:5px 9px;font-size:0.74rem;">O/U ${l.total} 🤖</button>`;
+                        if (l.homeSpread !== null) btns += `<button type="button" class="bingo-act-btn lo-launch-ou" data-idx="${idx}" data-kind="spread" style="padding:5px 9px;font-size:0.74rem;">Spread ${l.details || l.homeSpread}</button>`;
+                    } else {
+                        if (l.awayMl !== null && l.homeMl !== null) btns += `<button type="button" class="bingo-act-btn primary lo-launch-pk" data-idx="${idx}" data-kind="ml" style="padding:5px 9px;font-size:0.74rem;">Winner (ML)</button>`;
+                        if (l.total !== null) btns += `<button type="button" class="bingo-act-btn lo-launch-pk" data-idx="${idx}" data-kind="total" style="padding:5px 9px;font-size:0.74rem;">O/U ${l.total}</button>`;
+                        if (l.details) btns += `<button type="button" class="bingo-act-btn lo-launch-pk" data-idx="${idx}" data-kind="spread" style="padding:5px 9px;font-size:0.74rem;">Spread</button>`;
+                    }
+                    return `<div class="lo-row">
+                        <div class="lo-meta">
+                            <div class="lo-title"><span class="lo-bk">${escapeHtml(lg)}</span>${g.away.logo ? `<img src="${escapeHtml(g.away.logo)}" alt="">` : ''}${escapeHtml(g.away.abbr)} vs ${escapeHtml(g.home.abbr)}${g.home.logo ? `<img src="${escapeHtml(g.home.logo)}" alt="">` : ''}<span class="lo-bk">${escapeHtml(l.provider)}</span></div>
+                            <div class="lo-sub">${escapeHtml(st)} • ${escapeHtml(parts.join(' • '))}</div>
+                        </div>
+                        <div class="lo-acts">${btns}</div>
+                    </div>`;
+                }).join('');
+                return `<div style="font-size:0.75rem;color:#86efac;font-weight:700;">✅ Free live game totals, spreads & moneylines from ESPN • <span class="lo-bk auto">🤖 AUTO-GRADE</span> resolves automatically when game hits Final!</div>
+                    <div class="lo-list">${rows}</div>`;
+            };
+
+            const renderPropsPane = () => {
+                if (oddsLoading) return `<div style="text-align:center;color:#fde047;padding:24px;font-family:'Oswald',sans-serif;">Loading live sportsbook odds & player props…</div>`;
+                if (oddsError) return `<div class="lo-setup" style="border-color:#ef4444;"><b style="color:#fca5a5;">Odds API Error:</b> ${escapeHtml(oddsError)}</div>`;
+                if (!oddsStatus || !oddsStatus.configured) {
+                    return `<div class="lo-setup">
+                        <div style="font-family:'Oswald',sans-serif;font-weight:700;color:#fde047;font-size:1rem;">🔌 CONNECT LIVE PLAYER PROPS &amp; SPORTSBOOKS (OPTIONAL — FREE TIER)</div>
+                        <div>Your <b>📊 ESPN Live Odds</b> tab already gives you <b>free game totals, spreads &amp; moneylines</b> with auto-grading. To unlock real-time DraftKings / FanDuel / BetMGM <b>player props &amp; alternate game totals</b>:</div>
+                        <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                            <li>Grab a free API key at <b>the-odds-api.com</b> (500 requests/month free).</li>
+                            <li>Open <b>Vercel → Project → Settings → Environment Variables</b> and add <code>ODDS_API_KEY</code> = your key.</li>
+                            <li>Redeploy — this tab will automatically light up with live sportsbook totals &amp; player props!</li>
+                        </ol>
+                        <div style="font-size:0.74rem;color:#94a3b8;">Backend endpoint <code>/api/odds</code> is already live and caches requests for 60–180s to preserve your free quota.</div>
+                    </div>`;
+                }
+                const rem = oddsStatus.quota?.remaining;
+                const sportOpts = (oddsStatus.sports || []).map((s) => `<option value="${escapeHtml(s.id)}"${s.id === propsSport ? ' selected' : ''}>${escapeHtml(s.label)}</option>`).join('');
+                const evOpts = oddsEvents.length ? oddsEvents.map((e) => `<option value="${escapeHtml(e.id)}"${e.id === propsEventId ? ' selected' : ''}>${escapeHtml(e.awayTeam)} @ ${escapeHtml(e.homeTeam)}</option>`).join('') : `<option value="">No upcoming events</option>`;
+                let listHtml = '';
+                if (oddsMode === 'totals') {
+                    listHtml = oddsGames.length ? oddsGames.map((gm, i) => {
+                        const sub = [
+                            gm.total !== null ? `O/U ${gm.total} (${fmtAmOdds(gm.overOdds)}/${fmtAmOdds(gm.underOdds)})` : '',
+                            gm.homeSpread !== null ? `Spread: ${gm.homeTeam} ${gm.homeSpread > 0 ? '+' : ''}${gm.homeSpread}` : '',
+                            (gm.awayMl !== null && gm.homeMl !== null) ? `ML: ${fmtAmOdds(gm.awayMl)} / ${fmtAmOdds(gm.homeMl)}` : ''
+                        ].filter(Boolean).join(' • ');
+                        const btns = isOu
+                            ? (gm.total !== null ? `<button type="button" class="bingo-act-btn primary lo-launch-bktot" data-gidx="${i}" data-kind="total" style="padding:5px 9px;font-size:0.74rem;">O/U ${gm.total}</button>` : '')
+                            : `${(gm.awayMl !== null && gm.homeMl !== null) ? `<button type="button" class="bingo-act-btn primary lo-launch-bktot" data-gidx="${i}" data-kind="ml" style="padding:5px 9px;font-size:0.74rem;">ML</button>` : ''}${gm.total !== null ? `<button type="button" class="bingo-act-btn lo-launch-bktot" data-gidx="${i}" data-kind="total" style="padding:5px 9px;font-size:0.74rem;">O/U ${gm.total}</button>` : ''}`;
+                        return `<div class="lo-row"><div class="lo-meta"><div class="lo-title">${escapeHtml(gm.awayTeam)} @ ${escapeHtml(gm.homeTeam)} <span class="lo-bk">${escapeHtml(gm.book)}</span></div><div class="lo-sub">${escapeHtml(sub)}</div></div><div class="lo-acts">${btns}</div></div>`;
+                    }).join('') : `<div style="text-align:center;color:#94a3b8;padding:16px;">No game totals returned for this sport yet.</div>`;
+                } else {
+                    listHtml = oddsProps.length ? oddsProps.map((p, i) => `<div class="lo-row">
+                        <div class="lo-meta">
+                            <div class="lo-title">${escapeHtml(p.label)} <span class="lo-bk">${escapeHtml(p.book)}</span></div>
+                            <div class="lo-sub">O/U <b>${escapeHtml(String(p.line))}</b> • ${escapeHtml(p.note || '')}</div>
+                        </div>
+                        <div class="lo-acts"><button type="button" class="bingo-act-btn primary lo-launch-prop" data-pidx="${i}" style="padding:5px 10px;font-size:0.74rem;">${isOu ? 'Launch O/U' : 'Launch Prop'}</button></div>
+                    </div>`).join('') : `<div style="text-align:center;color:#94a3b8;padding:16px;">Tap <b>Load Totals</b> for DraftKings/FanDuel game totals or pick a game and tap <b>Load Props</b>.</div>`;
+                }
+                return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <select id="loSportSel" class="tv-pk-cat-sel">${sportOpts}</select>
+                    <select id="loEventSel" class="tv-pk-cat-sel" style="flex:1 1 160px;">${evOpts}</select>
+                    <button type="button" class="bingo-act-btn" id="loLoadTotalsBtn">📊 Load Totals</button>
+                    <button type="button" class="bingo-act-btn primary" id="loLoadPropsBtn">🎰 Load Props</button>
+                    ${rem !== null && rem !== undefined ? `<span class="lo-bk">${escapeHtml(String(rem))} req left</span>` : ''}
+                </div>
+                <div class="lo-list">${listHtml}</div>`;
+            };
+
+            const loadStatusAndEvents = async (sport) => {
+                oddsLoading = true; oddsError = ''; render();
+                try {
+                    const stResp = await fetch('/api/odds?action=status');
+                    oddsStatus = await stResp.json();
+                    if (oddsStatus && oddsStatus.configured) {
+                        const evResp = await fetch(`/api/odds?action=events&sport=${encodeURIComponent(sport)}`);
+                        const evJson = await evResp.json();
+                        if (!evJson.ok) throw new Error(evJson.error || 'Failed to load events');
+                        oddsEvents = evJson.events || [];
+                        propsEventId = oddsEvents[0]?.id || '';
+                        if (evJson.quota) oddsStatus.quota = evJson.quota;
+                    }
+                } catch (e) {
+                    oddsError = e?.message || 'Could not reach /api/odds';
+                } finally {
+                    oddsLoading = false; render();
+                }
+            };
+
+            const loadSportTotals = async () => {
+                oddsMode = 'totals'; oddsLoading = true; oddsError = ''; render();
+                try {
+                    const oResp = await fetch(`/api/odds?action=odds&sport=${encodeURIComponent(propsSport)}`);
+                    const oJson = await oResp.json();
+                    if (!oJson.ok) throw new Error(oJson.error || 'Failed to load game totals');
+                    oddsGames = oJson.games || [];
+                    if (oJson.quota && oddsStatus) oddsStatus.quota = oJson.quota;
+                } catch (e) {
+                    oddsError = e?.message || 'Could not load game totals';
+                } finally {
+                    oddsLoading = false; render();
+                }
+            };
+
+            const loadEventProps = async () => {
+                if (!propsEventId) return;
+                oddsMode = 'props'; oddsLoading = true; oddsError = ''; render();
+                try {
+                    const prResp = await fetch(`/api/odds?action=props&sport=${encodeURIComponent(propsSport)}&eventId=${encodeURIComponent(propsEventId)}`);
+                    const prJson = await prResp.json();
+                    if (!prJson.ok) throw new Error(prJson.error || 'Failed to load props');
+                    oddsProps = prJson.props || [];
+                    if (prJson.quota && oddsStatus) oddsStatus.quota = prJson.quota;
+                } catch (e) {
+                    oddsError = e?.message || 'Could not load player props';
+                } finally {
+                    oddsLoading = false; render();
+                }
+            };
+
+            const render = () => {
+                const heading = isOu ? '📡 LIVE TOTALS, SPREADS & PROPS → OVER / UNDER' : '📡 LIVE ODDS & PROPS → PROP PICK\'EM';
+                body.innerHTML = `<div class="sq-modal-hdr"><span class="t">${heading}</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                    <div class="lo-tabs">
+                        <button type="button" class="lo-tab${activeTab === 'espn' ? ' active' : ''}" id="loTabEspn">📊 ESPN Game Totals &amp; Spreads (Free)</button>
+                        <button type="button" class="lo-tab${activeTab === 'props' ? ' active' : ''}" id="loTabProps">🎰 Props &amp; Books (The Odds API)</button>
+                    </div>
+                    ${activeTab === 'espn' ? renderEspnPane() : renderPropsPane()}`;
+                $('sqMClose').onclick = closeSqModal;
+                $('loTabEspn').onclick = () => { activeTab = 'espn'; render(); };
+                $('loTabProps').onclick = () => { activeTab = 'props'; if (!oddsStatus) loadStatusAndEvents(propsSport); else render(); };
+
+                const gamesWithOdds = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && !g.isFinal && g.away && g.home && g.away.abbr && g.home.abbr).map((g) => ({ g, l: getEspnLiveLines(g) })).filter((x) => x.l).sort((a, b) => (b.g.isLive ? 2 : 1) - (a.g.isLive ? 2 : 1));
+
+                body.querySelectorAll('.lo-launch-ou').forEach((btn) => {
+                    btn.onclick = () => {
+                        const row = gamesWithOdds[Number(btn.dataset.idx)];
+                        if (!row) return;
+                        const { g, l } = row;
+                        const gameObj = pickemGameFromMatchup(g);
+                        const lg = String(g.leagueLabel || g.league || 'GAME').toUpperCase();
+                        if (btn.dataset.kind === 'total') {
+                            const oTxt = l.overOdds !== null ? ` • O ${fmtAmOdds(l.overOdds)} / U ${fmtAmOdds(l.underOdds)}` : '';
+                            launchLiveLineToOu({
+                                gameObj, cat: `${lg} GAME TOTAL`, sport: mapSportId(lg),
+                                label: `${g.away.abbr} vs ${g.home.abbr} Combined Points`,
+                                line: l.total, note: `${l.provider}${oTxt} • Auto-grades at Final`,
+                                autoKind: 'total', autoGrade: true, book: l.provider
+                            });
+                        } else if (btn.dataset.kind === 'spread') {
+                            launchLiveLineToOu({
+                                gameObj, cat: `${lg} SPREAD LINE`, sport: mapSportId(lg),
+                                label: `${g.home.abbr} Margin vs ${g.away.abbr} (Home − Away)`,
+                                line: -l.homeSpread, note: `${l.provider} • Over = ${g.home.abbr} covers, Under = ${g.away.abbr} covers`,
+                                autoKind: 'spread', autoGrade: true, book: l.provider
+                            });
+                        }
+                    };
+                });
+
+                body.querySelectorAll('.lo-launch-pk').forEach((btn) => {
+                    btn.onclick = () => {
+                        const row = gamesWithOdds[Number(btn.dataset.idx)];
+                        if (!row) return;
+                        const { g, l } = row;
+                        const gameObj = pickemGameFromMatchup(g);
+                        const lg = String(g.leagueLabel || g.league || 'GAME').toUpperCase();
+                        if (btn.dataset.kind === 'ml') {
+                            launchLivePropToPickem({
+                                gameObj, cat: `${lg} MONEYLINE`,
+                                q: `Who wins ${g.away.abbr} vs ${g.home.abbr}? (${l.provider})`,
+                                opts: [`${g.away.abbr} (${fmtAmOdds(l.awayMl)})`, `${g.home.abbr} (${fmtAmOdds(l.homeMl)})`]
+                            });
+                        } else if (btn.dataset.kind === 'total') {
+                            launchLivePropToPickem({
+                                gameObj, cat: `${lg} GAME TOTAL`,
+                                q: `${g.away.abbr} vs ${g.home.abbr} Total Points vs O/U ${l.total}?`,
+                                opts: [`Over ${l.total}`, `Under ${l.total}`, `Exact Push (${l.total})`]
+                            });
+                        } else if (btn.dataset.kind === 'spread') {
+                            launchLivePropToPickem({
+                                gameObj, cat: `${lg} SPREAD`,
+                                q: `Who covers ${l.details}? (${l.provider})`,
+                                opts: [`${g.away.abbr} Covers`, `${g.home.abbr} Covers`]
+                            });
+                        }
+                    };
+                });
+
+                if ($('loSportSel')) $('loSportSel').onchange = (e) => { propsSport = e.target.value; oddsProps = []; oddsGames = []; loadStatusAndEvents(propsSport); };
+                if ($('loEventSel')) $('loEventSel').onchange = (e) => { propsEventId = e.target.value; oddsProps = []; };
+                if ($('loLoadTotalsBtn')) $('loLoadTotalsBtn').onclick = loadSportTotals;
+                if ($('loLoadPropsBtn')) $('loLoadPropsBtn').onclick = loadEventProps;
+                body.querySelectorAll('.lo-launch-bktot').forEach((btn) => {
+                    btn.onclick = () => {
+                        const gm = oddsGames[Number(btn.dataset.gidx)];
+                        if (!gm) return;
+                        const lg = String(gm.sportLabel || gm.sport || 'GAME').toUpperCase();
+                        const awayShort = gm.awayTeam.split(' ').slice(-1)[0].toUpperCase().slice(0, 10);
+                        const homeShort = gm.homeTeam.split(' ').slice(-1)[0].toUpperCase().slice(0, 10);
+                        const gameObj = { gameId: `odds_${gm.id}`, league: lg, awayLabel: awayShort, homeLabel: homeShort, awayName: gm.awayTeam, homeName: gm.homeTeam, awayLogo: '', homeLogo: '', awayColor: '#1d4ed8', homeColor: '#dc2626', awayScore: 0, homeScore: 0, statusText: 'BOOK LINE', isLive: false, isFinal: false };
+                        if (isOu && btn.dataset.kind === 'total') {
+                            const oTxt = gm.overOdds !== null ? ` • O ${fmtAmOdds(gm.overOdds)} / U ${fmtAmOdds(gm.underOdds)}` : '';
+                            launchLiveLineToOu({
+                                gameObj, cat: `${lg} GAME TOTAL`, sport: gm.sport,
+                                label: `${gm.awayTeam} vs ${gm.homeTeam} Total`,
+                                line: gm.total, note: `${gm.book}${oTxt}`,
+                                autoKind: '', autoGrade: false, book: gm.book
+                            });
+                        } else if (!isOu && btn.dataset.kind === 'ml') {
+                            launchLivePropToPickem({
+                                gameObj, cat: `${lg} MONEYLINE`,
+                                q: `Who wins ${gm.awayTeam} vs ${gm.homeTeam}? (${gm.book})`,
+                                opts: [`${awayShort} (${fmtAmOdds(gm.awayMl)})`, `${homeShort} (${fmtAmOdds(gm.homeMl)})`]
+                            });
+                        } else if (!isOu && btn.dataset.kind === 'total') {
+                            launchLivePropToPickem({
+                                gameObj, cat: `${lg} GAME TOTAL`,
+                                q: `${gm.awayTeam} vs ${gm.homeTeam} Total vs O/U ${gm.total}?`,
+                                opts: [`Over ${gm.total}`, `Under ${gm.total}`, `Exact Push (${gm.total})`]
+                            });
+                        }
+                    };
+                });
+                body.querySelectorAll('.lo-launch-prop').forEach((btn) => {
+                    btn.onclick = () => {
+                        const p = oddsProps[Number(btn.dataset.pidx)];
+                        if (!p) return;
+                        const ev = oddsEvents.find((e) => e.id === propsEventId);
+                        const curGame = isOu ? (arcadeState.ou?.game || null) : (arcadeState.pickem?.game || null);
+                        if (isOu) {
+                            launchLiveLineToOu({
+                                gameObj: curGame, cat: p.cat, sport: p.sport,
+                                label: p.label, line: p.line, note: p.note,
+                                autoKind: '', autoGrade: false, book: p.book
+                            });
+                        } else {
+                            const oTxt = p.overOdds !== null ? ` (${fmtAmOdds(p.overOdds)})` : '';
+                            const uTxt = p.underOdds !== null ? ` (${fmtAmOdds(p.underOdds)})` : '';
+                            launchLivePropToPickem({
+                                gameObj: curGame, cat: p.cat,
+                                q: `${p.label} — O/U ${p.line}?${ev ? ` (${p.book})` : ''}`,
+                                opts: [`Over ${p.line}${oTxt}`, `Under ${p.line}${uTxt}`]
+                            });
+                        }
+                    };
+                });
+            };
+
+            bg.classList.add('open');
+            render();
         }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
@@ -32534,6 +32926,7 @@
             setOuDemo: (patch) => { arcadeState.ou = { ...arcadeState.ou, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             openOuGameModal,
             openOuCustomModal,
+            openLiveOddsModal,
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,

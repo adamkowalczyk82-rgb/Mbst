@@ -804,6 +804,9 @@ function defaultOuState() {
         closesAt: Date.now() + 25000,
         recentIds: ['ou1'],
         game: null,
+        autoGrade: false,
+        autoKind: '',
+        book: '',
         item: { ...OU_DECK[0] },
         votes: {},
         lastWinners: [],
@@ -823,6 +826,9 @@ function normalizeOu(ou) {
     out.game = sanitizePickemGame(out.game);
     out.isDouble = !!out.isDouble;
     out.resolved = !!out.resolved;
+    out.autoGrade = !!out.autoGrade;
+    out.autoKind = out.autoKind === 'total' || out.autoKind === 'spread' ? out.autoKind : '';
+    out.book = String(out.book || '').slice(0, 32);
     return out;
 }
 function pickNextOuLine(cur) {
@@ -1070,6 +1076,9 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 timerSec: Number(ou.timerSec) || 25,
                 closesAt: ou.locked || ou.revealed ? 0 : Number(ou.closesAt || 0),
                 game: ou.game || null,
+                autoGrade: !!ou.autoGrade,
+                autoKind: ou.autoKind || '',
+                book: ou.book || '',
                 deckSize: OU_DECK.length,
                 item: ou.item,
                 overCount,
@@ -1810,6 +1819,9 @@ module.exports = async (req, res) => {
                     timerSec,
                     closesAt: Date.now() + timerSec * 1000,
                     recentIds: [...(ou.recentIds || []).slice(-20), nextItem.id],
+                    autoGrade: false,
+                    autoKind: '',
+                    book: '',
                     item: { ...nextItem },
                     votes: {},
                     lastWinners: [],
@@ -1839,6 +1851,9 @@ module.exports = async (req, res) => {
                         ou.idx = nextIdx >= 0 ? nextIdx : 0;
                         ou.item = { ...nextItem };
                         ou.recentIds = [...(ou.recentIds || []).slice(-20), nextItem.id];
+                        ou.autoGrade = false;
+                        ou.autoKind = '';
+                        ou.book = '';
                         ou.locked = false;
                         ou.revealed = false;
                         ou.resolved = false;
@@ -1858,14 +1873,72 @@ module.exports = async (req, res) => {
             if (action === 'ou_sync_game') {
                 const ou = normalizeOu(state.ou);
                 if (ou.game && (!body.gameId || String(ou.game.gameId) === String(body.gameId))) {
+                    const awayScore = Math.max(0, Number(body.awayScore) || 0);
+                    const homeScore = Math.max(0, Number(body.homeScore) || 0);
+                    const isFinal = !!body.isFinal;
                     ou.game = {
                         ...ou.game,
-                        awayScore: Math.max(0, Number(body.awayScore) || 0),
-                        homeScore: Math.max(0, Number(body.homeScore) || 0),
+                        awayScore,
+                        homeScore,
                         statusText: String(body.statusText || ou.game.statusText || 'LIVE').slice(0, 36),
                         isLive: !!body.isLive,
-                        isFinal: !!body.isFinal
+                        isFinal
                     };
+                    // Auto-grade linked game total or spread line when game finishes
+                    if (ou.autoGrade && !ou.resolved && isFinal) {
+                        const lineVal = Number(ou.item?.line);
+                        let actualValue = null;
+                        if (ou.autoKind === 'total') actualValue = awayScore + homeScore;
+                        else if (ou.autoKind === 'spread') actualValue = homeScore - awayScore;
+                        if (actualValue !== null && Number.isFinite(lineVal)) {
+                            const out = actualValue > lineVal ? 'over' : (actualValue < lineVal ? 'under' : 'push');
+                            const base = ou.isDouble ? 200 : 100;
+                            const winners = [];
+                            let misses = 0, pushes = 0;
+                            const loyaltyHits = [];
+                            Object.entries(ou.votes || {}).forEach(([k, v]) => {
+                                const pl = state.players && state.players[k];
+                                if (out === 'push') {
+                                    pushes++;
+                                    if (pl) {
+                                        if (!pl.scores) pl.scores = {};
+                                        pl.scores.ou = Number(pl.scores.ou || 0) + 50;
+                                        pl.score = Number(pl.score || 0) + 50;
+                                        winners.push({ name: pl.name, avatar: pl.avatar || '⚖', pts: 50, streak: Number(pl.streaks?.ou || 0), push: true });
+                                        loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '⚖', pts: 50, isWin: false });
+                                    }
+                                } else if (v === out) {
+                                    const nextStreak = Number((pl?.streaks && pl.streaks.ou) || 0) + 1;
+                                    const pts = base + 25 * Math.min(4, nextStreak);
+                                    bumpScore(state, k, 'ou', pts, false);
+                                    if (pl) {
+                                        pl.wins = Number(pl.wins || 0) + 1;
+                                        winners.push({ name: pl.name, avatar: pl.avatar || '📈', pts, streak: nextStreak });
+                                        loyaltyHits.push({ name: pl.name, avatar: pl.avatar || '📈', pts, isWin: true });
+                                    }
+                                } else {
+                                    misses++;
+                                    bumpScore(state, k, 'ou', 0, true);
+                                }
+                            });
+                            winners.sort((a, b) => b.pts - a.pts || b.streak - a.streak);
+                            ou.locked = true; ou.revealed = true; ou.resolved = true;
+                            ou.outcome = out; ou.actualValue = actualValue; ou.closesAt = 0;
+                            ou.lastWinners = winners.slice(0, 8);
+                            ou.roundSummary = { outcome: out, actualValue, line: lineVal, winnersCount: out === 'push' ? 0 : winners.length, pushesCount: pushes, missesCount: misses, isDouble: !!ou.isDouble, ptsBase: out === 'push' ? 50 : base, topWinner: winners[0] || null, autoGraded: true };
+                            ou.lastEventAt = Date.now();
+                            if (loyaltyHits.length) {
+                                try {
+                                    const { recordLoyaltyPoints } = require('./loyalty.js');
+                                    if (typeof recordLoyaltyPoints === 'function') {
+                                        for (const w of loyaltyHits.slice(0, 12)) {
+                                            await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: !!w.isWin });
+                                        }
+                                    }
+                                } catch { /* non-fatal */ }
+                            }
+                        }
+                    }
                     state.ou = ou;
                 }
                 const storage = await saveRoom(room, state);
@@ -1880,9 +1953,14 @@ module.exports = async (req, res) => {
                     res.status(400).json({ ok: false, error: 'Provide a valid stat label and numeric line' });
                     return;
                 }
-                const note = String(body.note || '').trim().slice(0, 90) || 'Bartender Live Stat Line';
+                const cat = String(body.cat || 'LIVE STAT LINE').trim().slice(0, 36).toUpperCase();
+                const sport = String(body.sport || 'bar').trim().toLowerCase().slice(0, 16);
+                const note = String(body.note || '').trim().slice(0, 110) || 'Bartender Live Stat Line';
                 const timerSec = Math.max(10, Math.min(120, Number(body.timerSec) || Number(ou.timerSec) || 25));
                 const nextGame = body.game !== undefined ? (body.game ? sanitizePickemGame(body.game) : null) : (ou.game || null);
+                const autoKind = (body.autoKind === 'total' || body.autoKind === 'spread') ? body.autoKind : '';
+                const autoGrade = !!(body.autoGrade && autoKind && nextGame);
+                const book = String(body.book || '').trim().slice(0, 32);
                 state.ou = {
                     ...ou,
                     round: ou.round + (ou.revealed ? 1 : 0),
@@ -1895,7 +1973,10 @@ module.exports = async (req, res) => {
                     timerSec,
                     closesAt: Date.now() + timerSec * 1000,
                     game: nextGame,
-                    item: { id: `ouc_${Date.now()}`, sport: 'bar', cat: 'LIVE STAT LINE', label, line: lineNum, note },
+                    autoGrade,
+                    autoKind,
+                    book,
+                    item: { id: `ouc_${Date.now()}`, sport, cat, label, line: lineNum, note },
                     votes: {},
                     lastWinners: [],
                     roundSummary: null,
@@ -1934,7 +2015,6 @@ module.exports = async (req, res) => {
                     const pl = state.players && state.players[k];
                     if (out === 'push') {
                         pushes++;
-                        // Push preserves streak and awards 50 consolation points
                         if (pl) {
                             if (!pl.scores) pl.scores = {};
                             pl.scores.ou = Number(pl.scores.ou || 0) + 50;
@@ -2012,6 +2092,9 @@ module.exports = async (req, res) => {
                     closesAt: Date.now() + timerSec * 1000,
                     recentIds: [...(ou.recentIds || []).slice(-20), nextItem.id],
                     game: ou.game || null,
+                    autoGrade: false,
+                    autoKind: '',
+                    book: '',
                     item: { ...nextItem },
                     votes: {},
                     lastWinners: [],

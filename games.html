@@ -528,7 +528,9 @@
       mt.innerHTML = `<div class="card">
         <div class="pk-hud">
           <span class="pk-pill">RD ${Number(ou.round || 1)} • ${esc(item.cat || 'O/U')}</span>
-          <span style="display:flex;gap:5px;align-items:center;">
+          <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+            ${ou.book ? `<span class="pk-pill" style="border-color:#ffd700;color:#fde047;">📊 ${esc(ou.book)}</span>` : ''}
+            ${ou.autoGrade ? `<span class="pk-pill" style="border-color:#4ade80;color:#bbf7d0;">🤖 AUTO</span>` : ''}
             ${ou.isDouble ? `<span class="pk-pill dbl">🔥 2X • ${ou.ptsValue || 200} PTS</span>` : `<span class="pk-pill">${ou.ptsValue || 100} PTS</span>`}
             ${ou.revealed ? `<span class="pk-pill" style="background:#14532d;border-color:#4ade80;color:#dcfce7;">${String(ou.outcome || '').toUpperCase()}</span>` : (ou.locked ? `<span class="pk-pill lock">🔒 LOCKED</span>` : (secs ? `<span class="pk-pill" style="color:#fde047;">⏱ ${secs}s</span>` : `<span class="pk-pill">OPEN</span>`))}
           </span>
