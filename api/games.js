@@ -380,6 +380,30 @@ function shuffleDigits() {
     return a;
 }
 
+function defaultSquaresState() {
+    return {
+        gameId: '', league: '', statusText: '', periodLabel: '', isLive: false, isFinal: false,
+        awayLabel: 'AWAY', homeLabel: 'HOME', awayName: '', homeName: '',
+        awayLogo: '', homeLogo: '', awayColor: '#1e3a8a', homeColor: '#7f1d1d',
+        awayScore: 0, homeScore: 0,
+        locked: false, cols: null, rows: null,
+        maxPerPlayer: 0, // 0 = unlimited
+        prizes: { Q1: '', HALF: '', Q3: '', FINAL: '' },
+        cells: {}, // "r,c" -> { pid, name, avatar }
+        winners: [], // [{ label, awayScore, homeScore, awayDigit, homeDigit, r, c, name, avatar, prize, at }]
+        lastEventAt: 0
+    };
+}
+function normalizeSquares(sq) {
+    const base = defaultSquaresState();
+    const out = { ...base, ...(sq || {}) };
+    if (!out.prizes || typeof out.prizes !== 'object') out.prizes = { ...base.prizes };
+    else out.prizes = { ...base.prizes, ...out.prizes };
+    if (!out.cells || typeof out.cells !== 'object') out.cells = {};
+    if (!Array.isArray(out.winners)) out.winners = [];
+    out.maxPerPlayer = Math.max(0, Math.min(100, Math.floor(Number(out.maxPerPlayer || 0))));
+    return out;
+}
 function emptyRoom(code) {
     return {
         room: code,
@@ -390,12 +414,7 @@ function emptyRoom(code) {
         round: 1,
         players: {},
         // Per-game live state
-        squares: {
-            awayLabel: 'AWAY', homeLabel: 'HOME', awayScore: 0, homeScore: 0,
-            locked: false, cols: null, rows: null,
-            cells: {}, // "r,c" -> { pid, name, avatar }
-            winners: [] // [{ label: 'Q1', awayDigit, homeDigit, cell, name, avatar }]
-        },
+        squares: defaultSquaresState(),
         pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: PICKEM_DECK[0], votes: {} },
         ou: { idx: 0, locked: false, revealed: false, outcome: '', item: OU_DECK[0], votes: {} },
         survivor: { round: 1, locked: false, revealed: false, matchups: SURVIVOR_MATCHUPS, picks: {}, eliminated: [], results: {} },
@@ -519,13 +538,26 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
         leaderboard: lbFull.slice(0, 8).map(({ id, joinedAt, ...rest }) => rest),
         ...(includeHostPlayers ? { hostPlayers: Object.values(state.players || {}).slice(0, MAX_PLAYERS) } : {}),
         me,
-        squares: {
-            awayLabel: state.squares.awayLabel, homeLabel: state.squares.homeLabel,
-            awayScore: state.squares.awayScore, homeScore: state.squares.homeScore,
-            locked: state.squares.locked, cols: state.squares.cols, rows: state.squares.rows,
-            cells: pubCells, winners: state.squares.winners || [],
-            claimedCount: Object.keys(state.squares.cells || {}).length
-        },
+        squares: (() => {
+            const sq = normalizeSquares(state.squares);
+            const liveWinKey = (sq.cols && sq.rows && (sq.isLive || sq.isFinal || (sq.awayScore > 0 || sq.homeScore > 0)))
+                ? `${sq.rows.indexOf(Math.max(0, Number(sq.homeScore) || 0) % 10)},${sq.cols.indexOf(Math.max(0, Number(sq.awayScore) || 0) % 10)}`
+                : '';
+            return {
+                gameId: sq.gameId, league: sq.league, statusText: sq.statusText, periodLabel: sq.periodLabel,
+                isLive: !!sq.isLive, isFinal: !!sq.isFinal,
+                awayLabel: sq.awayLabel, homeLabel: sq.homeLabel, awayName: sq.awayName, homeName: sq.homeName,
+                awayLogo: sq.awayLogo, homeLogo: sq.homeLogo, awayColor: sq.awayColor, homeColor: sq.homeColor,
+                awayScore: Number(sq.awayScore) || 0, homeScore: Number(sq.homeScore) || 0,
+                locked: !!sq.locked, cols: sq.cols, rows: sq.rows,
+                maxPerPlayer: sq.maxPerPlayer,
+                prizes: sq.prizes,
+                liveWinKey,
+                lastEventAt: Number(sq.lastEventAt || 0),
+                cells: pubCells, winners: sq.winners || [],
+                claimedCount: Object.keys(sq.cells || {}).length
+            };
+        })(),
         pickem: {
             idx: state.pickem.idx, locked: state.pickem.locked, revealed: state.pickem.revealed,
             answerIdx: state.pickem.revealed ? state.pickem.answerIdx : -1,
@@ -760,6 +792,7 @@ module.exports = async (req, res) => {
 
             // ---- SQUARES ----
             if (action === 'sq_claim') {
+                state.squares = normalizeSquares(state.squares);
                 const p = state.players[pid];
                 if (!p) { res.status(400).json({ ok: false, error: 'Join first' }); return; }
                 if (state.squares.locked) { res.status(200).json({ ...buildPublicPayload(state, 'memory', pid, 'squares'), ok: false, error: 'Board is locked!' }); return; }
@@ -770,15 +803,68 @@ module.exports = async (req, res) => {
                 if (cur && cur.pid === pid) delete state.squares.cells[key];
                 else if (cur) { res.status(200).json({ ...buildPublicPayload(state, 'memory', pid, 'squares'), ok: false, error: 'Square already claimed!' }); return; }
                 else {
-                    const mine = Object.values(state.squares.cells).filter((v) => v.pid === pid).length;
-                    if (mine >= 5) { res.status(200).json({ ...buildPublicPayload(state, 'memory', pid, 'squares'), ok: false, error: 'Max 5 squares per player' }); return; }
+                    const cap = Number(state.squares.maxPerPlayer || 0);
+                    if (cap > 0) {
+                        const mine = Object.values(state.squares.cells).filter((v) => v.pid === pid).length;
+                        if (mine >= cap) { res.status(200).json({ ...buildPublicPayload(state, 'memory', pid, 'squares'), ok: false, error: `Max ${cap} squares per player` }); return; }
+                    }
                     state.squares.cells[key] = { pid, name: p.name, avatar: p.avatar };
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'squares'));
                 return;
             }
+            if (action === 'sq_set_game') {
+                const prev = normalizeSquares(state.squares);
+                const fresh = body.reset ? defaultSquaresState() : prev;
+                const cleanUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? String(u).slice(0, 300) : '';
+                const cleanCol = (c, fb) => /^#[0-9a-f]{3,8}$/i.test(String(c || '').trim()) ? String(c).trim() : fb;
+                state.squares = {
+                    ...fresh,
+                    gameId: String(body.gameId || '').slice(0, 40),
+                    league: String(body.league || '').toUpperCase().slice(0, 14),
+                    statusText: String(body.statusText || '').slice(0, 36),
+                    periodLabel: String(body.periodLabel || '').slice(0, 16),
+                    isLive: !!body.isLive,
+                    isFinal: !!body.isFinal,
+                    awayLabel: String(body.awayLabel || 'AWAY').toUpperCase().slice(0, 10),
+                    homeLabel: String(body.homeLabel || 'HOME').toUpperCase().slice(0, 10),
+                    awayName: String(body.awayName || '').slice(0, 28),
+                    homeName: String(body.homeName || '').slice(0, 28),
+                    awayLogo: cleanUrl(body.awayLogo),
+                    homeLogo: cleanUrl(body.homeLogo),
+                    awayColor: cleanCol(body.awayColor, '#1e3a8a'),
+                    homeColor: cleanCol(body.homeColor, '#7f1d1d'),
+                    awayScore: Math.max(0, Math.round(Number(body.awayScore) || 0)),
+                    homeScore: Math.max(0, Math.round(Number(body.homeScore) || 0)),
+                    prizes: prev.prizes,
+                    maxPerPlayer: prev.maxPerPlayer,
+                    winners: body.reset ? [] : prev.winners
+                };
+                if (body.reset) { state.squares.cells = {}; state.squares.locked = false; state.squares.cols = null; state.squares.rows = null; }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'squares', true));
+                return;
+            }
+            if (action === 'sq_set_prizes') {
+                const sq = normalizeSquares(state.squares);
+                const pr = body.prizes || {};
+                sq.prizes = {
+                    Q1: String(pr.Q1 ?? sq.prizes.Q1 ?? '').trim().slice(0, 28),
+                    HALF: String(pr.HALF ?? pr.Q2 ?? sq.prizes.HALF ?? '').trim().slice(0, 28),
+                    Q3: String(pr.Q3 ?? sq.prizes.Q3 ?? '').trim().slice(0, 28),
+                    FINAL: String(pr.FINAL ?? sq.prizes.FINAL ?? '').trim().slice(0, 28)
+                };
+                if (body.maxPerPlayer !== undefined) {
+                    sq.maxPerPlayer = Math.max(0, Math.min(100, Math.floor(Number(body.maxPerPlayer) || 0)));
+                }
+                state.squares = sq;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'squares', true));
+                return;
+            }
             if (action === 'sq_lock') {
+                state.squares = normalizeSquares(state.squares);
                 state.squares.locked = true;
                 if (!state.squares.cols) state.squares.cols = shuffleDigits();
                 if (!state.squares.rows) state.squares.rows = shuffleDigits();
@@ -786,23 +872,97 @@ module.exports = async (req, res) => {
                 res.status(200).json(buildPublicPayload(state, storage, '', 'squares', true));
                 return;
             }
-            if (action === 'sq_score') {
-                if (!state.squares.cols) { state.squares.cols = shuffleDigits(); state.squares.rows = shuffleDigits(); state.squares.locked = true; }
-                const a = Math.max(0, Number(body.awayScore) || 0);
-                const h = Math.max(0, Number(body.homeScore) || 0);
-                state.squares.awayScore = a; state.squares.homeScore = h;
-                const label = String(body.label || 'LIVE').slice(0, 10).toUpperCase();
-                const ci = state.squares.cols.indexOf(a % 10);
-                const ri = state.squares.rows.indexOf(h % 10);
-                const holder = state.squares.cells[`${ri},${ci}`] || { name: 'OPEN SQUARE', avatar: '⬜' };
-                state.squares.winners = [...(state.squares.winners || []).filter((w) => w.label !== label), { label, awayDigit: a % 10, homeDigit: h % 10, r: ri, c: ci, name: holder.name, avatar: holder.avatar }];
-                if (holder.pid && state.players[holder.pid]) state.players[holder.pid].wins = (state.players[holder.pid].wins || 0) + 1;
+            if (action === 'sq_unlock') {
+                state.squares = normalizeSquares(state.squares);
+                if (!state.squares.winners.length || body.force) {
+                    state.squares.locked = false;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'squares', true));
                 return;
             }
+            if (action === 'sq_score') {
+                const sq = normalizeSquares(state.squares);
+                if (body.statusText !== undefined) sq.statusText = String(body.statusText || '').slice(0, 36);
+                if (body.periodLabel !== undefined) sq.periodLabel = String(body.periodLabel || '').slice(0, 16);
+                if (typeof body.isLive === 'boolean') sq.isLive = body.isLive;
+                if (typeof body.isFinal === 'boolean') sq.isFinal = body.isFinal;
+
+                const curA = Number.isFinite(Number(body.awayScore)) ? Math.max(0, Math.round(Number(body.awayScore))) : sq.awayScore;
+                const curH = Number.isFinite(Number(body.homeScore)) ? Math.max(0, Math.round(Number(body.homeScore))) : sq.homeScore;
+                sq.awayScore = curA;
+                sq.homeScore = curH;
+
+                const toAward = [];
+                if (Array.isArray(body.periods) && body.periods.length) {
+                    body.periods.forEach((pd) => {
+                        const lb = String(pd?.label || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+                        if (!lb) return;
+                        toAward.push({
+                            label: lb === 'Q2' ? 'HALF' : lb,
+                            awayScore: Math.max(0, Math.round(Number(pd.awayScore) || 0)),
+                            homeScore: Math.max(0, Math.round(Number(pd.homeScore) || 0)),
+                            force: !!pd.force
+                        });
+                    });
+                } else if (body.label && String(body.label).toUpperCase() !== 'LIVE_ONLY') {
+                    const lb = String(body.label).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+                    toAward.push({ label: lb === 'Q2' ? 'HALF' : lb, awayScore: curA, homeScore: curH, force: !!body.force });
+                }
+
+                if (toAward.length && (!sq.cols || !sq.rows)) {
+                    sq.cols = shuffleDigits();
+                    sq.rows = shuffleDigits();
+                    sq.locked = true;
+                }
+                const newlyWon = [];
+                for (const item of toAward) {
+                    const existing = sq.winners.find((w) => w.label === item.label);
+                    if (existing && !item.force && body.auto) continue; // never double-award on auto polling
+                    const ad = item.awayScore % 10;
+                    const hd = item.homeScore % 10;
+                    const ci = sq.cols.indexOf(ad);
+                    const ri = sq.rows.indexOf(hd);
+                    const holder = sq.cells[`${ri},${ci}`] || { name: 'OPEN SQUARE', avatar: '⬜' };
+                    const prize = sq.prizes[item.label] || '';
+                    const entry = {
+                        label: item.label, awayScore: item.awayScore, homeScore: item.homeScore,
+                        awayDigit: ad, homeDigit: hd, r: ri, c: ci,
+                        name: holder.name, avatar: holder.avatar, prize, at: Date.now()
+                    };
+                    const isNewWinner = !existing;
+                    sq.winners = [...sq.winners.filter((w) => w.label !== item.label), entry];
+                    if (isNewWinner && holder.pid && state.players[holder.pid]) {
+                        const pl = state.players[holder.pid];
+                        pl.wins = (pl.wins || 0) + 1;
+                        if (!pl.scores) pl.scores = {};
+                        const pts = item.label === 'FINAL' ? 500 : 250;
+                        pl.scores.squares = Number(pl.scores.squares || 0) + pts;
+                        try {
+                            const { recordLoyaltyPoints } = require('./loyalty.js');
+                            if (typeof recordLoyaltyPoints === 'function') {
+                                await recordLoyaltyPoints({ room, name: pl.name, avatar: pl.avatar, game: 'arcade', points: pts, isWin: true });
+                            }
+                        } catch (_) {}
+                    }
+                    if (isNewWinner) { sq.lastEventAt = Date.now(); newlyWon.push(entry); }
+                }
+                state.squares = sq;
+                const storage = await saveRoom(room, state);
+                res.status(200).json({ ...buildPublicPayload(state, storage, '', 'squares', true), newWinners: newlyWon });
+                return;
+            }
             if (action === 'sq_reset') {
-                state.squares = { ...emptyRoom(room).squares, awayLabel: state.squares.awayLabel, homeLabel: state.squares.homeLabel };
+                const prev = normalizeSquares(state.squares);
+                state.squares = {
+                    ...defaultSquaresState(),
+                    gameId: prev.gameId, league: prev.league,
+                    awayLabel: prev.awayLabel, homeLabel: prev.homeLabel,
+                    awayName: prev.awayName, homeName: prev.homeName,
+                    awayLogo: prev.awayLogo, homeLogo: prev.homeLogo,
+                    awayColor: prev.awayColor, homeColor: prev.homeColor,
+                    prizes: prev.prizes, maxPerPlayer: prev.maxPerPlayer
+                };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'squares', true));
                 return;

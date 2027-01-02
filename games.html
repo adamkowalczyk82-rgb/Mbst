@@ -115,16 +115,29 @@
   .hub-tile .ds { font-size: 0.72rem; color: #cbd5e1; line-height: 1.22; }
 
   /* 10x10 Squares Mini Grid */
+  .sq-match { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; margin: 4px 0; }
+  .sq-tm { display: inline-flex; align-items: center; gap: 5px; font-size: 1.05rem; color: #fff; }
+  .sq-tm img { width: 22px; height: 22px; object-fit: contain; }
+  .sq-sc { font-size: 1.55rem; color: #fde047; }
+  .sq-win-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .sq-wpill { padding: 4px 5px; border-radius: 7px; background: #0c1426; border: 1px solid rgba(255,255,255,0.14); text-align: center; font-family: 'Oswald', sans-serif; font-size: 0.65rem; line-height: 1.2; overflow: hidden; }
+  .sq-wpill.won { background: #064e3b; border-color: #4ade80; color: #fff; }
+  .sq-wpill .ql { color: #fde047; font-weight: 700; }
+  .sq-wpill .wn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+  .sq-axis-top { text-align: center; font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.8px; color: #fde047; padding: 2px 0 3px; }
   .sq-scroll { overflow-x: auto; padding-bottom: 4px; }
-  .sq-grid { display: grid; grid-template-columns: 18px repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; }
+  .sq-grid { display: grid; grid-template-columns: 19px repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; }
   .sq-hd { display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--acc-txt); background: #0f172a; border-radius: 3px; aspect-ratio: 1; }
+  .sq-hd.hit { background: #15803d; color: #fff; border: 1px solid #fde047; }
   .sq-c {
-    width: 100%; aspect-ratio: 1; border-radius: 4px; padding: 0; border: 1px solid rgba(255,255,255,0.18);
+    position: relative; width: 100%; aspect-ratio: 1; border-radius: 4px; padding: 0; border: 1px solid rgba(255,255,255,0.18);
     background: #0b1326; color: #94a3b8; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
-  .sq-c.taken { background: #1e293b; color: #fff; font-size: 0.9rem; }
-  .sq-c.mine { background: #15803d; border-color: #fde047; color: #fff; font-size: 0.9rem; }
+  .sq-c.taken { background: #1e293b; color: #fff; font-size: 0.88rem; }
+  .sq-c.mine { background: #15803d; border-color: #fde047; color: #fff; font-size: 0.88rem; }
+  .sq-c.live-now { background: #78350f; border: 2px solid #ffd700; color: #fef08a; }
+  .sq-c.win { background: #166534; border: 2px solid #4ade80; color: #fff; }
 
   /* Keno 1-80 Grid */
   .keno-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
@@ -205,7 +218,7 @@
   const GAME_META = {
     trivia:   { icon: '❓', name: 'Trivia Night',   desc: 'Fast sports & pop-culture quiz.', ext: '/play.html' },
     bingo:    { icon: '🎱', name: 'Bar Bingo',      desc: 'Classic 1–75 & Live Sports Bingo.', ext: '/bingo.html' },
-    squares:  { icon: '🟩', name: 'Game Squares',   desc: '10×10 score grid — auto winners!', rules: ['Tap up to 5 open squares on the 10×10 grid before kickoff/lock.','Once locked, the TV scrambles random 0–9 digits on both axes.','Last digit of each team’s score wins every quarter & final automatically!'] },
+    squares:  { icon: '🟩', name: 'Game Squares',   desc: '10×10 score grid — auto winners!', rules: ['Tap as many open squares as you want (unlimited!) before lock.','Once locked, the TV scrambles random 0–9 digits across both teams.','Last digit of each team’s score wins every quarter & final automatically!'] },
     pickem:   { icon: '⚡', name: "Pick'em Live",   desc: 'Quick next-play & prop picks.', rules: ['Read the live prop question shown on the TV & your phone.','Tap your prediction before the bartender locks the round.','Correct calls earn +100 pts and build your hot streak!'] },
     ou:       { icon: '📈', name: 'Over / Under',   desc: 'Rapid-fire stat lines.', rules: ['Check the live stat line (points, yards, goals, or Ks).','Tap OVER or UNDER before voting locks.','Nailed it? +100 pts and keep your streak alive!'] },
     survivor: { icon: '🛡️', name: 'Last Standing',  desc: 'Pick a winner — no repeats!', rules: ['Pick 1 team to win each round — you cannot reuse a team you already picked.','If your team loses, you’re eliminated to the TV graveyard.','Last fan standing wins the room!'] },
@@ -330,18 +343,45 @@
 
     const mt = $('gameMount');
     if (curGame === 'squares') {
-      const sq = st.squares;
+      const sq = st.squares || {};
+      const winners = Array.isArray(sq.winners) ? sq.winners : [];
+      const winKeySet = new Set(winners.map((w) => `${w.r},${w.c}`));
+      const liveCol = (sq.cols && (sq.isLive || sq.isFinal || sq.awayScore > 0 || sq.homeScore > 0)) ? sq.cols.indexOf((Number(sq.awayScore) || 0) % 10) : -1;
+      const liveRow = (sq.rows && (sq.isLive || sq.isFinal || sq.awayScore > 0 || sq.homeScore > 0)) ? sq.rows.indexOf((Number(sq.homeScore) || 0) % 10) : -1;
+      const liveKey = sq.liveWinKey || ((liveRow >= 0 && liveCol >= 0) ? `${liveRow},${liveCol}` : '');
+      const cap = Number(sq.maxPerPlayer || 0);
+      const qLabels = sq.league === 'NHL' || sq.league === 'PWHL' ? ['P1', 'P2', 'P3', 'FINAL'] : ['Q1', 'HALF', 'Q3', 'FINAL'];
+      const prizes = sq.prizes || {};
+      const winStrip = qLabels.map((ql) => {
+        const w = winners.find((x) => x.label === ql || (ql === 'HALF' && x.label === 'Q2'));
+        const pz = prizes[ql] || '';
+        return w
+          ? `<div class="sq-wpill won"><div class="ql">${esc(ql)} ${w.awayDigit}-${w.homeDigit}</div><div class="wn">${esc(w.avatar || '🏆')} ${esc(w.name)}</div></div>`
+          : `<div class="sq-wpill"><div class="ql">${esc(ql)}</div><div class="wn" style="color:#94a3b8;">${esc(pz || 'PENDING')}</div></div>`;
+      }).join('');
+      const stTxt = sq.isFinal ? 'FINAL' : (sq.statusText || (sq.isLive ? '● LIVE' : (sq.locked ? '🔒 LOCKED' : 'OPEN')));
       let html = `<div class="card">
-        <div class="kicker">🏈 GAME-DAY SQUARES • ${sq.claimedCount}/100 CLAIMED</div>
-        <div class="title">${esc(sq.awayLabel)} <span>${sq.awayScore}</span> – ${esc(sq.homeLabel)} <span>${sq.homeScore}</span></div>
-        <div class="stat-row"><span>Your Squares: <b>${(me.mySquares || []).length}/5</b></span><span>${sq.locked ? '🔒 LOCKED' : 'TAP OPEN SQUARE'}</span></div>
-        <div class="sq-scroll"><div class="sq-grid"><div class="sq-hd"></div>`;
-      for (let c = 0; c < 10; c++) html += `<div class="sq-hd">${sq.cols ? sq.cols[c] : '?'}</div>`;
+        <div class="kicker">🏈 ${esc(sq.league || 'GAME-DAY')} SQUARES • ${sq.claimedCount || 0}/100 • ${esc(stTxt)}</div>
+        <div class="sq-match">
+          <span class="sq-tm">${sq.awayLogo ? `<img src="${esc(sq.awayLogo)}" alt="">` : ''}${esc(sq.awayLabel || 'AWAY')}</span>
+          <span class="sq-sc">${Number(sq.awayScore) || 0}</span>
+          <span style="color:#64748b;">@</span>
+          <span class="sq-sc">${Number(sq.homeScore) || 0}</span>
+          <span class="sq-tm">${esc(sq.homeLabel || 'HOME')}${sq.homeLogo ? `<img src="${esc(sq.homeLogo)}" alt="">` : ''}</span>
+        </div>
+        <div class="sq-win-strip">${winStrip}</div>
+        <div class="stat-row"><span>Your Squares: <b>${(me.mySquares || []).length}${cap > 0 ? `/${cap}` : ' • UNLIMITED'}</b></span><span>${sq.locked ? '🔒 LOCKED' : 'TAP TO CLAIM'}</span></div>
+        <div class="sq-axis-top">← ${esc(sq.awayLabel || 'AWAY')} (TOP) &nbsp;|&nbsp; ${esc(sq.homeLabel || 'HOME')} (SIDE) ↓</div>
+        <div class="sq-scroll"><div class="sq-grid"><div class="sq-hd" style="font-size:0.55rem;color:#94a3b8;">A/H</div>`;
+      for (let c = 0; c < 10; c++) html += `<div class="sq-hd${c === liveCol ? ' hit' : ''}">${sq.cols ? sq.cols[c] : '?'}</div>`;
       for (let r = 0; r < 10; r++) {
-        html += `<div class="sq-hd">${sq.rows ? sq.rows[r] : '?'}</div>`;
+        html += `<div class="sq-hd${r === liveRow ? ' hit' : ''}">${sq.rows ? sq.rows[r] : '?'}</div>`;
         for (let c = 0; c < 10; c++) {
-          const cell = sq.cells[`${r},${c}`];
-          const cls = cell ? (cell.mine ? 'mine' : 'taken') : '';
+          const ck = `${r},${c}`;
+          const cell = sq.cells && sq.cells[ck];
+          const isWin = winKeySet.has(ck);
+          const isNow = ck === liveKey && !sq.isFinal;
+          const cls = `${cell ? (cell.mine ? 'mine' : 'taken') : ''}${isWin ? ' win' : ''}${isNow ? ' live-now' : ''}`;
           html += `<button type="button" class="sq-c ${cls}" data-r="${r}" data-c="${c}">${cell ? esc(cell.avatar) : '+'}</button>`;
         }
       }
@@ -559,7 +599,7 @@
       ok: true, room: 'MB82', activeGame: demo === 'hub' ? 'squares' : demo,
       enabledGames: Object.keys(GAME_META), holidayTheme: holOverride, playersCount: 18,
       me: { name: 'COACH MIKE', avatar: '🔥', score: 320, streak: 3, mySquares: ['1,2','4,5'], myPickem: 0, myOu: 'over', mySurvivor: 'CHI', usedTeams: ['KC'], myHilow: 'higher', myTune: 0, myKeno: [4,12,18,27,33,44,58,72], myPoll: 0, myDerby: 2 },
-      squares: { awayLabel: 'CHI', homeLabel: 'GB', awayScore: 17, homeScore: 14, locked: true, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
+      squares: { league: 'NFL', statusText: 'Q3 • 4:12', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡' }, { label:'HALF', awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥' }], claimedCount: 68, cells: { '1,2': { avatar:'🔥', mine:true }, '4,5': { avatar:'🔥', mine:true }, '3,0': { avatar:'🔥', mine:true }, '0,1': { avatar:'⚡', mine:false }, '3,1': { avatar:'⚡', mine:false }, '2,3': { avatar:'🍺', mine:false }, '3,6': { avatar:'👑', mine:false }, '5,4': { avatar:'🎯', mine:false } } },
       pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat: 'NFL LIVE PROP', q: 'How does the NEXT scoring drive end?', opts: ['Touchdown', 'Field Goal', 'Turnover / Safety', 'Punt'] }, voteCounts: [11, 4, 2, 1], totalVotes: 18 },
       ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat: 'NFL PASSING', label: 'Caleb Williams Pass Yds', line: 249.5, note: 'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
       survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS'] },

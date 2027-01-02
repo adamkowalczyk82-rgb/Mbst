@@ -5075,12 +5075,53 @@
         .gm-stage-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.2vh, 2.25rem); color: #fff; line-height: 1.08; letter-spacing: 0.6px; }
         .gm-stage-kicker { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.4vh, 0.88rem); color: var(--gm-acc-txt); letter-spacing: 1.5px; text-transform: uppercase; }
 
-        /* 10x10 Squares TV Grid */
-        .tv-sq-grid { display: grid; grid-template-columns: 32px repeat(10, minmax(0, 1fr)); grid-template-rows: 26px repeat(10, minmax(0, 1fr)); gap: 3px; flex: 1 1 auto; min-height: 0; }
-        .tv-sq-hd { display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.5vh, 0.95rem); background: #172554; color: var(--gm-acc-txt); border-radius: 4px; }
-        .tv-sq-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 4px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); font-size: clamp(0.54rem, 1.05vh, 0.72rem); font-family: 'Oswald', sans-serif; overflow: hidden; padding: 1px; line-height: 1; }
-        .tv-sq-cell.taken { background: #1e293b; border-color: rgba(251,191,36,0.45); color: #fff; }
-        .tv-sq-cell.win { background: #16a34a; border: 2px solid #fde047; color: #fff; box-shadow: 0 0 12px rgba(250,204,21,0.5); }
+        /* 10x10 Squares TV Grid (Broadcast Upgrade, flicker-safe) */
+        .tv-sq-wrap { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-height: 0; position: relative; }
+        .tv-sq-scorebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; border-radius: 10px; background: #0c1730; border: 1.5px solid rgba(255,215,0,0.38); flex-wrap: wrap; }
+        .tv-sq-matchup { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; }
+        .tv-sq-tm { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 8px; background: #142240; border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: clamp(0.86rem, 1.8vh, 1.15rem); }
+        .tv-sq-tm img { width: 24px; height: 24px; object-fit: contain; }
+        .tv-sq-sc { font-family: 'Teko', sans-serif; font-size: clamp(1.45rem, 3.2vh, 2.2rem); line-height: 0.9; color: #fde047; min-width: 24px; text-align: center; }
+        .tv-sq-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: 'Oswald', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.7px; }
+        .tv-sq-board-area { display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: 26px minmax(0, 1fr); gap: 4px; flex: 1 1 auto; min-height: 0; }
+        .tv-sq-corner { border-radius: 5px; background: #0f172a; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-family: 'Oswald', sans-serif; color: #94a3b8; font-weight: 700; }
+        .tv-sq-away-bar { border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.86rem; letter-spacing: 1.2px; color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+        .tv-sq-away-bar img, .tv-sq-home-bar img { width: 18px; height: 18px; object-fit: contain; }
+        .tv-sq-home-bar { border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.22); overflow: hidden; }
+        .tv-sq-home-inner { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 1.4px; color: #fff; }
+        .tv-sq-grid { display: grid; grid-template-columns: 30px repeat(10, minmax(0, 1fr)); grid-template-rows: 24px repeat(10, minmax(0, 1fr)); gap: 2.5px; min-height: 0; min-width: 0; }
+        .tv-sq-hd { display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.72rem, 1.55vh, 0.96rem); background: #172554; color: #fde047; border-radius: 4px; border: 1px solid rgba(253,224,71,0.22); }
+        .tv-sq-hd.hit { background: #15803d; color: #fff; border-color: #fde047; }
+        .tv-sq-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 4px; background: #0f172a; border: 1px solid rgba(255,255,255,0.09); font-size: clamp(0.5rem, 0.98vh, 0.68rem); font-family: 'Oswald', sans-serif; overflow: hidden; padding: 1px; line-height: 1; color: #64748b; }
+        .tv-sq-cell.taken { background: #1e293b; border-color: rgba(251,191,36,0.42); color: #f8fafc; font-weight: 700; }
+        .tv-sq-cell.live-now { background: #78350f; border: 2px solid #ffd700; color: #fef9c3; }
+        .tv-sq-cell.win { background: #166534; border: 2px solid #4ade80; color: #fff; }
+        .tv-sq-cell.win.live-now { background: #15803d; border: 2px solid #ffd700; }
+        .tv-sq-wtag { position: absolute; top: 1px; right: 1px; padding: 0 3px; border-radius: 3px; background: #ffd700; color: #090e1a; font-size: 0.48rem; font-weight: 800; line-height: 1.25; }
+        .tv-sq-wtag.now { background: #f59e0b; color: #090e1a; left: 1px; right: auto; }
+        .tv-sq-qstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .tv-sq-qcard { padding: 5px 8px; border-radius: 8px; background: #0c1730; border: 1.5px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 1px; min-width: 0; font-family: 'Oswald', sans-serif; }
+        .tv-sq-qcard.won { background: #064e3b; border-color: #4ade80; }
+        .tv-sq-qcard .qh { display: flex; justify-content: space-between; font-size: 0.68rem; color: #fde047; font-weight: 700; letter-spacing: 0.7px; }
+        .tv-sq-qcard .qw { font-size: 0.82rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tv-sq-qcard .qp { font-size: 0.62rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tv-sq-flash { display: none; position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 40; padding: 16px 26px; border-radius: 16px; background: #065f46; border: 4px solid #ffd700; text-align: center; box-shadow: 0 20px 55px rgba(0,0,0,0.85); pointer-events: none; }
+        .tv-sq-flash.show { display: block; }
+        .sq-modal-bg { display: none; position: absolute; inset: 0; z-index: 1200; align-items: center; justify-content: center; background: rgba(2,6,23,0.92); padding: 16px; }
+        .sq-modal-bg.open { display: flex; }
+        .sq-modal { width: min(680px, 96vw); max-height: 86vh; overflow-y: auto; border-radius: 16px; background: #0b1428; border: 2px solid #ffd700; padding: 16px 18px; color: #f8fafc; font-family: 'Oswald', sans-serif; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 22px 60px rgba(0,0,0,0.8); }
+        .sq-modal .bingo-act-btn { background: #172554; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.28); padding: 8px 14px; border-radius: 8px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.6px; cursor: pointer; }
+        .sq-modal .bingo-act-btn:hover { background: #1e3a8a; border-color: #fde047; }
+        .sq-modal .bingo-act-btn.primary { background: #ffd700; color: #0b1220; border-color: #fde047; }
+        .sq-modal .bingo-act-btn.primary:hover { background: #fde047; }
+        .sq-modal-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid rgba(255,215,0,0.3); padding-bottom: 8px; }
+        .sq-modal-hdr .t { font-size: 1.25rem; font-weight: 700; color: #fde047; letter-spacing: 0.8px; }
+        .sq-game-list { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; }
+        .sq-game-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #101d38; border: 1.5px solid rgba(255,255,255,0.14); color: #fff; cursor: pointer; text-align: left; }
+        .sq-game-row:hover { border-color: #ffd700; background: #16284d; }
+        .sq-game-row img { width: 22px; height: 22px; object-fit: contain; }
+        .sq-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sq-inp { width: 100%; padding: 9px 11px; border-radius: 8px; background: #050b18; border: 1.5px solid rgba(255,255,255,0.22); color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.96rem; }
 
         /* Vote bar charts (Pickem / Polls / Tune) */
         .gm-bars { display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 12px); flex: 1 1 auto; justify-content: center; }
@@ -9297,6 +9338,9 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="sq-modal-bg" id="sqModalBg" role="dialog" aria-modal="true" aria-label="Squares Options">
+            <div class="sq-modal" id="sqModalBody"></div>
         </div>
         <div class="bingo-picker" id="bingoPicker" data-testid="bingo-picker" role="dialog" aria-label="Launch Bar Bingo">
             <div class="bgp-hdr">
@@ -28592,7 +28636,7 @@
         let arcadeHostPlayers = [];
         let arcadeState = {
             room: 'MB82', activeGame: 'squares', playersCount: 16, leaderboard: [],
-            squares: { awayLabel: 'CHI', homeLabel: 'GB', awayScore: 17, homeScore: 14, locked: true, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'} }, winners: [{ label:'Q1', awayDigit:7, homeDigit:0, r:3, c:1, name:'MIKE', avatar:'🔥' }], claimedCount: 68 },
+            squares: { gameId: '', league: 'NFL', statusText: 'Q3 • 4:12', periodLabel: 'Q3', isLive: true, isFinal: false, awayLabel: 'CHI', homeLabel: 'GB', awayName: 'Chicago Bears', homeName: 'Green Bay Packers', awayLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', homeLogo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', awayColor: '#c83803', homeColor: '#203731', awayScore: 17, homeScore: 14, locked: true, maxPerPlayer: 0, prizes: { Q1: '$25 TAB', HALF: '$25 TAB', Q3: '$25 TAB', FINAL: '$100 TAB' }, cols: [4,7,1,9,0,5,2,8,3,6], rows: [2,8,4,0,6,3,9,1,5,7], liveWinKey: '3,1', cells: { '1,2':{name:'MIKE',avatar:'🔥'}, '3,0':{name:'MIKE',avatar:'🔥'}, '4,5':{name:'SARAH',avatar:'⚡'}, '2,6':{name:'DANNY',avatar:'🍺'}, '3,7':{name:'BIG AL',avatar:'👑'}, '6,1':{name:'JESS',avatar:'🎯'}, '7,4':{name:'KELLY',avatar:'🏆'}, '3,1':{name:'SARAH',avatar:'⚡'} }, winners: [{ label:'Q1', awayScore:7, homeScore:0, awayDigit:7, homeDigit:0, r:3, c:1, name:'SARAH', avatar:'⚡', prize:'$25 TAB' }, { label:'HALF', awayScore:14, homeScore:10, awayDigit:4, homeDigit:0, r:3, c:0, name:'MIKE', avatar:'🔥', prize:'$25 TAB' }], claimedCount: 68 },
             pickem: { idx: 0, locked: false, revealed: false, answerIdx: -1, q: { cat:'NFL LIVE PROP', q:'How does the NEXT scoring drive end?', opts:['Touchdown','Field Goal','Turnover / Safety','Punt'] }, voteCounts: [11,4,2,1], totalVotes: 18 },
             ou: { idx: 0, locked: false, revealed: false, outcome: '', item: { cat:'NFL PASSING', label:'Caleb Williams Pass Yds', line: 249.5, note:'Season avg: 238 yds' }, overCount: 12, underCount: 6, totalVotes: 18 },
             survivor: { round: 2, locked: false, revealed: false, matchups: [{league:'NFL',away:'CHI',home:'GB'},{league:'NFL',away:'KC',home:'BUF'},{league:'NFL',away:'DET',home:'MIN'},{league:'NFL',away:'PHI',home:'DAL'}], aliveCount: 14, eliminatedNames: ['DANNY','CHRIS','TONY'] },
@@ -29280,8 +29324,10 @@
             const isDerbyRacing = g === 'derby' && (derbyAnimRunning || arcadeState.derby.phase === 'racing');
             const tn = arcadeState.tune || {};
             const dr = arcadeState.derby || {};
+            const sqObj = arcadeState.squares || {};
             const sig = [
                 g,
+                g === 'squares' ? `${sqObj.locked?1:0}:${(sqObj.winners||[]).length}:${sqObj.gameId||''}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
                 g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : ''
@@ -29289,7 +29335,10 @@
             if (window._gmCtrlSig === sig) return;
             window._gmCtrlSig = sig;
             let cHtml = '';
-            if (g === 'squares') cHtml = `<button class="bingo-act-btn primary" data-act="sq_lock">Lock &amp; Digits</button><button class="bingo-act-btn" data-act="sq_reset">Clear Board</button>`;
+            if (g === 'squares') {
+                const canUnlock = sqObj.locked && !(sqObj.winners && sqObj.winners.length);
+                cHtml = `<button class="bingo-act-btn primary" data-act="sq_pick_game">🏈 Pick Game</button><button class="bingo-act-btn" data-act="${canUnlock ? 'sq_unlock' : 'sq_lock'}">${sqObj.locked ? (canUnlock ? '🔓 Re-Open' : '🔒 Locked') : '🔒 Lock &amp; Digits'}</button><button class="bingo-act-btn" data-act="sq_manual_score">🔢 Score</button><button class="bingo-act-btn" data-act="sq_prizes">🏆 Prizes</button><button class="bingo-act-btn" data-act="sq_reset">Clear</button>`;
+            }
             else if (g === 'pickem') cHtml = `<button class="bingo-act-btn primary" data-act="pickem_resolve">Reveal #1</button><button class="bingo-act-btn" data-act="pickem_next">Next Prop</button>`;
             else if (g === 'ou') cHtml = `<button class="bingo-act-btn primary" data-act="ou_over">Result: OVER</button><button class="bingo-act-btn" data-act="ou_under">Result: UNDER</button><button class="bingo-act-btn" data-act="ou_next">Next Line</button>`;
             else if (g === 'survivor') cHtml = `<button class="bingo-act-btn primary" data-act="surv_next">Next Round</button>`;
@@ -29339,22 +29388,70 @@
                 st.innerHTML = html;
             };
             if (g === 'squares') {
-                const sq = d.squares;
-                const winKeySet = new Set((sq.winners || []).map((w) => `${w.r},${w.c}`));
-                let h = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="gm-stage-kicker">🏈 ${escapeHtml(sq.awayLabel)} ${sq.awayScore} – ${escapeHtml(sq.homeLabel)} ${sq.homeScore} • ${sq.claimedCount || 0}/100 CLAIMED</span>
-                    <div style="display:flex;gap:5px;flex-wrap:wrap;">${(sq.winners || []).map((w) => `<span class="bingo-pill">${escapeHtml(w.label)}: ${escapeHtml(w.avatar)} ${escapeHtml(w.name)}</span>`).join('')}</div>
-                </div><div class="tv-sq-grid"><div class="tv-sq-hd"></div>`;
-                for (let c = 0; c < 10; c++) h += `<div class="tv-sq-hd">${sq.cols ? sq.cols[c] : '?'}</div>`;
+                const sq = d.squares || {};
+                const winners = Array.isArray(sq.winners) ? sq.winners : [];
+                const winMap = {};
+                winners.forEach((w) => { const k = `${w.r},${w.c}`; (winMap[k] = winMap[k] || []).push(w.label); });
+                const liveCol = (sq.cols && (sq.isLive || sq.isFinal || sq.awayScore > 0 || sq.homeScore > 0)) ? sq.cols.indexOf((Number(sq.awayScore) || 0) % 10) : -1;
+                const liveRow = (sq.rows && (sq.isLive || sq.isFinal || sq.awayScore > 0 || sq.homeScore > 0)) ? sq.rows.indexOf((Number(sq.homeScore) || 0) % 10) : -1;
+                const liveKey = sq.liveWinKey || ((liveRow >= 0 && liveCol >= 0) ? `${liveRow},${liveCol}` : '');
+                const aCol = /^#[0-9a-f]{3,8}$/i.test(sq.awayColor || '') ? sq.awayColor : '#1e3a8a';
+                const hCol = /^#[0-9a-f]{3,8}$/i.test(sq.homeColor || '') ? sq.homeColor : '#7f1d1d';
+                const aLogo = sq.awayLogo ? `<img src="${escapeHtml(sq.awayLogo)}" alt="">` : '';
+                const hLogo = sq.homeLogo ? `<img src="${escapeHtml(sq.homeLogo)}" alt="">` : '';
+                const prizes = sq.prizes || {};
+                const capLbl = Number(sq.maxPerPlayer || 0) > 0 ? `MAX ${sq.maxPerPlayer}/PLAYER` : 'UNLIMITED';
+                const statusBadge = sq.isFinal ? 'FINAL' : (sq.statusText || (sq.isLive ? 'LIVE' : (sq.locked ? 'LOCKED' : 'OPEN')));
+                const qLabels = sq.league === 'NHL' || sq.league === 'PWHL' ? ['P1', 'P2', 'P3', 'FINAL'] : ['Q1', 'HALF', 'Q3', 'FINAL'];
+                const qCards = qLabels.map((ql) => {
+                    const w = winners.find((x) => x.label === ql || (ql === 'HALF' && x.label === 'Q2'));
+                    const pz = prizes[ql] || (ql === 'HALF' ? prizes.Q2 : '') || '';
+                    if (w) {
+                        return `<div class="tv-sq-qcard won"><div class="qh"><span>${escapeHtml(ql)}</span><span>${w.awayDigit}–${w.homeDigit}</span></div><div class="qw">${escapeHtml(w.avatar || '🏆')} ${escapeHtml(w.name || 'OPEN')}</div><div class="qp">${escapeHtml(w.prize || pz || `${sq.awayLabel} ${w.awayScore}–${w.homeScore} ${sq.homeLabel}`)}</div></div>`;
+                    }
+                    return `<div class="tv-sq-qcard"><div class="qh"><span>${escapeHtml(ql)}</span><span>PENDING</span></div><div class="qw" style="color:#94a3b8;">${pz ? escapeHtml(pz) : '—'}</div><div class="qp">${sq.gameId ? 'Auto-awards on ESPN' : 'Select game or Score'}</div></div>`;
+                }).join('');
+
+                let h = `<div class="tv-sq-wrap">
+                    <div class="tv-sq-scorebar">
+                        <div class="tv-sq-matchup">
+                            <span class="tv-sq-tm" style="border-left:4px solid ${aCol};">${aLogo}${escapeHtml(sq.awayLabel || 'AWAY')}</span>
+                            <span class="tv-sq-sc">${Number(sq.awayScore) || 0}</span>
+                            <span style="color:#64748b;font-size:0.85rem;">@</span>
+                            <span class="tv-sq-sc">${Number(sq.homeScore) || 0}</span>
+                            <span class="tv-sq-tm" style="border-right:4px solid ${hCol};">${escapeHtml(sq.homeLabel || 'HOME')}${hLogo}</span>
+                        </div>
+                        <div class="tv-sq-meta">
+                            ${sq.league ? `<span class="bingo-pill">${escapeHtml(sq.league)}</span>` : ''}
+                            <span class="bingo-pill" style="${sq.isLive ? 'border-color:#4ade80;color:#86efac;' : ''}">${sq.isLive ? '● ' : ''}${escapeHtml(statusBadge)}</span>
+                            <span class="bingo-pill">${sq.claimedCount || 0}/100</span>
+                            <span class="bingo-pill" style="border-color:#fde047;color:#fde047;">${capLbl}</span>
+                            ${sq.gameId ? `<span class="bingo-pill" style="border-color:#38bdf8;color:#7dd3fc;">AUTO</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="tv-sq-board-area">
+                        <div class="tv-sq-corner">A/H</div>
+                        <div class="tv-sq-away-bar" style="background:linear-gradient(90deg, ${aCol}cc, #0f172a 50%, ${aCol}cc);">${aLogo}<span>${escapeHtml((sq.awayName || sq.awayLabel || 'AWAY').toUpperCase())} (LAST DIGIT)</span></div>
+                        <div class="tv-sq-home-bar" style="background:linear-gradient(180deg, ${hCol}cc, #0f172a 50%, ${hCol}cc);"><div class="tv-sq-home-inner">${hLogo}<span>${escapeHtml((sq.homeName || sq.homeLabel || 'HOME').toUpperCase())} (LAST DIGIT)</span></div></div>
+                        <div class="tv-sq-grid"><div class="tv-sq-hd" style="font-size:0.58rem;color:#94a3b8;">#</div>`;
+                for (let c = 0; c < 10; c++) h += `<div class="tv-sq-hd${c === liveCol ? ' hit' : ''}">${sq.cols ? sq.cols[c] : '?'}</div>`;
                 for (let r = 0; r < 10; r++) {
-                    h += `<div class="tv-sq-hd">${sq.rows ? sq.rows[r] : '?'}</div>`;
+                    h += `<div class="tv-sq-hd${r === liveRow ? ' hit' : ''}">${sq.rows ? sq.rows[r] : '?'}</div>`;
                     for (let c = 0; c < 10; c++) {
-                        const cell = sq.cells && sq.cells[`${r},${c}`];
-                        const isWin = winKeySet.has(`${r},${c}`);
-                        h += `<div class="tv-sq-cell${cell ? ' taken' : ''}${isWin ? ' win' : ''}">${cell ? `<span>${escapeHtml(cell.avatar || '')}</span><span>${escapeHtml((cell.name || '').slice(0,5))}</span>` : ''}</div>`;
+                        const ck = `${r},${c}`;
+                        const cell = sq.cells && sq.cells[ck];
+                        const wLabels = winMap[ck];
+                        const isLiveNow = (ck === liveKey && !sq.isFinal);
+                        const cls = `tv-sq-cell${cell ? ' taken' : ''}${wLabels ? ' win' : ''}${isLiveNow ? ' live-now' : ''}`;
+                        const wBadge = wLabels ? `<span class="tv-sq-wtag">${escapeHtml(wLabels[wLabels.length - 1] === 'FINAL' ? 'FIN' : wLabels[wLabels.length - 1])}</span>` : '';
+                        const nBadge = isLiveNow ? `<span class="tv-sq-wtag now">NOW</span>` : '';
+                        h += `<div class="${cls}">${nBadge}${wBadge}${cell ? `<span>${escapeHtml(cell.avatar || '')}</span><span>${escapeHtml((cell.name || '').slice(0,5))}</span>` : ''}</div>`;
                     }
                 }
-                h += '</div>';
+                h += `</div></div>
+                    <div class="tv-sq-qstrip">${qCards}</div>
+                    <div class="tv-sq-flash" id="tvSqFlash"></div>
+                </div>`;
                 setStageHtmlIfChanged('squares', h);
             } else if (g === 'tune') {
                 const obj = d.tune;
@@ -29805,10 +29902,21 @@
                 scheduleTuneAutoLoop('reveal');
                 return;
             }
+            if (act === 'sq_pick_game') { openSquaresPickerModal(); return; }
+            if (act === 'sq_manual_score') { openSquaresScoreModal(); return; }
+            if (act === 'sq_prizes') { openSquaresPrizesModal(); return; }
+            if (act === 'sq_unlock') {
+                arcadeState.squares.locked = false;
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) arcadeApiPost({ action: 'sq_unlock' });
+                return;
+            }
             if (act === 'sq_lock') {
                 arcadeState.squares.locked = true;
                 if (!arcadeState.squares.cols) arcadeState.squares.cols = [4,7,1,9,0,5,2,8,3,6];
                 if (!arcadeState.squares.rows) arcadeState.squares.rows = [2,8,4,0,6,3,9,1,5,7];
+                window._gmCtrlSig = '';
                 renderArcadeOverlay();
                 if (canUseBingoApi()) arcadeApiPost({ action: 'sq_lock' });
                 return;
@@ -29828,6 +29936,214 @@
             if (canUseBingoApi()) await arcadeApiPost({ action: act });
             else renderArcadeOverlay();
         }
+        let squaresAutoSyncInt = null;
+        let sqFlashTimer = null;
+        let sqLastSyncSig = '';
+        function closeSqModal() {
+            const bg = $('sqModalBg');
+            if (bg) bg.classList.remove('open');
+        }
+        if ($('sqModalBg')) $('sqModalBg').addEventListener('click', (e) => { if (e.target === $('sqModalBg')) closeSqModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sqModalBg')?.classList.contains('open')) { e.stopPropagation(); closeSqModal(); } });
+        function flashSquaresWinner(w) {
+            const el = $('tvSqFlash');
+            if (!el || !w) return;
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.95rem;color:#fde047;letter-spacing:1.5px;font-weight:700;">🎉 ${escapeHtml(w.label)} WINNER!</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:3rem;line-height:0.95;color:#fff;font-weight:700;">${escapeHtml(w.avatar || '🏆')} ${escapeHtml(w.name || 'OPEN SQUARE')}</div>` +
+                `<div style="font-family:'Oswald',sans-serif;font-size:1rem;color:#bbf7d0;margin-top:2px;">DIGITS ${w.awayDigit} – ${w.homeDigit}${w.prize ? ` • ${escapeHtml(w.prize)}` : ''}</div>`;
+            el.classList.add('show');
+            if (sqFlashTimer) clearTimeout(sqFlashTimer);
+            sqFlashTimer = setTimeout(() => { if ($('tvSqFlash')) $('tvSqFlash').classList.remove('show'); }, 5800);
+        }
+        function extractSquaresPeriodsFromGame(g) {
+            if (!g) return [];
+            const lg = String(g.league || g.leagueLabel || '').toUpperCase();
+            const isHockey = lg === 'NHL' || lg === 'PWHL';
+            const ls = g.linescores || {};
+            const aL = Array.isArray(ls.awayLines) ? ls.awayLines.map((x) => Number(x) || 0) : [];
+            const hL = Array.isArray(ls.homeLines) ? ls.homeLines.map((x) => Number(x) || 0) : [];
+            const cum = (arr, n) => arr.slice(0, n).reduce((s, v) => s + (Number(v) || 0), 0);
+            const curP = Number(g.period) || Math.max(aL.length, hL.length, 0);
+            const stTxt = String(g.clockDisplay || g.timeCenter || g.status || '');
+            const isHT = /half/i.test(stTxt);
+            const out = [];
+            if (isHockey) {
+                if (aL.length >= 1 && hL.length >= 1 && (curP >= 2 || g.isFinal)) out.push({ label: 'P1', awayScore: cum(aL, 1), homeScore: cum(hL, 1) });
+                if (aL.length >= 2 && hL.length >= 2 && (curP >= 3 || g.isFinal)) out.push({ label: 'P2', awayScore: cum(aL, 2), homeScore: cum(hL, 2) });
+                if (aL.length >= 3 && hL.length >= 3 && g.isFinal) out.push({ label: 'P3', awayScore: cum(aL, 3), homeScore: cum(hL, 3) });
+            } else if (!['MLB', 'NCAABASE', 'GOLF', 'RACING', 'UFC', 'MMA', 'BOXING'].includes(lg)) {
+                if (aL.length >= 1 && hL.length >= 1 && (curP >= 2 || isHT || g.isFinal)) out.push({ label: 'Q1', awayScore: cum(aL, 1), homeScore: cum(hL, 1) });
+                if (aL.length >= 2 && hL.length >= 2 && (curP >= 3 || isHT || g.isFinal)) out.push({ label: 'HALF', awayScore: cum(aL, 2), homeScore: cum(hL, 2) });
+                if (aL.length >= 3 && hL.length >= 3 && (curP >= 4 || g.isFinal)) out.push({ label: 'Q3', awayScore: cum(aL, 3), homeScore: cum(hL, 3) });
+            }
+            if (g.isFinal) {
+                out.push({ label: 'FINAL', awayScore: Number(g.away?.score) || 0, homeScore: Number(g.home?.score) || 0 });
+            }
+            return out;
+        }
+        async function syncSquaresFromMatchups(force = false) {
+            if (!arcadeActive || arcadeGameId !== 'squares') return;
+            const sq = arcadeState.squares || {};
+            if (!sq.gameId) return;
+            const g = (liveMatchups || []).find((m) => m && !m.isOverview && !m.isStandings && !m.isSeason && !m.isLeaders && !m.isBracket && String(m.id) === String(sq.gameId));
+            if (!g) return;
+            const aS = Number(g.away?.score) || 0;
+            const hS = Number(g.home?.score) || 0;
+            const statusText = g.isFinal ? 'FINAL' : String(g.timeCenter || g.clockDisplay || g.status || (g.isLive ? 'LIVE' : 'PREGAME')).slice(0, 32);
+            const periodLabel = g.isFinal ? 'FINAL' : (g.period ? `Q${g.period}` : '');
+            const periods = extractSquaresPeriodsFromGame(g);
+            const sig = `${g.id}|${aS}-${hS}|${g.isLive?1:0}|${g.isFinal?1:0}|${statusText}|${periods.map((p) => `${p.label}:${p.awayScore}-${p.homeScore}`).join(',')}`;
+            if (!force && sig === sqLastSyncSig) return;
+            sqLastSyncSig = sig;
+            // Optimistic local update
+            arcadeState.squares = { ...sq, awayScore: aS, homeScore: hS, isLive: !!g.isLive, isFinal: !!g.isFinal, statusText, periodLabel };
+            if (canUseBingoApi()) {
+                const res = await arcadeApiPost({
+                    action: 'sq_score', auto: true,
+                    awayScore: aS, homeScore: hS, isLive: !!g.isLive, isFinal: !!g.isFinal,
+                    statusText, periodLabel, periods
+                });
+                if (res && Array.isArray(res.newWinners) && res.newWinners.length) {
+                    flashSquaresWinner(res.newWinners[res.newWinners.length - 1]);
+                }
+            } else {
+                renderArcadeOverlay();
+            }
+        }
+        function openSquaresPickerModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const list = (liveMatchups || []).filter((g) => g && !g.isOverview && !g.isStandings && !g.isSeason && !g.isLeaders && !g.isBracket && !g.isHighlights && g.away && g.home && g.away.abbr && g.home.abbr);
+            list.sort((a, b) => (b.isLive ? 2 : (b.isPregame ? 1 : 0)) - (a.isLive ? 2 : (a.isPregame ? 1 : 0)));
+            const rowsHtml = list.length ? list.slice(0, 32).map((g) => {
+                const badge = g.isLive ? `<span style="color:#4ade80;">● LIVE</span>` : (g.isFinal ? 'FINAL' : (g.timeCenter || g.status || 'UPCOMING'));
+                const sc = (g.isLive || g.isFinal) ? `<b>${Number(g.away.score)||0}–${Number(g.home.score)||0}</b>` : 'vs';
+                return `<button type="button" class="sq-game-row" data-gid="${escapeHtml(String(g.id))}">
+                    <span style="display:flex;align-items:center;gap:7px;">
+                        <span class="bingo-pill" style="font-size:0.65rem;">${escapeHtml(String(g.leagueLabel || g.league || '').toUpperCase())}</span>
+                        ${g.away.logo ? `<img src="${escapeHtml(g.away.logo)}" alt="">` : ''}
+                        <b>${escapeHtml(g.away.abbr)}</b> ${sc} <b>${escapeHtml(g.home.abbr)}</b>
+                        ${g.home.logo ? `<img src="${escapeHtml(g.home.logo)}" alt="">` : ''}
+                    </span>
+                    <span style="font-size:0.78rem;color:#cbd5e1;">${badge}</span>
+                </button>`;
+            }).join('') : `<div style="text-align:center;color:#94a3b8;padding:16px;">No live or upcoming games loaded yet — enter a custom matchup below!</div>`;
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">🏈 PICK GAME FOR 10×10 SQUARES</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="font-size:0.8rem;color:#cbd5e1;">Selecting a live or upcoming game automatically tracks scores and awards <b>Q1 / HALF / Q3 / FINAL</b> winners from ESPN!</div>
+                <div class="sq-game-list">${rowsHtml}</div>
+                <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;display:flex;flex-direction:column;gap:7px;">
+                    <div style="font-size:0.78rem;color:#fde047;letter-spacing:0.8px;">OR ENTER CUSTOM MATCHUP</div>
+                    <div class="sq-form-grid">
+                        <input class="sq-inp" id="sqCustAway" maxlength="10" placeholder="Away (e.g. CHI)" value="${escapeHtml(arcadeState.squares?.awayLabel || '')}">
+                        <input class="sq-inp" id="sqCustHome" maxlength="10" placeholder="Home (e.g. GB)" value="${escapeHtml(arcadeState.squares?.homeLabel || '')}">
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:flex-end;">
+                        <button type="button" class="bingo-act-btn primary" id="sqCustSave">Use Custom Matchup</button>
+                    </div>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            body.querySelectorAll('.sq-game-row').forEach((btn) => {
+                btn.onclick = async () => {
+                    const g = list.find((x) => String(x.id) === btn.dataset.gid);
+                    if (!g) return;
+                    const payload = {
+                        action: 'sq_set_game',
+                        gameId: String(g.id),
+                        league: String(g.leagueLabel || g.league || '').toUpperCase(),
+                        awayLabel: g.away.abbr, homeLabel: g.home.abbr,
+                        awayName: g.away.shortName || g.away.name || g.away.abbr,
+                        homeName: g.home.shortName || g.home.name || g.home.abbr,
+                        awayLogo: g.away.logo || '', homeLogo: g.home.logo || '',
+                        awayColor: g.away.color || '#1e3a8a', homeColor: g.home.color || '#7f1d1d',
+                        awayScore: Number(g.away.score) || 0, homeScore: Number(g.home.score) || 0,
+                        isLive: !!g.isLive, isFinal: !!g.isFinal,
+                        statusText: g.isFinal ? 'FINAL' : String(g.timeCenter || g.clockDisplay || g.status || 'PREGAME')
+                    };
+                    sqLastSyncSig = '';
+                    arcadeState.squares = { ...arcadeState.squares, ...payload };
+                    closeSqModal();
+                    window._gmCtrlSig = '';
+                    renderArcadeOverlay();
+                    if (canUseBingoApi()) { await arcadeApiPost(payload); syncSquaresFromMatchups(true); }
+                };
+            });
+            $('sqCustSave').onclick = async () => {
+                const a = ($('sqCustAway').value || 'AWAY').trim().toUpperCase().slice(0, 10);
+                const h = ($('sqCustHome').value || 'HOME').trim().toUpperCase().slice(0, 10);
+                const payload = { action: 'sq_set_game', gameId: '', league: '', awayLabel: a, homeLabel: h, awayName: a, homeName: h, awayLogo: '', homeLogo: '', awayColor: '#1e3a8a', homeColor: '#7f1d1d', statusText: 'MANUAL' };
+                arcadeState.squares = { ...arcadeState.squares, ...payload };
+                closeSqModal();
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) await arcadeApiPost(payload);
+            };
+        }
+        function openSquaresScoreModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const sq = arcadeState.squares || {};
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">🔢 ENTER SCORE / AWARD QUARTER</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div class="sq-form-grid">
+                    <div><label style="font-size:0.78rem;color:#94a3b8;">${escapeHtml(sq.awayLabel || 'AWAY')} SCORE</label><input class="sq-inp" type="number" min="0" id="sqScA" value="${Number(sq.awayScore)||0}"></div>
+                    <div><label style="font-size:0.78rem;color:#94a3b8;">${escapeHtml(sq.homeLabel || 'HOME')} SCORE</label><input class="sq-inp" type="number" min="0" id="sqScH" value="${Number(sq.homeScore)||0}"></div>
+                </div>
+                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Award winner for:</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${['LIVE_ONLY', 'Q1', 'HALF', 'Q3', 'FINAL', 'P1', 'P2', 'P3'].map((lb) => `<button type="button" class="bingo-act-btn${lb === 'FINAL' ? ' primary' : ''}" data-ql="${lb}">${lb === 'LIVE_ONLY' ? 'Update Live Score' : `Award ${lb}`}</button>`).join('')}
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            body.querySelectorAll('[data-ql]').forEach((btn) => {
+                btn.onclick = async () => {
+                    const a = Math.max(0, Math.round(Number($('sqScA').value) || 0));
+                    const h = Math.max(0, Math.round(Number($('sqScH').value) || 0));
+                    const lb = btn.dataset.ql;
+                    closeSqModal();
+                    if (canUseBingoApi()) {
+                        const res = await arcadeApiPost({ action: 'sq_score', label: lb, awayScore: a, homeScore: h, force: true, isFinal: lb === 'FINAL', isLive: lb !== 'FINAL' });
+                        if (res && Array.isArray(res.newWinners) && res.newWinners.length) flashSquaresWinner(res.newWinners[res.newWinners.length - 1]);
+                    } else {
+                        arcadeState.squares.awayScore = a;
+                        arcadeState.squares.homeScore = h;
+                        renderArcadeOverlay();
+                    }
+                };
+            });
+        }
+        function openSquaresPrizesModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const sq = arcadeState.squares || {};
+            const pr = sq.prizes || {};
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">🏆 QUARTER PRIZES &amp; SQUARE LIMIT</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div class="sq-form-grid">
+                    <div><label style="font-size:0.76rem;color:#94a3b8;">Q1 PRIZE</label><input class="sq-inp" id="sqPzQ1" maxlength="28" placeholder="e.g. $25 Tab" value="${escapeHtml(pr.Q1 || '')}"></div>
+                    <div><label style="font-size:0.76rem;color:#94a3b8;">HALF (Q2) PRIZE</label><input class="sq-inp" id="sqPzQ2" maxlength="28" placeholder="e.g. $25 Tab" value="${escapeHtml(pr.HALF || '')}"></div>
+                    <div><label style="font-size:0.76rem;color:#94a3b8;">Q3 PRIZE</label><input class="sq-inp" id="sqPzQ3" maxlength="28" placeholder="e.g. $25 Tab" value="${escapeHtml(pr.Q3 || '')}"></div>
+                    <div><label style="font-size:0.76rem;color:#94a3b8;">FINAL PRIZE</label><input class="sq-inp" id="sqPzFin" maxlength="28" placeholder="e.g. $100 Tab" value="${escapeHtml(pr.FINAL || '')}"></div>
+                </div>
+                <div>
+                    <label style="font-size:0.76rem;color:#94a3b8;">MAX SQUARES PER PLAYER (0 = UNLIMITED)</label>
+                    <input class="sq-inp" type="number" min="0" max="100" id="sqMaxCap" value="${Number(sq.maxPerPlayer || 0)}">
+                </div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button type="button" class="bingo-act-btn primary" id="sqPzSave">Save Settings</button>
+                </div>`;
+            bg.classList.add('open');
+            $('sqMClose').onclick = closeSqModal;
+            $('sqPzSave').onclick = async () => {
+                const payload = {
+                    action: 'sq_set_prizes',
+                    prizes: { Q1: $('sqPzQ1').value.trim(), HALF: $('sqPzQ2').value.trim(), Q3: $('sqPzQ3').value.trim(), FINAL: $('sqPzFin').value.trim() },
+                    maxPerPlayer: Math.max(0, Math.min(100, Math.floor(Number($('sqMaxCap').value) || 0)))
+                };
+                arcadeState.squares = { ...arcadeState.squares, prizes: payload.prizes, maxPerPlayer: payload.maxPerPlayer };
+                closeSqModal();
+                renderArcadeOverlay();
+                if (canUseBingoApi()) await arcadeApiPost(payload);
+            };
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -29840,6 +30156,7 @@
             clearTunePhaseTimer();
             stopTuneAudio();
             gmTuneLastPlayedKey = '';
+            if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
             window._gmLastRailHtml = '';
@@ -29851,6 +30168,10 @@
             document.body.classList.add('games-active');
             if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
             renderArcadeOverlay();
+            if (arcadeGameId === 'squares') {
+                squaresAutoSyncInt = setInterval(() => { if (arcadeActive && arcadeGameId === 'squares') syncSquaresFromMatchups(); }, 12000);
+                setTimeout(() => syncSquaresFromMatchups(true), 1200);
+            }
             if (arcadeGameId === 'tune') {
                 if (canUseBingoApi()) {
                     arcadeApiPost({ action: 'host_sync', activeGame: 'tune', enabledGames: getEnabledGamesList(), holidayTheme: resolveBingoHolidayKey() })
@@ -29871,6 +30192,9 @@
         }
         function exitArcadeGame() {
             if (!arcadeActive) return;
+            closeSqModal();
+            if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
+            if (sqFlashTimer) { clearTimeout(sqFlashTimer); sqFlashTimer = null; }
             clearTunePhaseTimer();
             stopTuneAudio();
             clearDerbyTimers();
