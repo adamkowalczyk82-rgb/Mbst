@@ -473,16 +473,109 @@ function rollDerbyHorses(prevHorses, customNames = []) {
     return DERBY_HORSES.map((slot, i) => ({ ...slot, name: names[i] || slot.name, odds: oddsShuf[i] }));
 }
 
-const DEFAULT_WHEEL_SLICES = [
-    { label: 'FREE APP', color: '#dc2626' },
-    { label: '$2 OFF DRAFT', color: '#15803d' },
-    { label: 'HOUSE SHOT', color: '#ca8a04' },
-    { label: 'SPIN AGAIN', color: '#2563eb' },
-    { label: '50% OFF TAB', color: '#7c3aed' },
-    { label: 'FREE WINGS', color: '#ea580c' },
-    { label: 'BAR MERCH', color: '#0f766e' },
-    { label: 'HIGH FIVE', color: '#475569' }
-];
+const WHEEL_COLORS = ['#dc2626', '#15803d', '#ca8a04', '#2563eb', '#7c3aed', '#ea580c', '#0f766e', '#db2777', '#4f46e5', '#0891b2', '#65a30d', '#475569'];
+const WHEEL_PRESETS = {
+    happy_hour: {
+        name: 'Happy Hour',
+        slices: [
+            { label: 'FREE APP', color: '#dc2626', weight: 1 },
+            { label: '$2 OFF DRAFT', color: '#15803d', weight: 2 },
+            { label: 'HOUSE SHOT', color: '#ca8a04', weight: 1 },
+            { label: 'SPIN AGAIN', color: '#2563eb', weight: 2 },
+            { label: '50% OFF TAB', color: '#7c3aed', weight: 1 },
+            { label: 'FREE WINGS', color: '#ea580c', weight: 1 },
+            { label: 'BAR MERCH', color: '#0f766e', weight: 1 },
+            { label: 'HIGH FIVE', color: '#475569', weight: 2 }
+        ]
+    },
+    gameday: {
+        name: 'Game Day Specials',
+        slices: [
+            { label: 'TD SHOT', color: '#dc2626', weight: 1 },
+            { label: 'BOGO WINGS', color: '#ea580c', weight: 1 },
+            { label: '$3 DOMESTIC', color: '#15803d', weight: 2 },
+            { label: 'FREE NACHOS', color: '#ca8a04', weight: 1 },
+            { label: '2X POINTS', color: '#7c3aed', weight: 2 },
+            { label: 'SPIN AGAIN', color: '#2563eb', weight: 2 },
+            { label: '$25 BAR TAB', color: '#0f766e', weight: 1 },
+            { label: 'LOUD CHEER', color: '#475569', weight: 1 }
+        ]
+    },
+    tab_raffle: {
+        name: 'Tab & Swag Raffle',
+        slices: [
+            { label: '$50 BAR TAB', color: '#ca8a04', weight: 1 },
+            { label: '$25 BAR TAB', color: '#15803d', weight: 2 },
+            { label: '$10 BAR TAB', color: '#2563eb', weight: 3 },
+            { label: 'BAR T-SHIRT', color: '#dc2626', weight: 2 },
+            { label: 'FREE PITCHER', color: '#ea580c', weight: 1 },
+            { label: 'FREE PIZZA', color: '#db2777', weight: 1 },
+            { label: 'MYSTERY PRIZE', color: '#7c3aed', weight: 1 },
+            { label: 'SPIN AGAIN', color: '#0f766e', weight: 2 }
+        ]
+    },
+    party_dare: {
+        name: 'Party & Trivia Bonus',
+        slices: [
+            { label: 'PICK NEXT SONG', color: '#2563eb', weight: 2 },
+            { label: 'TRIVIA +500', color: '#ca8a04', weight: 1 },
+            { label: 'GROUP CHEERS', color: '#15803d', weight: 2 },
+            { label: 'FREE SHOT', color: '#dc2626', weight: 1 },
+            { label: 'BARTENDER PICK', color: '#7c3aed', weight: 1 },
+            { label: 'STEAL A PRIZE', color: '#ea580c', weight: 1 },
+            { label: 'HIGH FIVE', color: '#475569', weight: 1 },
+            { label: 'SPIN AGAIN', color: '#0f766e', weight: 2 }
+        ]
+    }
+};
+const DEFAULT_WHEEL_SLICES = WHEEL_PRESETS.happy_hour.slices;
+function sanitizeWheelSlices(raw) {
+    if (!Array.isArray(raw)) return DEFAULT_WHEEL_SLICES.map((s) => ({ ...s }));
+    const cleaned = raw.slice(0, 12).map((s, i) => ({
+        label: String(typeof s === 'string' ? s : (s?.label || `PRIZE ${i + 1}`)).trim().slice(0, 18).toUpperCase() || `PRIZE ${i + 1}`,
+        color: /^#[0-9a-f]{3,8}$/i.test(String(s?.color || '')) ? String(s.color) : WHEEL_COLORS[i % WHEEL_COLORS.length],
+        weight: Math.max(1, Math.min(5, Math.floor(Number(s?.weight) || 1)))
+    }));
+    return cleaned.length >= 2 ? cleaned : DEFAULT_WHEEL_SLICES.map((s) => ({ ...s }));
+}
+function defaultWheelState() {
+    return {
+        preset: 'happy_hour',
+        slices: DEFAULT_WHEEL_SLICES.map((s) => ({ ...s })),
+        lastIdx: -1,
+        spins: 0,
+        targetAngle: 0,
+        spinStartedAt: 0,
+        spinDurationMs: 4600,
+        removeOnWin: false,
+        winnerPlayer: null,
+        claimCode: '',
+        history: []
+    };
+}
+function normalizeWheel(wh) {
+    const base = defaultWheelState();
+    const out = { ...base, ...(wh || {}) };
+    out.slices = sanitizeWheelSlices(out.slices);
+    out.lastIdx = Number.isFinite(Number(out.lastIdx)) && Number(out.lastIdx) < out.slices.length ? Number(out.lastIdx) : -1;
+    out.spins = Math.max(0, Math.floor(Number(out.spins) || 0));
+    out.targetAngle = Number(out.targetAngle) || 0;
+    out.spinStartedAt = Number(out.spinStartedAt) || 0;
+    out.spinDurationMs = 4600;
+    out.removeOnWin = !!out.removeOnWin;
+    if (!Array.isArray(out.history)) out.history = [];
+    out.preset = WHEEL_PRESETS[out.preset] ? out.preset : (out.preset === 'custom' ? 'custom' : 'happy_hour');
+    return out;
+}
+function pickWeightedSliceIdx(slices) {
+    const total = slices.reduce((sum, s) => sum + Math.max(1, Number(s.weight) || 1), 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < slices.length; i++) {
+        r -= Math.max(1, Number(slices[i].weight) || 1);
+        if (r <= 0) return i;
+    }
+    return slices.length - 1;
+}
 
 const ALLOWED_HOLIDAYS = ['', 'xmas', 'tgiv', 'nye', 'stpat', 'halloween', 'july4', 'patriotic', 'sb', 'worldseries', 'nbafinals', 'stanleycup', 'marchmadness', 'opening'];
 
@@ -666,7 +759,7 @@ function emptyRoom(code) {
         keno: { round: 1, phase: 'picking', drawn: [], picks: {} },
         polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
         derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
-        wheel: { slices: DEFAULT_WHEEL_SLICES, lastIdx: -1, spins: 0, targetAngle: 0 }
+        wheel: defaultWheelState()
     };
 }
 
@@ -965,10 +1058,24 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
             betCounts: countVotes(state.derby.bets, DERBY_HORSES.length),
             totalBets: Object.keys(state.derby.bets || {}).length
         },
-        wheel: {
-            slices: state.wheel.slices || DEFAULT_WHEEL_SLICES,
-            lastIdx: state.wheel.lastIdx, spins: state.wheel.spins || 0, targetAngle: state.wheel.targetAngle || 0
-        }
+        wheel: (() => {
+            const wh = normalizeWheel(state.wheel);
+            return {
+                preset: wh.preset,
+                presetName: WHEEL_PRESETS[wh.preset]?.name || 'Custom Wheel',
+                presets: Object.entries(WHEEL_PRESETS).map(([id, p]) => ({ id, name: p.name })),
+                slices: wh.slices,
+                lastIdx: wh.lastIdx,
+                spins: wh.spins,
+                targetAngle: wh.targetAngle,
+                spinStartedAt: wh.spinStartedAt,
+                spinDurationMs: wh.spinDurationMs,
+                removeOnWin: wh.removeOnWin,
+                winnerPlayer: wh.winnerPlayer || null,
+                claimCode: wh.claimCode || '',
+                history: wh.history.slice(0, 10)
+            };
+        })()
     };
 }
 
@@ -2016,22 +2123,77 @@ module.exports = async (req, res) => {
 
             // ---- PRIZE WHEEL ----
             if (action === 'wheel_spin') {
-                const slices = state.wheel.slices || DEFAULT_WHEEL_SLICES;
-                const pick = Math.floor(Math.random() * slices.length);
+                const wh = normalizeWheel(state.wheel);
+                const slices = wh.slices;
+                const pick = pickWeightedSliceIdx(slices);
                 const seg = 360 / slices.length;
-                const spins = (state.wheel.spins || 0) + 1;
-                state.wheel.lastIdx = pick;
-                state.wheel.spins = spins;
-                state.wheel.targetAngle = spins * 1800 + (360 - (pick * seg + seg / 2));
+                const spins = wh.spins + 1;
+                const jitter = (Math.random() - 0.5) * seg * 0.58;
+                const targetAngle = spins * 1800 + (360 - (pick * seg + seg / 2 + jitter));
+                let winnerPlayer = null;
+                if (body.drawPlayer) {
+                    const pList = Object.values(state.players || {});
+                    if (pList.length) {
+                        const wp = pList[Math.floor(Math.random() * pList.length)];
+                        winnerPlayer = { name: wp.name, avatar: wp.avatar || '🎉' };
+                    }
+                }
+                const claimCode = `MB-${1000 + Math.floor(Math.random() * 9000)}`;
+                const winSlice = slices[pick];
+                wh.lastIdx = pick;
+                wh.spins = spins;
+                wh.targetAngle = Math.round(targetAngle * 10) / 10;
+                wh.spinStartedAt = Date.now();
+                wh.winnerPlayer = winnerPlayer;
+                wh.claimCode = claimCode;
+                wh.history = [
+                    { spin: spins, label: winSlice.label, color: winSlice.color, playerName: winnerPlayer?.name || '', playerAvatar: winnerPlayer?.avatar || '', at: Date.now() },
+                    ...wh.history
+                ].slice(0, 12);
+                state.wheel = wh;
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'wheel', true));
+                return;
+            }
+            if (action === 'wheel_preset') {
+                const key = String(body.preset || 'happy_hour');
+                const p = WHEEL_PRESETS[key];
+                if (p) {
+                    state.wheel = { ...defaultWheelState(), preset: key, slices: p.slices.map((s) => ({ ...s })) };
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'wheel', true));
+                return;
+            }
+            if (action === 'wheel_remove_last') {
+                const wh = normalizeWheel(state.wheel);
+                if (wh.lastIdx >= 0 && wh.slices.length > 2) {
+                    wh.slices.splice(wh.lastIdx, 1);
+                    wh.lastIdx = -1;
+                    wh.winnerPlayer = null;
+                    wh.claimCode = '';
+                    wh.preset = 'custom';
+                    state.wheel = wh;
+                }
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'wheel', true));
+                return;
+            }
+            if (action === 'wheel_reset') {
+                const wh = normalizeWheel(state.wheel);
+                state.wheel = { ...wh, lastIdx: -1, spins: 0, targetAngle: 0, spinStartedAt: 0, winnerPlayer: null, claimCode: '', history: [] };
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'wheel', true));
                 return;
             }
             if (action === 'wheel_slices' && Array.isArray(body.slices) && body.slices.length >= 2) {
-                state.wheel.slices = body.slices.slice(0, 10).map((s, i) => ({
-                    label: String(s.label || s).slice(0, 18).toUpperCase(),
-                    color: s.color || DEFAULT_WHEEL_SLICES[i % DEFAULT_WHEEL_SLICES.length].color
-                }));
+                const wh = normalizeWheel(state.wheel);
+                wh.slices = sanitizeWheelSlices(body.slices);
+                wh.preset = 'custom';
+                wh.lastIdx = -1;
+                wh.winnerPlayer = null;
+                wh.claimCode = '';
+                state.wheel = wh;
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'wheel', true));
                 return;

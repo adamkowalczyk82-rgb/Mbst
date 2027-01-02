@@ -206,6 +206,16 @@
   .horse-btn.sel { border-color: var(--acc); background: rgba(255,215,0,0.18); }
   .horse-num { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; border: 1.5px solid #fff; margin-right: 6px; }
 
+  /* Prize Wheel phone card */
+  .wh-win { border-radius: 14px; padding: 14px; text-align: center; background: linear-gradient(145deg, var(--wh-c, #1e3a8a), #0b1428 85%); border: 2px solid #ffd700; }
+  .wh-win-lbl { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; color: #fff; line-height: 1; margin: 4px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+  .wh-code { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 8px; background: #0b1428; border: 1.5px dashed #ffd700; color: #fde047; font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1.4px; font-size: 0.85rem; }
+  .wh-you { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: #14532d; border: 1.5px solid #4ade80; color: #dcfce7; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.9rem; }
+  .wh-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wh-item { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 6px 8px; border-radius: 8px; background: #0b1428; border: 1px solid rgba(255,255,255,0.14); font-family: 'Oswald', sans-serif; font-size: 0.74rem; color: #f8fafc; }
+  .wh-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid #fff; }
+  .wh-hist { display: flex; flex-direction: column; gap: 4px; }
+
   .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; background: #0c1426; border: 1px solid rgba(255,255,255,0.1); }
   .toast { text-align: center; font-size: 0.82rem; font-weight: 700; color: #fde047; min-height: 1.1em; }
   .err { color: #fca5a5; font-size: 0.85rem; text-align: center; font-weight: 700; min-height: 1em; }
@@ -661,12 +671,28 @@
       </div>`;
       mt.querySelectorAll('.horse-btn').forEach((b) => { b.onclick = () => { apiPost({ action: 'derby_bet', horseIdx: Number(b.dataset.h) }); toast('Bet placed — watch the TV!'); }; });
     } else if (curGame === 'wheel') {
-      const wh = st.wheel;
-      const win = wh.lastIdx >= 0 ? wh.slices[wh.lastIdx] : null;
-      mt.innerHTML = `<div class="card" style="text-align:center;">
-        <div class="kicker">BAR PRIZE WHEEL</div>
-        <div class="title" style="font-size:2rem;margin:14px 0;">${win ? `🎉 ${esc(win.label)}` : 'WATCH THE TV SPIN!'}</div>
-        <div style="font-size:0.86rem;color:#cbd5e1;">Show this screen to your bartender if your name is called!</div>
+      const wh = st.wheel || {};
+      const slices = Array.isArray(wh.slices) ? wh.slices : [];
+      const win = wh.lastIdx >= 0 ? slices[wh.lastIdx] : null;
+      const totW = Math.max(1, slices.reduce((s, x) => s + Math.max(1, Number(x.weight) || 1), 0));
+      const isMe = !!(wh.winnerPlayer && me.name && wh.winnerPlayer.name === me.name);
+      mt.innerHTML = `<div class="card">
+        <div class="kicker">🎡 ${esc(wh.presetName || 'PRIZE WHEEL')} • ${slices.length} SLICES • SPIN #${Number(wh.spins || 0)}</div>
+        <div class="wh-win" style="--wh-c:${esc(win ? win.color : '#1e3a8a')};">
+          <div style="font-family:'Oswald',sans-serif;font-size:0.72rem;letter-spacing:1.2px;color:#fde047;font-weight:700;">${win ? '🎉 LATEST WINNING SLICE' : 'WATCH THE BIG TV!'}</div>
+          <div class="wh-win-lbl">${win ? esc(win.label) : 'READY TO SPIN!'}</div>
+          ${wh.winnerPlayer ? `<div style="font-family:'Oswald',sans-serif;font-size:0.95rem;color:#dcfce7;font-weight:700;margin-top:4px;">${esc(wh.winnerPlayer.avatar || '🎉')} ${esc(wh.winnerPlayer.name)}</div>` : ''}
+          ${wh.claimCode ? `<div class="wh-code">CLAIM CODE: ${esc(wh.claimCode)}</div>` : ''}
+          ${isMe ? `<div class="wh-you">🏆 THAT'S YOU! SHOW THIS SCREEN TO YOUR BARTENDER!</div>` : ''}
+        </div>
+        <div class="kicker" style="margin-top:2px;">PRIZES ON THE WHEEL</div>
+        <div class="wh-list">
+          ${slices.map((s) => {
+            const pct = Math.round((Math.max(1, Number(s.weight) || 1) / totW) * 100);
+            return `<div class="wh-item"><span style="display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span class="wh-dot" style="background:${esc(s.color)};"></span>${esc(s.label)}</span><span style="color:#fde047;font-size:0.68rem;">${pct}%</span></div>`;
+          }).join('')}
+        </div>
+        ${(wh.history && wh.history.length) ? `<div class="kicker" style="margin-top:2px;">RECENT SPINS</div><div class="wh-hist">${wh.history.slice(0, 4).map((h) => `<div class="stat-row"><span><span class="wh-dot" style="display:inline-block;background:${esc(h.color||'#ffd700')};margin-right:6px;"></span>${esc(h.label)}</span><span style="color:#94a3b8;font-size:0.72rem;">${h.playerName ? `${esc(h.playerAvatar||'🎉')} ${esc(h.playerName)}` : `#${Number(h.spin||0)}`}</span></div>`).join('')}</div>` : ''}
       </div>`;
     }
   }
@@ -729,7 +755,7 @@
       keno: { round: 1, phase: 'picking', drawn: [4,12,22,33,48,60,72], playersPicked: 14, top: [] },
       polls: { idx: 0, closed: false, q: { q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },
       derby: { round: 1, phase: 'betting', horses: [{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1'}], winnerIdx: -1 },
-      wheel: { slices: [{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'}], lastIdx: 0 }
+      wheel: { preset: 'happy_hour', presetName: 'Happy Hour', slices: [{label:'FREE APP',color:'#dc2626',weight:1},{label:'$2 OFF DRAFT',color:'#15803d',weight:2},{label:'HOUSE SHOT',color:'#ca8a04',weight:1},{label:'SPIN AGAIN',color:'#2563eb',weight:2},{label:'50% OFF TAB',color:'#7c3aed',weight:1},{label:'FREE WINGS',color:'#ea580c',weight:1},{label:'BAR MERCH',color:'#0f766e',weight:1},{label:'HIGH FIVE',color:'#475569',weight:2}], lastIdx: 5, spins: 4, winnerPlayer: { name: 'COACH MIKE', avatar: '🔥' }, claimCode: 'MB-4821', history: [{spin:4,label:'FREE WINGS',color:'#ea580c',playerName:'COACH MIKE',playerAvatar:'🔥'},{spin:3,label:'$2 OFF DRAFT',color:'#15803d',playerName:'SARAH',playerAvatar:'⚡'},{spin:2,label:'BAR MERCH',color:'#0f766e',playerName:'DANNY',playerAvatar:'🍺'}] }
     };
     if (demo === 'hub') { lastState = base; renderHub(base); show('scrHub'); }
     else { curGame = demo; if (params.get('rules') === '1') maybeShowRules(demo, true); show('scrPlay'); renderGame(base); }

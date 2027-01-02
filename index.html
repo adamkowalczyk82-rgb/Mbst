@@ -5323,11 +5323,34 @@
         .tv-tune-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gm-acc), #ec4899); transition: width 0.2s linear; }
         .tv-tune-sel { padding: 5px 9px; border-radius: 6px; background: #0d1629; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.26); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase; }
 
-        /* Prize Wheel */
-        .tv-wheel-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; gap: 22px; flex-wrap: wrap; }
-        .tv-wheel-box { position: relative; width: min(390px, 60vh); height: min(390px, 60vh); flex-shrink: 0; }
-        .tv-wheel-svg { width: 100%; height: 100%; transition: transform 4.2s cubic-bezier(.15,.82,.22,1); }
-        .tv-wheel-ptr { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 28px solid #fff; z-index: 4; }
+        /* Prize Wheel (Zero-flicker: no backdrop-filter or mix-blend-mode) */
+        .tv-wheel-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr); align-items: center; gap: clamp(14px, 2vw, 28px); flex: 1 1 0; min-height: 0; width: 100%; }
+        .tv-wheel-left { display: flex; align-items: center; justify-content: center; min-height: 0; height: 100%; position: relative; }
+        .tv-wheel-box { position: relative; width: min(440px, 66vh, 100%); aspect-ratio: 1 / 1; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle, #1e293b 62%, #0b1220 100%); padding: 12px; box-shadow: 0 18px 46px rgba(0,0,0,0.72), 0 0 0 4px #b45309, 0 0 0 7px #fde047; }
+        .tv-wheel-bulbs { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+        .tv-wh-bulb { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #facc15; transform: translate(-50%, -50%); animation: whBulbAlt 1.1s steps(2, end) infinite; }
+        .tv-wh-bulb.b { background: #fff; box-shadow: 0 0 8px #fbbf24; animation-delay: 0.55s; }
+        @keyframes whBulbAlt { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .tv-wheel-svg { width: 100%; height: 100%; display: block; border-radius: 50%; transition: transform 4.6s cubic-bezier(.12,.82,.18,1); }
+        .tv-wheel-ptr { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); transform-origin: 50% 8px; z-index: 6; width: 42px; height: 50px; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.75)); transition: transform 0.08s ease-out; pointer-events: none; }
+        .tv-wheel-ptr.tick { transform: translateX(-50%) rotate(-22deg); }
+        .tv-wheel-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #334155 0%, #0b1220 70%, #020617 100%); border: 5px solid #f59e0b; box-shadow: 0 6px 18px rgba(0,0,0,0.75), inset 0 0 0 2px rgba(254,240,138,0.65); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 1px; color: #fde047; z-index: 5; pointer-events: none; }
+        .tv-wheel-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 100%; justify-content: center; }
+        .tv-wh-card { border-radius: 14px; background: linear-gradient(145deg, #0f172a 0%, #0b1428 100%); border: 2px solid var(--wh-c, #ffd700); padding: 14px 16px; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.45); }
+        .tv-wh-kicker { font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; color: #fde047; text-transform: uppercase; }
+        .tv-wh-prize { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 5.4vh, 3.6rem); line-height: 0.92; color: #fff; margin-top: 4px; text-shadow: 0 3px 10px rgba(0,0,0,0.65); }
+        .tv-wh-player { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #14532d; border: 1.5px solid #4ade80; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; color: #dcfce7; }
+        .tv-wh-code { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 7px; background: #1e293b; border: 1px dashed rgba(255,215,0,0.6); font-family: 'Oswald', sans-serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 1.2px; color: #fde047; }
+        .tv-wh-hist { border-radius: 12px; background: #0a1020; border: 1.5px solid rgba(255,255,255,0.14); padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; max-height: 185px; overflow-y: auto; }
+        .tv-wh-hist-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'Oswald', sans-serif; font-size: 0.78rem; color: #e2e8f0; }
+        .tv-wh-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid #fff; }
+        .tv-wh-flash { display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 40; padding: 16px 30px; border-radius: 16px; background: #14532d; border: 3px solid #ffd700; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.9); pointer-events: none; }
+        .tv-wh-flash.show { display: block; }
+        body.rotated-90 .tv-wheel-wrap { grid-template-columns: 1fr; gap: 16px; align-content: center; }
+        body.rotated-90 .tv-wheel-box { width: min(510px, 76vw); }
+        body.rotated-90 .tv-wheel-hub { width: 82px; height: 82px; font-size: 1.75rem; }
+        body.rotated-90 .tv-wheel-right { height: auto; }
+        body.rotated-90 .tv-wh-hist { max-height: 180px; }
 
         body.rotated-90 .gm-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
         body.rotated-90 .gm-side { flex-direction: row; align-items: stretch; max-height: 120px; }
@@ -28779,7 +28802,28 @@
             keno: { round: 1, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72], playersPicked: 14, top: [{name:'MIKE',avatar:'🔥',hits:6,count:8},{name:'SARAH',avatar:'⚡',hits:5,count:8},{name:'DANNY',avatar:'🍺',hits:4,count:8}] },
             polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
             derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses:[{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1',payouts:{win:175,place:88,show:44}},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1',payouts:{win:200,place:100,show:50}},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1',payouts:{win:225,place:113,show:56}},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1',payouts:{win:250,place:125,show:63}},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1',payouts:{win:275,place:138,show:69}},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1',payouts:{win:300,place:150,show:75}},{id:6,name:'SOUTH SIDE',color:'#ea580c',text:'#0b1220',num:7,odds:'10-1',payouts:{win:350,place:175,show:88}},{id:7,name:'MIDNIGHT BAR',color:'#ec4899',text:'#0b1220',num:8,odds:'12-1',payouts:{win:400,place:200,show:100}}], order:[], winnerIdx:-1, winners:[], raceStartedAt:0, raceDurationMs:8500, raceSeed:0, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
-            wheel: { slices:[{label:'FREE APP',color:'#dc2626'},{label:'$2 OFF DRAFT',color:'#15803d'},{label:'HOUSE SHOT',color:'#ca8a04'},{label:'SPIN AGAIN',color:'#2563eb'},{label:'50% OFF TAB',color:'#7c3aed'},{label:'FREE WINGS',color:'#ea580c'},{label:'BAR MERCH',color:'#0f766e'},{label:'HIGH FIVE',color:'#475569'}], lastIdx: 0, spins: 0, targetAngle: 0 }
+            wheel: {
+                preset: 'happy_hour', presetName: 'Happy Hour',
+                presets: [{id:'happy_hour',name:'Happy Hour'},{id:'gameday',name:'Game Day Specials'},{id:'tab_raffle',name:'Tab & Swag Raffle'},{id:'party_dare',name:'Party & Trivia Bonus'}],
+                slices: [
+                    {label:'FREE APP',color:'#dc2626',weight:1},
+                    {label:'$2 OFF DRAFT',color:'#15803d',weight:2},
+                    {label:'HOUSE SHOT',color:'#ca8a04',weight:1},
+                    {label:'SPIN AGAIN',color:'#2563eb',weight:2},
+                    {label:'50% OFF TAB',color:'#7c3aed',weight:1},
+                    {label:'FREE WINGS',color:'#ea580c',weight:1},
+                    {label:'BAR MERCH',color:'#0f766e',weight:1},
+                    {label:'HIGH FIVE',color:'#475569',weight:2}
+                ],
+                lastIdx: 5, spins: 4, targetAngle: 1552, spinStartedAt: 0, spinDurationMs: 4600,
+                removeOnWin: false, winnerPlayer: { name: 'SARAH', avatar: '⚡' }, claimCode: 'MB-4821',
+                history: [
+                    { spin: 4, label: 'FREE WINGS', color: '#ea580c', playerName: 'SARAH', playerAvatar: '⚡' },
+                    { spin: 3, label: '$2 OFF DRAFT', color: '#15803d', playerName: 'MIKE', playerAvatar: '🔥' },
+                    { spin: 2, label: 'BAR MERCH', color: '#0f766e', playerName: 'DANNY', playerAvatar: '🍺' },
+                    { spin: 1, label: 'FREE APP', color: '#dc2626', playerName: 'KELLY', playerAvatar: '🏆' }
+                ]
+            }
         };
 
         function getEnabledGamesList() {
@@ -29049,22 +29093,47 @@
             if (pill) { pill.textContent = `${th.icon} ${th.badge.replace('BINGO', 'GAMES')}`; pill.style.display = ''; }
             return th;
         }
+        function buildWheelBulbsHtml() {
+            const count = 24;
+            let out = '';
+            for (let i = 0; i < count; i++) {
+                const ang = (i / count) * Math.PI * 2 - Math.PI / 2;
+                const x = (50 + 48.2 * Math.cos(ang)).toFixed(2);
+                const y = (50 + 48.2 * Math.sin(ang)).toFixed(2);
+                out += `<span class="tv-wh-bulb${i % 2 ? ' b' : ''}" style="left:${x}%;top:${y}%;"></span>`;
+            }
+            return out;
+        }
+        const WHEEL_PTR_SVG = `<svg viewBox="0 0 42 50" width="42" height="50" aria-hidden="true"><defs><linearGradient id="whPtrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><path d="M21 48 L5 14 A17 17 0 1 1 37 14 Z" fill="url(#whPtrG)" stroke="#fff" stroke-width="2.5"/><circle cx="21" cy="14" r="6" fill="#7f1d1d" stroke="#fde047" stroke-width="2"/></svg>`;
         function buildWheelSvg(slices) {
             const n = Math.max(2, slices.length);
             const seg = 360 / n;
-            const cx = 200, cy = 200, r = 188;
+            const cx = 200, cy = 200, r = 186;
+            const fsz = n >= 11 ? 13 : (n >= 9 ? 14 : (n <= 4 ? 19 : 15.5));
             const paths = slices.map((s, i) => {
                 const a0 = (i * seg - 90) * Math.PI / 180;
                 const a1 = ((i + 1) * seg - 90) * Math.PI / 180;
                 const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
                 const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+                const large = seg > 180 ? 1 : 0;
                 const ma = ((i + 0.5) * seg - 90) * Math.PI / 180;
-                const tx = cx + 116 * Math.cos(ma), ty = cy + 116 * Math.sin(ma);
+                const tx = cx + 114 * Math.cos(ma), ty = cy + 114 * Math.sin(ma);
                 const rot = (i + 0.5) * seg;
-                return `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${s.color}" stroke="#fff" stroke-width="3"/>
-                <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-family="Oswald,sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot > 180 ? rot + 90 : rot - 90} ${tx.toFixed(1)} ${ty.toFixed(1)})">${escapeHtml(s.label)}</text>`;
+                const px = cx + (r - 6) * Math.cos(a0), py = cy + (r - 6) * Math.sin(a0);
+                const lbl = String(s.label || '').slice(0, 16);
+                return `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${large},1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${s.color}" stroke="#f8fafc" stroke-width="3"/>
+                <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-family="Oswald,sans-serif" font-weight="700" font-size="${fsz}" letter-spacing="0.4" text-anchor="middle" dominant-baseline="middle" stroke="rgba(0,0,0,0.45)" stroke-width="2" paint-order="stroke" transform="rotate(${rot > 180 ? rot + 90 : rot - 90} ${tx.toFixed(1)} ${ty.toFixed(1)})">${escapeHtml(lbl)}</text>
+                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>`;
             }).join('');
-            return `<svg class="tv-wheel-svg" id="tvWheelSvg" viewBox="0 0 400 400" style="transform:rotate(${arcadeState.wheel.targetAngle || 0}deg);">${paths}<circle cx="200" cy="200" r="28" fill="#0b1220" stroke="#fbbf24" stroke-width="5"/><text x="200" y="201" fill="#fde047" font-family="Oswald,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="middle">SPIN</text></svg>`;
+            return `<svg class="tv-wheel-svg" id="tvWheelSvg" viewBox="0 0 400 400" style="transform:rotate(${arcadeState.wheel.targetAngle || 0}deg);">
+                <defs>
+                    <radialGradient id="whShade" cx="50%" cy="50%" r="50%"><stop offset="68%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,0.36)"/></radialGradient>
+                    <radialGradient id="whHub" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#334155"/><stop offset="70%" stop-color="#0b1220"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+                </defs>
+                ${paths}
+                <circle cx="200" cy="200" r="${r}" fill="url(#whShade)" pointer-events="none"/>
+                <circle cx="200" cy="200" r="${r}" fill="none" stroke="#fde047" stroke-width="5"/>
+            </svg>`;
         }
         const DERBY_COATS = [
             { body: '#5c3317', shade: '#3e210e', mane: '#111827', socks: '#f8fafc', blaze: true,  spots: false, dapple: false, star: false }, // 1 Bay
@@ -29467,7 +29536,8 @@
                 g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
                 g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
-                g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : ''
+                g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : '',
+                g === 'wheel' ? (() => { const wh = arcadeState.wheel || {}; return `${wh.preset||'happy_hour'}:${wh.removeOnWin?1:0}:${(wh.slices||[]).length}:${wh.lastIdx}`; })() : ''
             ].join('|');
             if (window._gmCtrlSig === sig) return;
             window._gmCtrlSig = sig;
@@ -29506,12 +29576,24 @@
                 const thLbl = dr.trackTheme === 'dirt' ? '🏜 Dirt' : (dr.trackTheme === 'mud' ? '🌧 Mud' : '🌿 Turf');
                 cHtml = `<button class="bingo-act-btn" data-act="derby_auto">${gmDerbyAuto ? 'Auto: ON' : 'Auto: OFF'}</button><button class="bingo-act-btn" data-act="derby_theme">${thLbl}</button><button class="bingo-act-btn" data-act="derby_custom">✏️ Horses</button><button class="bingo-act-btn primary" data-act="derby_race"${isDerbyRacing ? ' disabled style="opacity:0.6;"' : ''}>${isDerbyRacing ? '🏁 Racing…' : '🔔 Start Race!'}</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
             }
-            else if (g === 'wheel') cHtml = `<button class="bingo-act-btn primary" data-act="wheel_spin">🎡 Spin Wheel!</button>`;
+            else if (g === 'wheel') {
+                const wh = arcadeState.wheel || {};
+                const presets = (wh.presets && wh.presets.length) ? wh.presets : [{id:'happy_hour',name:'Happy Hour'},{id:'gameday',name:'Game Day Specials'},{id:'tab_raffle',name:'Tab & Swag Raffle'},{id:'party_dare',name:'Party & Trivia Bonus'}];
+                const curP = wh.preset || 'happy_hour';
+                const canDrop = wh.lastIdx >= 0 && (wh.slices || []).length > 2;
+                cHtml = `<select class="tv-pk-cat-sel" id="gmWheelPresetSel" aria-label="Wheel Preset">${presets.map((p) => `<option value="${escapeHtml(p.id)}"${p.id===curP?' selected':''}>${escapeHtml(p.name)}</option>`).join('')}${curP==='custom'?'<option value="custom" selected>Custom Wheel</option>':''}</select>` +
+                    `<button class="bingo-act-btn" data-act="wheel_edit_modal">✏️ Slices</button>` +
+                    `<button class="bingo-act-btn" data-act="wheel_raffle_spin" title="Spin and draw a random joined player">👤 Raffle</button>` +
+                    `<button class="bingo-act-btn primary" data-act="wheel_spin">🎡 Spin!</button>` +
+                    `${canDrop ? `<button class="bingo-act-btn" data-act="wheel_remove_last" title="Remove last winning slice">🗑 Drop Last</button>` : ''}` +
+                    `<button class="bingo-act-btn" data-act="wheel_reset">Reset</button>`;
+            }
             cHtml += `<button class="bingo-act-btn danger" id="gmExitBtn">Exit (Esc)</button>`;
             ctrl.innerHTML = cHtml;
             ctrl.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => runArcadeAction(b.dataset.act)));
             if ($('gmTuneGenreSel')) $('gmTuneGenreSel').addEventListener('change', (e) => runArcadeAction('tune_genre', e.target.value));
             if ($('gmPickemCatSel')) $('gmPickemCatSel').addEventListener('change', (e) => runArcadeAction('pickem_set_cat', e.target.value));
+            if ($('gmWheelPresetSel')) $('gmWheelPresetSel').addEventListener('change', (e) => { if (e.target.value !== 'custom') runArcadeAction('wheel_preset', e.target.value); });
             if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
         }
         function renderArcadeOverlay() {
@@ -29970,28 +30052,53 @@
                     }
                 }
             } else if (g === 'wheel') {
-                const wh = d.wheel;
-                const win = wh.lastIdx >= 0 ? wh.slices[wh.lastIdx] : null;
-                const whSig = `wheel|${(wh.slices || []).map((s) => s.label + s.color).join(',')}`;
+                const wh = d.wheel || {};
+                const slices = Array.isArray(wh.slices) && wh.slices.length ? wh.slices : [];
+                const win = wh.lastIdx >= 0 ? slices[wh.lastIdx] : null;
+                const winHtml = win
+                    ? `<div class="tv-wh-kicker">🎉 ${escapeHtml(wh.presetName || 'PRIZE WHEEL')} • SPIN #${Number(wh.spins || 0)}</div>
+                       <div class="tv-wh-prize" id="tvWheelWinTxt">${escapeHtml(win.label)}</div>
+                       ${wh.winnerPlayer ? `<div class="tv-wh-player">${escapeHtml(wh.winnerPlayer.avatar || '🎉')} ${escapeHtml(wh.winnerPlayer.name)}</div>` : ''}
+                       ${wh.claimCode ? `<div class="tv-wh-code">CLAIM CODE: ${escapeHtml(wh.claimCode)}</div>` : ''}`
+                    : `<div class="tv-wh-kicker">🎡 ${escapeHtml(wh.presetName || 'PRIZE WHEEL')} • ${slices.length} SLICES</div>
+                       <div class="tv-wh-prize" id="tvWheelWinTxt" style="color:#fde047;">SPIN TO WIN!</div>
+                       <div style="color:#94a3b8;font-size:0.84rem;margin-top:6px;">Tap <b>Spin!</b> or <b>Raffle</b> above to pick a prize &amp; bar winner!</div>`;
+                const histHtml = (wh.history && wh.history.length)
+                    ? wh.history.slice(0, 5).map((h) => `<div class="tv-wh-hist-row"><span style="display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span class="tv-wh-dot" style="background:${escapeHtml(h.color||'#ffd700')};"></span>${escapeHtml(h.label)}</span><span style="color:#94a3b8;font-size:0.72rem;white-space:nowrap;">${h.playerName ? `${escapeHtml(h.playerAvatar||'🎉')} ${escapeHtml(h.playerName)}` : `#${Number(h.spin||0)}`}</span></div>`).join('')
+                    : `<div style="color:#64748b;font-size:0.78rem;text-align:center;padding:6px;">No spins yet — let it rip!</div>`;
+                const whSig = `wheel|${slices.map((s) => s.label + s.color).join(',')}`;
                 if (st.dataset.stageKey !== whSig || !document.getElementById('tvWheelSvg')) {
                     st.dataset.stageKey = whSig;
                     window._gmLastStageHtml = '';
-                    st.innerHTML = `<div class="gm-stage-kicker">🎡 PRIZE WHEEL • ${wh.slices.length} SLICES</div>
-                        <div class="tv-wheel-wrap">
-                            <div class="tv-wheel-box"><div class="tv-wheel-ptr"></div>${buildWheelSvg(wh.slices)}</div>
-                            <div style="text-align:center;max-width:260px;">
-                                <div class="gm-stage-kicker">CURRENT WINNER</div>
-                                <div class="gm-stage-title" id="tvWheelWinTxt" style="color:var(--gm-acc);font-size:2.3rem;margin-top:4px;">${win ? escapeHtml(win.label) : 'SPIN TO WIN!'}</div>
-                                <div style="color:#94a3b8;font-size:0.86rem;margin-top:6px;">Tap <b>Spin Wheel!</b> above for happy hour raffles &amp; giveaways.</div>
+                    st.innerHTML = `<div class="tv-wheel-wrap">
+                        <div class="tv-wheel-left">
+                            <div class="tv-wheel-box">
+                                <div class="tv-wheel-bulbs">${buildWheelBulbsHtml()}</div>
+                                <div class="tv-wheel-ptr" id="tvWheelPtr">${WHEEL_PTR_SVG}</div>
+                                ${buildWheelSvg(slices)}
+                                <div class="tv-wheel-hub">SPIN</div>
                             </div>
-                        </div>`;
+                        </div>
+                        <div class="tv-wheel-right">
+                            <div class="tv-wh-card" id="tvWheelCard" style="--wh-c:${escapeHtml(win ? win.color : '#ffd700')};">${winHtml}</div>
+                            <div class="tv-wh-hist">
+                                <div class="tv-wh-kicker" style="font-size:0.66rem;color:#94a3b8;margin-bottom:2px;">RECENT SPINS</div>
+                                <div id="tvWheelHist" style="display:flex;flex-direction:column;gap:4px;">${histHtml}</div>
+                            </div>
+                        </div>
+                        <div class="tv-wh-flash" id="tvWhFlash"></div>
+                    </div>`;
                 } else {
                     const svg = document.getElementById('tvWheelSvg');
                     const rot = `rotate(${wh.targetAngle || 0}deg)`;
                     if (svg && svg.style.transform !== rot) svg.style.transform = rot;
-                    const wt = document.getElementById('tvWheelWinTxt');
-                    const wtxt = win ? win.label : 'SPIN TO WIN!';
-                    if (wt && wt.textContent !== wtxt) wt.textContent = wtxt;
+                    const card = document.getElementById('tvWheelCard');
+                    if (card) {
+                        card.style.setProperty('--wh-c', win ? win.color : '#ffd700');
+                        card.innerHTML = winHtml;
+                    }
+                    const hist = document.getElementById('tvWheelHist');
+                    if (hist) hist.innerHTML = histHtml;
                 }
             }
 
@@ -30083,17 +30190,73 @@
                 scheduleTuneAutoLoop('guess');
                 return;
             }
-            if (act === 'wheel_spin') {
-                const n = arcadeState.wheel.slices.length;
-                const pick = Math.floor(Math.random() * n);
-                const seg = 360 / n;
-                arcadeState.wheel.spins = (arcadeState.wheel.spins || 0) + 1;
-                arcadeState.wheel.lastIdx = pick;
-                arcadeState.wheel.targetAngle = arcadeState.wheel.spins * 1800 + (360 - (pick * seg + seg / 2));
+            if (act === 'wheel_spin' || act === 'wheel_raffle_spin') {
+                const drawPlayer = act === 'wheel_raffle_spin';
+                const wh = arcadeState.wheel;
+                if (canUseBingoApi()) {
+                    const res = await arcadeApiPost({ action: 'wheel_spin', drawPlayer });
+                    if (res?.wheel) triggerWheelSpinFx(res.wheel);
+                    return;
+                }
+                const slices = wh.slices || [];
+                if (!slices.length) return;
+                const totalW = slices.reduce((s, x) => s + Math.max(1, Number(x.weight) || 1), 0);
+                let rw = Math.random() * totalW, pick = 0;
+                for (let i = 0; i < slices.length; i++) { rw -= Math.max(1, Number(slices[i].weight) || 1); if (rw <= 0) { pick = i; break; } }
+                const seg = 360 / slices.length;
+                const jitter = (Math.random() - 0.5) * seg * 0.56;
+                wh.spins = (wh.spins || 0) + 1;
+                wh.lastIdx = pick;
+                wh.targetAngle = Math.round((wh.spins * 1800 + (360 - (pick * seg + seg / 2 + jitter))) * 10) / 10;
+                const demoPool = [{name:'MIKE',avatar:'🔥'},{name:'SARAH',avatar:'⚡'},{name:'DANNY',avatar:'🍺'},{name:'KELLY',avatar:'🏆'},{name:'BIG AL',avatar:'👑'}];
+                wh.winnerPlayer = drawPlayer ? demoPool[Math.floor(Math.random() * demoPool.length)] : null;
+                wh.claimCode = `MB-${1000 + Math.floor(Math.random() * 9000)}`;
+                wh.history = [{ spin: wh.spins, label: slices[pick].label, color: slices[pick].color, playerName: wh.winnerPlayer?.name || '', playerAvatar: wh.winnerPlayer?.avatar || '' }, ...(wh.history || [])].slice(0, 12);
+                window._gmCtrlSig = '';
                 renderArcadeOverlay();
-                if (canUseBingoApi()) arcadeApiPost({ action: 'wheel_spin' });
+                triggerWheelSpinFx(wh);
                 return;
             }
+            if (act === 'wheel_preset') {
+                const key = String(arg || 'happy_hour');
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'wheel_preset', preset: key });
+                else {
+                    const PRES = {
+                        happy_hour: { name: 'Happy Hour', slices: [{label:'FREE APP',color:'#dc2626',weight:1},{label:'$2 OFF DRAFT',color:'#15803d',weight:2},{label:'HOUSE SHOT',color:'#ca8a04',weight:1},{label:'SPIN AGAIN',color:'#2563eb',weight:2},{label:'50% OFF TAB',color:'#7c3aed',weight:1},{label:'FREE WINGS',color:'#ea580c',weight:1},{label:'BAR MERCH',color:'#0f766e',weight:1},{label:'HIGH FIVE',color:'#475569',weight:2}] },
+                        gameday: { name: 'Game Day Specials', slices: [{label:'TD SHOT',color:'#dc2626',weight:1},{label:'BOGO WINGS',color:'#ea580c',weight:1},{label:'$3 DOMESTIC',color:'#15803d',weight:2},{label:'FREE NACHOS',color:'#ca8a04',weight:1},{label:'2X POINTS',color:'#7c3aed',weight:2},{label:'SPIN AGAIN',color:'#2563eb',weight:2},{label:'$25 BAR TAB',color:'#0f766e',weight:1},{label:'LOUD CHEER',color:'#475569',weight:1}] },
+                        tab_raffle: { name: 'Tab & Swag Raffle', slices: [{label:'$50 BAR TAB',color:'#ca8a04',weight:1},{label:'$25 BAR TAB',color:'#15803d',weight:2},{label:'$10 BAR TAB',color:'#2563eb',weight:3},{label:'BAR T-SHIRT',color:'#dc2626',weight:2},{label:'FREE PITCHER',color:'#ea580c',weight:1},{label:'FREE PIZZA',color:'#db2777',weight:1},{label:'MYSTERY PRIZE',color:'#7c3aed',weight:1},{label:'SPIN AGAIN',color:'#0f766e',weight:2}] },
+                        party_dare: { name: 'Party & Trivia Bonus', slices: [{label:'PICK NEXT SONG',color:'#2563eb',weight:2},{label:'TRIVIA +500',color:'#ca8a04',weight:1},{label:'GROUP CHEERS',color:'#15803d',weight:2},{label:'FREE SHOT',color:'#dc2626',weight:1},{label:'BARTENDER PICK',color:'#7c3aed',weight:1},{label:'STEAL A PRIZE',color:'#ea580c',weight:1},{label:'HIGH FIVE',color:'#475569',weight:1},{label:'SPIN AGAIN',color:'#0f766e',weight:2}] }
+                    };
+                    const p = PRES[key] || PRES.happy_hour;
+                    arcadeState.wheel = { ...arcadeState.wheel, preset: key, presetName: p.name, slices: p.slices, lastIdx: -1, winnerPlayer: null, claimCode: '', history: [] };
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'wheel_remove_last') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'wheel_remove_last' });
+                else if (arcadeState.wheel.lastIdx >= 0 && arcadeState.wheel.slices.length > 2) {
+                    arcadeState.wheel.slices.splice(arcadeState.wheel.lastIdx, 1);
+                    arcadeState.wheel.lastIdx = -1;
+                    arcadeState.wheel.winnerPlayer = null;
+                    arcadeState.wheel.claimCode = '';
+                    arcadeState.wheel.preset = 'custom';
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'wheel_reset') {
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'wheel_reset' });
+                else {
+                    arcadeState.wheel = { ...arcadeState.wheel, lastIdx: -1, spins: 0, targetAngle: 0, winnerPlayer: null, claimCode: '', history: [] };
+                    renderArcadeOverlay();
+                }
+                return;
+            }
+            if (act === 'wheel_edit_modal') { openWheelEditModal(); return; }
             if (act === 'derby_auto') {
                 gmDerbyAuto = !gmDerbyAuto;
                 gmDerbyLastAutoKey = '';
@@ -30904,6 +31067,101 @@
                 }
             };
         }
+        let whTickTimers = [];
+        let whFlashTimer = null;
+        function clearWheelFxTimers() {
+            whTickTimers.forEach((t) => clearTimeout(t));
+            whTickTimers = [];
+            if (whFlashTimer) { clearTimeout(whFlashTimer); whFlashTimer = null; }
+        }
+        function playWheelTone(freq, dur, vol = 0.08, type = 'triangle') {
+            try {
+                if (typeof ensureAudioCtx !== 'function') return;
+                const ctx = ensureAudioCtx();
+                if (!ctx || ctx.state !== 'running') return;
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = type; o.frequency.value = freq;
+                g.gain.setValueAtTime(vol, ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(); o.stop(ctx.currentTime + dur);
+            } catch (_) {}
+        }
+        function triggerWheelSpinFx(wh) {
+            clearWheelFxTimers();
+            const ptr = $('tvWheelPtr');
+            // Schedule peg clicks slowing along the wheel's ease-out curve over 4.5s
+            const ticks = 28;
+            for (let i = 0; i < ticks; i++) {
+                const p = i / ticks;
+                const delay = Math.round(Math.pow(p, 2.35) * 4450);
+                whTickTimers.push(setTimeout(() => {
+                    if (ptr) { ptr.classList.add('tick'); setTimeout(() => ptr.classList.remove('tick'), 70); }
+                    playWheelTone(620 + (i % 2) * 140, 0.04, 0.06, 'square');
+                }, delay));
+            }
+            whTickTimers.push(setTimeout(() => {
+                playWheelTone(523.25, 0.14, 0.1, 'triangle');
+                setTimeout(() => playWheelTone(659.25, 0.14, 0.1, 'triangle'), 95);
+                setTimeout(() => playWheelTone(783.99, 0.18, 0.12, 'triangle'), 190);
+                setTimeout(() => playWheelTone(1046.5, 0.34, 0.14, 'triangle'), 300);
+                const win = wh.lastIdx >= 0 ? (wh.slices || [])[wh.lastIdx] : null;
+                const el = $('tvWhFlash');
+                if (el && win) {
+                    el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.5px;font-weight:700;">🎉 WINNER!</div>` +
+                        `<div style="font-family:'Teko',sans-serif;font-size:3.1rem;line-height:0.92;color:#fff;font-weight:700;">${escapeHtml(win.label)}</div>` +
+                        `${wh.winnerPlayer ? `<div style="font-family:'Oswald',sans-serif;font-size:1.15rem;color:#dcfce7;font-weight:700;margin-top:2px;">${escapeHtml(wh.winnerPlayer.avatar || '🎉')} ${escapeHtml(wh.winnerPlayer.name)}</div>` : ''}` +
+                        `${wh.claimCode ? `<div style="font-family:'Oswald',sans-serif;font-size:0.86rem;color:#fde047;margin-top:4px;letter-spacing:1.2px;">CODE: ${escapeHtml(wh.claimCode)}</div>` : ''}`;
+                    el.classList.add('show');
+                    whFlashTimer = setTimeout(() => el.classList.remove('show'), 4600);
+                }
+            }, 4600));
+        }
+        function openWheelEditModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const WH_COLS = ['#dc2626','#15803d','#ca8a04','#2563eb','#7c3aed','#ea580c','#0f766e','#db2777','#4f46e5','#0891b2','#65a30d','#475569'];
+            let draft = ((arcadeState.wheel?.slices) || []).map((s, i) => ({ label: s.label || '', color: s.color || WH_COLS[i % WH_COLS.length], weight: Math.max(1, Math.min(5, Number(s.weight) || 1)) }));
+            const renderEditor = () => {
+                body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✏️ EDIT PRIZE WHEEL SLICES (${draft.length}/12)</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                    <div style="font-size:0.76rem;color:#94a3b8;">Weight 1–5 controls odds (higher = lands more often). Minimum 2, max 12 slices.</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto;padding-right:4px;">
+                        ${draft.map((s, i) => `<div style="display:grid;grid-template-columns:36px 1fr 78px 34px;gap:6px;align-items:center;">
+                            <input type="color" class="wh-ed-col" data-i="${i}" value="${escapeHtml(s.color)}" style="width:36px;height:34px;border:none;background:none;cursor:pointer;padding:0;">
+                            <input type="text" class="wh-ed-lbl" data-i="${i}" value="${escapeHtml(s.label)}" maxlength="18" placeholder="PRIZE LABEL" style="padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1428;color:#fff;font-family:'Oswald',sans-serif;text-transform:uppercase;">
+                            <select class="wh-ed-w tv-pk-cat-sel" data-i="${i}" title="Odds weight">${[1,2,3,4,5].map((w) => `<option value="${w}"${w===s.weight?' selected':''}>${w}x Odds</option>`).join('')}</select>
+                            <button type="button" class="bingo-act-btn wh-ed-del" data-i="${i}" ${draft.length<=2?'disabled':''} style="padding:6px 0;">✕</button>
+                        </div>`).join('')}
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                        <button type="button" class="bingo-act-btn" id="whAddSliceBtn" ${draft.length>=12?'disabled':''}>+ Add Slice</button>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" class="bingo-act-btn" id="whEdCancel">Cancel</button>
+                            <button type="button" class="bingo-act-btn primary" id="whEdSave">💾 Save Wheel</button>
+                        </div>
+                    </div>`;
+                $('sqMClose').onclick = closeSqModal;
+                $('whEdCancel').onclick = closeSqModal;
+                body.querySelectorAll('.wh-ed-lbl').forEach((el) => { el.oninput = () => { draft[Number(el.dataset.i)].label = el.value.toUpperCase(); }; });
+                body.querySelectorAll('.wh-ed-col').forEach((el) => { el.oninput = () => { draft[Number(el.dataset.i)].color = el.value; }; });
+                body.querySelectorAll('.wh-ed-w').forEach((el) => { el.onchange = () => { draft[Number(el.dataset.i)].weight = Number(el.value) || 1; }; });
+                body.querySelectorAll('.wh-ed-del').forEach((el) => { el.onclick = () => { if (draft.length > 2) { draft.splice(Number(el.dataset.i), 1); renderEditor(); } }; });
+                if ($('whAddSliceBtn')) $('whAddSliceBtn').onclick = () => { if (draft.length < 12) { draft.push({ label: `PRIZE ${draft.length + 1}`, color: WH_COLS[draft.length % WH_COLS.length], weight: 1 }); renderEditor(); } };
+                $('whEdSave').onclick = async () => {
+                    const clean = draft.map((s, i) => ({ label: (s.label || `PRIZE ${i + 1}`).trim().slice(0, 18).toUpperCase(), color: s.color || WH_COLS[i % WH_COLS.length], weight: Math.max(1, Math.min(5, Number(s.weight) || 1)) })).filter((s) => s.label);
+                    if (clean.length < 2) return;
+                    closeSqModal();
+                    window._gmCtrlSig = '';
+                    if (canUseBingoApi()) await arcadeApiPost({ action: 'wheel_slices', slices: clean });
+                    else {
+                        arcadeState.wheel = { ...arcadeState.wheel, preset: 'custom', presetName: 'Custom Wheel', slices: clean, lastIdx: -1, winnerPlayer: null, claimCode: '' };
+                        renderArcadeOverlay();
+                    }
+                };
+            };
+            renderEditor();
+            bg.classList.add('open');
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -30912,6 +31170,7 @@
             arcadeGameId = ALL_GAME_IDS.includes(id) && id !== 'trivia' && id !== 'bingo' ? id : 'squares';
             stopDerbyRaceAnim();
             clearDerbyTimers();
+            clearWheelFxTimers();
             gmDerbyLastAutoKey = '';
             clearTunePhaseTimer();
             stopTuneAudio();
@@ -30965,6 +31224,7 @@
         function exitArcadeGame() {
             if (!arcadeActive) return;
             closeSqModal();
+            clearWheelFxTimers();
             if (squaresAutoSyncInt) { clearInterval(squaresAutoSyncInt); squaresAutoSyncInt = null; }
             if (sqFlashTimer) { clearTimeout(sqFlashTimer); sqFlashTimer = null; }
             if (survAutoSyncInt) { clearInterval(survAutoSyncInt); survAutoSyncInt = null; }
@@ -31898,6 +32158,8 @@
             openPickemRevealModal,
             openPickemGameModal,
             openPickemCustomModal,
+            setWheelDemo: (patch) => { arcadeState.wheel = { ...arcadeState.wheel, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            openWheelEditModal,
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,
