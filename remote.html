@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MONKEY BAR — Bartender Remote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050811;
+    --panel: #0d1629;
+    --card: #111c34;
+    --gold: #ffd700;
+    --gold2: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --blue: #2563eb;
+    --txt: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100dvh;
+    background: radial-gradient(ellipse 90% 45% at 50% 0%, #1c170a 0%, #070d1b 55%, #03050a 100%);
+    color: var(--txt); font-family: 'Roboto Condensed', Arial, sans-serif;
+  }
+  .wrap { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding-bottom: 18px; }
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    padding: 10px 14px; background: #0a1222; border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; line-height: 1; }
+  .brand span { color: var(--gold); }
+  .sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.7px; margin-top: 2px; text-transform: uppercase; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    border: 1.5px solid #475569; background: #1e293b; color: #cbd5e1; white-space: nowrap;
+  }
+  .status-pill.on { border-color: #4ade80; background: #14532d; color: #dcfce7; }
+  .status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+  .status-pill.on .dot { background: #4ade80; }
+
+  .scr { display: none; flex-direction: column; gap: 10px; padding: 12px; flex: 1; }
+  .scr.active { display: flex; }
+
+  /* PIN Lock Screen */
+  .lock-card {
+    background: linear-gradient(180deg, #121c33 0%, #091020 100%);
+    border: 1.5px solid var(--gold); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px; margin-top: 10px;
+  }
+  .lock-title { font-family: 'Oswald', sans-serif; font-size: 1.55rem; font-weight: 700; text-align: center; letter-spacing: 1px; }
+  .lock-title span { color: var(--gold); }
+  label { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 1px; color: #9ab0cc; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  input.inp, textarea.inp {
+    width: 100%; padding: 10px 12px; border-radius: 9px;
+    background: #040914; border: 1.5px solid rgba(255,255,255,0.22);
+    color: #fff; font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600;
+  }
+  input.inp:focus, textarea.inp:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; padding: 6px 0; }
+  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,215,0,0.55); background: transparent; }
+  .pin-dot.fill { background: var(--gold); border-color: #fff; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kbtn {
+    padding: 14px 0; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: #0f1b34; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem;
+    font-weight: 700; cursor: pointer;
+  }
+  .kbtn:active { background: #ffd700; color: #090d16; }
+  .kbtn.act { background: #1e293b; font-size: 0.95rem; color: #fde047; }
+  .err { color: #fca5a5; font-size: 0.84rem; text-align: center; font-weight: 700; min-height: 1.1em; }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tab {
+    padding: 9px 4px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: #0b1427; color: #94a3b8; font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
+  }
+  .tab.active { background: linear-gradient(180deg, #ffe44d 0%, #ca8a04 100%); border-color: #fff; color: #0b1220; }
+  .panel { display: none; flex-direction: column; gap: 10px; }
+  .panel.active { display: flex; }
+
+  .sec {
+    background: #0d172b; border: 1px solid rgba(148,163,184,0.22); border-left: 3px solid var(--gold);
+    border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .sec-title { font-family: 'Oswald', sans-serif; font-size: 0.74rem; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .now-bar {
+    padding: 8px 11px; border-radius: 9px; background: #071022; border: 1px solid rgba(255,215,0,0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem;
+  }
+  .now-bar b { color: #fde047; font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; }
+  .now-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+  .rbtn {
+    padding: 11px 8px; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.18); background: #142240; color: #f8fafc;
+    font-family: 'Oswald', sans-serif; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.6px;
+    text-transform: uppercase; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    line-height: 1.05; text-align: center;
+  }
+  .rbtn .em { font-size: 1.25rem; line-height: 1; }
+  .rbtn:active { transform: scale(0.96); }
+  .rbtn.gold { background: linear-gradient(180deg, #facc15 0%, #b45309 100%); border-color: #fff6b0; color: #0b1220; }
+  .rbtn.green { background: linear-gradient(180deg, #16a34a 0%, #14532d 100%); border-color: #4ade80; color: #ecfdf5; }
+  .rbtn.red { background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%); border-color: #fca5a5; color: #fff; }
+  .rbtn.blue { background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%); border-color: #93c5fd; color: #fff; }
+  .rbtn.orange { background: linear-gradient(180deg, #ea580c 0%, #7c2d12 100%); border-color: #fdba74; color: #fff; }
+  .rbtn.purple { background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%); border-color: #d8b4fe; color: #fff; }
+  .rbtn.active { box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(255,215,0,0.6); }
+
+  .toast {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: #14532d; border: 1.5px solid #4ade80; color: #dcfce7;
+    padding: 8px 16px; border-radius: 999px; font-family: 'Oswald', sans-serif;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.7px; z-index: 40;
+    display: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+  .toast.show { display: block; }
+  .toast.err { background: #7f1d1d; border-color: #fca5a5; color: #fff; }
+  .item-row { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 6px; padding: 6px; border-radius: 8px; background: #071022; border: 1px solid rgba(255,255,255,0.1); }
+  .item-row input.detail { grid-column: 1 / -1; font-size: 0.82rem; padding: 6px 9px; font-family: 'Roboto Condensed', sans-serif; }
+  .item-row input { font-size: 0.88rem; padding: 6px 9px; }
+  .link-btn { background: none; border: none; color: #93c5fd; font-weight: 700; font-size: 0.74rem; text-decoration: underline; cursor: pointer; padding: 0; }
+  .banner-active { background: rgba(220,38,38,0.22); border: 1.5px solid #f87171; border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; display: none; justify-content: space-between; align-items: center; gap: 8px; }
+  .banner-active.show { display: flex; }
+  .small-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: #1e293b; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">MONKEY BAR <span>REMOTE</span></div>
+      <div class="sub" id="hdrSub">BARTENDER CONTROL • ROOM MB82</div>
+    </div>
+    <span class="status-pill" id="tvStatusPill"><i class="dot"></i><span id="tvStatusTxt">LOCKED</span></span>
+  </div>
+
+  <!-- PIN Lock Screen -->
+  <div class="scr active" id="scrLock">
+    <div class="lock-card">
+      <div class="lock-title">BARTENDER <span>PIN</span></div>
+      <div>
+        <label for="inpRoom">Room Code (Shown on TV)</label>
+        <input class="inp" id="inpRoom" maxlength="8" value="MB82" style="text-transform:uppercase;text-align:center;letter-spacing:2px;">
+      </div>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="keypad" id="keypad">
+        <button type="button" class="kbtn" data-k="1">1</button>
+        <button type="button" class="kbtn" data-k="2">2</button>
+        <button type="button" class="kbtn" data-k="3">3</button>
+        <button type="button" class="kbtn" data-k="4">4</button>
+        <button type="button" class="kbtn" data-k="5">5</button>
+        <button type="button" class="kbtn" data-k="6">6</button>
+        <button type="button" class="kbtn" data-k="7">7</button>
+        <button type="button" class="kbtn" data-k="8">8</button>
+        <button type="button" class="kbtn" data-k="9">9</button>
+        <button type="button" class="kbtn act" data-k="clr">CLEAR</button>
+        <button type="button" class="kbtn" data-k="0">0</button>
+        <button type="button" class="kbtn act" data-k="go">ENTER</button>
+      </div>
+      <div class="err" id="lockErr"></div>
+      <div style="text-align:center;font-size:0.74rem;color:var(--muted);">Default PIN: <b style="color:#fde047;">1234</b> (change in TV Settings → Display)</div>
+    </div>
+  </div>
+
+  <!-- Unlocked Remote -->
+  <div class="scr" id="scrRemote">
+    <div class="now-bar">
+      <span id="nowMode"><b>MODE:</b> TICKER</span>
+      <span id="nowSlide" style="color:#94a3b8;font-size:0.74rem;">Connecting…</span>
+    </div>
+
+    <div class="banner-active" id="activeBannerBar">
+      <span id="activeBannerTxt"><b>LIVE BANNER:</b> LAST CALL!</span>
+      <button type="button" class="small-btn" id="btnQuickClearBanner">Clear</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-t="ctrl">🎛 Controls</button>
+      <button type="button" class="tab" data-t="flash">📢 Banners</button>
+      <button type="button" class="tab" data-t="menu">🍸 Specials</button>
+    </div>
+
+    <!-- Tab 1: One-Tap Controls -->
+    <div class="panel active" data-p="ctrl">
+      <div class="sec">
+        <div class="sec-title">Switch TV Mode</div>
+        <div class="grid-2">
+          <button type="button" class="rbtn gold" data-cmd="mode_ticker"><span class="em">📺</span>Sports Ticker</button>
+          <button type="button" class="rbtn green" data-cmd="mode_jukebox"><span class="em">🎧</span>Bar Jukebox</button>
+          <button type="button" class="rbtn red" data-cmd="mode_trivia"><span class="em">❓</span>Trivia Night</button>
+          <button type="button" class="rbtn blue" data-cmd="mode_bingo_classic"><span class="em">🎱</span>Bingo 1–75</button>
+          <button type="button" class="rbtn orange" data-cmd="mode_bingo_sports"><span class="em">🏈</span>Sports Bingo</button>
+          <button type="button" class="rbtn purple" data-cmd="mode_games"><span class="em">🎮</span>Games Arcade</button>
+          <button type="button" class="rbtn" data-cmd="mode_specials"><span class="em">🍸</span>Drink Specials</button>
+          <button type="button" class="rbtn" data-cmd="mode_promo"><span class="em">📅</span>Events / Promo</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Ticker &amp; TV Controls</div>
+        <div class="grid-3">
+          <button type="button" class="rbtn" data-cmd="prev_slide"><span class="em">⏮</span>Prev Card</button>
+          <button type="button" class="rbtn gold" data-cmd="pause_toggle" id="btnPause"><span class="em">⏯</span>Pause / Play</button>
+          <button type="button" class="rbtn" data-cmd="next_slide"><span class="em">⏭</span>Next Card</button>
+          <button type="button" class="rbtn" data-cmd="mute_toggle" id="btnMute"><span class="em">🔊</span>Mute / Sound</button>
+          <button type="button" class="rbtn" data-cmd="rotate_toggle"><span class="em">↻</span>Rotate 90°</button>
+          <button type="button" class="rbtn" data-cmd="bingo_draw"><span class="em">🎱</span>Draw Ball</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Jukebox &amp; Trivia Quick Bar</div>
+        <div class="grid-4">
+          <button type="button" class="rbtn" data-cmd="juke_vol_dn"><span class="em">🔉</span>Vol −</button>
+          <button type="button" class="rbtn green" data-cmd="juke_play"><span class="em">⏯</span>Song</button>
+          <button type="button" class="rbtn green" data-cmd="juke_skip"><span class="em">⏭</span>Skip</button>
+          <button type="button" class="rbtn" data-cmd="juke_vol_up"><span class="em">🔊</span>Vol +</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Trigger Chicago Celebration</div>
+        <div class="grid-5">
+          <button type="button" class="rbtn orange" data-cmd="celeb" data-payload='{"team":"bears"}'><span class="em">🐻</span>Bears</button>
+          <button type="button" class="rbtn red" data-cmd="celeb" data-payload='{"team":"blackhawks"}'><span class="em">🏒</span>Hawks</button>
+          <button type="button" class="rbtn blue" data-cmd="celeb" data-payload='{"team":"cubs"}'><span class="em">⚾</span>Cubs</button>
+          <button type="button" class="rbtn" data-cmd="celeb" data-payload='{"team":"whitesox"}'><span class="em">⚾</span>Sox</button>
+          <button type="button" class="rbtn red" data-cmd="celeb" data-payload='{"team":"bulls"}'><span class="em">🐂</span>Bulls</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Maintenance &amp; Lock</div>
+        <div class="grid-3">
+          <button type="button" class="rbtn" data-cmd="open_settings"><span class="em">⚙️</span>TV Settings</button>
+          <button type="button" class="rbtn" data-cmd="reload_tv"><span class="em">🔄</span>Refresh TV</button>
+          <button type="button" class="rbtn red" id="btnLock"><span class="em">🔒</span>Lock</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Instant Bar Banners -->
+    <div class="panel" data-p="flash">
+      <div class="sec">
+        <div class="sec-title">One-Tap Closing &amp; Promo Flashes</div>
+        <div class="grid-2">
+          <button type="button" class="rbtn red" id="btnLastCall"><span class="em">🍻</span>Last Call!<small style="font-size:0.65rem;opacity:0.85;">20 min • Safe-Ride Note</small></button>
+          <button type="button" class="rbtn orange" id="btnKitchenClose"><span class="em">🍔</span>Kitchen Closing<small style="font-size:0.65rem;opacity:0.85;">15 min • Last Food Order</small></button>
+          <button type="button" class="rbtn green" id="btnHappyHour"><span class="em">🍹</span>Happy Hour!<small style="font-size:0.65rem;opacity:0.85;">60 min • Specials Alert</small></button>
+          <button type="button" class="rbtn" id="btnClearBanner"><span class="em">✕</span>Clear Banner<small style="font-size:0.65rem;opacity:0.85;">Remove from TV Now</small></button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">Custom TV Announcement</div>
+        <div>
+          <label for="bTitle">Headline</label>
+          <input class="inp" id="bTitle" maxlength="48" placeholder="e.g. HAPPY BIRTHDAY MIKE!">
+        </div>
+        <div>
+          <label for="bSub">Sub-line / Message</label>
+          <input class="inp" id="bSub" maxlength="96" placeholder="e.g. First round is on Table 4! Cheers!">
+        </div>
+        <div>
+          <label for="bNote">Small Footer Note (optional)</label>
+          <input class="inp" id="bNote" maxlength="72" placeholder="e.g. Ask your server for Uber/Lyft QR">
+        </div>
+        <button type="button" class="rbtn gold" id="btnSendBanner" style="padding:13px;">📢 PUSH ANNOUNCEMENT TO TV</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Live Specials & Events Editor -->
+    <div class="panel" data-p="menu">
+      <div class="sec">
+        <div class="sec-title">Happy Hour &amp; Daily Specials</div>
+        <div class="grid-2">
+          <div><label for="spTitle">Header</label><input class="inp" id="spTitle" maxlength="48"></div>
+          <div><label for="spHours">Hours Badge</label><input class="inp" id="spHours" maxlength="40"></div>
+        </div>
+        <div class="grid-2">
+          <div><label for="spSpotTitle">Spotlight Title</label><input class="inp" id="spSpotTitle" maxlength="32"></div>
+          <div><label for="spSpotSub">Spotlight Deal</label><input class="inp" id="spSpotSub" maxlength="72"></div>
+        </div>
+        <div id="spItemsBox" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">Local Sponsor &amp; Promo Banner</div>
+        <div><label for="spSponsorName">Sponsor Name</label><input class="inp" id="spSponsorName" maxlength="42"></div>
+        <div><label for="spSponsorTag">Sponsor Tagline</label><input class="inp" id="spSponsorTag" maxlength="110"></div>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="rbtn gold" id="btnSaveSpecials" style="padding:13px;">💾 SAVE &amp; SYNC</button>
+        <button type="button" class="rbtn green" id="btnSaveShowSpecials" style="padding:13px;">📺 SAVE &amp; SHOW NOW</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo') === '1';
+
+  let room = (params.get('room') || localStorage.getItem('mb-rem-room') || localStorage.getItem('mb-trv-room') || 'MB82').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'MB82';
+  let pin = localStorage.getItem('mb-rem-pin') || '';
+  let enteredPin = '';
+  let specialsObj = null;
+  let pollInt = null;
+
+  $('inpRoom').value = room;
+  $('hdrSub').textContent = `BARTENDER CONTROL • ROOM ${room}`;
+
+  function toast(msg, isErr) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(window._remToastT);
+    window._remToastT = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function updateDots() {
+    const dots = $('pinDots').querySelectorAll('.pin-dot');
+    dots.forEach((d, i) => d.classList.toggle('fill', i < enteredPin.length));
+  }
+  function showScreen(id) {
+    ['scrLock', 'scrRemote'].forEach((s) => $(s).classList.toggle('active', s === id));
+  }
+  function populateSpecialsEditor(sp) {
+    if (!sp) return;
+    specialsObj = JSON.parse(JSON.stringify(sp));
+    $('spTitle').value = sp.hhTitle || '';
+    $('spHours').value = sp.hhHours || '';
+    $('spSpotTitle').value = sp.spotlightTitle || '';
+    $('spSpotSub').value = sp.spotlightSub || '';
+    $('spSponsorName').value = sp.sponsorName || '';
+    $('spSponsorTag').value = sp.sponsorTag || '';
+    const box = $('spItemsBox');
+    const list = (sp.items && sp.items.length) ? sp.items : [{ name: '', detail: '', price: '' }];
+    while (list.length < 6) list.push({ name: '', detail: '', price: '' });
+    box.innerHTML = list.slice(0, 6).map((it, i) => `
+      <div class="item-row" data-si="${i}">
+        <input class="inp nm" placeholder="Special #${i + 1} (e.g. Draft Pints)" value="${esc(it.name || '')}">
+        <input class="inp pr" placeholder="$4.00" value="${esc(it.price || '')}">
+        <input class="inp detail" placeholder="Short description (optional)" value="${esc(it.detail || '')}">
+      </div>
+    `).join('');
+  }
+  function renderState(d) {
+    if (!d || !d.ok) return;
+    const pill = $('tvStatusPill'), stTxt = $('tvStatusTxt');
+    pill.classList.toggle('on', !!d.tvOnline);
+    stTxt.textContent = d.tvOnline ? 'TV ONLINE' : 'TV STANDBY';
+    $('hdrSub').textContent = `BARTENDER CONTROL • ROOM ${d.room || room}`;
+    const st = d.status || {};
+    $('nowMode').innerHTML = `<b>MODE:</b> ${esc(String(st.activeMode || 'ticker').toUpperCase())}`;
+    $('nowSlide').textContent = st.slideTitle || (st.paused ? 'PAUSED' : 'Live Rotation');
+    const bar = $('activeBannerBar');
+    if (d.banner && d.banner.title) {
+      bar.classList.add('show');
+      $('activeBannerTxt').innerHTML = `<b>LIVE:</b> ${esc(d.banner.title)}`;
+    } else {
+      bar.classList.remove('show');
+    }
+    if (!specialsObj && d.specials) populateSpecialsEditor(d.specials);
+  }
+  async function postRemote(payload) {
+    const res = await fetch('/api/remote', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ room, pin, ...payload })
+    });
+    return { status: res.status, data: await res.json() };
+  }
+  async function sendCmd(cmd, payload) {
+    if (demo) { toast(`Sent: ${cmd}`); return; }
+    try {
+      const { status, data } = await postRemote({ action: 'cmd', cmd, payload: payload || {} });
+      if (status === 401) { doLock('PIN expired — unlock again.'); return; }
+      if (data && data.ok) {
+        if (navigator.vibrate) try { navigator.vibrate(25); } catch {}
+        renderState(data);
+        toast(`✓ Sent to TV!`);
+      } else {
+        toast((data && data.error) || 'Failed', true);
+      }
+    } catch (_) { toast('Network error', true); }
+  }
+  async function pollStatus() {
+    if (demo || !pin || !$('scrRemote').classList.contains('active')) return;
+    try {
+      const res = await fetch(`/api/remote?room=${encodeURIComponent(room)}&pin=${encodeURIComponent(pin)}`, { cache: 'no-store' });
+      if (res.status === 401) { doLock('PIN changed on TV.'); return; }
+      const d = await res.json();
+      if (d && d.ok) renderState(d);
+    } catch (_) {}
+  }
+  async function tryUnlock(code) {
+    room = $('inpRoom').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'MB82';
+    $('lockErr').textContent = '';
+    if (demo) {
+      pin = code; showScreen('scrRemote');
+      renderState({ ok: true, room, tvOnline: true, status: { activeMode: 'ticker', slideTitle: 'CHI 17 - GB 14 • Q3' }, banner: null, specials: { hhTitle: 'HAPPY HOUR', hhHours: '3 PM – 6 PM', spotlightTitle: 'HOUSE SPECIAL', spotlightSub: '$5 Draft Pints', items: [{ name: 'Domestic Drafts', detail: 'Miller / Coors', price: '$3.50' }], sponsorName: 'LOCAL BREWERY', sponsorTag: 'Ask what is on tap!' } });
+      return;
+    }
+    try {
+      const res = await fetch(`/api/remote?room=${encodeURIComponent(room)}&pin=${encodeURIComponent(code)}`, { cache: 'no-store' });
+      const d = await res.json();
+      if (!res.ok || !d.ok) {
+        $('lockErr').textContent = d.error || 'Wrong PIN.';
+        enteredPin = ''; updateDots();
+        return;
+      }
+      pin = code;
+      localStorage.setItem('mb-rem-room', room);
+      localStorage.setItem('mb-rem-pin', pin);
+      specialsObj = null;
+      showScreen('scrRemote');
+      renderState(d);
+      if (pollInt) clearInterval(pollInt);
+      pollInt = setInterval(pollStatus, 5000);
+    } catch (_) {
+      $('lockErr').textContent = 'Network error — try again.';
+    }
+  }
+  function doLock(msg) {
+    pin = ''; enteredPin = ''; updateDots();
+    localStorage.removeItem('mb-rem-pin');
+    clearInterval(pollInt);
+    $('tvStatusPill').classList.remove('on');
+    $('tvStatusTxt').textContent = 'LOCKED';
+    if (msg) $('lockErr').textContent = msg;
+    showScreen('scrLock');
+  }
+
+  // Keypad
+  $('keypad').querySelectorAll('.kbtn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const k = b.dataset.k;
+      if (k === 'clr') { enteredPin = ''; updateDots(); return; }
+      if (k === 'go') { if (enteredPin.length >= 4) tryUnlock(enteredPin); return; }
+      if (enteredPin.length < 4) {
+        enteredPin += k; updateDots();
+        if (enteredPin.length === 4) setTimeout(() => tryUnlock(enteredPin), 90);
+      }
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach((t) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.dataset.p === t.dataset.t));
+    });
+  });
+
+  // Command buttons
+  document.querySelectorAll('[data-cmd]').forEach((b) => {
+    b.addEventListener('click', () => {
+      let payload = {};
+      if (b.dataset.payload) try { payload = JSON.parse(b.dataset.payload); } catch (_) {}
+      sendCmd(b.dataset.cmd, payload);
+    });
+  });
+  $('btnLock').addEventListener('click', () => doLock(''));
+  $('btnQuickClearBanner').addEventListener('click', () => sendCmd('banner_clear'));
+  $('btnClearBanner').addEventListener('click', () => sendCmd('banner_clear'));
+  $('btnLastCall').addEventListener('click', () => sendCmd('banner_set', {
+    kind: 'last_call', title: '🍻 LAST CALL!', subtitle: 'Please close out your tabs — last round at the bar now!', note: 'Need a ride home? Ask your bartender for a safe ride / Uber!', durationMin: 20
+  }));
+  $('btnKitchenClose').addEventListener('click', () => sendCmd('banner_set', {
+    kind: 'kitchen', title: '🍔 KITCHEN CLOSING SOON', subtitle: 'Last food orders are being taken now — grab wings or nachos!', note: 'Bar stays open late!', durationMin: 15
+  }));
+  $('btnHappyHour').addEventListener('click', () => sendCmd('banner_set', {
+    kind: 'happy_hour', title: '🍹 HAPPY HOUR SPECIALS!', subtitle: '$3.50 Domestic Drafts • $5 Well Drinks • Half-Price Wings', note: 'Limited time — check the Specials board!', durationMin: 60
+  }));
+  $('btnSendBanner').addEventListener('click', () => {
+    const title = $('bTitle').value.trim();
+    if (!title) { toast('Enter a headline first!', true); return; }
+    sendCmd('banner_set', { kind: 'custom', title, subtitle: $('bSub').value.trim(), note: $('bNote').value.trim(), durationMin: 10 });
+  });
+
+  async function saveSpecials(showNow) {
+    const items = Array.from($('spItemsBox').querySelectorAll('.item-row')).map((row) => ({
+      name: row.querySelector('.nm').value.trim(),
+      price: row.querySelector('.pr').value.trim(),
+      detail: row.querySelector('.detail').value.trim()
+    })).filter((x) => x.name);
+    const sp = {
+      ...(specialsObj || {}),
+      hhTitle: $('spTitle').value.trim(),
+      hhHours: $('spHours').value.trim(),
+      spotlightTitle: $('spSpotTitle').value.trim(),
+      spotlightSub: $('spSpotSub').value.trim(),
+      sponsorName: $('spSponsorName').value.trim(),
+      sponsorTag: $('spSponsorTag').value.trim(),
+      items
+    };
+    if (demo) { toast(showNow ? 'Saved & Showing Specials!' : 'Specials Saved!'); return; }
+    try {
+      const { status, data } = await postRemote({ action: 'save_specials', specials: sp, showNow });
+      if (status === 401) { doLock('PIN expired.'); return; }
+      if (data && data.ok) {
+        specialsObj = data.specials;
+        renderState(data);
+        toast(showNow ? '✓ Specials live on TV!' : '✓ Specials synced!');
+      } else toast((data && data.error) || 'Save failed', true);
+    } catch (_) { toast('Network error', true); }
+  }
+  $('btnSaveSpecials').addEventListener('click', () => saveSpecials(false));
+  $('btnSaveShowSpecials').addEventListener('click', () => saveSpecials(true));
+
+  if (demo) tryUnlock('1234');
+  else if (pin) tryUnlock(pin);
+})();
+</script>
+</body>
+</html>

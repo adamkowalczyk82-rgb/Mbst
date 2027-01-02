@@ -6999,6 +6999,123 @@
         }
         .standings-btn, .leaders-btn, .season-btn { line-height: 1; padding: 0; }
 
+        /* ===== One-Tap Bar Takeover Banner (Last Call / Kitchen Closing / Happy Hour / Custom) ===== */
+        .bar-banner-ov {
+            display: none; position: fixed; inset: 0; z-index: 1050;
+            align-items: center; justify-content: center; padding: 24px;
+            background: rgba(3, 6, 14, 0.88);
+        }
+        .bar-banner-ov.open { display: flex; }
+        .bar-banner-card {
+            width: min(92%, 920px); border-radius: 18px; padding: clamp(24px, 5vh, 48px) clamp(26px, 5vw, 56px);
+            text-align: center; position: relative;
+            background: linear-gradient(145deg, #1b0b0e 0%, #0b1120 55%, #191104 100%);
+            border: 4px solid #fbbf24; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82);
+        }
+        .bar-banner-ov.kind-last_call .bar-banner-card { background: linear-gradient(145deg, #450a0a 0%, #14080c 55%, #2e1005 100%); border-color: #f87171; }
+        .bar-banner-ov.kind-kitchen .bar-banner-card { background: linear-gradient(145deg, #431407 0%, #140c06 55%, #3b1706 100%); border-color: #fb923c; }
+        .bar-banner-ov.kind-happy_hour .bar-banner-card { background: linear-gradient(145deg, #064e3b 0%, #08121f 55%, #3b2a04 100%); border-color: #4ade80; }
+        .bar-banner-kicker {
+            display: inline-block; padding: 5px 16px; border-radius: 999px; margin-bottom: 12px;
+            font-family: 'Oswald', sans-serif; font-size: clamp(0.85rem, 1.8vh, 1.15rem); font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase; background: #fbbf24; color: #111827;
+        }
+        .bar-banner-ov.kind-last_call .bar-banner-kicker { background: #ef4444; color: #fff; }
+        .bar-banner-ov.kind-kitchen .bar-banner-kicker { background: #f97316; color: #fff; }
+        .bar-banner-ov.kind-happy_hour .bar-banner-kicker { background: #22c55e; color: #052e16; }
+        .bar-banner-title {
+            font-family: 'Teko', sans-serif; font-weight: 700; font-style: italic;
+            font-size: clamp(3rem, 11vh, 6.2rem); line-height: 0.92; letter-spacing: 2px;
+            color: #fff; text-transform: uppercase; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+        }
+        .bar-banner-sub {
+            margin-top: 12px; font-family: 'Oswald', sans-serif; font-size: clamp(1.25rem, 3.2vh, 2.2rem);
+            font-weight: 600; color: #fde68a; letter-spacing: 0.8px;
+        }
+        .bar-banner-note {
+            margin-top: 16px; display: inline-block; padding: 6px 18px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.25);
+            font-family: 'Roboto Condensed', sans-serif; font-size: clamp(0.95rem, 2.1vh, 1.35rem);
+            font-weight: 700; color: #e2e8f0;
+        }
+        .bar-banner-close {
+            position: absolute; top: 14px; right: 16px; width: 38px; height: 38px; border-radius: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.45);
+            color: #fff; font-size: 18px; font-weight: 700; cursor: pointer;
+        }
+
+        /* ===== Digital Specials, Events & Sponsor Board ===== */
+        .specials-ov {
+            display: none; position: absolute; inset: 0; z-index: 620;
+            flex-direction: column; padding: clamp(14px, 2.5vh, 28px) clamp(18px, 3vw, 40px);
+            background: radial-gradient(ellipse 90% 60% at 50% 0%, #261b05 0%, #0a1224 58%, #04070f 100%);
+            color: #f8fafc; overflow: hidden;
+        }
+        .specials-ov.open { display: flex; }
+        .sp-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            padding-bottom: 12px; border-bottom: 2px solid #ffd700; flex-shrink: 0;
+        }
+        .sp-brand { font-family: 'Teko', sans-serif; font-weight: 700; font-style: italic; font-size: clamp(2rem, 5vh, 3.3rem); line-height: 0.9; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+        .sp-brand span { color: #ffd700; }
+        .sp-hours {
+            padding: 5px 14px; border-radius: 999px; background: rgba(255, 215, 0, 0.16);
+            border: 1.5px solid #ffd700; color: #fef08a;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.8rem, 1.8vh, 1.05rem); letter-spacing: 1px; text-transform: uppercase;
+        }
+        .sp-controls { display: flex; align-items: center; gap: 8px; }
+        .sp-btn {
+            padding: 6px 12px; border-radius: 7px; cursor: pointer;
+            border: 1.5px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08);
+            color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.8px; text-transform: uppercase;
+        }
+        .sp-btn.gold { background: #ffd700; border-color: #fff6b0; color: #111827; }
+        .sp-body { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; min-height: 0; }
+        .sp-spotlight {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+            padding: clamp(12px, 2vh, 20px) clamp(16px, 2.5vw, 28px); border-radius: 14px;
+            background: linear-gradient(90deg, #78350f 0%, #b45309 48%, #1e293b 100%);
+            border: 2px solid #fde047;
+        }
+        .sp-spot-k { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 1.6px; color: #fef08a; text-transform: uppercase; }
+        .sp-spot-v { font-family: 'Oswald', sans-serif; font-size: clamp(1.4rem, 3.8vh, 2.4rem); font-weight: 700; color: #fff; line-height: 1.05; }
+        .sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; align-content: start; }
+        .sp-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: clamp(11px, 2vh, 18px) clamp(14px, 2vw, 20px); border-radius: 12px;
+            background: #0d172b; border: 1.5px solid rgba(255, 215, 0, 0.25); border-left: 4px solid #ffd700;
+        }
+        .sp-item-nm { font-family: 'Oswald', sans-serif; font-size: clamp(1.1rem, 2.5vh, 1.55rem); font-weight: 700; color: #fff; line-height: 1.08; }
+        .sp-item-dt { font-size: clamp(0.8rem, 1.65vh, 1rem); color: #94a3b8; margin-top: 2px; }
+        .sp-item-pr { font-family: 'Teko', sans-serif; font-size: clamp(1.7rem, 4.2vh, 2.6rem); font-weight: 700; color: #4ade80; line-height: 0.9; white-space: nowrap; }
+        .sp-ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex: 1; align-content: center; }
+        .sp-ev-card {
+            display: flex; align-items: center; gap: 16px; padding: clamp(18px, 3.2vh, 28px) 20px;
+            border-radius: 14px; background: #0d172b; border: 1.5px solid rgba(255, 215, 0, 0.28);
+        }
+        .sp-ev-day {
+            min-width: 68px; text-align: center; padding: 8px 6px; border-radius: 9px;
+            background: linear-gradient(180deg, #ffd700, #ca8a04); color: #0b1220;
+            font-family: 'Teko', sans-serif; font-size: 1.65rem; font-weight: 700; line-height: 0.9;
+        }
+        .sp-ev-meta { min-width: 0; flex: 1; }
+        .sp-ev-title { font-family: 'Oswald', sans-serif; font-size: clamp(1.1rem, 2.6vh, 1.55rem); font-weight: 700; color: #fff; }
+        .sp-ev-sub { font-size: clamp(0.82rem, 1.7vh, 1.05rem); color: #fde68a; font-weight: 700; margin-top: 2px; }
+        .sp-sponsor-box {
+            margin-top: auto; padding: clamp(12px, 2.2vh, 20px) 22px; border-radius: 14px;
+            background: linear-gradient(90deg, #0b1f3a 0%, #172554 50%, #0f172a 100%);
+            border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .sp-spon-tag { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 1.5px; color: #7dd3fc; font-weight: 700; text-transform: uppercase; }
+        .sp-spon-nm { font-family: 'Teko', sans-serif; font-size: clamp(1.8rem, 4.4vh, 2.8rem); font-weight: 700; color: #fff; line-height: 0.95; letter-spacing: 1px; }
+        .sp-spon-txt { font-size: clamp(0.88rem, 1.9vh, 1.18rem); color: #e2e8f0; max-width: 60%; }
+        body.specials-active #cyberCanvas,
+        body.specials-active #wxFxCanvas,
+        body.specials-active #holidayFrameImg { visibility: hidden !important; }
+        body.specials-active #bgLayer *,
+        body.specials-active #stadiumFlare { animation-play-state: paused !important; }
+
         /* ===== Broadcast Polish Settings Modal (TV-remote & pointer friendly, zero-flicker opaque layer) ===== */
         body.settings-open, body.settings-open * { cursor: auto !important; user-select: text; -webkit-user-select: text; }
         body.settings-open #tvFrame { visibility: hidden; }
@@ -9894,6 +10011,30 @@
         </footer>
     </div>
 
+    <div class="specials-ov" id="specialsOverlay" role="dialog" aria-label="Bar Specials and Events">
+        <div class="sp-top">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <div class="sp-brand" id="spHeaderTitle">HAPPY HOUR &amp; <span>DAILY SPECIALS</span></div>
+                <span class="sp-hours" id="spHeaderHours">MON–FRI • 3 PM – 6 PM</span>
+            </div>
+            <div class="sp-controls">
+                <button type="button" class="sp-btn gold" id="spSwitchBtn">Events &amp; Sponsor</button>
+                <button type="button" class="sp-btn" id="spExitBtn">Exit (Esc)</button>
+            </div>
+        </div>
+        <div class="sp-body" id="spBody"></div>
+    </div>
+
+    <div class="bar-banner-ov" id="barBannerOverlay" role="alertdialog" aria-label="Bar Announcement">
+        <div class="bar-banner-card">
+            <button type="button" class="bar-banner-close" id="barBannerCloseBtn" aria-label="Dismiss Banner">✕</button>
+            <div class="bar-banner-kicker" id="barBannerKicker">BAR ANNOUNCEMENT</div>
+            <div class="bar-banner-title" id="barBannerTitle">LAST CALL!</div>
+            <div class="bar-banner-sub" id="barBannerSub">Please close out your tabs now!</div>
+            <div class="bar-banner-note" id="barBannerNote">Ask your bartender for a safe ride / Uber!</div>
+        </div>
+    </div>
+
     <div class="settings-backdrop" id="settingsBackdrop" data-testid="settings-modal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
         <div class="settings-modal">
             <div class="sm-header">
@@ -10086,6 +10227,29 @@
                         <div class="sm-toggles">
                             <label class="sm-toggle"><span>Auto-Mute Audio in Quiet Hours</span><input type="checkbox" id="setQuietMute"><span class="sm-switch" aria-hidden="true"></span></label>
                             <label class="sm-toggle"><span>Auto-Reload on New Deploy</span><input type="checkbox" id="setAutoReload"><span class="sm-switch" aria-hidden="true"></span></label>
+                        </div>
+                    </div>
+
+                    <div class="sm-section">
+                        <div class="sm-sec-title">📱 Bartender Phone Remote &amp; Digital Specials</div>
+                        <div class="sm-grid">
+                            <div class="sm-field" style="justify-content:center;">
+                                <label class="sm-toggle"><span>Show Specials &amp; Events in Rotation</span><input type="checkbox" id="setShowSpecials"><span class="sm-switch" aria-hidden="true"></span></label>
+                                <span class="sm-hint">Edit prices &amp; trigger Last Call / Kitchen Closing from <b>/remote.html</b> on your phone!</span>
+                            </div>
+                            <div class="sm-field">
+                                <label for="setRemotePin">Bartender Remote PIN (4–6 digits)</label>
+                                <input type="text" class="sm-input" id="setRemotePin" maxlength="6" placeholder="1234" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="sm-grid-3" style="margin-top:8px;">
+                            <button type="button" class="sm-btn primary" id="smCopyRemoteBtn">Copy Remote Link</button>
+                            <button type="button" class="sm-btn" id="smPreviewSpecialsBtn">Show Specials</button>
+                            <button type="button" class="sm-btn" id="smPreviewPromoBtn">Show Events</button>
+                        </div>
+                        <div class="sm-grid" style="margin-top:6px;">
+                            <button type="button" class="sm-btn danger" id="smTestLastCallBtn">🍻 Test Last Call Banner</button>
+                            <button type="button" class="sm-btn" id="smClearBannerBtn">Clear Banner</button>
                         </div>
                     </div>
 
@@ -10689,7 +10853,7 @@
             </div>
             <div class="sm-footer">
                 <button class="sm-btn danger" id="smResetBtn" type="button">Reset Defaults</button>
-                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2027-01-01 #65</span>
+                <span class="sm-hint" id="smBuildTag" style="opacity:0.75;white-space:nowrap;">Build 2027-01-02 #66</span>
                 <div class="sm-footer-right">
                     <button class="sm-btn" id="smCancelBtn" type="button">Cancel</button>
                     <button class="sm-btn primary" id="smSaveBtn" type="button">Save &amp; Apply</button>
@@ -10848,6 +11012,8 @@
             showSeason: true,
             showBracket: true,
             showTrivia: true,
+            showSpecialsRotation: true,
+            remotePin: '1234',
             showTriviaPlay: true,
             showTriviaCountdown: true,
             triviaHeadsUpSec: 15,
@@ -13920,7 +14086,7 @@
 
         function needsCanvasLoop() {
             const cls = document.body.classList;
-            if (cls.contains('settings-open') || cls.contains('trivia-night-on') || cls.contains('bingo-active') || cls.contains('games-active') || cls.contains('juke-active')) return false;
+            if (cls.contains('settings-open') || cls.contains('trivia-night-on') || cls.contains('bingo-active') || cls.contains('games-active') || cls.contains('juke-active') || cls.contains('specials-active')) return false;
             if (document.querySelector('main')?.classList.contains('showing-highlights')) return false;
             const bg = VALID_BG_STYLES.includes(settings.bgStyle) ? settings.bgStyle : 'spotlights';
             const hasParticles = (bg === 'classic' || bg === 'lite');
@@ -25685,7 +25851,7 @@
                 const hlStrip = $('hlGameStrip');
                 const heldByHlStrip = !!(hlStrip && hlStrip.classList.contains('active') && (hlStrip.matches(':hover') || document.activeElement === hlStrip));
                 const heldByHighlights = hlOverlayOpen || !!document.querySelector('main')?.classList.contains('showing-highlights') || heldByHlStrip;
-                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive();
+                const heldByAutoOff = !!(cur && (((cur.isStandings || cur.isSeason) && !stAutoCycle) || (cur.isBracket && (!brAutoCycle || cur.isProBracket)))) || heldByHighlights || isBracketPickerOpen() || isBingoActive() || isBingoPickerOpen() || isArcadeGameActive() || isGamesPickerOpen() || isJukeboxActive() || (typeof isSpecialsActive === 'function' && isSpecialsActive());
                 if (!liveMatchups.length || document.hidden || isPaused || isSettingsOpen() || heldByAutoOff || (typeof triviaNightMode !== 'undefined' && triviaNightMode && (triviaPaused || triviaNightLastKind === 'podium'))) {
                     if (typeof updateTriviaCountdownUI === 'function') updateTriviaCountdownUI();
                     lastRotateTs = performance.now();
@@ -26375,6 +26541,8 @@
             syncSoundCardOffUI();
             updateCustomSoundStatusUI();
             $('setBurnIn').checked = src.burnInProtect !== false;
+            if ($('setShowSpecials')) $('setShowSpecials').checked = src.showSpecialsRotation !== false;
+            if ($('setRemotePin')) $('setRemotePin').value = String(src.remotePin || '1234').replace(/[^0-9]/g, '').slice(0, 6) || '1234';
             syncFavModeUI();
             syncQuietModeUI();
         }
@@ -26438,6 +26606,8 @@
                 showSeason: $('setShowSeason') ? $('setShowSeason').checked : true,
                 showBracket: $('setShowBracket') ? $('setShowBracket').checked : true,
                 showTrivia: $('setShowTrivia') ? $('setShowTrivia').checked : true,
+                showSpecialsRotation: $('setShowSpecials') ? $('setShowSpecials').checked : true,
+                remotePin: ($('setRemotePin')?.value || '1234').replace(/[^0-9]/g, '').slice(0, 6) || '1234',
                 showTriviaPlay: $('setShowTriviaPlay') ? $('setShowTriviaPlay').checked : true,
                 showTriviaCountdown: $('setShowTriviaCountdown') ? $('setShowTriviaCountdown').checked : true,
                 triviaHeadsUpSec: ($('setTriviaHeadsUpSec') && [0, 5, 10, 15].includes(Number($('setTriviaHeadsUpSec').value))) ? Number($('setTriviaHeadsUpSec').value) : 15,
@@ -29966,8 +30136,293 @@
             }
         });
 
+        /* ================= DIGITAL SPECIALS, EVENTS & BARTENDER REMOTE (/remote.html) ================= */
+        const DEFAULT_SPECIALS_TV = {
+            enabled: true,
+            hhTitle: 'HAPPY HOUR & DAILY SPECIALS',
+            hhHours: 'MON–FRI • 3 PM – 6 PM',
+            spotlightTitle: 'HOUSE SPECIAL',
+            spotlightSub: '$5 Draft Pints & $12 Domestic Pitchers',
+            items: [
+                { name: 'Domestic Bottles & Drafts', detail: 'Miller Lite, Coors Light, Bud Light', price: '$3.50' },
+                { name: 'House Margaritas & Well Drinks', detail: 'Classic, Mango, or Jalapeño', price: '$5.00' },
+                { name: 'Half-Price Wings (10 pc)', detail: 'Buffalo, Garlic Parm, or BBQ', price: '$7.99' },
+                { name: 'Loaded Bar Nachos', detail: 'Chili, Jalapeños, Queso & Sour Cream', price: '$8.50' },
+                { name: 'Chicago Beef Sliders (3)', detail: 'Sweet or Hot Giardiniera + Au Jus', price: '$9.50' },
+                { name: 'Craft Draft Flight', detail: 'Pick any 4 rotating local taps', price: '$10.00' }
+            ],
+            promoTitle: 'THIS WEEK AT THE BAR',
+            promoEvents: [
+                { day: 'TUE', title: 'Taco & Trivia Night', time: '7:00 PM', note: '$3 Tacos • $50 Bar Tab Prize' },
+                { day: 'WED', title: 'Wing Wednesday + Bar Bingo', time: '7:30 PM', note: '75¢ Wings • Free to Play' },
+                { day: 'FRI', title: 'Live Local Band & Jukebox', time: '9:00 PM', note: 'No Cover • Late Night Kitchen' },
+                { day: 'SUN', title: 'Chicago Watch Party', time: '12:00 PM', note: 'Sound ON • Bucket Specials' }
+            ],
+            sponsorName: 'LOCAL CRAFT BREWERY',
+            sponsorTag: 'Proud Sponsor of Monkey Bar Game Day — Ask Your Bartender for What’s on Tap!'
+        };
+        let tvSpecialsData = (() => {
+            try {
+                const raw = localStorage.getItem('mb-specials-cache');
+                if (raw) return { ...DEFAULT_SPECIALS_TV, ...JSON.parse(raw) };
+            } catch (_) {}
+            return JSON.parse(JSON.stringify(DEFAULT_SPECIALS_TV));
+        })();
+        let specialsActive = false;
+        let specialsView = 'hh'; // 'hh' | 'promo'
+        let specialsAutoTimer = null;
+        let barBannerUntil = 0;
+        let remoteLastSeq = 0;
+        let remoteLastSpecialsTs = 0;
+        let remoteRotCount = 0;
+        const tvZoneName = (() => {
+            try { return String(new URLSearchParams(location.search).get('zone') || 'main').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16) || 'main'; } catch (_) { return 'main'; }
+        })();
+
+        function isSpecialsActive() { return !!specialsActive; }
+        function renderSpecialsBoard() {
+            const sp = tvSpecialsData || DEFAULT_SPECIALS_TV;
+            const titleEl = $('spHeaderTitle'), hrsEl = $('spHeaderHours'), bodyEl = $('spBody'), swBtn = $('spSwitchBtn');
+            if (!bodyEl) return;
+            if (specialsView === 'promo') {
+                if (titleEl) titleEl.innerHTML = `${escapeHtml(sp.promoTitle || 'THIS WEEK AT THE BAR')} <span>• EVENTS</span>`;
+                if (hrsEl) hrsEl.textContent = String(settings.barTitle || 'MONKEY BAR').toUpperCase();
+                if (swBtn) swBtn.textContent = 'Drink Specials';
+                const evs = (Array.isArray(sp.promoEvents) && sp.promoEvents.length ? sp.promoEvents : DEFAULT_SPECIALS_TV.promoEvents).slice(0, 6);
+                bodyEl.innerHTML = `
+                    <div class="sp-ev-grid">${evs.map((ev) => `
+                        <div class="sp-ev-card">
+                            <div class="sp-ev-day">${escapeHtml(ev.day || 'LIVE')}<div style="font-size:0.75rem;font-family:'Oswald',sans-serif;line-height:1;">${escapeHtml(ev.time || '')}</div></div>
+                            <div class="sp-ev-meta">
+                                <div class="sp-ev-title">${escapeHtml(ev.title)}</div>
+                                ${ev.note ? `<div class="sp-ev-sub">${escapeHtml(ev.note)}</div>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}</div>
+                    <div class="sp-sponsor-box">
+                        <div>
+                            <div class="sp-spon-tag">★ PROUD LOCAL SPONSOR</div>
+                            <div class="sp-spon-nm">${escapeHtml(sp.sponsorName || DEFAULT_SPECIALS_TV.sponsorName)}</div>
+                        </div>
+                        <div class="sp-spon-txt">${escapeHtml(sp.sponsorTag || DEFAULT_SPECIALS_TV.sponsorTag)}</div>
+                    </div>`;
+            } else {
+                const rawTitle = String(sp.hhTitle || DEFAULT_SPECIALS_TV.hhTitle);
+                if (titleEl) titleEl.innerHTML = escapeHtml(rawTitle);
+                if (hrsEl) hrsEl.textContent = sp.hhHours || 'DAILY SPECIALS';
+                if (swBtn) swBtn.textContent = 'Events & Sponsor';
+                const items = (Array.isArray(sp.items) && sp.items.length ? sp.items : DEFAULT_SPECIALS_TV.items).slice(0, 8);
+                bodyEl.innerHTML = `
+                    <div class="sp-spotlight">
+                        <div>
+                            <div class="sp-spot-k">★ ${escapeHtml(sp.spotlightTitle || 'HOUSE SPECIAL')}</div>
+                            <div class="sp-spot-v">${escapeHtml(sp.spotlightSub || '')}</div>
+                        </div>
+                        <div style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;color:#fef08a;letter-spacing:1px;">ASK YOUR BARTENDER</div>
+                    </div>
+                    <div class="sp-grid">${items.map((it) => `
+                        <div class="sp-item">
+                            <div style="min-width:0;flex:1;">
+                                <div class="sp-item-nm">${escapeHtml(it.name)}</div>
+                                ${it.detail ? `<div class="sp-item-dt">${escapeHtml(it.detail)}</div>` : ''}
+                            </div>
+                            <div class="sp-item-pr">${escapeHtml(it.price || '')}</div>
+                        </div>
+                    `).join('')}</div>`;
+            }
+        }
+        function openSpecialsBoard(view, autoCloseMs) {
+            if (typeof closeGamesPicker === 'function') closeGamesPicker();
+            if (typeof closeBingoPicker === 'function') closeBingoPicker();
+            if (typeof closeBracketPicker === 'function') closeBracketPicker();
+            if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
+            if (typeof bingoModeActive !== 'undefined' && bingoModeActive) exitBingoMode();
+            if (typeof arcadeActive !== 'undefined' && arcadeActive) exitArcadeGame();
+            if (typeof jukeActive !== 'undefined' && jukeActive) exitJukeboxMode();
+            specialsView = view === 'promo' ? 'promo' : 'hh';
+            specialsActive = true;
+            document.body.classList.add('specials-active');
+            $('specialsOverlay')?.classList.add('open');
+            renderSpecialsBoard();
+            if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
+            if (specialsAutoTimer) { clearTimeout(specialsAutoTimer); specialsAutoTimer = null; }
+            if (autoCloseMs && autoCloseMs > 0) {
+                specialsAutoTimer = setTimeout(() => closeSpecialsBoard(), autoCloseMs);
+            }
+        }
+        function closeSpecialsBoard() {
+            if (specialsAutoTimer) { clearTimeout(specialsAutoTimer); specialsAutoTimer = null; }
+            if (!specialsActive) return;
+            specialsActive = false;
+            document.body.classList.remove('specials-active');
+            $('specialsOverlay')?.classList.remove('open');
+            if (typeof syncCanvasLoopState === 'function') syncCanvasLoopState();
+        }
+        if ($('spSwitchBtn')) $('spSwitchBtn').addEventListener('click', () => { specialsView = specialsView === 'hh' ? 'promo' : 'hh'; renderSpecialsBoard(); });
+        if ($('spExitBtn')) $('spExitBtn').addEventListener('click', () => closeSpecialsBoard());
+
+        function showBarBanner(b) {
+            const ov = $('barBannerOverlay');
+            if (!ov || !b || !b.title) return;
+            const kind = ['last_call', 'kitchen', 'happy_hour', 'custom'].includes(b.kind) ? b.kind : 'custom';
+            ov.className = `bar-banner-ov open kind-${kind}`;
+            if ($('barBannerKicker')) $('barBannerKicker').textContent = kind === 'last_call' ? 'CLOSING ALERT' : (kind === 'kitchen' ? 'KITCHEN UPDATE' : (kind === 'happy_hour' ? 'SPECIALS NOW' : 'BAR ANNOUNCEMENT'));
+            if ($('barBannerTitle')) $('barBannerTitle').textContent = b.title;
+            if ($('barBannerSub')) { $('barBannerSub').textContent = b.subtitle || ''; $('barBannerSub').style.display = b.subtitle ? '' : 'none'; }
+            if ($('barBannerNote')) { $('barBannerNote').textContent = b.note || ''; $('barBannerNote').style.display = b.note ? '' : 'none'; }
+            barBannerUntil = Number(b.until || 0) || 0;
+        }
+        function clearBarBanner() {
+            barBannerUntil = 0;
+            const ov = $('barBannerOverlay');
+            if (ov) ov.className = 'bar-banner-ov';
+        }
+        if ($('barBannerCloseBtn')) $('barBannerCloseBtn').addEventListener('click', () => clearBarBanner());
+
+        // Settings -> Bartender Remote & Digital Specials buttons
+        function remoteControlUrl() {
+            const base = (location.origin && location.origin !== 'null' && !location.origin.startsWith('file'))
+                ? location.origin : 'https://monkey-bar-sports-ticker.vercel.app';
+            return `${base}/remote.html?room=${encodeURIComponent(bingoRoomCode())}`;
+        }
+        if ($('smCopyRemoteBtn')) $('smCopyRemoteBtn').addEventListener('click', async () => {
+            const u = remoteControlUrl();
+            try { await navigator.clipboard.writeText(u); $('smCopyRemoteBtn').textContent = 'Copied URL!'; }
+            catch (_) { $('smCopyRemoteBtn').textContent = u.slice(-24); }
+            setTimeout(() => { if ($('smCopyRemoteBtn')) $('smCopyRemoteBtn').textContent = 'Copy Remote Link'; }, 2200);
+        });
+        if ($('smPreviewSpecialsBtn')) $('smPreviewSpecialsBtn').addEventListener('click', () => { closeSettings(); openSpecialsBoard('hh'); });
+        if ($('smPreviewPromoBtn')) $('smPreviewPromoBtn').addEventListener('click', () => { closeSettings(); openSpecialsBoard('promo'); });
+        if ($('smTestLastCallBtn')) $('smTestLastCallBtn').addEventListener('click', () => {
+            closeSettings();
+            showBarBanner({ kind: 'last_call', title: '🍻 LAST CALL!', subtitle: 'Please close out your tabs — last round at the bar now!', note: 'Need a ride home? Ask your bartender for a safe ride / Uber!' });
+        });
+        if ($('smClearBannerBtn')) $('smClearBannerBtn').addEventListener('click', () => clearBarBanner());
+
+        function tvActiveModeName() {
+            if (isSpecialsActive()) return specialsView === 'promo' ? 'events' : 'specials';
+            if (isJukeboxActive()) return 'jukebox';
+            if (isBingoActive()) return 'bingo';
+            if (isArcadeGameActive()) return arcadeGameId || 'games';
+            if (isTriviaActive()) return 'trivia';
+            if (isSettingsOpen()) return 'settings';
+            return 'ticker';
+        }
+        function triggerRemoteCeleb(team) {
+            const map = {
+                bears: { title: 'DA BEARS!', line: 'BEAR DOWN • CHICAGO BEARS', c1: '#c83803', c2: '#0b162a', leagueLabel: 'NFL', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png' },
+                blackhawks: { title: 'LET’S GO HAWKS!', line: 'CHELSEA DAGGER • BLACKHAWKS', c1: '#cf0a2c', c2: '#000000', leagueLabel: 'NHL', logo: 'https://a.espncdn.com/i/teamlogos/nhl/500/chi.png' },
+                cubs: { title: 'FLY THE W!', line: 'GO CUBS GO • WRIGLEY FIELD', c1: '#0e3386', c2: '#cc3433', leagueLabel: 'MLB', logo: 'https://a.espncdn.com/i/teamlogos/mlb/500/chc.png' },
+                whitesox: { title: 'GO GO WHITE SOX!', line: 'SOUTH SIDE • CHICAGO WHITE SOX', c1: '#27251f', c2: '#c4ced4', leagueLabel: 'MLB', logo: 'https://a.espncdn.com/i/teamlogos/mlb/500/chw.png' },
+                bulls: { title: 'SEE RED!', line: 'CHICAGO BULLS • UNITED CENTER', c1: '#ce1141', c2: '#000000', leagueLabel: 'NBA', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/chi.png' }
+            };
+            const info = map[String(team || 'bears').toLowerCase()] || map.bears;
+            if (typeof showCelebration === 'function') showCelebration(info);
+        }
+        function executeRemoteCmd(item) {
+            const cmd = item?.cmd;
+            const pl = item?.payload || {};
+            if (cmd === 'mode_ticker') { closeSpecialsBoard(); closeSettings(); if (isTriviaActive()) exitTriviaNightMode(); if (isBingoActive()) exitBingoMode(); if (isArcadeGameActive()) exitArcadeGame(); if (isJukeboxActive()) exitJukeboxMode(); }
+            else if (cmd === 'mode_trivia') { closeSpecialsBoard(); closeSettings(); if (typeof enterTriviaNightMode === 'function') enterTriviaNightMode(); }
+            else if (cmd === 'mode_bingo_classic') { closeSpecialsBoard(); closeSettings(); enterBingoMode('classic'); }
+            else if (cmd === 'mode_bingo_sports') { closeSpecialsBoard(); closeSettings(); const lf = (liveMatchups || []).find((g) => g && g.isLive && !g.isOverview); enterBingoMode('sports', lf || null); }
+            else if (cmd === 'mode_jukebox') { closeSpecialsBoard(); closeSettings(); enterJukeboxMode(); }
+            else if (cmd === 'mode_games') { closeSpecialsBoard(); closeSettings(); openGamesPicker(); }
+            else if (cmd === 'mode_specials') { closeSettings(); openSpecialsBoard('hh'); }
+            else if (cmd === 'mode_promo') { closeSettings(); openSpecialsBoard('promo'); }
+            else if (cmd === 'sync_specials' && pl.show) { closeSettings(); openSpecialsBoard('hh'); }
+            else if (cmd === 'pause_toggle') { isPaused = !isPaused; }
+            else if (cmd === 'mute_toggle') { if (typeof toggleSound === 'function') toggleSound(); }
+            else if (cmd === 'rotate_toggle') { $('rotateBtn')?.click(); }
+            else if (cmd === 'next_slide') { if (liveMatchups.length) { closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex + 1) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
+            else if (cmd === 'prev_slide') { if (liveMatchups.length) { closeSpecialsBoard(); currentMatchupIndex = (currentMatchupIndex - 1 + liveMatchups.length) % liveMatchups.length; rotatorElapsed = 0; renderMatchup(currentMatchupIndex); } }
+            else if (cmd === 'bingo_draw') { if (typeof drawBingoBall === 'function') drawBingoBall(); }
+            else if (cmd === 'celeb') { triggerRemoteCeleb(pl.team); }
+            else if (cmd === 'juke_skip') { if (typeof jukeApiPost === 'function') jukeApiPost({ action: 'skip' }); }
+            else if (cmd === 'juke_play') { if (typeof jukeApiPost === 'function') jukeApiPost({ action: 'toggle_play' }); }
+            else if (cmd === 'juke_vol_up') { if ($('jkVolUpBtn')) $('jkVolUpBtn').click(); }
+            else if (cmd === 'juke_vol_dn') { if ($('jkVolDnBtn')) $('jkVolDnBtn').click(); }
+            else if (cmd === 'banner_clear') { clearBarBanner(); }
+            else if (cmd === 'open_settings') { openSettings('display'); }
+            else if (cmd === 'reload_tv') { location.reload(); }
+        }
+        async function syncRemoteHost() {
+            if (!canUseBingoApi()) return;
+            if (barBannerUntil && Date.now() > barBannerUntil) clearBarBanner();
+            const curSlide = (liveMatchups || [])[currentMatchupIndex % Math.max(1, (liveMatchups || []).length)];
+            const slideTitle = curSlide ? (curSlide.leagueLabel || curSlide.title || `${curSlide.away?.abbr || ''} ${curSlide.home?.abbr || ''}`).trim() : '';
+            try {
+                const res = await fetch('/api/remote', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'host_sync',
+                        room: bingoRoomCode(),
+                        pin: settings.remotePin || '1234',
+                        afterId: remoteLastSeq,
+                        status: {
+                            activeMode: tvActiveModeName(),
+                            paused: !!isPaused,
+                            muted: !soundOn,
+                            rotated: document.body.classList.contains('rotated-90'),
+                            slideTitle,
+                            buildTag: $('smBuildTag')?.textContent || '',
+                            zone: tvZoneName
+                        }
+                    })
+                });
+                const d = await res.json();
+                if (!d || !d.ok) return;
+                if (d.specials && Number(d.specialsUpdatedAt || 0) > remoteLastSpecialsTs) {
+                    remoteLastSpecialsTs = Number(d.specialsUpdatedAt || 0);
+                    tvSpecialsData = d.specials;
+                    try { localStorage.setItem('mb-specials-cache', JSON.stringify(tvSpecialsData)); } catch (_) {}
+                    if (isSpecialsActive()) renderSpecialsBoard();
+                }
+                if (d.banner && d.banner.title) showBarBanner(d.banner);
+                else if (d.banner === null && $('barBannerOverlay')?.classList.contains('open') && barBannerUntil > 0) clearBarBanner();
+                if (Array.isArray(d.commands) && d.commands.length) {
+                    d.commands.forEach((c) => {
+                        if (Number(c.id || 0) > remoteLastSeq) {
+                            remoteLastSeq = Number(c.id || 0);
+                            if (c.cmd !== 'banner_set') executeRemoteCmd(c);
+                        }
+                    });
+                } else if (Number(d.seq || 0) > remoteLastSeq && remoteLastSeq === 0) {
+                    remoteLastSeq = Number(d.seq || 0);
+                }
+            } catch (_) {}
+        }
+        // Lightweight remote heartbeat & command poll (3.5s) + occasional auto-show of Specials/Events in normal rotation
+        setInterval(() => {
+            if (!document.hidden) syncRemoteHost();
+        }, 3500);
+        setTimeout(() => syncRemoteHost(), 1800);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if ($('barBannerOverlay')?.classList.contains('open')) { clearBarBanner(); return; }
+                if (isSpecialsActive()) { closeSpecialsBoard(); return; }
+            }
+        });
+        // Rotate Digital Specials & Events every ~10 normal slides when enabled
+        const _origRenderMatchupForSp = renderMatchup;
+        renderMatchup = function (index, instant) {
+            if (settings.showSpecialsRotation !== false && !isSettingsOpen() && !isTriviaActive() && !isBingoActive() && !isArcadeGameActive() && !isJukeboxActive() && !isSpecialsActive() && !hlOverlayOpen) {
+                remoteRotCount++;
+                if (remoteRotCount > 0 && remoteRotCount % 12 === 0) {
+                    const nextV = (Math.floor(remoteRotCount / 12) % 2 === 1) ? 'hh' : 'promo';
+                    openSpecialsBoard(nextV, 11000);
+                    return;
+                }
+            }
+            return _origRenderMatchupForSp(index, instant);
+        };
+
         // Inspection hook (used for verification): jump to a game without waiting for rotation.
         window.__monkeyBar = {
+            openSpecialsBoard,
+            closeSpecialsBoard,
+            showBarBanner,
+            clearBarBanner,
             games: () => liveMatchups.map((g, i) => ({
                 i, id: g.id, league: g.league, kind: g.kind, status: g.status,
                 isOverview: !!g.isOverview, isStandings: !!g.isStandings, isLeaders: !!g.isLeaders, isSeason: !!g.isSeason, isBracket: !!g.isBracket, isHighlights: !!g.isHighlights,
