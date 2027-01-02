@@ -240,6 +240,20 @@
   .kn-pay span { padding: 1px 6px; border-radius: 6px; background: #1e293b; }
   .kn-pay span.hi { background: #14532d; border: 1px solid #4ade80; color: #bbf7d0; font-weight: 700; }
 
+  /* Bar Polls phone cards */
+  .pl-opt { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 12px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.16); background: #0f172a; color: #fff; text-align: left; overflow: hidden; cursor: pointer; }
+  .pl-opt.sel { border-color: #ffd700; box-shadow: 0 0 12px rgba(250,204,21,0.3); }
+  .pl-opt.win { border-color: #4ade80; box-shadow: 0 0 14px rgba(74,222,128,0.35); }
+  .pl-opt.dim { opacity: 0.58; }
+  .pl-fill { position: absolute; left: 0; top: 0; bottom: 0; transition: width 0.45s ease; pointer-events: none; opacity: 0.42; }
+  .pl-let { position: relative; z-index: 2; width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1rem; color: #fff; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.55); }
+  .pl-mid { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; }
+  .pl-txt { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.02rem; line-height: 1.1; }
+  .pl-meta { font-family: 'Oswald', sans-serif; font-size: 0.68rem; color: #fde047; letter-spacing: 0.5px; margin-top: 2px; }
+  .pl-right { position: relative; z-index: 2; text-align: right; flex-shrink: 0; font-family: 'Oswald', sans-serif; }
+  .pl-pct { font-size: 1.15rem; font-weight: 700; line-height: 1; }
+  .pl-cnt { font-size: 0.66rem; color: #cbd5e1; }
+
   /* Derby horse picker */
   .horse-btn {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -807,14 +821,49 @@
       if ($('btnKenoClr')) $('btnKenoClr').onclick = () => { kenoDraft = []; renderGame(lastState); };
       if ($('btnKenoSave')) $('btnKenoSave').onclick = () => { apiPost({ action: 'keno_pick', nums: kenoDraft }); toast('Numbers locked in — watch the TV!'); };
     } else if (curGame === 'polls') {
-      const pl = st.polls;
-      const tot = Math.max(1, pl.totalVotes || 0);
-      mt.innerHTML = `<div class="card">
-        <div class="kicker">LIVE BAR POLL • ${pl.totalVotes} VOTES</div>
-        <div class="title">${esc(pl.q.q)}</div>
-        ${pl.q.opts.map((o, i) => `<button type="button" class="btn-opt${me.myPoll === i ? ' sel' : ''}" data-i="${i}" ${pl.closed ? 'disabled' : ''}><span>${esc(o)}</span><span>${Math.round(((pl.voteCounts[i] || 0) / tot) * 100)}%</span></button>`).join('')}
+      const pl = st.polls || {};
+      const qObj = pl.q || { catLabel: 'BAR POLL', q: 'Waiting for poll…', opts: [] };
+      const opts = Array.isArray(qObj.opts) ? qObj.opts : [];
+      const counts = Array.isArray(pl.voteCounts) ? pl.voteCounts : [];
+      const totVotes = Number(pl.totalVotes || 0);
+      const totDenom = Math.max(1, totVotes);
+      const maxV = Math.max(0, ...counts.map((c) => Number(c) || 0));
+      const leadSet = new Set(maxV > 0 ? counts.map((c, i) => (Number(c) === maxV ? i : -1)).filter((i) => i >= 0) : []);
+      const isClosed = !!pl.closed;
+      const myVote = me.myPoll !== null && me.myPoll !== undefined ? Number(me.myPoll) : -1;
+      const PL_COLORS = ['#2563eb', '#d97706', '#059669', '#db2777'];
+      const wonBonus = isClosed && myVote >= 0 && leadSet.has(myVote);
+      const gotVotePts = isClosed && myVote >= 0 && !leadSet.has(myVote);
+      mt.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="pk-hud">
+          <span class="pk-pill">RD ${Number(pl.round || 1)} • ${esc(qObj.catLabel || 'BAR POLL')}</span>
+          <span class="pk-pill" style="${isClosed ? 'border-color:#4ade80;color:#bbf7d0;' : 'border-color:#fde047;color:#fef08a;'}">${isClosed ? '🏁 CLOSED' : '● LIVE'} • ${totVotes} VOTE${totVotes === 1 ? '' : 'S'}</span>
+        </div>
+        <div class="title" style="margin:2px 0;">${esc(qObj.q)}</div>
+        ${wonBonus ? `<div class="pk-res win">🎉 WINNER PICK! +75 PTS TO YOUR SCORE</div>` : (gotVotePts ? `<div class="pk-res" style="background:#1e3a8a;border:1.5px solid #60a5fa;color:#dbeafe;">👍 +25 PTS FOR VOTING — CROWD PICKED ${String.fromCharCode(65 + ([...leadSet][0] || 0))}</div>` : '')}
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${opts.map((o, i) => {
+            const cnt = Number(counts[i] || 0);
+            const pct = totVotes ? Math.round((cnt / totDenom) * 100) : 0;
+            const col = PL_COLORS[i % 4];
+            const isSel = myVote === i;
+            const isLead = leadSet.has(i);
+            const cls = ['pl-opt', isSel ? 'sel' : '', isClosed && isLead ? 'win' : '', isClosed && !isLead && totVotes > 0 ? 'dim' : ''].filter(Boolean).join(' ');
+            const badge = isClosed && isLead ? '🏆 WINNER' : (!isClosed && isLead ? '👑 LEADING' : (isSel ? '✓ YOUR VOTE' : ''));
+            return `<button type="button" class="${cls}" data-i="${i}" ${isClosed ? 'disabled' : ''}>
+              <div class="pl-fill" style="width:${pct}%;background:${col};"></div>
+              <span class="pl-let" style="background:${col};">${String.fromCharCode(65 + i)}</span>
+              <span class="pl-mid">
+                <div class="pl-txt">${esc(o)}</div>
+                ${badge ? `<div class="pl-meta">${badge}${isSel && isLead ? ' • ✓ YOUR VOTE' : ''}</div>` : ''}
+              </span>
+              <span class="pl-right"><div class="pl-pct">${pct}%</div><div class="pl-cnt">${cnt}</div></span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div style="text-align:center;font-size:0.72rem;color:#94a3b8;">${isClosed ? 'Poll closed — watch the TV for the next debate!' : 'Switch your vote anytime before close • +25 vote / +75 winner'}</div>
       </div>`;
-      mt.querySelectorAll('.btn-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'poll_vote', idx: Number(b.dataset.i) }); });
+      mt.querySelectorAll('.pl-opt').forEach((b) => { b.onclick = () => apiPost({ action: 'poll_vote', idx: Number(b.dataset.i) }); });
     } else if (curGame === 'derby') {
       const dr = st.derby;
       const thTxt = dr.trackTheme === 'dirt' ? '🏜 DIRT' : (dr.trackTheme === 'mud' ? '🌧 MUDDY' : '🌿 TURF');
@@ -927,7 +976,7 @@
       hilow: { idx: 0, round: 3, catFilter: 'all', locked: false, revealed: false, resolved: false, isDouble: false, ptsValue: 100, timerSec: 15, closesAt: Date.now() + 14000, cat: 'MLB CAREER HR', unit: 'HR', correct: '', diff: null, fact: '', left: { name: 'Sammy Sosa', sub: 'CHC • 1989–2007', val: 609, badge: 'CHC', color: '#0e3386' }, right: { name: 'Ken Griffey Jr.', sub: 'SEA/CIN • 1989–2010', val: null, badge: 'SEA', color: '#005c5c' }, higherCount: 11, lowerCount: 7, totalVotes: 18 },
       tune: { idx: 0, locked: false, revealed: false, cat: 'HOCKEY GOAL SONG', clue: 'Famous Chicago arena goal horn anthem ("Da-da-da, da-da-da-da!")', opts: ['Chelsea Dagger','Zombie Nation','Brass Bonanza','Hey Baby'], ans: -1, voteCounts: [14,2,1,1], totalVotes: 18 },
       keno: { round: 4, phase: 'done', drawn: [4,6,12,15,18,22,27,33,41,44,48,54,58,60,67,74,77,78,79,72], bullsEye: 72, bonusMode: true, playersPicked: 14, hotNums: [7,27,42,67,12], coldNums: [13,29,51,63,76], top: [] },
-      polls: { idx: 0, closed: false, q: { q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },
+      polls: { round: 2, idx: 0, closed: false, q: { cat: 'chicago', catLabel: 'CHICAGO', q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts: [11,4,2,5], totalVotes: 22 },
       derby: { round: 1, phase: 'betting', horses: [{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1'},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1'},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1'},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1'},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1'},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1'}], winnerIdx: -1 },
       wheel: { preset: 'happy_hour', presetName: 'Happy Hour', slices: [{label:'FREE APP',color:'#dc2626',weight:1},{label:'$2 OFF DRAFT',color:'#15803d',weight:2},{label:'HOUSE SHOT',color:'#ca8a04',weight:1},{label:'SPIN AGAIN',color:'#2563eb',weight:2},{label:'50% OFF TAB',color:'#7c3aed',weight:1},{label:'FREE WINGS',color:'#ea580c',weight:1},{label:'BAR MERCH',color:'#0f766e',weight:1},{label:'HIGH FIVE',color:'#475569',weight:2}], lastIdx: 5, spins: 4, winnerPlayer: { name: 'COACH MIKE', avatar: '🔥' }, claimCode: 'MB-4821', history: [{spin:4,label:'FREE WINGS',color:'#ea580c',playerName:'COACH MIKE',playerAvatar:'🔥'},{spin:3,label:'$2 OFF DRAFT',color:'#15803d',playerName:'SARAH',playerAvatar:'⚡'},{spin:2,label:'BAR MERCH',color:'#0f766e',playerName:'DANNY',playerAvatar:'🍺'}] }
     };

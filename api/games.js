@@ -490,13 +490,100 @@ async function buildTuneQuestion(genreRaw, prevId, recentIds = [], optsCfg = {})
     };
 }
 
-const POLL_DECK = [
-    { id: 'pl1', q: 'Best stadium food at the game?', opts: ['Chicago Hot Dog', 'Loaded Nachos', 'Giant Soft Pretzel', 'Garlic Fries'] },
-    { id: 'pl2', q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls', '2010s Blackhawks', '85 Bears', '2016 Cubs'] },
-    { id: 'pl3', q: 'Best bar watch-party drink?', opts: ['Ice Cold Draft', 'Bloody Mary', 'Old Fashioned', 'Domestic Pitcher'] },
-    { id: 'pl4', q: 'Most painful playoff heartbreak?', opts: ['Double Doink', 'Bartman Game', 'D-Rose Injury', 'OT Game 7 Loss'] },
-    { id: 'pl5', q: 'Best sport to watch live at a bar?', opts: ['NFL Sundays', 'March Madness', 'Playoff Hockey', 'World Series'] }
+const POLL_CATS = [
+    { id: 'all', label: 'All Topics' },
+    { id: 'chicago', label: 'Chicago' },
+    { id: 'sports', label: 'Sports Debate' },
+    { id: 'food', label: 'Food & Drink' },
+    { id: 'music', label: 'Music & Pop' },
+    { id: 'bar', label: 'Bar Night' },
+    { id: 'wyr', label: 'Would You Rather' }
 ];
+const POLL_DECK = [
+    // Chicago
+    { id: 'pl1', cat: 'chicago', catLabel: 'CHICAGO', q: 'Greatest Chicago sports dynasty?', opts: ['90s Bulls', '2010s Blackhawks', '85 Bears', '2016 Cubs'] },
+    { id: 'pl2', cat: 'chicago', catLabel: 'CHICAGO', q: 'Best stadium food at the game?', opts: ['Chicago Hot Dog', 'Italian Beef', 'Loaded Nachos', 'Garlic Fries'] },
+    { id: 'pl3', cat: 'chicago', catLabel: 'CHICAGO', q: 'Most painful Chicago playoff heartbreak?', opts: ['Double Doink', 'Bartman Game', 'D-Rose Injury', 'OT Game 7 Loss'] },
+    { id: 'pl4', cat: 'chicago', catLabel: 'CHICAGO', q: 'Best Chicago pizza style?', opts: ['Tavern Thin', 'Deep Dish', 'Stuffed Pie', 'Detroit Square'] },
+    { id: 'pl5', cat: 'chicago', catLabel: 'CHICAGO', q: 'Italian Beef — how do you order it?', opts: ['Dipped & Hot', 'Wet & Sweet', 'Dry & Hot', 'Combo w/ Sausage'] },
+    { id: 'pl6', cat: 'chicago', catLabel: 'CHICAGO', q: 'Most iconic Chicago venue?', opts: ['Wrigley Field', 'United Center', 'Soldier Field', 'Guaranteed Rate'] },
+    // Sports Debate
+    { id: 'pl7', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'Best sport to watch live at a bar?', opts: ['NFL Sundays', 'March Madness', 'Playoff Hockey', 'UFC Fight Night'] },
+    { id: 'pl8', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'All-time basketball GOAT?', opts: ['Michael Jordan', 'LeBron James', 'Kobe Bryant', 'Kareem Abdul-Jabbar'] },
+    { id: 'pl9', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'Most exciting overtime format?', opts: ['College Football OT', 'NHL 3-on-3', 'MLB Extras', 'World Cup PKs'] },
+    { id: 'pl10', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'Hardest trophy to win in sports?', opts: ['Stanley Cup', 'Super Bowl', 'World Series', 'NBA Finals'] },
+    { id: 'pl11', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'Who wins a hypothetical 1-on-1?', opts: ['Prime Shaq', 'Prime MJ', 'Prime Steph', 'Prime KD'] },
+    { id: 'pl12', cat: 'sports', catLabel: 'SPORTS DEBATE', q: 'Best annual sporting event?', opts: ['Super Bowl Sunday', 'Masters Weekend', 'Daytona 500', 'MLB Opening Day'] },
+    // Food & Drink
+    { id: 'pl13', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Best bar watch-party drink?', opts: ['Ice Cold Draft', 'Old Fashioned', 'Bloody Mary', 'Domestic Pitcher'] },
+    { id: 'pl14', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Ultimate wing flavor?', opts: ['Classic Buffalo', 'Garlic Parm', 'Lemon Pepper', 'Honey BBQ'] },
+    { id: 'pl15', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Ranch or Blue Cheese with wings?', opts: ['Ranch All Day', 'Blue Cheese Only', 'Both Please', 'Plain / Dry'] },
+    { id: 'pl16', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Best shareable table appetizer?', opts: ['Cheese Curds', 'Loaded Nachos', 'Mozzarella Sticks', 'Giant Pretzel'] },
+    { id: 'pl17', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Top late-night post-bar food?', opts: ['Tacos', 'Pizza Slice', 'Burger & Fries', 'Diner Breakfast'] },
+    { id: 'pl18', cat: 'food', catLabel: 'FOOD & DRINK', q: 'Go-to celebratory shot?', opts: ['Tequila', 'Fireball', 'Jameson', 'Green Tea'] },
+    // Music & Pop
+    { id: 'pl19', cat: 'music', catLabel: 'MUSIC & POP', q: 'Greatest jukebox era?', opts: ['80s Classic Rock', '90s Hip-Hop/Grunge', '2000s Throwbacks', 'Modern Hits'] },
+    { id: 'pl20', cat: 'music', catLabel: 'MUSIC & POP', q: 'Best bar sing-along anthem?', opts: ['Don’t Stop Believin’', 'Sweet Caroline', 'Mr. Brightside', 'Bohemian Rhapsody'] },
+    { id: 'pl21', cat: 'music', catLabel: 'MUSIC & POP', q: 'Best sports movie of all time?', opts: ['Rudy', 'Miracle', 'Major League', 'Remember the Titans'] },
+    { id: 'pl22', cat: 'music', catLabel: 'MUSIC & POP', q: 'Greatest TV sitcom ever?', opts: ['Seinfeld', 'The Office', 'Friends', 'Cheers'] },
+    { id: 'pl23', cat: 'music', catLabel: 'MUSIC & POP', q: 'Dream stadium halftime show?', opts: ['Metallica', 'Drake', 'Foo Fighters', 'Snoop & Dre'] },
+    { id: 'pl24', cat: 'music', catLabel: 'MUSIC & POP', q: 'Best karaoke opener?', opts: ['Friends in Low Places', 'Livin’ on a Prayer', 'I Will Survive', 'Don’t Stop Me Now'] },
+    // Bar Night
+    { id: 'pl25', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Favorite bar game here?', opts: ['Trivia Night', 'Derby Horse Race', 'Lucky Keno', 'Bar Bingo'] },
+    { id: 'pl26', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Best night of the week to go out?', opts: ['Thursday', 'Friday', 'Saturday', 'Sunday Funday'] },
+    { id: 'pl27', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Next music vibe for the bar?', opts: ['90s Rock', 'Country Party', 'Throwback Hip-Hop', 'Classic Hits'] },
+    { id: 'pl28', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Ideal bar TV volume?', opts: ['Game Audio UP', 'Music Over TV', 'Half & Half', 'Captions Only'] },
+    { id: 'pl29', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Greatest classic pub activity?', opts: ['Darts', 'Pool Table', 'Shuffleboard', 'Golden Tee'] },
+    { id: 'pl30', cat: 'bar', catLabel: 'BAR NIGHT', q: 'Next big theme night idea?', opts: ['80s Night', 'Country Night', 'Sports Trivia Cup', 'Karaoke Showdown'] },
+    // Would You Rather
+    { id: 'pl31', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Free for a year: which do you pick?', opts: ['Free Draft Beer', 'Free Bar Food', 'Free Uber Rides', 'Free Game Tickets'] },
+    { id: 'pl32', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Pick one superpower for game day?', opts: ['Predict Final Score', 'Skip Every Line', 'Never Lose a Bet', 'Teleport Home Safe'] },
+    { id: 'pl33', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Season tickets: which spot?', opts: ['50-Yard Line', 'Courtside Row 1', 'Behind Home Plate', 'On the Glass'] },
+    { id: 'pl34', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Your team wins a ring, OR...', opts: ['Championship Parade', 'Free Open Bar Tab', 'Win $10K Parlay', 'Rival Loses Every Game'] },
+    { id: 'pl35', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Give up forever:', opts: ['Hot Sauce', 'Cheese', 'Bacon', 'Garlic'] },
+    { id: 'pl36', cat: 'wyr', catLabel: 'WOULD YOU RATHER', q: 'Ultimate weekend getaway?', opts: ['Vegas Sportsbook', 'Tailgate Roadtrip', 'Beach Resort', 'Cabin in the Woods'] }
+];
+function defaultPollsState() {
+    return {
+        round: 1,
+        idx: 0,
+        catFilter: 'all',
+        closed: false,
+        scored: false,
+        q: POLL_DECK[0],
+        votes: {},
+        history: [POLL_DECK[0].id],
+        lastWinners: [],
+        lastEventAt: 0
+    };
+}
+function normalizePolls(pl) {
+    const base = defaultPollsState();
+    const cur = (pl && typeof pl === 'object') ? pl : {};
+    const q = (cur.q && typeof cur.q === 'object' && Array.isArray(cur.q.opts) && cur.q.opts.length >= 2) ? cur.q : base.q;
+    return {
+        round: Math.max(1, Number(cur.round) || 1),
+        idx: Number.isFinite(Number(cur.idx)) ? Number(cur.idx) : 0,
+        catFilter: POLL_CATS.some((c) => c.id === cur.catFilter) ? cur.catFilter : 'all',
+        closed: !!cur.closed,
+        scored: !!cur.scored,
+        q,
+        votes: (cur.votes && typeof cur.votes === 'object') ? cur.votes : {},
+        history: Array.isArray(cur.history) ? cur.history.slice(-18) : [q.id || 'pl1'],
+        lastWinners: Array.isArray(cur.lastWinners) ? cur.lastWinners.slice(0, 8) : [],
+        lastEventAt: Number(cur.lastEventAt || 0)
+    };
+}
+function pickNextPoll(cur, catFilter) {
+    const pool = catFilter && catFilter !== 'all' ? POLL_DECK.filter((p) => p.cat === catFilter) : POLL_DECK;
+    const src = pool.length ? pool : POLL_DECK;
+    const histSet = new Set(cur.history || []);
+    let avail = src.filter((p) => !histSet.has(p.id));
+    if (!avail.length) avail = src.filter((p) => p.id !== cur.q?.id);
+    if (!avail.length) avail = src;
+    const picked = avail[Math.floor(Math.random() * avail.length)];
+    return { picked, idx: POLL_DECK.indexOf(picked) };
+}
 
 const DERBY_HORSES = [
     { id: 0, name: 'WINDY CITY',    color: '#dc2626', text: '#ffffff', num: 1, odds: '3-1' },  // 1 Red
@@ -1019,7 +1106,7 @@ function emptyRoom(code) {
         hilow: defaultHilowState(),
         tune: { idx: 0, genre: 'all', locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, roundWinner: null, hotStreaks: [], podium: [], recentIds: [], q: { ...TUNE_DECK[0], mode: 'song', isDouble: false, promptLabel: 'NAME THAT SONG!', opts: [TUNE_DECK[0].title, ...TUNE_DECK[0].decoys], ans: 0, previewUrl: '', artwork: '' }, votes: {}, openedAt: Date.now() },
         keno: defaultKenoState(),
-        polls: { idx: 0, closed: false, q: POLL_DECK[0], votes: {} },
+        polls: defaultPollsState(),
         derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses: DERBY_HORSES, bets: {}, order: [], winnerIdx: -1, winners: [], raceStartedAt: 0, raceDurationMs: 8500, raceSeed: 0, scored: false },
         wheel: defaultWheelState()
     };
@@ -1420,11 +1507,38 @@ function buildPublicPayload(state, storage, pid, gameParam, includeHostPlayers =
                 lastEventAt: Number(kn.lastEventAt || 0)
             };
         })(),
-        polls: {
-            idx: state.polls.idx, closed: state.polls.closed, q: state.polls.q,
-            voteCounts: countVotes(state.polls.votes, (state.polls.q?.opts || []).length),
-            totalVotes: Object.keys(state.polls.votes || {}).length
-        },
+        polls: (() => {
+            const pl = normalizePolls(state.polls);
+            const optCount = (pl.q?.opts || []).length;
+            const voteCounts = countVotes(pl.votes, optCount);
+            const voterAvatars = Array.from({ length: optCount }, () => []);
+            Object.entries(pl.votes || {}).forEach(([id, vIdx]) => {
+                const n = Number(vIdx);
+                if (n >= 0 && n < optCount && voterAvatars[n].length < 6) {
+                    const user = state.players && state.players[id];
+                    voterAvatars[n].push((user && user.avatar) || '📊');
+                }
+            });
+            const totalVotes = Object.keys(pl.votes || {}).length;
+            const maxVotes = Math.max(0, ...voteCounts);
+            const leaderIndices = maxVotes > 0 ? voteCounts.map((c, i) => (c === maxVotes ? i : -1)).filter((i) => i >= 0) : [];
+            return {
+                round: pl.round,
+                idx: pl.idx,
+                catFilter: pl.catFilter,
+                cats: POLL_CATS,
+                closed: pl.closed,
+                scored: pl.scored,
+                q: pl.q,
+                voteCounts,
+                voterAvatars,
+                totalVotes,
+                leaderIndices,
+                winnerIndices: pl.closed ? leaderIndices : [],
+                lastWinners: pl.lastWinners || [],
+                lastEventAt: Number(pl.lastEventAt || 0)
+            };
+        })(),
         derby: {
             round: state.derby.round, phase: state.derby.phase,
             trackTheme: sanitizeTrackTheme(state.derby.trackTheme),
@@ -2928,25 +3042,118 @@ module.exports = async (req, res) => {
 
             // ---- BAR POLLS ----
             if (action === 'poll_vote') {
+                const pl = normalizePolls(state.polls);
                 const idx = Number(body.idx);
-                if (!state.polls.closed && idx >= 0 && idx < (state.polls.q?.opts || []).length) state.polls.votes[pid] = idx;
+                if (!pl.closed && pid && idx >= 0 && idx < (pl.q?.opts || []).length) {
+                    pl.votes[pid] = idx;
+                    state.polls = pl;
+                }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, pid, 'polls'));
                 return;
             }
+            if (action === 'poll_set_cat') {
+                const pl = normalizePolls(state.polls);
+                const nextCat = POLL_CATS.some((c) => c.id === body.cat) ? body.cat : 'all';
+                const { picked, idx } = pickNextPoll(pl, nextCat);
+                state.polls = {
+                    round: pl.round + 1,
+                    idx,
+                    catFilter: nextCat,
+                    closed: false,
+                    scored: false,
+                    q: picked,
+                    votes: {},
+                    history: [...(pl.history || []).slice(-17), picked.id],
+                    lastWinners: pl.lastWinners || [],
+                    lastEventAt: Date.now()
+                };
+                const storage = await saveRoom(room, state);
+                res.status(200).json(buildPublicPayload(state, storage, '', 'polls', true));
+                return;
+            }
             if (action === 'poll_next') {
+                const pl = normalizePolls(state.polls);
                 if (body.customQ && Array.isArray(body.customOpts) && body.customOpts.length >= 2) {
-                    state.polls = { idx: state.polls.idx + 1, closed: false, q: { id: 'custom', q: String(body.customQ).slice(0, 90), opts: body.customOpts.slice(0, 4).map((o) => String(o).slice(0, 32)) }, votes: {} };
+                    const cleanOpts = body.customOpts.map((o) => String(o || '').trim().slice(0, 36)).filter(Boolean).slice(0, 4);
+                    if (cleanOpts.length >= 2) {
+                        state.polls = {
+                            round: pl.round + 1,
+                            idx: pl.idx + 1,
+                            catFilter: pl.catFilter,
+                            closed: false,
+                            scored: false,
+                            q: {
+                                id: 'custom-' + Date.now(),
+                                cat: 'custom',
+                                catLabel: String(body.customCat || 'CUSTOM POLL').trim().slice(0, 20).toUpperCase() || 'CUSTOM POLL',
+                                q: String(body.customQ).trim().slice(0, 110),
+                                opts: cleanOpts
+                            },
+                            votes: {},
+                            history: pl.history || [],
+                            lastWinners: pl.lastWinners || [],
+                            lastEventAt: Date.now()
+                        };
+                    }
                 } else {
-                    const nextIdx = (state.polls.idx + 1) % POLL_DECK.length;
-                    state.polls = { idx: nextIdx, closed: false, q: POLL_DECK[nextIdx], votes: {} };
+                    const { picked, idx } = pickNextPoll(pl, pl.catFilter);
+                    state.polls = {
+                        round: pl.round + 1,
+                        idx,
+                        catFilter: pl.catFilter,
+                        closed: false,
+                        scored: false,
+                        q: picked,
+                        votes: {},
+                        history: [...(pl.history || []).slice(-17), picked.id],
+                        lastWinners: pl.lastWinners || [],
+                        lastEventAt: Date.now()
+                    };
                 }
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'polls', true));
                 return;
             }
             if (action === 'poll_close') {
-                state.polls.closed = !state.polls.closed;
+                const pl = normalizePolls(state.polls);
+                pl.closed = !pl.closed;
+                if (pl.closed && !pl.scored) {
+                    const optCount = (pl.q?.opts || []).length;
+                    const counts = Array(optCount).fill(0);
+                    Object.values(pl.votes || {}).forEach((v) => { const idx = Number(v); if (idx >= 0 && idx < optCount) counts[idx]++; });
+                    const maxVotes = Math.max(0, ...counts);
+                    if (maxVotes > 0) {
+                        pl.scored = true;
+                        const winSet = new Set(counts.map((c, i) => (c === maxVotes ? i : -1)).filter((i) => i >= 0));
+                        const winners = [];
+                        const loyaltyHits = [];
+                        Object.entries(pl.votes || {}).forEach(([k, vIdx]) => {
+                            const pickedWin = winSet.has(Number(vIdx));
+                            const pts = pickedWin ? 75 : 25;
+                            bumpScore(state, k, 'polls', pts, false);
+                            const user = state.players && state.players[k];
+                            if (user) {
+                                if (pickedWin) user.wins = Number(user.wins || 0) + 1;
+                                if (pickedWin) winners.push({ name: user.name, avatar: user.avatar || '📊', pts });
+                                loyaltyHits.push({ name: user.name, avatar: user.avatar || '📊', pts, isWin: pickedWin });
+                            }
+                        });
+                        pl.lastWinners = winners.slice(0, 8);
+                        pl.lastEventAt = Date.now();
+                        if (loyaltyHits.length) {
+                            try {
+                                const { recordLoyaltyPoints } = require('./loyalty.js');
+                                if (typeof recordLoyaltyPoints === 'function') {
+                                    for (const w of loyaltyHits.slice(0, 12)) {
+                                        await recordLoyaltyPoints({ room, name: w.name, avatar: w.avatar, game: 'arcade', points: w.pts, isWin: w.isWin });
+                                    }
+                                }
+                            } catch { /* non-fatal */ }
+                        }
+                    }
+                }
+                state.polls = pl;
                 const storage = await saveRoom(room, state);
                 res.status(200).json(buildPublicPayload(state, storage, '', 'polls', true));
                 return;

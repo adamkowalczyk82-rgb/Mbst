@@ -5377,6 +5377,41 @@
         body.rotated-90 .tv-kn-ball { width: 46px; height: 46px; font-size: 2rem; }
         body.rotated-90 .tv-kn-ball.sm { width: 31px; height: 31px; font-size: 1.3rem; }
 
+        /* Bar Polls — Broadcast Debate Night */
+        .tv-pl-wrap { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 14px); flex: 1 1 0; min-height: 0; position: relative; }
+        .tv-pl-head { padding: clamp(10px, 1.7vh, 18px) clamp(14px, 2vw, 24px); border-radius: 14px; background: linear-gradient(135deg, #0b1428 0%, #172554 55%, #0f172a 100%); border: 2px solid rgba(255,215,0,0.48); box-shadow: 0 10px 26px rgba(0,0,0,0.45); flex-shrink: 0; }
+        .tv-pl-q { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(2.1rem, 5.2vh, 3.6rem); line-height: 0.96; color: #f8fafc; letter-spacing: 0.4px; text-align: center; }
+        .tv-pl-grid { display: flex; flex-direction: column; gap: clamp(8px, 1.35vh, 14px); flex: 1 1 0; min-height: 0; justify-content: center; }
+        .tv-pl-row { position: relative; display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); flex: 1 1 0; min-height: clamp(54px, 9.5vh, 84px); max-height: 110px; border-radius: 14px; background: #0f172a; border: 2px solid rgba(255,255,255,0.16); padding: 0 clamp(12px, 1.6vw, 22px); overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.38); }
+        .tv-pl-row.lead { border-color: rgba(250,204,21,0.72); box-shadow: 0 0 18px rgba(250,204,21,0.22); }
+        .tv-pl-row.win { border: 2.5px solid #ffd700; box-shadow: 0 0 26px rgba(250,204,21,0.5); }
+        .tv-pl-row.dim { opacity: 0.56; }
+        .tv-pl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: left center; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+        .tv-pl-fill.c0 { background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%); opacity: 0.62; }
+        .tv-pl-fill.c1 { background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%); opacity: 0.62; }
+        .tv-pl-fill.c2 { background: linear-gradient(90deg, #047857 0%, #10b981 100%); opacity: 0.62; }
+        .tv-pl-fill.c3 { background: linear-gradient(90deg, #be185d 0%, #ec4899 100%); opacity: 0.62; }
+        .tv-pl-row.win .tv-pl-fill { opacity: 0.85; }
+        .tv-pl-let { position: relative; z-index: 2; width: clamp(38px, 6.2vh, 52px); height: clamp(38px, 6.2vh, 52px); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 3.6vh, 2.3rem); line-height: 1; color: #fff; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.62); }
+        .tv-pl-let.c0 { background: #1d4ed8; }
+        .tv-pl-let.c1 { background: #d97706; }
+        .tv-pl-let.c2 { background: #059669; }
+        .tv-pl-let.c3 { background: #db2777; }
+        .tv-pl-meta { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+        .tv-pl-lbl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.15rem, 2.65vh, 1.75rem); color: #ffffff; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 6px rgba(0,0,0,0.55); }
+        .tv-pl-sub { display: flex; align-items: center; gap: 7px; font-family: 'Oswald', sans-serif; font-size: clamp(0.68rem, 1.3vh, 0.82rem); font-weight: 700; color: #e2e8f0; letter-spacing: 0.6px; }
+        .tv-pl-tag { padding: 1px 8px; border-radius: 999px; background: rgba(250,204,21,0.22); border: 1px solid #ffd700; color: #fef08a; font-size: 0.68rem; letter-spacing: 0.7px; }
+        .tv-pl-tag.win { background: #ffd700; color: #0b1220; }
+        .tv-pl-stats { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; min-width: clamp(78px, 10vw, 112px); }
+        .tv-pl-pct { font-family: 'Teko', sans-serif; font-weight: 700; font-size: clamp(2.1rem, 4.8vh, 3.1rem); line-height: 0.86; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+        .tv-pl-cnt { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.66rem, 1.2vh, 0.8rem); color: #fde047; letter-spacing: 0.7px; font-variant-numeric: tabular-nums; }
+        .tv-pl-flash { display: none; position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); z-index: 40; padding: 16px 32px; border-radius: 16px; background: #1e3a8a; border: 3px solid #ffd700; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.92); pointer-events: none; }
+        .tv-pl-flash.show { display: block; }
+        body.rotated-90 .tv-pl-q { font-size: 2.8rem; }
+        body.rotated-90 .tv-pl-row { min-height: 78px; max-height: 118px; }
+        body.rotated-90 .tv-pl-lbl { font-size: 1.55rem; }
+        body.rotated-90 .tv-pl-pct { font-size: 2.85rem; }
+
         /* Derby 8-lane Racetrack */
         .tv-derby-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 12px; border-radius: 10px; background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.14); contain: layout style paint; }
         .tv-derby-live { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(0.84rem, 1.7vh, 1.05rem); letter-spacing: 0.7px; color: #fde047; white-space: nowrap; }
@@ -28936,7 +28971,7 @@
             hilow: { idx: 0, round: 3, catFilter: 'all', cats: [{id:'all',label:'All Sports'},{id:'nfl',label:'NFL'},{id:'nba',label:'NBA'},{id:'mlb',label:'MLB'},{id:'nhl',label:'NHL'},{id:'records',label:'Titles & Rings'},{id:'chicago',label:'Chicago Legends'},{id:'fun',label:'Pop & Wild'}], locked: false, revealed: false, resolved: false, isDouble: false, ptsValue: 100, timerSec: 15, closesAt: Date.now() + 14000, cat:'MLB CAREER HR', unit:'HR', correct:'', diff:null, fact:'', _realRightVal: 630, _realFact: 'Griffey hit 630 HR despite missing massive chunks of his 30s to injury.', left:{ name:'Sammy Sosa', sub:'CHC • 1989–2007', val: 609, badge:'CHC', color:'#0e3386' }, right:{ name:'Ken Griffey Jr.', sub:'SEA/CIN • 1989–2010', val: null, badge:'SEA', color:'#005c5c' }, higherCount: 11, lowerCount: 7, totalVotes: 18, higherAvatars:[], lowerAvatars:[], hotStreaks:[{name:'MIKE',avatar:'🔥',streak:4},{name:'SARAH',avatar:'⚡',streak:3},{name:'DANNY',avatar:'🍺',streak:2}], lastWinners:[], roundSummary:null, aliveCount: 14 },
             tune: { idx: 0, genre: 'all', genres: [{id:'all',label:'All Genres'},{id:'rock',label:'Classic Rock'},{id:'80s90s',label:'80s & 90s'},{id:'pop',label:'Pop / 2000s'},{id:'country',label:'Country'},{id:'hiphop',label:'Hip-Hop / R&B'},{id:'bar',label:'Bar Singalongs'},{id:'sports',label:'Sports Anthems'},{id:'holiday',label:'Holiday'}], locked: false, revealed: false, hardMode: false, showMode: true, showRound: 1, showComplete: false, openedAt: Date.now(), mode:'song', isDouble:false, promptLabel:'NAME THAT SONG!', cat:'CLASSIC ROCK', clue:'1981 arena power ballad • "Just a small-town girl..."', title:"Don't Stop Believin'", artist:'Journey', album:'', year:'', fact:'', _realAlbum:'Escape', _realYear:'1981', _realFact:'Despite mentioning "South Detroit," there is no South Detroit — Steve Perry just loved the rhythm of the phrase.', _realArt:'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/600x600bb.jpg', opts:['Faithfully',"Don't Stop Believin'",'Separate Ways','Any Way You Want It'], notes:[330,370,415,494,415,370,330,370], tempo: 118, previewUrl:'', artwork:'', ans: -1, roundWinner: null, hotStreaks: [], podium: [], voteCounts:[3,14,2,1], totalVotes: 20 },
             keno: { round: 4, phase: 'drawing', drawn: [4,12,18,22,27,33,41,48,54,60,67,72,79], bullsEye: null, bonusMode: true, playersPicked: 14, pickCounts: { 4:5, 7:6, 12:3, 18:4, 22:2, 27:7, 33:5, 42:4, 54:3, 67:6, 72:5, 79:2 }, hotNums: [7, 27, 42, 67, 12], coldNums: [13, 29, 51, 63, 76], top: [{name:'MIKE',avatar:'🔥',hits:6,count:8,hitBullsEye:false,payout:0},{name:'SARAH',avatar:'⚡',hits:5,count:8,hitBullsEye:false,payout:0},{name:'DANNY',avatar:'🍺',hits:4,count:8,hitBullsEye:false,payout:0}], roundWinners: [] },
-            polls: { idx: 0, closed: false, q:{ q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], totalVotes: 26 },
+            polls: { round: 2, idx: 0, catFilter: 'all', cats: [{id:'all',label:'All Topics'},{id:'chicago',label:'Chicago'},{id:'sports',label:'Sports Debate'},{id:'food',label:'Food & Drink'},{id:'music',label:'Music & Pop'},{id:'bar',label:'Bar Night'},{id:'wyr',label:'Would You Rather'}], closed: false, scored: false, q:{ id:'pl1', cat:'chicago', catLabel:'CHICAGO', q:'Greatest Chicago sports dynasty?', opts:['90s Bulls','2010s Blackhawks','85 Bears','2016 Cubs'] }, voteCounts:[12,5,3,6], voterAvatars:[['🔥','🏀','👑','😎','⚡','🎯'],['🏒','🍺','❄️'],['🏈','🐻'],['⚾','🎉','💙','🔥']], totalVotes: 26, leaderIndices: [0], winnerIndices: [], lastWinners: [{name:'MIKE',avatar:'🔥',pts:75},{name:'SARAH',avatar:'⚡',pts:75},{name:'DANNY',avatar:'🍺',pts:75}] },
             derby: { round: 1, phase: 'betting', trackTheme: 'turf', customNames: [], horses:[{id:0,name:'WINDY CITY',color:'#dc2626',text:'#ffffff',num:1,odds:'3-1',payouts:{win:175,place:88,show:44}},{id:1,name:'SOLDIER FIELD',color:'#f8fafc',text:'#0b1220',num:2,odds:'4-1',payouts:{win:200,place:100,show:50}},{id:2,name:'GOLD COAST',color:'#1d4ed8',text:'#ffffff',num:3,odds:'5-1',payouts:{win:225,place:113,show:56}},{id:3,name:'WRIGLEY IVY',color:'#facc15',text:'#0b1220',num:4,odds:'6-1',payouts:{win:250,place:125,show:63}},{id:4,name:'LAKEFRONT',color:'#15803d',text:'#ffffff',num:5,odds:'7-1',payouts:{win:275,place:138,show:69}},{id:5,name:'MADHOUSE',color:'#111827',text:'#facc15',num:6,odds:'8-1',payouts:{win:300,place:150,show:75}},{id:6,name:'SOUTH SIDE',color:'#ea580c',text:'#0b1220',num:7,odds:'10-1',payouts:{win:350,place:175,show:88}},{id:7,name:'MIDNIGHT BAR',color:'#ec4899',text:'#0b1220',num:8,odds:'12-1',payouts:{win:400,place:200,show:100}}], order:[], winnerIdx:-1, winners:[], raceStartedAt:0, raceDurationMs:8500, raceSeed:0, betCounts:[4,2,5,3,2,1,1,0], totalBets:18 },
             wheel: {
                 preset: 'happy_hour', presetName: 'Happy Hour',
@@ -29672,7 +29707,7 @@
                 g === 'ou' ? (() => { const ou = arcadeState.ou || {}; return `${ou.round||1}:${ou.catFilter||'all'}:${ou.isDouble?1:0}:${ou.locked?1:0}:${ou.revealed?1:0}:${ou.game?.gameId||''}:${ou.game?.awayLabel||''}`; })() : '',
                 g === 'survivor' ? `${svObj.locked?1:0}:${svObj.maxLives||2}:${svObj.revealed?1:0}:${svObj.champion?1:0}:${svObj.wipeout?1:0}` : '',
                 g === 'tune' ? `${gmTunePlaying?1:0}:${gmTuneAuto?1:0}:${tn.hardMode?1:0}:${tn.showMode!==false?1:0}:${tn.showComplete?1:0}:${tn.genre||'all'}:${(tn.genres||[]).length}` : '',
-                g === 'polls' ? (arcadeState.polls.closed ? 1 : 0) : '',
+                g === 'polls' ? (() => { const pl = arcadeState.polls || {}; return `${pl.round||1}:${pl.catFilter||'all'}:${pl.closed?1:0}`; })() : '',
                 g === 'derby' ? `${isDerbyRacing?'R':'I'}:${gmDerbyAuto?1:0}:${dr.trackTheme||'turf'}` : '',
                 g === 'wheel' ? (() => { const wh = arcadeState.wheel || {}; return `${wh.preset||'happy_hour'}:${wh.removeOnWin?1:0}:${(wh.slices||[]).length}:${wh.lastIdx}`; })() : '',
                 g === 'hilow' ? (() => { const hl = arcadeState.hilow || {}; return `${hl.catFilter||'all'}:${hl.isDouble?1:0}:${hl.locked?1:0}:${hl.revealed?1:0}:${hl.round||1}`; })() : '',
@@ -29743,7 +29778,15 @@
                     `<button class="bingo-act-btn primary" data-act="keno_draw"${cnt >= 20 ? ' disabled style="opacity:0.55;"' : ''}>🎱 Draw 20</button>` +
                     `<button class="bingo-act-btn" data-act="keno_next">New Round</button>`;
             }
-            else if (g === 'polls') cHtml = `<button class="bingo-act-btn primary" data-act="poll_next">Next Poll</button><button class="bingo-act-btn" data-act="poll_close">${arcadeState.polls.closed ? 'Re-Open' : 'Close Poll'}</button>`;
+            else if (g === 'polls') {
+                const pl = arcadeState.polls || {};
+                const cats = (pl.cats && pl.cats.length) ? pl.cats : [{id:'all',label:'All Topics'},{id:'chicago',label:'Chicago'},{id:'sports',label:'Sports Debate'},{id:'food',label:'Food & Drink'},{id:'music',label:'Music & Pop'},{id:'bar',label:'Bar Night'},{id:'wyr',label:'Would You Rather'}];
+                const curC = pl.catFilter || 'all';
+                cHtml = `<select class="tv-pk-cat-sel" id="gmPollCatSel" aria-label="Poll Topic">${cats.map((c) => `<option value="${escapeHtml(c.id)}"${c.id===curC?' selected':''}>${escapeHtml(c.label)}</option>`).join('')}</select>` +
+                    `<button class="bingo-act-btn" data-act="poll_custom_modal">✏️ Custom</button>` +
+                    `<button class="bingo-act-btn${pl.closed ? '' : ' primary'}" data-act="poll_close">${pl.closed ? '🔓 Re-Open' : '🏁 Close Poll'}</button>` +
+                    `<button class="bingo-act-btn" data-act="poll_next">➡ Next Poll</button>`;
+            }
             else if (g === 'derby') {
                 const thLbl = dr.trackTheme === 'dirt' ? '🏜 Dirt' : (dr.trackTheme === 'mud' ? '🌧 Mud' : '🌿 Turf');
                 cHtml = `<button class="bingo-act-btn" data-act="derby_auto">${gmDerbyAuto ? 'Auto: ON' : 'Auto: OFF'}</button><button class="bingo-act-btn" data-act="derby_theme">${thLbl}</button><button class="bingo-act-btn" data-act="derby_custom">✏️ Horses</button><button class="bingo-act-btn primary" data-act="derby_race"${isDerbyRacing ? ' disabled style="opacity:0.6;"' : ''}>${isDerbyRacing ? '🏁 Racing…' : '🔔 Start Race!'}</button><button class="bingo-act-btn" data-act="derby_next">Next Race</button>`;
@@ -29767,6 +29810,7 @@
             if ($('gmPickemCatSel')) $('gmPickemCatSel').addEventListener('change', (e) => runArcadeAction('pickem_set_cat', e.target.value));
             if ($('gmOuCatSel')) $('gmOuCatSel').addEventListener('change', (e) => runArcadeAction('ou_set_cat', e.target.value));
             if ($('gmHilowCatSel')) $('gmHilowCatSel').addEventListener('change', (e) => runArcadeAction('hilow_set_cat', e.target.value));
+            if ($('gmPollCatSel')) $('gmPollCatSel').addEventListener('change', (e) => runArcadeAction('poll_set_cat', e.target.value));
             if ($('gmWheelPresetSel')) $('gmWheelPresetSel').addEventListener('change', (e) => { if (e.target.value !== 'custom') runArcadeAction('wheel_preset', e.target.value); });
             if ($('gmExitBtn')) $('gmExitBtn').addEventListener('click', () => exitArcadeGame());
         }
@@ -30019,18 +30063,68 @@
                 </div>`;
                 setStageHtmlIfChanged('pickem', html);
             } else if (g === 'polls') {
-                const obj = d.polls;
-                const opts = obj.q.opts;
-                const title = obj.q.q;
-                const kicker = `📊 LIVE BAR POLL • ${obj.totalVotes || 0} VOTES`;
-                const tot = Math.max(1, obj.totalVotes || 0);
-                const html = `<div class="gm-stage-kicker">${escapeHtml(kicker)}</div><div class="gm-stage-title">${escapeHtml(title)}</div>
-                    <div class="gm-bars">${opts.map((o, i) => {
-                        const cnt = (obj.voteCounts && obj.voteCounts[i]) || 0;
-                        const pct = Math.round((cnt / tot) * 100);
-                        return `<div class="gm-bar-row"><div class="gm-bar-fill" style="width:${pct}%;"></div><span class="gm-bar-lbl">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</span><span class="gm-bar-pct">${pct}% (${cnt})</span></div>`;
-                    }).join('')}</div>`;
-                setStageHtmlIfChanged(g, html);
+                const pl = d.polls || {};
+                const qObj = pl.q || { catLabel: 'BAR POLL', q: 'Waiting for poll…', opts: [] };
+                const opts = Array.isArray(qObj.opts) ? qObj.opts : [];
+                const counts = Array.isArray(pl.voteCounts) ? pl.voteCounts : [];
+                const avatars = Array.isArray(pl.voterAvatars) ? pl.voterAvatars : [];
+                const totVotes = Number(pl.totalVotes || 0);
+                const totDenom = Math.max(1, totVotes);
+                const maxV = Math.max(0, ...counts.map((c) => Number(c) || 0));
+                const leadSet = new Set(maxV > 0 ? counts.map((c, i) => (Number(c) === maxV ? i : -1)).filter((i) => i >= 0) : []);
+                const isClosed = !!pl.closed;
+                const statusBadge = isClosed
+                    ? `<span class="tv-pk-badge rev">🏁 FINAL • WINNER${leadSet.size > 1 ? 'S' : ''}</span>`
+                    : `<span class="tv-pk-badge live">● LIVE VOTING • OPEN</span>`;
+                const rowsHtml = opts.map((o, i) => {
+                    const cnt = Number(counts[i] || 0);
+                    const pct = totVotes ? Math.round((cnt / totDenom) * 100) : 0;
+                    const scale = totVotes ? Math.max(0.02, cnt / totDenom) : 0;
+                    const isLead = leadSet.has(i);
+                    const cls = [
+                        'tv-pl-row',
+                        !isClosed && isLead ? 'lead' : '',
+                        isClosed && isLead ? 'win' : '',
+                        isClosed && !isLead && totVotes > 0 ? 'dim' : ''
+                    ].filter(Boolean).join(' ');
+                    const tagHtml = isClosed && isLead
+                        ? `<span class="tv-pl-tag win">🏆 WINNER${leadSet.size > 1 ? ' (TIE)' : ''}</span>`
+                        : (!isClosed && isLead ? `<span class="tv-pl-tag">👑 LEADING</span>` : '');
+                    const avaList = (Array.isArray(avatars[i]) ? avatars[i] : []).slice(0, 6).map((a) => escapeHtml(a)).join('');
+                    return `<div class="${cls}">
+                        <div class="tv-pl-fill c${i % 4}" style="transform:scaleX(${scale.toFixed(3)});"></div>
+                        <div class="tv-pl-let c${i % 4}">${String.fromCharCode(65 + i)}</div>
+                        <div class="tv-pl-meta">
+                            <div class="tv-pl-lbl">${escapeHtml(o)}</div>
+                            <div class="tv-pl-sub">${tagHtml}${avaList ? `<span>${avaList}</span>` : (!tagHtml && !isClosed ? `<span style="opacity:0.7;">Tap ${String.fromCharCode(65 + i)} on your phone</span>` : '')}</div>
+                        </div>
+                        <div class="tv-pl-stats">
+                            <div class="tv-pl-pct">${pct}%</div>
+                            <div class="tv-pl-cnt">${cnt} VOTE${cnt === 1 ? '' : 'S'}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+                const winners = Array.isArray(pl.lastWinners) ? pl.lastWinners.slice(0, 6) : [];
+                const stripHtml = isClosed && winners.length
+                    ? `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">🏆 CROWD WINNERS</span>${winners.map((w) => `<span class="tv-pk-chip win">${escapeHtml(w.avatar || '📊')} ${escapeHtml(w.name)} +${Number(w.pts || 75)}</span>`).join('')}</div>`
+                    : `<div class="tv-pk-strip"><span class="tv-pk-strip-lbl">📊 DEBATE NIGHT</span><span style="color:#94a3b8;font-family:'Oswald',sans-serif;font-size:0.78rem;">Scan QR to vote live • Switch your pick until close • +25 PTS to vote • +50 BONUS for picking the winner!</span></div>`;
+                const html = `<div class="tv-pl-wrap">
+                    <div class="tv-pk-hud">
+                        <div class="tv-pk-badges">
+                            <span class="tv-pk-badge sport">📊 RD ${Number(pl.round || 1)} • ${escapeHtml(qObj.catLabel || 'BAR POLL')}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="tv-pk-badges">
+                            <span class="tv-pk-badge dbl">+75 WINNER • +25 VOTE</span>
+                            <span class="tv-pk-badge">${totVotes} VOTE${totVotes === 1 ? '' : 'S'}</span>
+                        </div>
+                    </div>
+                    <div class="tv-pl-head"><div class="tv-pl-q">${escapeHtml(qObj.q || '')}</div></div>
+                    <div class="tv-pl-grid">${rowsHtml}</div>
+                    ${stripHtml}
+                    <div class="tv-pl-flash" id="tvPlFlash"></div>
+                </div>`;
+                setStageHtmlIfChanged('polls', html);
             } else if (g === 'ou') {
                 const ou = d.ou || {};
                 const item = ou.item || { cat: 'OVER / UNDER', label: 'Waiting for stat line…', line: 0.5, note: '' };
@@ -31005,6 +31099,48 @@
                 window._gmCtrlSig = '';
                 renderArcadeOverlay();
                 if (canUseBingoApi()) arcadeApiPost({ action: 'sq_lock' });
+                return;
+            }
+            if (act === 'poll_custom_modal') { openPollCustomModal(); return; }
+            if (act === 'poll_set_cat') {
+                const nextCat = String(arg || 'all');
+                arcadeState.polls = { ...(arcadeState.polls || {}), catFilter: nextCat, closed: false, scored: false };
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'poll_set_cat', cat: nextCat });
+                else renderArcadeOverlay();
+                return;
+            }
+            if (act === 'poll_close') {
+                if (pollFlashTimer) { clearTimeout(pollFlashTimer); pollFlashTimer = null; }
+                const pl = arcadeState.polls || {};
+                const willClose = !pl.closed;
+                if (canUseBingoApi()) {
+                    const data = await arcadeApiPost({ action: 'poll_close' });
+                    if (willClose) {
+                        playKenoBallTone(true, false);
+                        flashPollResult((data && data.polls) || arcadeState.polls);
+                    }
+                } else {
+                    pl.closed = willClose;
+                    arcadeState.polls = pl;
+                    window._gmCtrlSig = '';
+                    renderArcadeOverlay();
+                    if (willClose) {
+                        playKenoBallTone(true, false);
+                        flashPollResult(pl);
+                    }
+                }
+                return;
+            }
+            if (act === 'poll_next') {
+                if (pollFlashTimer) { clearTimeout(pollFlashTimer); pollFlashTimer = null; }
+                window._gmCtrlSig = '';
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'poll_next' });
+                else {
+                    const pl = arcadeState.polls || {};
+                    arcadeState.polls = { ...pl, round: Number(pl.round || 1) + 1, closed: false, scored: false, votes: {}, voteCounts: [0,0,0,0], voterAvatars: [[],[],[],[]], totalVotes: 0 };
+                    renderArcadeOverlay();
+                }
                 return;
             }
             if (act === 'keno_toggle_bonus') {
@@ -32459,6 +32595,93 @@
             if (kenoFlashTimer) clearTimeout(kenoFlashTimer);
             kenoFlashTimer = setTimeout(() => el.classList.remove('show'), 4600);
         }
+        let pollFlashTimer = null;
+        function flashPollResult(pl) {
+            const el = $('tvPlFlash');
+            if (!el || !pl) return;
+            const opts = (pl.q && Array.isArray(pl.q.opts)) ? pl.q.opts : [];
+            const counts = Array.isArray(pl.voteCounts) ? pl.voteCounts : [];
+            const maxV = Math.max(0, ...counts.map((c) => Number(c) || 0));
+            const winIdx = maxV > 0 ? counts.findIndex((c) => Number(c) === maxV) : -1;
+            const winLabel = winIdx >= 0 ? opts[winIdx] : 'POLL CLOSED';
+            const totVotes = Number(pl.totalVotes || 0);
+            const winPct = (totVotes > 0 && maxV > 0) ? Math.round((maxV / totVotes) * 100) : 0;
+            const winners = Array.isArray(pl.lastWinners) ? pl.lastWinners : [];
+            el.innerHTML = `<div style="font-family:'Oswald',sans-serif;font-size:0.9rem;color:#fde047;letter-spacing:1.4px;font-weight:700;">🏆 CROWD WINNER!</div>` +
+                `<div style="font-family:'Teko',sans-serif;font-size:3rem;line-height:0.95;color:#fff;font-weight:700;">${escapeHtml(winLabel)}</div>` +
+                `<div style="font-family:'Oswald',sans-serif;font-size:0.92rem;color:#e2e8f0;font-weight:700;margin-top:2px;">${winPct}% (${maxV}/${totVotes} VOTES)${winners.length ? ` • ${winners.length} WON +75 PTS!` : ''}</div>`;
+            el.classList.add('show');
+            if (pollFlashTimer) clearTimeout(pollFlashTimer);
+            pollFlashTimer = setTimeout(() => el.classList.remove('show'), 4600);
+        }
+        function openPollCustomModal() {
+            const body = $('sqModalBody'), bg = $('sqModalBg');
+            if (!body || !bg) return;
+            const presets = [
+                { cat: 'MUSIC', q: 'Next song vibe on the speakers?', opts: ['90s Rock', 'Country Party', 'Throwback Hip-Hop', 'Classic Hits'] },
+                { cat: 'FOOD', q: 'Half-off flash special for 30 min?', opts: ['Wings', 'Loaded Nachos', 'Cheese Curds', 'Tacos'] },
+                { cat: 'GAME DAY', q: 'Which game gets the big main TV?', opts: ['Main Event', 'Local Team', 'Closest Score', 'RedZone / Highlights'] }
+            ];
+            body.innerHTML = `<div class="sq-modal-hdr"><span class="t">✏️ CREATE CUSTOM BAR POLL</span><button type="button" class="bingo-act-btn" id="sqMClose">✕</button></div>
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${presets.map((p, i) => `<button type="button" class="bingo-act-btn" data-pl-preset="${i}" style="font-size:0.72rem;padding:4px 9px;">⚡ ${escapeHtml(p.cat)}</button>`).join('')}
+                    </div>
+                    <label style="font-family:'Oswald',sans-serif;font-size:0.76rem;color:#fde047;">CATEGORY LABEL
+                        <input id="plCustCat" maxlength="20" value="CUSTOM POLL" style="width:100%;margin-top:3px;padding:7px 9px;border-radius:8px;border:1.5px solid #334155;background:#0f172a;color:#fff;font-family:'Inter',sans-serif;">
+                    </label>
+                    <label style="font-family:'Oswald',sans-serif;font-size:0.76rem;color:#fde047;">POLL QUESTION
+                        <input id="plCustQ" maxlength="110" placeholder="e.g. Wings or Nachos for the next special?" style="width:100%;margin-top:3px;padding:8px 10px;border-radius:8px;border:1.5px solid #334155;background:#0f172a;color:#fff;font-family:'Inter',sans-serif;">
+                    </label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <input id="plCustA" maxlength="36" placeholder="Option A (required)" style="padding:7px 9px;border-radius:8px;border:1.5px solid #3b82f6;background:#0f172a;color:#fff;">
+                        <input id="plCustB" maxlength="36" placeholder="Option B (required)" style="padding:7px 9px;border-radius:8px;border:1.5px solid #f59e0b;background:#0f172a;color:#fff;">
+                        <input id="plCustC" maxlength="36" placeholder="Option C (optional)" style="padding:7px 9px;border-radius:8px;border:1.5px solid #10b981;background:#0f172a;color:#fff;">
+                        <input id="plCustD" maxlength="36" placeholder="Option D (optional)" style="padding:7px 9px;border-radius:8px;border:1.5px solid #ec4899;background:#0f172a;color:#fff;">
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                        <button type="button" class="bingo-act-btn" id="plCustCancel">Cancel</button>
+                        <button type="button" class="bingo-act-btn primary" id="plCustGo">🚀 Launch Live Poll</button>
+                    </div>
+                </div>`;
+            if ($('sqMClose')) $('sqMClose').onclick = closeSqModal;
+            if ($('plCustCancel')) $('plCustCancel').onclick = closeSqModal;
+            body.querySelectorAll('[data-pl-preset]').forEach((btn) => {
+                btn.onclick = () => {
+                    const p = presets[Number(btn.dataset.plPreset)];
+                    if (!p) return;
+                    $('plCustCat').value = p.cat;
+                    $('plCustQ').value = p.q;
+                    $('plCustA').value = p.opts[0] || '';
+                    $('plCustB').value = p.opts[1] || '';
+                    $('plCustC').value = p.opts[2] || '';
+                    $('plCustD').value = p.opts[3] || '';
+                };
+            });
+            if ($('plCustGo')) $('plCustGo').onclick = async () => {
+                const q = ($('plCustQ').value || '').trim();
+                const cat = ($('plCustCat').value || 'CUSTOM POLL').trim();
+                const opts = ['plCustA','plCustB','plCustC','plCustD'].map((id) => ($(id).value || '').trim()).filter(Boolean);
+                if (!q || opts.length < 2) return;
+                closeSqModal();
+                arcadeState.polls = {
+                    ...(arcadeState.polls || {}),
+                    round: Number(arcadeState.polls?.round || 1) + 1,
+                    closed: false,
+                    scored: false,
+                    q: { id: 'custom-' + Date.now(), cat: 'custom', catLabel: cat.toUpperCase(), q, opts },
+                    voteCounts: opts.map(() => 0),
+                    voterAvatars: opts.map(() => []),
+                    totalVotes: 0,
+                    leaderIndices: [],
+                    winnerIndices: []
+                };
+                window._gmCtrlSig = '';
+                renderArcadeOverlay();
+                if (canUseBingoApi()) await arcadeApiPost({ action: 'poll_next', customCat: cat, customQ: q, customOpts: opts });
+            };
+            bg.classList.add('open');
+        }
         function enterArcadeGame(id) {
             closeGamesPicker(); closeBingoPicker(); closeBracketPicker();
             if (typeof triviaNightMode !== 'undefined' && triviaNightMode) exitTriviaNightMode();
@@ -32482,6 +32705,7 @@
             if (hilowAnimRaf) { cancelAnimationFrame(hilowAnimRaf); hilowAnimRaf = 0; }
             if (kenoDrawInt) { clearInterval(kenoDrawInt); kenoDrawInt = null; }
             if (kenoFlashTimer) { clearTimeout(kenoFlashTimer); kenoFlashTimer = null; }
+            if (pollFlashTimer) { clearTimeout(pollFlashTimer); pollFlashTimer = null; }
             window._knAnimShown = 0;
             window._gmCtrlSig = '';
             window._gmLastStageHtml = '';
@@ -32552,6 +32776,7 @@
             if (hilowAnimRaf) { cancelAnimationFrame(hilowAnimRaf); hilowAnimRaf = 0; }
             if (kenoDrawInt) { clearInterval(kenoDrawInt); kenoDrawInt = null; }
             if (kenoFlashTimer) { clearTimeout(kenoFlashTimer); kenoFlashTimer = null; }
+            if (pollFlashTimer) { clearTimeout(pollFlashTimer); pollFlashTimer = null; }
             window._knAnimShown = 0;
             clearTunePhaseTimer();
             stopTuneAudio();
@@ -33487,6 +33712,8 @@
             openLiveOddsModal,
             setHilowDemo: (patch) => { arcadeState.hilow = { ...arcadeState.hilow, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
             setKenoDemo: (patch) => { arcadeState.keno = { ...arcadeState.keno, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            setPollsDemo: (patch) => { arcadeState.polls = { ...arcadeState.polls, ...patch }; window._gmCtrlSig = ''; renderArcadeOverlay(); },
+            openPollCustomModal,
             openBingoPicker,
             closeBingoPicker,
             enterBingoMode,
